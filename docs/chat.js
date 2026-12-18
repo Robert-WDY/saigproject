@@ -24,7 +24,7 @@ const choices=[
  ['pin','附近逛逛','周边哪里适合散步？','Explore Hankou','Where can I go for a stroll?'],
  ['house','百年往事','这栋楼是谁建的？','House history','Who built this place?']
 ]
-let en=false,busy=false,turns=[],controller
+let en=false,busy=false,turns=loadChat(),controller,serial=turns.length
 const t=(a,b)=>en?b:a
 function elem(tag,cls,content,parent){
  const el=document.createElement(tag);el.className=cls;el.textContent=content;parent.append(el);return el
@@ -35,7 +35,7 @@ function labels(){
  $('#tagline').textContent=t('Welcome to Bagong House.','欢迎来到巴公房子。')
  $('.address').innerHTML=icon('pin')+t('武汉市江岸区洞庭街 73 号','73 Dongting St · Wuhan')
  $('#assistant').textContent=t('住客助手','Guest assistant')
- $('#clear').title=t('新对话','New chat')
+ $('#clear').title=t('清空对话','Clear chat')
  $('#clear').innerHTML=icon('clear')+'<span>'+$('#clear').title+'</span>'
  $('#switch').innerHTML=icon('globe')+t('English','中文')
  $('#bell').innerHTML=icon('bell')
@@ -54,7 +54,7 @@ function labels(){
  $('input').setAttribute('aria-label',t('输入你的问题','Ask a question'))
  $('#send').innerHTML=icon('arrow')
  $('#send').setAttribute('aria-label',t('发送','Send'))
- $('#notice').innerHTML=icon('lock')+t('请勿输入证件或个人信息 · 问题可发至比赛模型','No personal data. Questions may go to SAIG.')+' <a target="_blank" href="./guide.html">'+t('住客须知','Guide')+'</a>'
+ $('#notice').innerHTML=icon('lock')+t('请勿输入个人信息 · 本页保留最近 50 问 · 可调用模型','No personal data. This tab keeps 50 questions. SAIG may process them.')+' <a target="_blank" href="./guide.html">'+t('住客须知','Guide')+'</a>'
  $('#desk').textContent=t('联系酒店前台','Contact reception')
  $('#scan').textContent=t('用手机相机扫码拨号','Scan with your phone camera to dial')
  $('#explain').textContent=t('酒店公开电话，请接通后要求转前台。','This is the hotel’s main number. Ask for reception.')
@@ -68,13 +68,13 @@ function render(){
  $('#send').disabled=busy
  for(const turn of turns){
   const {q,data}=turn
-  if(q)elem('div','user',q,log)
+  if(q)elem('div','user',q,log).id=turn.anchor
   const by=elem('div','by','',log)
   by.innerHTML='<span class="avatar">'+icon('bell')+'</span>'+t('住客助手','Guest assistant')
   if(!data){elem('small','','',by).textContent=t('正在查找资料…','Checking sources…');continue}
   const lang=turn.lang||data.lang
   const english=lang==='en'
-  elem('small','',data.engine==='local'?t('本地资料匹配','Local lookup'):data.engine==='privacy'?t('隐私保护','Privacy'):data.engine,by)
+  elem('small','',data.engine==='memory'?t('本次对话','This chat'):data.engine==='restored'?t('已恢复','Restored'):data.engine==='local'?t('本地资料匹配','Local lookup'):data.engine==='privacy'?t('隐私保护','Privacy'):data.engine,by)
   const body=elem('div','reply','',log)
   body.lang=lang
   for(const part of data.parts){
@@ -82,7 +82,17 @@ function render(){
    let refs=elem('div','sources','',body)
    for(const [z,e,url] of part.refs){
     const a=elem('a','source',english?e:z,refs)
-    a.href=url;a.target='_blank';a.rel='noreferrer'
+    a.href=url
+    if(url.startsWith('#')){
+     a.onclick=e=>{
+      e.preventDefault()
+      const target=document.getElementById(url.slice(1))
+      if(target){
+       target.scrollIntoView({block:'center'})
+       target.animate([{outline:'3px solid #d2974e'},{outline:'3px solid transparent'}],1800)
+      }
+     }
+    }else{a.target='_blank';a.rel='noreferrer noopener'}
     a.insertAdjacentHTML('afterbegin',icon('book'))
     a.append(' ↗')
    }
@@ -108,23 +118,36 @@ async function ask(q){
  if(!q||busy)return
  $('input').value=''
  const s=q.normalize('NFKC')
- const block=/\d{6}|[a-z]{1,3}\d{5}|[0-9a-f]{20}|skcnact/i.test(s.replace(/[^\p{L}\p{N}]/gu,''))||/@|(?:护照|身份证|证件|passport|\bid\b).{0,24}(?:\d.*){2}|(?:护照|身份证|证件|passport|\bid\b).{0,12}\d{3}/i.test(s)
- const prev=turns.at(-1)?.data.parts.map(p=>p.id)||[]
- const turn={q:block?'':q,data:block?local(true):null}
- turns.push(turn);busy=!block;render();bottom()
- if(block)return
+ const block=sensitiveText(s)
+ const history=guestTurns(turns)
+ const prev=history.at(-1)?.data.parts.map(p=>p.id)||[]
+ const data=block?local(true):recall(s,history,t('zh','en'))
+ const turn={q:block?'':q,data,anchor:'guest-'+(++serial)}
+ if(block)data.lang=replyLanguage(s,t('zh','en'))
+ turns.push(turn);busy=!data;render();bottom()
+ if(data){
+  if(data.engine==='memory'&&data.parts.length>2)document.getElementById(turn.anchor)?.scrollIntoView({block:'start'})
+  return
+ }
  const req=controller=new AbortController()
  try{
   turn.data=await answerPublic(s,prev,t('zh','en'),req.signal)
+  withBreakfastTime(turn,history.at(-1))
  }catch{turn.data=local(false)}
  finally{
-  if(controller===req){busy=false;render();bottom()}
+  if(controller===req){
+   busy=false
+   const rows=guestTurns(turns)
+   if(rows.length>questionLimit)turns=turns.slice(turns.indexOf(rows[rows.length-questionLimit]))
+   saveChat(turns);render();bottom()
+  }
  }
 }
 $('form').onsubmit=e=>{e.preventDefault();ask($('input').value)}
-$('#clear').onclick=()=>{controller?.abort();controller=null;busy=false;turns=[];$('input').value='';render()}
+$('#clear').onclick=()=>{controller?.abort();controller=null;busy=false;clearChat();turns=[];$('input').value='';render()}
 $('#switch').onclick=()=>{en=!en;for(let turn of turns)turn.lang=t('zh','en');labels();bottom()}
 $('#number').onclick=()=>$('dialog').showModal()
 $('#close').onclick=()=>$('dialog').close()
 document.addEventListener('click',e=>{if(e.target.closest('#contact .dial,.reply .dial'))$('dialog').showModal()})
 labels()
+bottom()
