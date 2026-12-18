@@ -28,21 +28,32 @@ export default {
   const q=typeof data?.q==='string'?data.q.normalize('NFKC').trim():''
   if(!q||q.length>300||/[\p{N}@]|证件|身份证|护照|passport|\bid\b|sk-cnact|https?:/iu.test(q))return reject(422)
   const prev=Array.isArray(data.prev)?data.prev.filter(x=>topics.includes(x)).slice(0,4):[]
-  if(!env.SAIG_API_KEY)return reject(503)
+  if(!env.SAIG_API_KEY)return reject(424)
   if(Date.now()-minute.start>60000){minute.start=Date.now();minute.count=0}
   if(++minute.count>40)return reject(429)
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),7500)
+  let phase='connect'
   try{
    const res=await fetch('https://llm.markyin.com/v1/chat/completions',{
-    method:'POST',redirect:'error',signal:AbortSignal.timeout(7500),
+    method:'POST',redirect:'manual',signal:controller.signal,
     headers:{'content-type':'application/json',authorization:'Bearer '+env.SAIG_API_KEY},
     body:JSON.stringify({model:'qwen3.8-flash',temperature:0,enable_thinking:false,max_tokens:500,stream:false,
       messages:[{role:'system',content:prompt},{role:'user',content:JSON.stringify({previous:prev,question:q})}]})
    })
-   if(!res.ok)return reject(502)
+   if(!res.ok){
+    console.warn('Gateway status',res.status)
+    return reject(502)
+   }
+   phase='decode'
    const content=(await res.json()).choices[0].message.content
    const result=JSON.parse(content.slice(content.indexOf('{'),content.lastIndexOf('}')+1))
    const ids=[...new Set(result.ids.filter(x=>topics.includes(x)))].slice(0,4)
    return ids.length?Response.json({ids},{headers}):reject(502)
-  }catch{return reject(503)}
+   }catch(err){
+   console.warn('Routing error',phase,err.name)
+   const reason = ['DNS','timeout','TLS','redirect','connect','network','fetch','abort','blocked','resolve','invalid'].find(k=>String(err.message).toLowerCase().includes(k.toLowerCase())) || 'unavailable'
+   return Response.json({phase,reason},{status:phase==='decode'?502:504,headers})
+  }finally{clearTimeout(timer)}
  }
 }
