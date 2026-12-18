@@ -1,0 +1,8 @@
+docs/project-memory/
+__pycache__/
+*.py[cod]
+.env*
+*.key
+*.log
+.venv/
+node_modules/
