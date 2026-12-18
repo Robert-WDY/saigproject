@@ -28,7 +28,7 @@ function matchGuest(q,prev){
  if((ids.has('breakfast')||ids.has('breakfast_location'))&&!/local|snack|street food|兰陵路/i.test(q))ids.delete('food')
  if(ids.has('request'))ids.delete('amenities')
  if(ids.size)return [...ids].slice(0,4)
- if(prev.length&&/呢|周末|周[一二三四五六日]|几点|免费|多钱|英文|中文|what about|how about|weekend|sunday|saturday|free|how much|english|chinese/i.test(q))return [...prev]
+ if(prev.length&&/呢|工作日|平常|平时|那天|周末|周[一二三四五六日]|几点|免费|多钱|英文|中文|what about|how about|weekend|weekday|sunday|saturday|monday|tuesday|wednesday|thursday|friday|free|how much|english|chinese/i.test(q))return [...prev]
  return ['unknown']
 }
 

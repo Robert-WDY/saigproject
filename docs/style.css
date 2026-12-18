@@ -76,3 +76,8 @@ dialog h2{font-size:26px}dialog p,#phoneSource{font-size:14px;color:var(--dim)}#
  .reply{margin-left:0;font-size:15px}.user{margin:18px 0 16px auto}
 }
 @media(max-height:660px) and (max-width:850px){aside{display:none}.topic small{display:none}}
+
+.user{scroll-margin-block:20px}
+#history .reply{overflow-wrap:anywhere}
+@media(max-width:850px){#clear span{display:inline;font-size:12px}#clear svg{margin-right:4px}#notice{font-size:10px}}
+@media(max-width:365px){#clear span{display:none}}
