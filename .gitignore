@@ -44,3 +44,6 @@ node_modules/
 *.db-journal
 *.db-wal
 *.db-shm
+
+# T05 curated demo inputs only
+!/projects/t05/demo/演练文件.zip
