@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陶仙居鱼籽炸酱面 · 自助点单</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/common.js"></script>
+<script defer src="/guest.js"></script>
+<body>
+<header><div class="wrap flex">
+  <div class="brand"><span class="logo"></span><div>陶仙居鱼籽炸酱面<small id="where">自助点单 · 到店付款</small></div></div>
+  <button id="zoom" aria-pressed="false">大字版</button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="pattern"></div><div class="chop"></div>
+    <img src="/roe.svg" alt="">
+    <div class="copy"><div class="kicker">陶仙居 · 点单小助手</div>
+    <h1>今天吃点啥？</h1>
+    <button id="ask"><svg class="sound" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 4q8 8 0 16"/></svg>问菜单，听推荐 <b>↗</b></button></div>
+  </section>
+  <div class="modes"><button data-mode="堂食">堂食</button><button data-mode="打包">打包</button></div>
+  <div class="orderTools">
+    <button id="chooseSeat">选择桌号</button>
+    <button id="myOrders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2-5.3L3 10m0-5v5h5m4-3v5l3 2"/></svg>我的订单<span>›</span></button>
+  </div>
+  <button id="last" hidden></button>
+  <nav id="tabs" aria-label="菜品分类"></nav>
+  <div id="notice" role="status"></div>
+  <section class="grid" id="menu">正在取菜单…</section>
+  <p class="foot">比赛示例菜单与插画 · 忌口或过敏请先询问店员</p>
+</main>
+<footer><div class="wrap flex"><div class="sum"><span class="bag"></span><div><strong id="total">¥0</strong><small id="count">还没选菜</small></div></div>
+<button class="primary" id="review" disabled>核对订单</button></div></footer>
+<dialog id="sheet" aria-label="点单详情"><div class="flex heading"><h2 id="title"></h2><button class="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

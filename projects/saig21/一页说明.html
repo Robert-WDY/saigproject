@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>陶仙居 · 老顾客复购助手｜五分钟演示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ed;font:15px/1.7 "Microsoft YaHei",sans-serif;color:#38251b}
+main{max-width:910px;margin:24px auto;padding:30px 40px;background:white;border-radius:22px}header{display:flex;align-items:center;gap:16px}img{width:64px}
+h1,h2,p{margin:0}h1{font-size:27px}h2{font-size:19px;margin:20px 0 6px}small{font-size:13px;color:#836657}
+a,b,time{color:#b5311b;font-weight:bold}article{margin-top:17px;background:#fff3e3;border-radius:12px;padding:13px 19px}a{margin-right:12px;text-underline-offset:4px}
+section{display:grid;grid-template-columns:110px auto;gap:14px;padding:10px 0;border-bottom:1px solid #f0e5d5}
+footer{margin-top:16px}time{font:700 14px/1.8 Arial;white-space:nowrap}nav{display:flex;flex-wrap:wrap;gap:6px}p{margin-top:5px}
+@media(max-width:650px){main{margin:0;padding:18px}section{display:block}h1{font-size:21px}}
+@page{size:A4;margin:14mm}@media print{main{margin:0;padding:0}body{background:white;font-size:13px}h1{font-size:22px}article{border:1px solid #ccc}}
+</style><main>
+<header><img alt="" src="static/logo.svg"><div><h1>陶仙居鱼籽炸酱面 · 老顾客复购助手</h1><small>第 21 题　/　T03 小店与本地生活　/　现场演示 5 分钟</small></div></header>
+<article>解压后双击 <b>启动网页.cmd</b>，保留运行窗口。也可用 Python 3.10+ 运行 <code>python app.py</code>。<br>
+<a href="http://127.0.0.1:18221/" target="_blank">顾客端</a><a href="http://127.0.0.1:18221/?guest" target="_blank">新顾客</a><a href="http://127.0.0.1:18221/?owner" target="_blank">老板端</a> 直接进入　·　仅本机使用，无需联网。</article>
+<h2>本机基础版操作</h2><p>另有<a href="公网演示讲解.html">门店实操讲解</a>，公网与离线双窗采用独立的模拟数据。演示时选一种版本，顾客和老板在同一套数据上操作。</p>
+<section><time>0:00 – 0:45</time><div><b>自愿入会</b>　从「体验新顾客」进入，点「一键入会」。核对 5 元见面券和「未订阅」。在下方登记本月生日，刷新后仍只有一张生日券。</div></section>
+<section><time>0:45 – 1:45</time><div><b>同意后才提醒</b>　点姓名切回林小满，进入「到店提醒」，选择「同意接收站内信」。另开老板端，进入「到店提醒」，搜索林小满，点「模拟发送」，先停在确认框。</div></section>
+<section><time>1:45 – 2:30</time><div><b>验证退订</b>　顾客点「一键退订」，老板再确认发送，应被拦截。重新授权后，老板刷新授权再发送，顾客刷新收件箱查看。每天每人最多一条。</div></section>
+<section><time>2:30 – 4:00</time><div><b>核销生日券和积分</b>　林小满选择生日券「去使用」，选 20 分抵 2 元，生成会员码。老板在「收银核销」输入六位码和 38.50 元，核对后选「请顾客在手机上确认」，由顾客完成模拟支付，或当面点清模拟现金后确认。实付 <b>26.50 元</b>，积分 268 − 20 + 26 = <b>274</b>。旧码再提交会被拒绝。出餐台叫号、确认取餐后，顾客可反馈，老板可记录处理。</div></section>
+<section><time>4:00 – 5:00</time><div><b>核对复购率</b>　老板打开「经营概览」，近 30 天初始值为 67 ÷ 113 = <b>59.3%</b>。林小满已是复购顾客，加一笔消费不改变人数。切换区间，点「核对明细」筛选复购会员。</div></section>
+<h2>门店规则与演示边界</h2>
+<p>实付每满 1 元积 1 分，10 分抵 1 元，单笔最多抵 5 元，可叠加一张券。生日券满 30 减 10，生日月有效。会员码 5 分钟内可用一次。主口径为跨日复购，同日加单只算一天，排除退款和散客。「复购怎么算」可看按笔数的辅助口径。</p>
+<p>首次启动生成 128 名模拟会员、563 笔订单。站内信和模拟短信仅存本机，不发真实消息，不接真实支付。演示库保存在 shop.sqlite3，重启不清空。点击顶部的角色按钮可以直接切换。</p>
+<h2>五张操作截图</h2>
+<nav><a href="screens/01-member.png">会员首页</a><a href="screens/02-join.png">入会</a><a href="screens/03-consent.png">授权与退订</a><a href="screens/04-checkout.png">核销结果</a><a href="screens/05-owner.png">复购概览</a></nav>
+<footer><small>本地模拟验收记录见「评测报告.md」和 results.json。可在全新目录重新解压并使用空闲端口演示。</small></footer>
+</main></html>

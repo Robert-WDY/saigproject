@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>陶仙居 · 店主工作台</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/common.js"></script>
+<script defer src="/staff.js"></script>
+<body class="staff">
+<header><div class="wrap flex"><div class="brand"><span class="logo"></span><div>陶仙居鱼籽炸酱面<small>店主工作台</small></div></div>
+<nav><a href="/" target="_blank">顾客页 ↗</a><a href="/store">店主后台</a><a href="/kitchen">后厨接单</a><button id="archive" disabled>历史订单</button></nav>
+</div></header>
+<main class="wrap">
+<div id="notice" role="alert"></div>
+<div id="store" hidden>
+  <aside><div class="awning"></div><div class="qrCard">
+  <div class="kicker">陶 仙 居</div><h2 id="desk">扫码点单</h2>
+  <div id="qr"></div><p>微信扫一扫 · 到店付款</p><a id="link"></a>
+  </div><div class="options"><label>桌号（0 为通用码）<input id="seat" type="number" min="0" max="99" value="0"></label>
+  <button id="print" class="dark wide">打印点单码</button><p>顾客手机需连接同一可互访的 Wi-Fi。换网络后请重新启动并打印。</p></div></aside>
+  <section><div class="flex sectionTitle"><h1>菜单管理</h1><button id="add" class="primary">＋ 新增菜品</button></div>
+  <p id="menuStats"></p><div id="rows"></div></section>
+</div>
+<div id="kitchen" hidden>
+<div class="flex sectionTitle"><h1>后厨接单</h1><button id="audio">开启新单提示音</button></div>
+<p id="online" role="status">正在连接…</p>
+<div id="columns"></div></div>
+</main>
+<dialog id="sheet"><div class="flex heading"><h2 id="title"></h2><button class="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div></body></html>

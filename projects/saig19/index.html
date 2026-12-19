@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>陶仙居 · 外卖评价回复助手</title>
+<style>
+:root{--ink:#172f2b;--dim:#647570;--sea:#126554;--deep:#104e42;--line:#e1e7e3;--soft:#eef7f2;--grey:#f4f6f4;--red:#bb4434;--shadow:0 2px 5px #193e2a04,0 1px 2px #193e2a08,0 0 0 1px #163e3010}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f6f2;font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;transition:background-color .15s,color .15s,scale .15s}button:active:not(:disabled){scale:.96}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #e8a843;outline-offset:2px}
+svg{flex:none;vertical-align:middle}h1,h2,h3,p{margin:0}h1{font-size:26px;letter-spacing:-.8px}h2{font-size:17px}h3{font-size:15px}small,.sub{font-size:13px;color:var(--dim)}.row,.between,.actions,.brand,nav{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrap{max-width:1240px;width:92%;margin:auto}header{background:white;border-bottom:1px solid var(--line)}header .wrap{height:72px}.brand b{font-size:21px;letter-spacing:1px}.brand span{border-left:1px solid #d6ded8;padding-left:13px;font-weight:600;color:#49615a}.seal{color:white;background:#cc5938;border-radius:13px;width:42px;height:42px;padding:4px}
+nav{height:100%;gap:32px}nav button{height:100%;position:relative;font-size:15px;color:var(--dim)}nav button.on{color:var(--sea);font-weight:bold}nav .on:after{content:"";position:absolute;bottom:0;width:100%;height:3px;background:var(--sea);border-radius:3px}nav button:hover,.link:hover{color:var(--sea)}
+.env{background:#f5f5ea;color:#74673a;padding:5px 11px;border-radius:30px;font-size:12px}.icon{width:38px;height:38px;border-radius:10px;color:var(--dim)}.icon:hover,.btn:hover{background:var(--grey)}.btn{background:white;min-height:40px;padding:0 15px;border:1px solid #d8e0da;border-radius:10px;font-weight:500}.primary{background:var(--sea);color:white;border-color:transparent;font-weight:bold;box-shadow:0 2px 4px #163e3020}.primary:hover{background:var(--deep)}.headline{margin:25px 0 20px}.alert{color:var(--red);background:#fff1eb;border-color:#f3d5c8}.alert:hover{background:#ffe4da}.card{background:white;border-radius:17px;box-shadow:var(--shadow)}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}.stat{padding:16px 20px;justify-content:space-between;gap:12px;position:relative;overflow:hidden;text-align:left}.stat:hover,.item:hover{background:#fbfcf9}.stat.active{background:var(--deep);color:white}.stat.active:after{content:"";position:absolute;width:210px;height:210px;right:-95px;bottom:-130px;background:repeating-radial-gradient(circle,transparent 0 7px,#ffffff15 8px 9px);border-radius:50%}
+.stat b{font-size:29px;line-height:1.2;display:block;margin-top:4px;font-family:Arial,sans-serif}.stat small{font-size:12px}.stat.active small{color:#d0e7df}.stat>span:nth-child(2){flex:1}.stat>small{align-self:flex-end;margin-bottom:3px}.face,.round{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:15px;flex:none}.all,.round{background:var(--soft);color:var(--sea)}.good{background:#e5f6e9;color:#23714e}.mid{background:#fff3d5;color:#946112}.bad{background:#ffebe6;color:var(--red)}.active .face{background:#ffffff20;color:#deefbe}
+.panes{display:grid;grid-template-columns:minmax(0, .89fr) minmax(0,1.4fr);gap:20px}.inbox{contain:size;overflow:hidden;display:flex;flex-direction:column;min-height:0}.listhead{padding:16px 20px 13px;border-bottom:1px solid var(--line)}.count{font-size:13px;color:var(--dim);font-weight:400;margin-left:7px}.listhead select,.filter{background:none;border:0;color:var(--dim);font-size:13px;padding:5px}
+.search{margin-top:12px;background:var(--grey);border-radius:9px;display:flex;align-items:center;gap:8px;padding:0 12px;height:38px;color:var(--dim)}.search input{background:none;border:none;flex:1;min-width:0;outline:0}.search:focus-within{box-shadow:0 0 0 2px #82baac}
+#list{height:0;flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#cedad4 transparent}.item{width:100%;display:block;text-align:left;padding:15px 20px;border-bottom:1px solid #edf0ed}.item.active{background:#eef7f2;box-shadow:inset 4px 0 var(--sea)}.item p{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:8px;font-size:14px;color:#33423d}.badge,.tag{display:inline-flex;align-items:center;gap:4px;border-radius:6px;font-size:12px;line-height:1.7;padding:2px 9px;font-weight:600}.tag{background:var(--grey);color:#536a63;font-weight:400}.ref{font-size:12px;color:var(--dim)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e4694c}.detail{padding:23px 26px;min-height:max(485px,calc(100vh - 345px));display:flex;flex-direction:column;gap:17px}.link{color:var(--sea);min-height:32px;font-size:13px}.comment{font-size:17px;line-height:1.85;overflow-wrap:anywhere;white-space:pre-line;margin:12px 0}.divider{height:1px;background:var(--line)}.draft{border-radius:13px;background:#f1f7f3;padding:18px 20px;font-size:16px;line-height:1.9;color:#193e34;min-height:112px;white-space:pre-line}.textgreen{color:var(--sea)}.chip{font-size:13px;border:1px solid var(--line);padding:6px 11px;border-radius:9px;background:white;color:#526760}.chip:hover,.chip.on{background:var(--soft);color:var(--sea);border-color:#9ac4b4}.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.foot{margin-top:auto;padding-top:16px;border-top:1px solid var(--line)}.foot .primary{min-height:44px;padding:0 22px}.note{color:var(--dim);font-size:12px;display:flex;gap:6px;align-items:center}footer{padding:18px 0 22px;color:#798980;text-align:center;font-size:12px}
+.empty{text-align:center;margin:auto;padding:45px 16px;color:var(--dim)}.empty h2{margin:10px 0;color:var(--ink)}.box{padding:24px}.block{display:grid;gap:15px}.log{padding:22px}.log p{margin:11px 0}.score{background:var(--deep);color:white;padding:25px}.score b{font-size:34px}.score small{color:#d5efe3}.table{overflow:hidden}.tr{display:grid;grid-template-columns:55px 1fr 90px 90px 70px;align-items:center;gap:10px;padding:13px 22px;border-bottom:1px solid var(--line)}.tr:first-child{color:var(--dim);font-size:13px;background:#fafbf9}
+dialog{border:0;width:min(510px,94%);border-radius:20px;padding:26px;color:var(--ink);box-shadow:0 25px 80px #102b2750}dialog::backdrop{background:#132a2866;backdrop-filter:blur(3px)}dialog h2{font-size:20px}dialog textarea{resize:vertical;background:#f8faf8;padding:13px;width:100%;border-radius:12px;border:1px solid #cddad4;line-height:1.8}dialog .actions{justify-content:flex-end}dialog label{cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:var(--sea);margin:0}.notify{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);background:#163e35;color:white;padding:15px 22px;border-radius:14px;box-shadow:0 6px 24px #132a2830;width:max-content;max-width:95%;z-index:5}.notify.hot{background:#a33b2a}.notify button{font-weight:bold;text-decoration:underline;color:white}#toast:empty{display:none}.mobile{display:none}
+@media(min-width:1001px) and (max-height:810px){header .wrap{height:62px}.headline{margin:16px 0}.metrics{margin-bottom:14px}.stat{padding:12px 19px}.detail{min-height:max(440px,calc(100vh - 282px));gap:12px;padding:19px 24px}.draft{min-height:98px}.foot{padding-top:12px}footer{padding:10px 0}}
+@media(max-width:1000px){.wrap{width:94%}.brand span{display:none}.stat{padding:14px;gap:9px}.detail{padding:19px}.foot{flex-wrap:wrap}.panes{grid-template-columns:37% 1fr;gap:14px}.metrics{gap:12px}.face{height:37px;width:37px}.stat small{display:none}nav{gap:20px}}
+@media(max-width:740px){.wrap{width:92%}header .wrap{height:auto;flex-wrap:wrap;gap:0;padding-top:12px}.brand span{display:none}.seal{height:36px;width:36px}.brand b{font-size:18px}nav{order:3;width:100%;height:50px;justify-content:space-between;gap:2px}nav button{font-size:14px}h1{font-size:21px}.headline{margin:18px 0 14px;flex-wrap:wrap}.headline .actions{gap:7px}.btn{padding:0 11px;font-size:13px;min-height:42px}.headline .sub,.headline .alert svg{display:none}.metrics{grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:14px}.stat{display:block;border-radius:12px;padding:10px 3px;text-align:center;font-size:12px}.stat b{font-size:22px}.stat .face{display:none}.panes{display:block}.inbox{height:58vh}.detail{display:none;min-height:0;padding:17px;gap:14px}.viewing .detail{display:flex}.viewing .inbox,.viewing .metrics,.viewing .headline{display:none}.viewing .mobile{display:flex}.back{padding:13px 0}.comment{font-size:16px}.draft{padding:14px;font-size:15px}.foot .btn{width:100%}.chip{min-height:38px}.tr{padding:12px;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;font-size:12px}.tr>span:nth-child(2){grid-row:2;grid-column:1/-1;font-size:14px}.score{flex-wrap:wrap;padding:18px}dialog{padding:19px}.notify{font-size:13px;padding:14px;bottom:15px}.log .between{flex-wrap:wrap}.log{padding:16px}.actions{flex-wrap:wrap}.note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap between"><div class="brand"><svg class="seal" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24h38c-2 9-8 15-19 15S7 33 5 24Zm13 18h12M8 30h32M13 20c2-5 9-6 12 0m-7 0q1-2 3 0m9 0V10M35 20V9M17 10l25-6M18 13l25-5"/><circle cx="10" cy="13" r="2" fill="currentColor"/></svg><b>陶仙居</b><span>外卖评价回复助手</span></div>
+<nav id="nav"></nav><div class="row"><span class="env">本地模拟</span><button class="icon" id="reset" title="重置演示" aria-label="重置演示"></button></div></div></header>
+<main id="app" class="wrap"></main>
+<footer>陶仙居鱼籽炸酱面　·　仅供模拟演示，未连接外卖平台</footer>
+<div id="toast" role="alert"></div><dialog id="modal" aria-labelledby="dlgTitle"></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const shapes={
+inbox:'M3 14 6 4h12l3 10v6H3z M3 14h5l2 3h4l2-3h5',
+history:'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2',
+chart:'M4 20V10m6 10V4m6 16v-7m5 7H2',
+reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+bell:'M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM10 20q2 3 4 0',
+plus:'M12 4v16M4 12h16',close:'m6 6 12 12M18 6 6 18',
+all:'M3 5q0-2 2-2h14q2 0 2 2v11q0 2-2 2H9l-6 4zM8 8h8m-8 5h5',
+good:'M8 14q4 6 8 0',mid:'M9 15h6',bad:'M8 17q4-6 8 0',
+search:'M17 17l5 5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+spark:'M10 3q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Zm9-2v6m-3-3h6',
+swap:'M3 10a9 9 0 0 1 15-5l2 3m0-5v5h-5M21 14a9 9 0 0 1-15 5l-2-3m0 5v-5h5',
+shield:'M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM8 12l3 3 5-6',
+send:'M2 10 22 2l-8 20-3-9zM11 13 22 2',
+check:'M4 12l5 5L20 6',back:'M20 12H4l7-7m-7 7 7 7',
+edit:'m4 16 12-12q1-1 3 1t1 3L8 20l-5 1zM14 6l4 4',
+file:'M6 2h8l5 5v15H5V2zM14 2v6h5M9 13h6m-6 4h6'};
+function icon(name,size=18){
+ const face=['good','bad','mid'].includes(name)?'<circle cx="12" cy="12" r="9.5"/><path d="M9 9v1m6-1v1"/>':'';
+ return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+face+'<path d="'+shapes[name]+'"/></svg>'
+}
+
+// 演示语料和预标注独立于分类器。仅用正文做预测。
+const samples=[
+['差','面条味道不错，但是送到的时候酱汁洒了一袋子，餐盒盖都开了。'],
+['好','鱼籽咬起来一粒粒的，拌上炸酱特别香，下次还来！'],
+['中','面量刚好，酱对我来说稍微有点咸。'],
+['差','点了两份卤蛋只送了一份，筷子也没给。'],
+['好','包装很严实，一滴都没漏，打开还是热乎的。'],
+['好','面条筋道，黄瓜丝也很脆，拌在一起刚刚好。'],
+['中','味道中规中矩，没什么惊喜。'],
+['差','等了一个半小时，面都凉透了。'],
+['好','不算辣，酱香很足，吃得很满足。'],
+['好','给的分量很足，午饭吃完正好撑到下班。'],
+['中','还行吧，跟上次差不多。'],
+['差','备注不要葱，结果全是葱，根本没看备注。'],
+['好','这次配送很快，开会前赶上吃午饭了！'],
+['中','面有点软，其他的还可以。'],
+['好','连续点了三次，味道一直很稳定。'],
+['差','这也太咸了，吃两口就吃不下了。'],
+['好','送来的卤蛋很入味，蛋黄也不干。'],
+['中','价格略贵，味道还行。'],
+['好','店家很细心，少辣的备注真的有看。'],
+['差','酸梅汤漏了大半，袋子全湿了。'],
+['好','炸酱拌得开，咸淡合适，真好吃。'],
+['中','口味一般，分量还可以。'],
+['好','鱼籽给得很足，拌到碗底还有。'],
+['差','明明要的炸酱面，送错成了汤面。'],
+['好','面和酱分开装，送过来没坨，很贴心。'],
+['中','送得稍慢了点，好在还温着。'],
+['差','面坨成一团，筷子都挑不开。'],
+['好','价格实惠，这么大一碗太划算了。'],
+['中','没那么惊艳，也不难吃。'],
+['好','酸梅汤冰冰凉凉的，配炸酱面很解腻。'],
+['好','快递小哥态度很好，送得也快。'],
+['差','酱闻着有股酸臭味，不敢吃。'],
+['中','酱少了点，拌完有几口比较淡。'],
+['好','辣度正好，吃完还想再来一碗。'],
+['差','少送了一碗面，找店家也没人回。'],
+['好','没想到外卖面也能这么劲道，赞。'],
+['中','还凑合吧，可以多给点黄瓜丝吗？'],
+['好','份量够大，两个人分着吃也够。'],
+['差','面里面吃出一根头发，太恶心了。'],
+['好','不油不腻，炸酱的香味刚刚好。'],
+['好','这次没放香菜，完全按备注做的，谢谢！'],
+['中','包装普通，味道也一般般。'],
+['差','汤底都洒了，面也凉了，体验很差。'],
+['好','一开盖就闻到香味了，太香了！'],
+['差','这么点分量根本不够吃，太失望了。'],
+['好','打包得很仔细，餐具齐全。'],
+['好','味道真不错，已经推荐给同事啦。'],
+['差','写着微辣，辣得完全吃不了。'],
+['好','黄瓜丝很新鲜，口感清爽。'],
+['好','出餐快，面还是热的，满意！']
+];
+const names={all:'全部评价',good:'好评',mid:'中评',bad:'差评'};
+const classes=['good','mid','bad'];
+const expected=s=>classes[['好','中','差'].indexOf(s[0])];
+// 先保护常见否定和缓和表达，再匹配风险、轻微意见和正向描述。
+// 话题的两种措辞均来自固定词库，任何输入都不插入回复。
+const issues=[
+['食品安全',/异物|头发|虫|钢丝|蟑螂|变质|馊|发霉|酸臭|臭味|没熟|不卫生|不干净|拉肚子|腹泻|肚子疼|过期|生的|异味|塑料片|吃坏|不新鲜|恶心/,'很抱歉遇到这种情况，请先停止食用，保留餐品和包装。请从原订单联系店里，我们会优先核查这批食材和制作环节。','这件事我们会优先跟进。请先别继续吃，保留餐品和包装，通过订单页联系店里，方便追查制作和打包过程。'],
+['包装撒漏',/洒|撒了|撒出来|泼了|漏(?!了?[份个瓶碗菜餐蛋])[了出光得一到满掉]|[汤汁水油酱].{0,3}漏|全湿|盖.{0,3}开了|破[了损]|包装.{0,3}(差|烂|不严|坏)|翻了/,'餐盒没能把汤汁兜住，给您添麻烦了。我们会核对盒盖密封和装袋方式，麻烦从原订单联系店里处理。','抱歉，让您收餐还得收拾袋子。我们会在装袋前再沿盒盖压一圈，确认封严。'],
+['漏送少件',/少送|漏送|漏装|少[了给装发].{0,4}(份|瓶|个|碗|盒|蛋|菜|面|饮料)|没[有给放带送装].{0,4}(餐具|筷|蛋|饮料|汤)|漏了?(一|两|个|份|餐|菜|蛋)|没收到|只送|少了一样|少了一件|少了东西|东西少了|没有筷子|缺[少了件]|漏掉|忘[给放装]|漏餐|[蛋菜饭面汤筷子饮料]没(给|送|了|有)|漏给|丢了/,'餐品没给齐，耽误您用餐了。麻烦从订单页联系店里，我们会照着小票逐项核对缺了什么。','对不起，这次没让您收到完整的一单。我们会核对打包清单，也请在原订单里告诉我们缺的那一项。'],
+['送错餐品',/送错|装错|给错|点错|拿错|发错|不是我点|完全不一样/,'拿到的和点的不一样，真抱歉。请从原订单联系店里，我们会核对出餐单和袋签。','抱歉让您白等了想吃的那一份。我们会核对餐盒标记和下单明细，请在订单页联系我们处理。'],
+['备注遗漏',/没.{0,3}(备注|要求)|不看备注|无视|备注.{0,7}(没看|没做|没理|不管)|不要.{1,5}(还|又|结果|却)|说了.{0,5}还/,'没按您的备注做，实在抱歉。我们会把特殊要求单独标在出餐单上，封袋前再对一遍。','抱歉，这次漏看了您的要求。我们会对照原单检查备餐和打包两个环节。'],
+['餐品温度',/凉[了透掉的]|冷[了透的]|冰凉|不热|凉面都|都凉|全冷|已经凉/,'没能让您吃上热面，抱歉。我们会核对出餐和取餐的间隔，检查打包保温。','面凉了确实影响口感，对不起。我们会检查装袋保温，也会看看餐品在店里等了多久。'],
+['配送延误',/太慢|很慢|送餐慢|配送慢|等太久|等好久|等很久|等了很久|送得慢|送的慢|慢死|超时|迟到|晚了|等.{0,6}(久|小时|半天|[4-9]\d分)|一个半小时|迟迟|慢得|慢了|没送到|两小时/,'让您等了这么久，很抱歉。我们会对一下出餐和骑手取餐时间，看看耽搁在哪一步。','抱歉耽误您吃饭了。我们会查一下这单从接单到交接花了多久，再调整高峰时段的备餐。'],
+['面条口感',/坨|糊[了成]|黏成|粘成|硬[得了]|太硬|太软|煮烂|夹生|泡烂|烂糊|挑不开/,'面条没能保持好口感，对不起。我们会检查煮面时间和沥水情况，酱汁分开打包。','抱歉，这碗面的口感让您失望了。我们会从出锅时间和装盒方式两处找原因。'],
+['口味偏咸',/太咸|齁|咸死|咸得|很咸|咸到|咸了/,'酱的咸味盖过了面香，很抱歉。我们会重新尝一下这锅酱，核对每碗的用量。','这碗面调重了，抱歉。我们会把酱料用量和熬制的咸度一起检查。'],
+['辣度过高',/太辣|辣得|辣死|辣到|辣爆|辣了/,'辣度让您没法好好吃面，很抱歉。我们会核对辣油用量，把不同辣度分清楚。','抱歉，这次辣味重了。我们会检查配料勺的用量和下单时的辣度标记。'],
+['分量不足',/不够吃|没吃饱|份量太少|分量太少|太少|这么点|就这点|少得|缩水|偷工减料/,'这一份没让您吃饱，很抱歉。我们会核对面条和配菜的实际分量。','抱歉让您觉得分量不足。我们会把出餐称量和菜单上写的份量再核一遍。'],
+['服务沟通',/态度.{0,4}(差|恶劣|不好)|没人回|不理人|凶|骂人|不耐烦|不回|服务差/,'没能好好回应您，抱歉。我们会回看订单里的沟通记录，查清当时的情况。','这次沟通让您不舒服了，对不起。我们会核查接单和回复环节。'],
+['价格体验',/太贵|不值|性价比低|贵死|坑人|坑钱/,'抱歉这份餐没达到您对价格的期待。我们会核对套餐标价和实际搭配。','让您觉得花得不值，实在抱歉。我们会检查菜单里分量和配菜的说明是否清楚。'],
+['口味不佳',/难吃|不好吃|太油|太淡|油腻|没味|很腻|味道差|苦得|吃不下|吃不了|寡淡|味道不好/,'这一碗没合您的口味，对不起。我们会试尝当批酱料，核对面和酱的比例。','没能让您好好吃完这顿饭，很抱歉。我们会复查这锅酱的调味和出餐用量。'],
+['用餐体验',/差评|失望|糟糕|太差|很差|好差|极差|差劲|再也不|不会再|不推荐|不满意|不行|避雷|踩雷|退钱|退款|垃圾|离谱|无语|一星|生气|糟透|太烂|不咋地|不怎么样|不太好吃|不会回购|差到|体验差|不值|太坑|非常差|差死|差$|👎/,'这次用餐让您失望了，对不起。方便的话请在原订单里说说哪里没做好，我们会逐项核查。','抱歉没能让您满意。我们想了解具体是哪一步出了问题，您可以在订单页私下告诉店里。']
+];
+const neutral=[
+['配菜建议',/黄瓜|配菜/,'想多加点配菜的建议收到啦。下次也可以在备注里告诉我们，备餐时好留意。','谢谢您提到配菜，我们会看看每碗面搭配的用量。'],
+['酱料用量',/酱.{0,4}少|酱不够/,'酱少了确实不容易拌匀，谢谢您提醒。我们会再核对一份面配的酱量。','谢谢您说到炸酱的分量，我们会试拌一碗，看看能不能让每根面都裹上酱。'],
+['咸淡建议',/咸|淡|口重/,'您说的咸淡我们记下了。下回可以把酱单独装，先拌一半，浓淡更好掌握。','谢谢您提醒调味的轻重，我们会再试一下每份面配多少酱更合适。'],
+['辣度建议',/辣/,'谢谢您提醒辣度。我们会把辣油用量再分细一点。','下次可以在备注里写下偏好的辣度，我们备餐时好留意。'],
+['面条软硬',/软|硬|口感/,'面的软硬我们记下了，还要把路上焖的时间算进去，谢谢您提醒。','谢谢您说得这么具体，我们会试试调整煮面时间，让面到手时口感更好。'],
+['配送时间',/配送|送得|等了|慢/,'谢谢您提醒送达时间，我们会看看高峰期哪一步还能再快些。','让您多等了，我们会再对一下出餐和交接时间。'],
+['价格建议',/贵|价格|价钱/,'谢谢您直说价格感受，我们会把套餐搭配和分量一起再看看。','您对价格的意见收到了，我们会看看怎样搭配更合适。'],
+['分量建议',/分量|份量|少|多给|加点|多点|量小/,'您说的用量我们记下了。我们会看看面、配菜和酱的比例怎么配更合适。','谢谢您提到分量，下次也可以在备注里写明偏好，方便备餐时留意。'],
+['包装建议',/包装|打包/,'谢谢您说到包装，我们会看看餐盒和分装方式哪里还能改进。','打包的建议记下了，我们会从开盒是否方便和密封情况两处再检查。'],
+['综合反馈',/./,'谢谢您说出这次的感受。要是有哪一处想调整，欢迎在订单页告诉我们。','收到您的反馈了。口味或配菜上有偏好的话，下单时也可以给厨房留个备注。']
+];
+const praise=[
+['配送服务',/小哥|骑手/,'谢谢您也留意到送餐人的用心。很开心这份面顺顺利利送到了！','谢谢您对送餐服务的肯定，愿这碗面也能给您添个好心情。'],
+['面酱分装',/分开装|分开包装|面酱分开/,'把酱和面分开，就是想让您拌开时还吃得到面条的劲道。谢谢您留意这个细节！','很开心分装让这碗面的口感保住了，谢谢您反馈到手的情况。'],
+['咸淡合适',/咸淡/,'咸淡正合您的口味，我们也高兴。谢谢您告诉厨房这勺酱放得正好！','您说浓淡刚好，我们心里就有数了。谢谢您特意来反馈。'],
+['推荐分享',/推荐给|安利给/,'您愿意把这碗面推荐给身边人，真让我们开心。谢谢您！','谢谢您惦记着把这口味道分享出去，我们会继续认真做好每一碗。'],
+['鱼籽口感',/鱼籽|鱼子/,'您吃到了鱼籽在嘴里一粒粒弹开的感觉，真开心。谢谢您喜欢这碗面！','谢谢您特意提到鱼籽！拌面时把碗底的酱翻一翻，最后几口也能吃到。'],
+['卤蛋',/卤蛋|蛋黄/,'卤蛋合您胃口就好，蘸点碗底的炸酱也很香。','谢谢您喜欢这颗卤蛋，能给这碗面添点滋味真好。'],
+['黄瓜丝',/黄瓜|配菜/,'谢谢您喜欢这口清爽！脆脆的黄瓜丝配上炸酱，吃起来确实很搭。','很高兴配菜合口味，黄瓜丝拌进热面里那点脆劲儿，我们也喜欢。'],
+['酸梅汤',/酸梅汤|饮料/,'酸梅汤配炸酱面，一口酸甜一口酱香。谢谢您喜欢这个搭配！','这杯酸梅汤能给您解解腻就好，谢谢您回来告诉我们。'],
+['备注落实',/备注|要求|香菜/,'您特意写的口味我们得照顾好。谢谢您告诉我们这次做对了。','能按您的喜好备好这份面，我们也开心。谢谢您把要求写清楚！'],
+['包装细节',/包装|打包|没漏|没洒|分开|餐具|严实/,'听您说面稳稳当当地送到了，我们就放心了。谢谢您留意到打包的小细节。','谢谢您夸打包！从盖好餐盒到装进袋子，每一步我们都会继续留心。'],
+['面条口感',/筋道|劲道|弹牙|劲儿|弹性|没坨|不坨/,'外卖面送到还能保住这口劲道，我们很开心。谢谢您告诉我们！','谢谢您喜欢面条的口感。出锅到装盒的火候，我们会继续把握好。'],
+['配送体验',/快|骑手|小哥|配送|准时/,'赶上您吃饭的时间真好！谢谢您的反馈，我们会继续留心出餐和交接。','很高兴这顿饭顺利送到，谢谢您也留意到送餐这一路。'],
+['分量',/份量|分量|量足|够吃|吃饱|管饱|量大/,'这碗面能让您吃饱吃好，我们就高兴了。谢谢您来吃面！','谢谢您夸分量，忙起来也要好好吃顿饭呀。'],
+['价格',/实惠|划算|性价比|便宜/,'吃得合口又觉得实惠，这份搭配就选对了。谢谢您！','谢谢您的认可，我们会继续把每碗面的分量和配菜配好。'],
+['辣度',/辣/,'辣味合您心意就好，能尝到酱香又吃得过瘾，真开心！','谢谢您说起辣度，下回想吃同样的口味也欢迎留个备注。'],
+['回头客',/又来|回购|第.{1,3}次|老顾客|连续|常点|每次/,'又见到您来吃面了！谢谢您惦记着这一口，我们会把味道保持好。','一碗面能让您再来点，是对厨房很实在的鼓励。谢谢您！'],
+['酱香调味',/香|酱|咸淡|不腻/,'谢谢您喜欢这口酱香！看着面条裹满炸酱，光想想就馋了。','很开心这碗面的调味合您胃口，拌匀了趁热吃最香。'],
+['用餐体验',/./,'谢谢您喜欢这碗面，看到这句夸奖，厨房里忙活得更有劲了！','这顿饭吃得开心就好。谢谢您特意回来告诉我们，下回见！']
+];
+function analyze(text){
+ const clean=text.normalize('NFKC').replace(/\s/g,'')
+ .replace(/说不上(难吃|好吃)|算不上(难吃|好吃)|谈不上(难吃|好吃)/g,'一般')
+ .replace(/(一点也?|并|完全|根本)?(不难吃|不算差|不差|没漏送|不油腻|不腻|没有异味|没异味|没有洒|没洒|没有漏|没漏|没有坨|没坨|不坨|不算辣|不太辣|没有迟到|没迟到|不慢|不贵|不咸|没让我失望|没有失望|没失望)/g,'不错')
+ .replace(/(稍微|略微|稍|有一?点[点儿]?|有些|偏|略)(咸|慢|辣|油|软|硬|淡|贵|凉|少|冷)(了)?/g,'略$2');
+ const normalized=clean.replace(/(酸梅汤|饮料|冰茶|可乐)(冰冰凉凉|冰凉|凉凉)(的)?/g,'$1');
+ const hit=issues.filter(t=>t[1].test(normalized));
+ if(hit.length)return {kind:'bad',topics:hit.slice(0,3)};
+ const mild=/一般|还行|还可以|中规中矩|普通|凑合|略|稍|偏|有点|少了点|多给点|马马虎虎|没什么|无功无过|就那样|不功不过|平平|没那么|还好吧|希望|建议|尚可|勉强|差不多|过得去|不算好|三[星分]/;
+ const positive=/好吃|好喝|完好|冒着热气|十足|好评|不错|喜欢|满意|很棒|太棒|推荐|好香|很香|太香|香味|香浓|美味|好极|绝了|赞|给力|很足|很快|挺快|很脆|很鲜|热乎|热的|合适|准时|及时|好快|很稳|贴心|细心|很仔细|齐全|干净|很新鲜|入味|实惠|划算|性价比高|值得|还来|再来|再点|回购|又来|完美|爱了|清爽|解腻|刚好|正好|刚刚好|量足|够大|很大|很[好香]|劲道|筋道|很严实|非常好|五星|满分|谢谢|很用心|好评|👍|😋|快[。，！!]|快$|^好$/;
+ const good=!mild.test(clean)&&positive.test(clean);
+ return {kind:good?'good':'mid',topics:(good?praise:neutral).filter(t=>t[1].test(text)).slice(0,1)}
+}
+function draft(result,version=0){
+ let [first,second]=result.topics;
+ if(first===issues[1]&&second===issues[5])return version%2
+ ?'对不起，您等来的是一份洒了汁的凉面。我们会检查餐盒封口和保温袋，也会核对出餐到取餐隔了多久。'
+ :'抱歉，汤汁洒了，面也没保住温度。请从原订单联系店里处理这份餐，我们会一起排查封口和保温环节。';
+ let tail='';
+ if(second && first!==issues[0] && second!==issues.at(-1))tail=({
+ '餐品温度':'保温情况我们也会一起检查。','配送延误':'同时会核对出餐和交接时间。','服务沟通':'也很抱歉没能及时妥善地回应您。','面条口感':'我们也会检查面条的出锅时间。','漏送少件':'缺的餐品我们会照单核对。','包装撒漏':'餐盒封口我们也会一起检查。'
+ })[second[0]]||'';
+ return first[2+version%2]+tail;
+}
+window.core=Object.freeze({classify:text=>analyze(text).kind,reply:(text,v=0)=>draft(analyze(text),v)});
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ref=id=>'#'+String(id).padStart(3,'0');
+const badge=k=>'<span class="badge '+k+'">'+icon(k,14)+names[k]+'</span>';
+const extras={
+ bad:['如果还有细节想补充，欢迎在订单页私信我们。','也谢谢您提醒我们注意这个问题。'],
+ mid:['祝您今天顺顺利利！','欢迎您再来尝尝。'],
+ good:['祝您今天有个好心情！','期待下次再给您做面。']
+};
+const redact=s=>s.normalize('NFKC').replace(/[\u4e00-\u9fa5]{2,}(街道|路|小区|大厦|宿舍|街|巷)\S*?(号|栋|单元|室|楼)[^，。！,]*/g,'［已隐藏］').replace(/(?:姓名|我叫|收件人|地址|电话|微信|订单号|手机号|联系我|住在|送到我家|门牌|邮箱)[：:]?[^，。！、,;；!?？\n]*/g,'［已隐藏］').replace(/[\w.+-]+@[\w.-]+|[\d][\d\s-]{3,}|[a-zA-Z]{3,}[\w.-]*|[\u4e00-\u9fa5]{1,3}(?:先生|女士|小姐|同学)/g,'［已隐藏］');
+const make=(text,id,origin='模拟评价')=>({id,text:origin==='模拟评价'?text:redact(text),origin,result:analyze(text),version:0,extra:-1});
+let rows=samples.map((s,i)=>make(s[1],i+1)),log=[],page=0,filter='all',query='',focusId=1,sort='new',viewing=false,timer;
+const isSent=id=>log.some(l=>l.id===id);
+const todo=()=>rows.filter(r=>!isSent(r.id));
+const visible=()=>todo().filter(r=>(filter==='all'||filter===r.result.kind)&&r.text.includes(query)).sort((a,b)=>sort==='urgent'?(b.result.kind==='bad')-(a.result.kind==='bad'):0);
+const current=()=>rows.find(r=>r.id===focusId);
+const copy=r=>draft(r.result,r.version)+(extras[r.result.kind][r.extra]||'');
+function toast(msg,hot=false){
+ clearTimeout(timer);
+ $('toast').innerHTML='<div class="notify row '+(hot?'hot':'')+'">'+icon(hot?'bell':'check',21)+'<span>'+esc(msg)+'</span>'+(hot?'<button id="goBad">立即处理</button>':'')+'</div>';
+ if(hot)$('goBad').onclick=()=>choose('bad',true);
+ timer=setTimeout(()=>$('toast').innerHTML='',hot?8500:3300);
+}
+function show(title,content){
+ $('toast').innerHTML='';
+ $('modal').innerHTML='<div class="block"><div class="between"><h2 id="dlgTitle">'+title+'</h2><button class="icon" aria-label="关闭" id="close">'+icon('close')+'</button></div>'+content+'</div>';
+ $('close').onclick=()=>$('modal').close();
+ if($('cancel'))$('cancel').onclick=()=>$('modal').close();
+ $('modal').showModal();
+}
+function actions(label){return '<div class="actions"><button id="cancel" class="btn">取消</button><button id="ok" class="primary btn">'+label+'</button></div>'}
+function go(n){
+ page=n;viewing=false;query='';filter='all';focusId=todo()[0]?.id;
+ $('toast').innerHTML='';render();window.scrollTo(0,0)
+}
+function choose(kind,open=false){
+ page=0;filter=kind;query='';viewing=open;focusId=visible()[0]?.id;$('toast').innerHTML='';render();window.scrollTo(0,0)
+}
+function render(){
+ $('nav').innerHTML=['评价工作台','发送记录','分类自测'].map((s,i)=>`<button class="${page===i?'on':''}" onclick="go(${i})">${icon(['inbox','history','chart'][i])}${s}</button>`).join('');
+ $('app').className='wrap'+(viewing?' viewing':'');
+ if(page===1)return showLog();
+ if(page===2)return report();
+ const pending=todo(),bad=pending.filter(r=>r.result.kind==='bad').length;
+ $('app').innerHTML=`<div class="between headline"><div><h1>评价工作台</h1><p class="sub">陶仙居鱼籽炸酱面 · 共收到 ${rows.length} 条评价，已模拟发送 ${log.length} 条</p></div>
+ <div class="actions">${bad?`<button class="btn alert" onclick="choose('bad',true)">${icon('bell')} ${bad} 条差评待处理</button>`:''}<button class="btn primary" onclick="intake()">${icon('plus')}导入评价</button></div></div>
+ <div class="metrics">${['all',...classes].map(k=>{
+ const n=k==='all'?pending.length:pending.filter(r=>r.result.kind===k).length;
+ return `<button class="stat card ${filter===k?'active':''}" aria-pressed="${filter===k}" onclick="choose('${k}')"><span class="face ${k}">${icon(k,25)}</span><span>${k==='all'?'待回复':names[k]}<b>${n}</b></span><small>${k==='all'?'全部':Math.round(n*100/(pending.length||1))+'%'}</small></button>`
+ }).join('')}</div>
+ <div class="panes"><section class="inbox card"><div class="listhead"><div class="between"><h2>${names[filter]}<span id="total" class="count"></span></h2><select aria-label="排序" id="sort"><option value="new">最新优先</option><option value="urgent">差评优先</option></select></div>
+ <label class="search">${icon('search',17)}<input id="q" type="search" aria-label="搜索评价" placeholder="搜索评价内容" value="${esc(query)}"></label></div><div id="list"></div></section>
+ <div><button class="mobile link back" onclick="viewing=false;render()">${icon('back')}返回评价列表</button><section id="detail" class="detail card"></section></div></div>`;
+ $('sort').value=sort;
+ $('sort').onchange=e=>{sort=e.target.value;focusId=visible()[0]?.id;fillList();$('list').scrollTop=0};
+ $('q').oninput=e=>{query=e.target.value.trim();focusId=visible()[0]?.id;fillList();$('list').scrollTop=0};
+ fillList();
+}
+function fillList(){
+ const items=visible();
+ if(!items.some(r=>r.id===focusId))focusId=items[0]?.id;
+ $('total').textContent=items.length+' 条';
+ $('list').innerHTML=items.map(r=>`<button class="item ${focusId===r.id?'active':''}" onclick="selectRow(${r.id})"><span class="between"><span class="row">${badge(r.result.kind)}<span class="ref">${ref(r.id)} · ${r.result.topics[0][0]}</span></span><span class="row ref">${r.result.kind==='bad'?'<i class="dot"></i>':''}${r.origin}</span></span><p>${esc(r.text)}</p></button>`).join('')||'<div class="empty">没有符合条件的评价</div>';
+ details()
+}
+function selectRow(id){
+ focusId=id;
+ if(matchMedia('(max-width:740px)').matches){viewing=true;$('app').classList.add('viewing');window.scrollTo(0,0)}
+ const top=$('list').scrollTop;fillList();$('list').scrollTop=top;
+}
+function details(){
+ const r=current();
+ if(!r){$('detail').innerHTML='<div class="empty">'+icon('inbox',40)+'<h2>暂无待处理评价</h2><button class="link" onclick="choose(\'all\')">查看全部</button></div>';return}
+ const {kind,topics}=r.result;
+ $('detail').innerHTML=`<div><div class="between"><div class="row"><h2>顾客评价</h2><span class="ref">${ref(r.id)}</span>${badge(kind)}</div><button class="link" onclick="correct()">${icon('edit',15)}调整分类</button></div>
+ <p class="comment">${esc(r.text)}</p><div class="chips">${topics.map(t=>'<span class="tag">'+t[0]+'</span>').join('')}<small>${r.manual?'店主调整':'自动分类'}</small></div></div>
+ <div class="divider"></div>
+ <div class="between"><div class="row textgreen">${icon('spark',21)}<h2>回复草稿</h2></div><button class="link" onclick="swap()">${icon('swap',16)}换个说法</button></div>
+ <div class="draft" aria-live="polite">${esc(copy(r))}</div>
+ <div class="chips"><small>加一句</small>${extras[kind].map((t,i)=>`<button class="chip ${r.extra===i?'on':''}" aria-pressed="${r.extra===i}" onclick="extra(${i})">${['补充细节','致谢','祝福','再见'][kind==='bad'?i:i+2]}</button>`).join('')}</div>
+ <div class="between foot"><span class="note">${icon('shield',17)}仅使用安全短句，须店主确认</span><button id="review" class="btn primary" onclick="review()">核对并发送 ${icon('send',17)}</button></div>`;
+}
+function swap(){const r=current();r.version=1-r.version;details()}
+function extra(i){const r=current();r.extra=r.extra===i?-1:i;details()}
+function correct(){
+ const r=current();
+ show('调整评价分类','<p>调整后将按新分类重新生成草稿。</p><div class="row">'+classes.map(k=>`<button class="btn" onclick="relabel('${k}')" ${k===r.result.kind?'disabled':''}>${badge(k)}</button>`).join('')+'</div>');
+}
+function relabel(k){
+ const r=current();
+ if(isSent(r.id)||!classes.includes(k))return;
+ const pool=k==='bad'?issues:k==='good'?praise:neutral;
+ r.result={kind:k,topics:[pool.find(t=>t[1].test(r.text))||pool.at(-1)]};r.manual=true;r.version=0;r.extra=-1;
+ $('modal').close();filter='all';render();toast(k==='bad'?'店主提醒 · 新增 1 条差评':'已更新分类和草稿',k==='bad')
+}
+function review(){
+ const r=current();if(!r||isSent(r.id))return;
+ const confirmed=copy(r),kind=r.result.kind;
+ show('店主确认发送',`<div class="row">${badge(kind)}<small>评价 ${ref(r.id)} · ${r.result.topics[0][0]}</small></div><p style="overflow-wrap:anywhere">${esc(r.text)}</p><h3>将发送以下内容</h3><div class="draft">${esc(confirmed)}</div><p class="sub">仅写入本次演示的发送记录，不会向外卖平台发送。</p><label class="row"><input type="checkbox" id="owner">我是店主，已核对内容并确认不含顾客信息</label>${actions('确认模拟发送')}`);
+ const ok=$('ok'),owner=$('owner');
+ ok.disabled=true;owner.onchange=()=>ok.disabled=!owner.checked;
+ ok.onclick=()=>{
+ if(!$('modal').open||!owner.checked||ok.disabled||ok!==$('ok')||r!==current()||isSent(r.id)||copy(r)!==confirmed||r.result.kind!==kind)return;
+ ok.disabled=true;
+ log.unshift({id:r.id,kind,reply:confirmed,topic:r.result.topics[0][0],time:new Date().toLocaleString('zh-CN',{hour12:false})});
+ $('modal').close();viewing=false;render();toast('店主已确认 · '+ref(r.id)+' 已模拟发送')
+ };
+}
+function showLog(){
+ $('app').innerHTML=`<div class="headline between"><div><h1>发送记录</h1><small>本次演示共 ${log.length} 条，刷新页面后清空</small></div><button class="btn" onclick="go(0)">返回工作台</button></div><div class="block">${log.map(l=>`<div class="card log"><div class="between"><div class="row">${badge(l.kind)}<b>${ref(l.id)}　${l.topic}</b></div><small>${l.time}</small></div><p class="draft">${esc(l.reply)}</p><div class="row textgreen">${icon('shield')}店主已确认　·　模拟发送成功</div></div>`).join('')||'<div class="card empty"><h2>尚未发送回复</h2>只有经店主确认的回复才会出现在这里。</div>'}</div>`
+}
+const example='包装漏了，汤汁洒了一袋子，面也凉了。\n酱很香，面条筋道，好吃！\n一般般，希望分量再多一点。';
+function intake(){
+ show('导入评价',`<p class="sub">粘贴模拟评价或选择 UTF-8 文本文件，每行一条。请勿输入真实个人信息。导入内容仅保留到页面刷新。</p>
+ <div class="between"><button class="link" id="pick">${icon('file')}选择 TXT 文件</button><input id="file" type="file" hidden accept=".txt,text/plain"><button class="link" id="example">填入 3 条示例</button></div>
+ <textarea id="input" rows="6" aria-label="评价文本" placeholder="例如：炸酱味道不错，但少送了一份卤蛋。"></textarea>
+ <small id="preview" role="status"></small>${actions('导入并分类')}`);
+ const input=$('input'),ok=$('ok');
+ const lines=()=>input.value.split(/\r\n?|\n/).map(s=>s.trim()).filter(Boolean);
+ function preview(){
+ const arr=lines();
+ const err=arr.length>200?'单次最多 200 条，请分批导入。':arr.some(s=>s.length>500)?'单条最多 500 字，请缩短后再试。':'';
+ ok.disabled=!!err||!arr.length;
+ $('preview').textContent=err||('待导入 '+arr.length+' 条 · 单次限 200 条，每条最多 500 字')
+ }
+ input.oninput=preview;preview();
+ $('pick').onclick=()=>$('file').click();
+ $('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{if(f.size>500000)throw Error();const value=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());if(!input.isConnected)return;input.value=value;preview()}
+ catch{if(input.isConnected){input.value='';ok.disabled=true;$('preview').textContent='请检查文件编码，文件须小于 500 KB。'}}
+ };
+ $('example').onclick=()=>{input.value=example;preview()};
+ ok.onclick=()=>{
+ preview();if(ok.disabled)return;
+ const batch=lines().map((s,i)=>make(s,rows.length+1+i,'本次导入'));
+ const bad=batch.filter(r=>r.result.kind==='bad');
+ rows=[...batch,...rows];sort='new';filter='all';query='';focusId=(bad[0]||batch[0]).id;
+ $('modal').close();render();toast(bad.length?'店主提醒 · 新增 '+bad.length+' 条差评':'已导入 '+batch.length+' 条评价',!!bad.length)
+ }
+}
+function report(){
+ const results=samples.map((s,i)=>({id:i+1,text:s[1],target:expected(s),got:analyze(s[1]).kind}));
+ const ok=results.filter(r=>r.target===r.got).length;
+ $('app').innerHTML=`<div class="headline"><h1>分类自测</h1><p class="sub">重新计算内置 50 条模拟评价，逐条对比预标注。店主调整和新导入内容不计入。</p></div>
+ <div class="block"><div class="score card between"><div><small>模拟样本准确率</small><div><b>${ok*2}%</b>　${ok} / 50</div></div>${classes.map(k=>{const group=results.filter(r=>r.target===k);return `<div>${badge(k)}<h2>${group.filter(r=>r.got===k).length} / ${group.length}</h2></div>`}).join('')}</div>
+ <div class="between"><small>规则与样本由同一开发者编写，结果仅代表演示集。</small><button class="btn" onclick="report()">${icon('reset',15)}重新测试</button></div>
+ <div class="table card"><div class="tr"><span>编号</span><span>模拟评价</span><span>预标注</span><span>预测</span><span>结果</span></div>${results.map(r=>`<div class="tr"><span class="ref">${ref(r.id)}</span><span>${esc(r.text)}</span><span>${names[r.target]}</span><span>${badge(r.got)}</span><span class="textgreen">${r.target===r.got?'一致':'不一致'}</span></div>`).join('')}</div></div>`;
+}
+$('reset').innerHTML=icon('reset',20);
+$('reset').onclick=()=>{show('重置演示','<p>将清空本次导入、分类调整和模拟发送记录，恢复最初的 50 条评价。</p>'+actions('确认重置'));$('ok').onclick=()=>location.reload()};
+render();
+</script>
+</body></html>

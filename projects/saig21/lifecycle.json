@@ -1,0 +1,222 @@
+[
+  {
+    "case": "退订再订阅同渠道，旧版本拒发",
+    "actual": 403,
+    "expected": 403,
+    "passed": true
+  },
+  {
+    "case": "菜单价与实收不符",
+    "actual": 400,
+    "expected": 400,
+    "passed": true
+  },
+  {
+    "case": "其他人不能代付",
+    "actual": 403,
+    "expected": 403,
+    "passed": true
+  },
+  {
+    "case": "确认期间禁止重复现金收款",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "老板撤回后不能支付",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "拒付作废旧码、无订单",
+    "actual": [
+      null,
+      0
+    ],
+    "expected": [
+      null,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "case": "六分钟后超时，顾客不能确认",
+    "actual": [
+      409,
+      "已失效"
+    ],
+    "expected": [
+      409,
+      "已失效"
+    ],
+    "passed": true
+  },
+  {
+    "case": "顾客不能出餐",
+    "actual": 403,
+    "expected": 403,
+    "passed": true
+  },
+  {
+    "case": "不能跳过叫号",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "未取餐不能评价",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "他人不能代评",
+    "actual": 400,
+    "expected": 400,
+    "passed": true
+  },
+  {
+    "case": "重复评价拒绝",
+    "actual": 400,
+    "expected": 400,
+    "passed": true
+  },
+  {
+    "case": "同日两次付款，一天到店",
+    "actual": [
+      1,
+      2
+    ],
+    "expected": [
+      1,
+      2
+    ],
+    "passed": true
+  },
+  {
+    "case": "24−20+17=21 分",
+    "actual": 21,
+    "expected": 21,
+    "passed": true
+  },
+  {
+    "case": "有后续订单不能直接退早期消费",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "退款撤销17分返20分退原券",
+    "actual": [
+      24,
+      null,
+      1
+    ],
+    "expected": [
+      24,
+      null,
+      1
+    ],
+    "passed": true
+  },
+  {
+    "case": "第二次退款拒绝",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "已退款不叫号",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "一周后未解决的投诉仍阻止营销",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "八天后已处理，进入建议名单",
+    "actual": true,
+    "expected": true,
+    "passed": true
+  },
+  {
+    "case": "预览与实际不符时拦截",
+    "actual": 409,
+    "expected": 409,
+    "passed": true
+  },
+  {
+    "case": "预览与收件箱一致",
+    "actual": "阿禾1，陶仙居今天有现拌的鱼籽炸酱面，有空来坐坐吧。可在「到店提醒」一键退订。",
+    "expected": "阿禾1，陶仙居今天有现拌的鱼籽炸酱面，有空来坐坐吧。可在「到店提醒」一键退订。",
+    "passed": true
+  },
+  {
+    "case": "回店实付按分统计",
+    "actual": {
+      "sent": 1,
+      "read": 0,
+      "returned": 1,
+      "paid": 2300,
+      "messages": 1
+    },
+    "expected": {
+      "sent": 1,
+      "read": 0,
+      "returned": 1,
+      "paid": 2300,
+      "messages": 1
+    },
+    "passed": true
+  },
+  {
+    "case": "隔八天再付，提醒和付款同秒也计入回店",
+    "actual": [
+      2,
+      2,
+      1
+    ],
+    "expected": [
+      2,
+      2,
+      1
+    ],
+    "passed": true
+  },
+  {
+    "case": "退款扣回回店实付",
+    "actual": 0,
+    "expected": 0,
+    "passed": true
+  },
+  {
+    "case": "退款撤销回店标记",
+    "actual": [
+      1,
+      0
+    ],
+    "expected": [
+      1,
+      0
+    ],
+    "passed": true
+  },
+  {
+    "case": "散客现金订单重试仅记一次",
+    "actual": [
+      200,
+      409
+    ],
+    "expected": [
+      200,
+      409
+    ],
+    "passed": true
+  }
+]

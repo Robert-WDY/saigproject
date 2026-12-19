@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第 20 题 · 五分钟讲解提词卡</title><style>
+*{box-sizing:border-box}body{max-width:800px;margin:auto;background:#fff9ee;color:#162941;padding:0 22px 80px;font:17px/1.8 "Microsoft YaHei",sans-serif}header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:12px 0;background:#fff9ee;border-bottom:1px solid #ccb690}button,a{font:inherit;cursor:pointer;text-decoration:none;color:#a22a1c}button{border:0;background:none;padding:6px 9px;font-size:15px}#start{background:#b32116;color:white;border-radius:6px}time{font-size:24px;font-weight:bold;font-variant-numeric:tabular-nums}h1,h2{font-family:"Noto Serif SC","SimSun",serif;line-height:1.4}h1{font-size:28px;margin-top:28px}h2{font-size:21px;margin:0 0 10px}b{color:#ac2316;font-size:15px}p{margin:7px 0}section{padding:20px 0;border-top:1px solid #d9cdb8}section.active{border-top:3px solid #b32116}section.active h2{color:#ae291c}small{display:block;font-size:15px;color:#735d4a}aside{display:flex;align-items:center;gap:20px;margin:16px 0}img{width:min(32vw,148px)}@media(max-width:450px){body{padding:0 15px 55px;font-size:16px}h1{font-size:24px}h2{font-size:19px}header a{font-size:14px}time{font-size:20px}button{padding:5px 6px}}
+</style><header><a href="./" target="_blank">打开演示 ↗</a><time>05:00</time><div><button id="start">开始计时</button><button id="reset">重置</button></div></header>
+<h1>第 20 题 · 陶仙居五分钟讲解</h1>
+<aside><a href="qr.png" target="_blank"><img src="qr.png" alt="扫码直达演示"></a><div><b>手机看提词，电脑投演示</b><small>请评委扫左边的码。提前加载菜单和六图，返回“生成海报”。桌面留一份解压好的离线包。</small></div></aside>
+<section data-t="0"><b>00:00 – 00:50</b><h2>从一句话开始</h2>各位老师好，今天演示陶仙居的门店海报和菜单。店主只要说清今天想宣传什么、卖哪些菜，就能生成成品图。先点生成海报，选「复古招贴」。投屏前先用店主码登录。点击生成海报图片。</section>
+<section data-t="50"><b>00:50 – 01:50</b><h2>切到门店样稿</h2>顶部导航一直在，切页不会中断任务。两张 A2 海报分别用在门口和取餐处。菜品和门头特征参照高德相册整理，每次都会重新构图。打开一张 PDF，指出 AI 标识。</section>
+<section data-t="110"><b>01:50 – 03:10</b><h2>生成菜单</h2>选「青花早餐」，让评委给一个演示菜名和价格，直接把它追加到需求里。系统按描述提取菜名、单价、分类，生成配图并排版。先看上一张海报，完成后再提交菜单。示例价不是店内报价。</section>
+<section data-t="190"><b>03:10 – 04:10</b><h2>六图文案</h2>打开六图文案，放大拌面图，演示复制正文。六张图依次介绍鱼籽、拌面方法、吃法和门头，门店账号可以直接使用。发布前按平台提示声明 AI 生成。</section>
+<section data-t="250"><b>04:10 – 05:00</b><h2>验收和下载</h2>从作品库取回生成结果，检查菜名、价格、单位和 AI 标识，演示下载 PNG 和打印 PDF。模型若仍在绘制，可展示之前已完成的实例，说明实际状态。以上就是店家从口头想法到可用成品的过程。</section><script>
+const start=document.querySelector('#start'),reset=document.querySelector('#reset'),time=document.querySelector('time')
+let elapsed=0,stamp=null
+function render(){
+const sec=Math.min(300,Math.floor((elapsed+(stamp===null?0:Date.now()-stamp))/1000))
+const left=300-sec
+time.textContent=[Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':')
+let sections=[...document.querySelectorAll('section')]
+sections.forEach((e,i)=>e.classList.toggle('active',sec>=+e.dataset.t&&(!sections[i+1]||sec<+sections[i+1].dataset.t)))
+if(!left){stamp=null;elapsed=300000;start.textContent='已到时'}
+}
+start.onclick=()=>{if(stamp===null){if(elapsed>=300000)elapsed=0;stamp=Date.now();start.textContent='暂停'}else{elapsed+=Date.now()-stamp;stamp=null;start.textContent='继续'}render()}
+reset.onclick=()=>{elapsed=0;stamp=null;start.textContent='开始计时';render()};setInterval(render,250);render()
+</script></html>
+
+
