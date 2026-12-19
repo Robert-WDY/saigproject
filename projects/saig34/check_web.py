@@ -21,11 +21,16 @@ with sync_playwright() as pw:
     response=p.goto(url,wait_until='load',timeout=35000)
     assert response.ok and p.url==url and p.evaluate('window.isSecureContext')
     def tap(a):p.tap(f'[data-a="{a}"]')
-    def nav(n):p.tap(f'[data-page="{n}"]')
+    def nav(n):
+        sel=f'[data-page="{n}"]'
+        if not p.locator(sel).is_visible():p.tap('#role')
+        p.tap(sel)
     def check():
         assert not errors,errors
         assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
     check()
+    assert p.locator(".shiftHome").is_visible()
+    nav(0)
     assert p.locator('.mobile .slotBtn').count()==56
     assert p.locator('#user option').count()==20
     result['mobile']=p.viewport_size
@@ -78,6 +83,7 @@ with sync_playwright() as pw:
     p.tap('#zoom')
     check()
     p.reload()
+    nav(0)
     assert p.locator('#user option').count()==21
     assert '固定' in p.inner_text('.mobile [data-slot="2"]')
     result['mobile_flow']='新增、修改、个人时段、手动与自动排班、培训、演练计时结算、大字、刷新保留通过'

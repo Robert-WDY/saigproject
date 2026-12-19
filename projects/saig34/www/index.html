@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一席咖啡 · 机器人咖啡厅远程工作台</title>
-<link rel="stylesheet" href="style.css?v=76018c1ced15">
+<link rel="stylesheet" href="style.css?v=229111ae2186">
 <script defer src="engine.js?v=0547bd416a45"></script>
 <script defer src="manage.js?v=54d2ce53373e"></script>
 <script defer src="views.js?v=92dd092e6209"></script>
-<script defer src="app.js?v=2b4ab4d9c546"></script>
+<script defer src="app.js?v=f46c090e9559"></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至工作区</a>
@@ -18,9 +18,9 @@
 <g stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M10 18h21v8a8 8 0 0 1-8 8h-5a8 8 0 0 1-8-8ZM31 20h2a4.5 4.5 0 0 1-2 9M16 24v2m9-2v2M20.5 17v-5"/></g>
 <circle cx="20.5" cy="10.5" r="3" fill="#ffb65e"/></svg>
 <div>一席咖啡<small>机器人远程工作台</small></div></div>
-<nav aria-label="工作区"></nav>
+<button id="role">店长视图</button><nav aria-label="工作区"></nav>
 <div class="tools">
-<button id="zoom" aria-pressed="false">大字</button>
+<button id="theme">风格</button><button id="zoom" aria-pressed="false">大字</button>
 <button id="mic" aria-describedby="micTip">语音操作</button>
 <button id="read">朗读</button>
 <label class="profile"><span class="sr">切换虚构员工</span><select id="user"></select></label>
@@ -34,7 +34,7 @@
 <h2 id="qrTitle">扫码打开一席咖啡</h2>
 <img src="qr.png" alt="一席咖啡网页版入口二维码" style="display:block;width:min(100%,320px);margin:auto">
 <a href="https://projects.wuduoyi.cn/yixi34/" style="overflow-wrap:anywhere;color:#105e48">https://projects.wuduoyi.cn/yixi34/</a>
-<p>扫码进入演示。员工、排班和计时记录仅保存在当前浏览器，不会随二维码分享。</p>
+<p>扫码打开工作台。员工、排班和计时记录仅保存在当前浏览器，不会随二维码分享。</p>
 <button class="primary">关闭</button></form></dialog></footer>
 </div>
 <dialog id="editor" aria-labelledby="editTitle"></dialog>
@@ -43,7 +43,7 @@
 <p id="micTip">点击语音操作后每次说一条指令。浏览器识别可能联网，使用前会询问。若内置浏览器不支持麦克风，可在系统浏览器打开。</p>
 <p id="commands"></p>
 <p>快捷键 Alt + M 启动语音。计时指令需要确认，可按 Esc 取消。朗读按钮可播放或停止当前页摘要，需系统中文语音。</p>
-<p>按 Tab 或 Shift + Tab 移动，方向键切换下拉选项，空格勾选，回车执行按钮。读屏可按标题、表格导航。大字模式可随时切换。</p>
+<p>按 Tab 或 Shift + Tab 移动，方向键切换下拉选项，空格勾选，回车执行按钮。读屏可按标题、表格导航。简洁大字版收起可用时间表。点店长视图处理替班申请，切回员工视图可查看接班结果。日历提醒通过导入文件设置，不会自动同步改班。</p>
 <p>排班看板可切换周表、每日时间轴和冲突检查。浅色条表示可用，深色条是实际排班，冲突显示红色斜纹。可按员工筛选，点姓名查看详情。</p>
 <p>从员工管理新增或修改虚构员工，按天填写可工作时段。点击值班表中的姓名或待补，可指定同事或暂留空缺。自动排班只排完整可用时段，每人每天最多一班，保留手动固定和实计岗位，再尽量排满并均衡周班数。</p>
 <button class="primary">知道了</button>

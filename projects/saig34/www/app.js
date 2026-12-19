@@ -29,7 +29,7 @@ function load(){
   catch{storageOK=false;return null}
 }
 let s=load()||{weeks:{},trained:{},ledger:[],active:null,large:false}
-let week=s.active?.week||monday(), u=s.active?.id||0, page=boardHashes.includes(location.hash)?5:s.active?3:0, filter=false
+let week=s.active?.week||monday(), u=s.active?.id??(s.person<s.staff?.length?s.person:0), page=boardHashes.includes(location.hash)?5:s.active?3:compact()?1:0, filter=false
 const name=()=>names[u]
 const logs=()=>s.ledger.filter(r=>r.week===week)
 const fixed=()=>logs().filter(r=>!r.demo)
@@ -42,6 +42,10 @@ const label=r=>`${days[r.d]} ${date(r.d)}　${times[r.t]}　${r.bot} 号机`
 const stamp=ms=>new Date(ms).toLocaleString('zh-CN',{hour12:false})
 const weekTitle=()=>week===monday()?'本周':week===at(monday(),7)?'下周':week===at(monday(),-7)?'上周':'历史'
 function save(){
+  // Drop obsolete requests once a roster changes. They must never revive on a later edit.
+  const w=s.weeks[week]
+  if(w?.requests)w.requests=pending()
+  s.person=u
   try{localStorage.setItem(key,JSON.stringify(s))}
   catch{storageOK=false}
 }
@@ -75,7 +79,7 @@ function overview(){
     const slots=roster.filter(r=>r.d===j&&(!filter||r.id===u))
     return slots.length?`<section><h3>${d} · ${date(j)} ${today(j)?'今天':''}</h3>${slots.map(r=>`<div class="line"><span>${times[r.t]}</span><span>${r.bot} 号</span><span>${cell(r)}</span></div>`).join('')}</section>`:''
   }).join('')
-  return summary()+`<section class="board">
+  return coverInbox()+summary()+`<section class="board">
     <div class="row between toolbar"><div class="row">
     <h2>值班表</h2><div class="segment">${['全员','只看我的'].map((x,i)=>`<button aria-pressed="${filter===!!i}" data-a="${i?'mine':'all'}">${x}</button>`).join('')}</div>
     </div><div class="row">${button('team','员工管理','','person')}${button('manual','手动排班')}${button('export','导出班表','','save')}${button('plan','自动排班','primary','magic')}</div></div>
@@ -90,16 +94,15 @@ const heading=title=>`<div class="row intro title"><h1>${title}</h1><span>${name
 function mine(){
   const grid=current().grid[u]
   const locks=locked().filter(r=>r.id===u)
-  return heading('我的班次')+`<div class="pair wide"><section class="panel">
+  const editor=`
   <div class="row between"><h2>可工作时段</h2><button data-edit="${u}">修改起止时间</button></div><p>逐日勾选可以完整值班的时段，留空表示当天休息。${locks.length?'实计及手动固定的时段已锁定。':''}</p>
   <table class="matrix" aria-label="个人可工作时段"><thead><tr><th scope="col">日期</th>${times.map(t=>`<th scope="col">${t.replace('–','<wbr>–<wbr>')}</th>`).join('')}</tr></thead>
   <tbody>${grid.map((row,d)=>`<tr><th scope="row">${days[d]}</th>${row.map((v,t)=>`<td><label>
   <input name="available" type="checkbox" aria-label="${days[d]} ${times[t]}" ${v?'checked':''} ${locks.some(r=>r.t===t&&r.d===d)?'disabled':''}></label></td>`).join('')}</tr>`).join('')}</tbody></table>
   <div id="quickImpact" role="status"></div><div class="row between bottom">${button('clear','取消可选班次')}${button('save','保存并重新排班','primary','magic')}</div>
-  </section><section class="panel"><h2>已排班次 · ${own().length}</h2>
-  ${own().map(r=>`<div class="appointment">${icon('calendar')} <div><strong>${days[r.d]}　${date(r.d)}</strong><br>${times[r.t]}　·　${r.bot} 号机</div></div>`).join('')||'<p>暂无排班，可以按需修改可工作时段。</p>'}
-  <p>上岗培训　${s.trained[u]?'已通过':'待完成'}</p>
-  ${s.trained[u]?button('clock','前往计时','primary','clock'):button('learn','去培训','primary','book')}</section></div>`
+  `
+  return `<div class="personal">${shiftHome()}<details class="prefs panel" ${compact()?'':'open'}>
+    <summary>调整可用时间</summary>${editor}</details></div>`
 }
 function learn(){
   const steps=[['核对班次','确认日期、时段和机器人编号，与现场同事确认画面和网络状态。'],['保持联系','如画面中断或有人靠近操作区域，立即停止操作，并联系现场同事。'],['完成交班','与现场同事确认设备已停稳，记录异常，结束计时并核对本班金额。']]
@@ -146,14 +149,15 @@ function clock(){
     ${a.demo&&a.start!==null?button('advance','演练加 15 分钟'):''}${button('finish','结束上岗','end')}</div>`
     if(!s.trained[u])return `<p>完成在线培训打卡后即可计时。</p>${button('learn','去培训','primary','book')}`
     if(!own().length)return '<p>本页所选周暂无排班，暂不可上岗。</p>'+button('prefs','设置时段')
-    return `<label>选择已排班次<select id="slot">${own().map((r,i)=>`<option value="${i}" ${today(r.d)?'selected':''}>${label(r)}</option>`).join('')}</select></label>
+    const next=nextShift(),inShift=next&&shiftStart(next)<=Date.now()
+    return `<label>选择已排班次<select id="slot">${own().map((r,i)=>`<option value="${i}" ${r===next?'selected':''}>${label(r)}</option>`).join('')}</select></label>
     <fieldset><legend class="sr">计时方式</legend>
-    <label class="inline"><input type="radio" name="mode" value="demo" checked> 演练 · 随时体验</label>
-    <label class="inline"><input type="radio" name="mode" value="live"> 实计 · 仅限班内</label></fieldset>
+    <label class="inline"><input type="radio" name="mode" value="demo" ${inShift?'':'checked'}> 演练 · 随时体验</label>
+    <label class="inline"><input type="radio" name="mode" value="live" ${inShift?'checked':''}> 实计 · 仅限班内</label></fieldset>
     ${button('start','开始上岗','primary','play')}`
   }
   const total=demo=>money(list.filter(r=>r.demo===demo).reduce((n,r)=>n+r.fee,0))
-  return heading('计时结算')+`<div class="pair">
+  return heading('计时结算')+`<div class="pair clockLayout ${me?'running':''}">
     <section class="panel"><h2>${me?'当班操作':'上岗登记'}</h2>${picker()}<p class="hint">每小时 36 元，暂停不计费。每次上岗最长 3 小时，到时自动结算。演练单独记录。</p></section>
     <section class="panel dark"><h2>${icon('clock')} ${me?(a.demo?'演练':'实计')+(a.start===null?' · 已暂停':' · 工作中'):'未开始计时'}</h2>
     <div role="timer" aria-label="有效工时" id="timer">00:00:00</div><div id="fee">预计金额　¥0.00</div></section></div>
@@ -165,6 +169,7 @@ function clock(){
 function updateZoom(){
   document.documentElement.classList.toggle('large',s.large)
   $('zoom').setAttribute('aria-pressed',s.large)
+  workspace()
 }
 function draw(text='',target){
   if(window.speechSynthesis?.speaking) speechSynthesis.cancel()
@@ -177,6 +182,7 @@ function draw(text='',target){
   setViewHash()
   $('main').innerHTML=[overview,mine,learn,clock,team,dashboard][page]()
   msg(text)
+  if(compact()&&(!target||target==='init'||target==='save'))window.scrollTo(0,0)
   const focus=target&&document.querySelector('[data-a="'+target+'"]')
   if(focus) focus.focus({preventScroll:true})
   else if(target!=='init') $('main').focus()
@@ -241,8 +247,8 @@ function act(action){
       else w.roster=plan(w.grid,locked(),w.roster)
     }catch(e){return msg(e.message)}
     note=`排班已更新，${name()}有 ${own().length} 班，全周待补 ${w.roster.filter(r=>r.id<0).length} 个岗位。`
-    focus=action
-  }else if(action==='back')u=a.id
+    focus=compact()?undefined:action
+  }else if(action==='back'){u=a.id;page=3}
   else if(action==='prefs')page=1
   else if(action==='learn')page=2
   else if(action==='clock')page=3
@@ -278,7 +284,8 @@ function read(){
   if(!('speechSynthesis' in window))return msg('朗读组件不可用，请使用系统读屏功能。')
   if(speechSynthesis.speaking)return speechSynthesis.cancel()
   const text=page===0 ? $('main').querySelector('.hero').innerText+'。我的班次。'+(own().map(label).join('。')||'暂无排班'):$('main').innerText
-  const utterance=new SpeechSynthesisUtterance(name()+'。'+text.replace(/\n/g,'，'))
+  const focus=page===1?[$('main').querySelector('.receipt')?.innerText,$('main').querySelector('.ticket').innerText].filter(Boolean).join('。'):text
+  const utterance=new SpeechSynthesisUtterance(name()+'。'+focus.replace(/\n/g,'，'))
   utterance.lang='zh-CN'
   const done=()=>$('read').innerHTML=icon('audio')+'朗读'
   utterance.onend=done
@@ -297,9 +304,12 @@ function voice(i){
     draw('已打开'+tabs[page])
   }else if(i===8||i===9){
     s.large=i===8
-    updateZoom()
+    if(s.large&&page===0){page=s.active?3:1;draw()}
+    else{
+      updateZoom()
+      if(page===1)$('main').querySelector('.prefs').open=!compact()
+    }
     save()
-    msg(s.large?'大字模式已开启':'已恢复标准字号')
   }else if(i===10)read()
   else if(confirm('确定要'+commands[i]+'吗？'))act(i===11?'plan':['start','pause','resume','finish'][i-3])
 }
@@ -331,13 +341,16 @@ $('read').innerHTML=icon('audio')+'朗读'
 $('read').onclick=read
 $('zoom').onclick=()=>voice(s.large?9:8)
 initStaff()
-$('user').onchange=e=>{u=+e.target.value;draw('已切换至'+name(),'init')}
+$('user').onchange=e=>{u=+e.target.value;save();draw('已切换至'+name(),'init')}
 document.addEventListener('keydown',e=>{
   if(e.altKey&&e.code==='KeyM'&&!e.repeat&&!$('guide').open&&!$('qrModal').open&&!modal().open){e.preventDefault();listen()}
 })
 document.addEventListener('click',e=>{
   const b=e.target.closest('button')
   if(!b)return
+  if(b.dataset.request!==undefined)return requestCover(+b.dataset.request)
+  if(b.dataset.cover!==undefined)return approveCover(+b.dataset.cover)
+  if(b.dataset.ics!==undefined)return calendarFile(+b.dataset.ics)
   if(b.hasAttribute('data-cancel'))return modal().close()
   if(modal().open&&(b.dataset.edit!==undefined||b.dataset.slot!==undefined||b.dataset.a==='manual'))modal().close()
   if(b.dataset.edit!==undefined)return editStaff(+b.dataset.edit)
@@ -355,6 +368,11 @@ window.addEventListener('storage',e=>{
     draw('其他窗口的数据已更新。')
   }
 })
+matchMedia('(max-width:780px)').addEventListener('change',()=>{
+  workspace()
+  const prefs=document.querySelector('.prefs')
+  if(prefs)prefs.open=!compact()
+})
 draw('','init')
 save()
 setInterval(tick,500)
@@ -367,3 +385,152 @@ function previewQuick(){
 document.addEventListener('change',e=>{
   if(e.target.name==='available')previewQuick()
 })
+
+// Compact workspace and display preferences
+function compact(){return s.large||matchMedia('(max-width:780px)').matches}
+function workspace(){
+  const root=document.documentElement,staff=[1,2,3].includes(page)
+  root.dataset.side=staff?'staff':'shop'
+  root.classList.toggle('simplified',compact())
+  $('user').querySelectorAll('option').forEach((el,i)=>el.textContent=compact()?names[i]:pad(i+1)+'　'+names[i])
+  root.dataset.theme=['tea','contrast'].includes(s.theme)?s.theme:'garden'
+  $('role').textContent=staff?'店长视图':'员工视图'
+  $('role').onclick=()=>{page=staff?0:1;filter=false;draw()}
+  $('zoom').textContent=s.large?'标准版':'大字版'
+  $('zoom').setAttribute('aria-label',s.large?'退出简洁大字版':'打开简洁大字版')
+  $('theme').onclick=()=>{
+    showEditor(`<div class="row between"><h2 id="editTitle">显示风格</h2><button data-cancel>关闭</button></div>
+    <div class="themes">${[['garden','松林绿','清爽明亮'],['tea','暖茶色','柔和米色'],['contrast','高对比','深蓝白底 · 加粗边界']].map(([v,n,t])=>
+      `<button data-style="${v}" aria-pressed="${root.dataset.theme===v}"><i aria-hidden="true"></i><span>${n}<small>${t}</small></span>${root.dataset.theme===v?icon('tick'):''}</button>`).join('')}</div>
+    <p>配色与字号分别保存。切换配色不会清空正在填写的内容。</p>`)
+    modal().querySelectorAll('[data-style]').forEach(b=>b.onclick=()=>{
+      root.dataset.theme=s.theme=b.dataset.style;save();modal().close()
+    })
+  }
+}
+function shiftStart(r){return at(week,r.d,8+r.t*3)}
+function nextShift(){
+  const mine=own()
+  return mine.find(r=>shiftStart(r)+span>Date.now())
+}
+function pending(){
+  const w=current()
+  return (w.requests||[]).filter(({k,id})=>w.roster[k]?.id===id&&shiftStart(w.roster[k])>Date.now()&&!locked().some(r=>indexOfSlot(r)===k))
+}
+function eligibleCover(k){
+  const w=current(),r=w.roster[k]
+  const load=names.map(()=>0)
+  for(const x of w.roster)if(x.id>=0)load[x.id]++
+  return names.map((n,id)=>({n,id,count:load[id]})).filter(({id})=>
+    toGrid(w.windows[id])[r.d][r.t]&&!w.roster.some(x=>x.id===id&&x.d===r.d)
+  ).sort((a,b)=>a.count-b.count||a.id-b.id)
+}
+function shiftTools(r){
+  const k=indexOfSlot(r)
+  if(shiftStart(r)<=Date.now())return ''
+  const pinned=locked().some(x=>indexOfSlot(x)===k)
+  return `<div class="shiftTools"><button data-ics="${k}">${icon('calendar')}加入日历</button>
+    ${pinned?'<span>固定班次，请联系店长</span>':`<button data-request="${k}">${pending().some(x=>x.k===k)?'撤回申请':'找人替班'}</button>`}</div>`
+}
+function followingShift(){
+  const next=at(week,7)
+  const roster=s.weeks[next]?.roster||plan(s.staff.map(p=>toGrid(p.usual)))
+  return roster.find(x=>x.id===u)
+}
+function shiftHome(){
+  const w=current(),r=nextShift(),active=s.active?.id===u?s.active:null
+  const item=active||r, live=r&&shiftStart(r)<=Date.now()
+  const trained=s.trained[u],go=trained||active?'clock':'learn'
+  const upcoming=!item&&week===monday()?followingShift():null
+  const notice=w.covered?.filter(x=>x.from===u||x.to===u).at(-1)
+  const noticeRow=notice&&w.roster[notice.k]?.id===notice.to?w.roster[notice.k]:null
+  return `<section class="shiftHome">
+    <div class="row between homeHead"><h1>我的班次</h1><strong>${weekTitle()}　${date(0)} – ${date(6)}</strong></div>
+    ${noticeRow?`<div class="receipt" role="status">${icon('tick')} ${label(noticeRow)} 已由${notice.to===u?'你':names[notice.to]}接班</div>`:''}
+    <div class="ticket">
+    <div class="ticketHead">${icon('bot')} ${active?(active.demo?'演练':'实计')+(active.start===null?'已暂停':'进行中'):live?'当前班次':r?'下一班':weekTitle()+'安排'}${item?`<b>${item.bot} 号机</b>`:''}</div>
+    ${item?`<h2>${today(item.d)?'今天 · ':''}${days[item.d]}　${date(item.d)}</h2><div class="shiftTime">${times[item.t]}</div>
+      ${button(go,active?'返回计时':trained?'前往计时':'开始上岗培训','primary',go==='clock'?'clock':'book')}
+      ${active?'':shiftTools(item)}`:
+      `<h2>${own().length?weekTitle()+'班次已结束':'这周暂无班次'}</h2>
+      ${upcoming?`<div>下一班 · 下${days[upcoming.d]}　${date(upcoming.d+7)} · ${upcoming.bot} 号机</div><div class="shiftTime">${times[upcoming.t]}</div>`:''}
+      ${week<=monday()?button('next',week<monday()?'查看本周':'查看下周','primary','calendar'):button('this','回到本周','primary','calendar')}`}
+    </div>
+    <details class="weekly"><summary>${weekTitle()}全部班次 · ${own().length} 班</summary>
+    ${own().map(x=>`<div class="appointment">${icon('calendar')}<div><strong>${days[x.d]}　${date(x.d)}</strong><br>${times[x.t]} · ${x.bot} 号机</div>${x===r?'':shiftTools(x)}</div>`).join('')||'<p>暂无排班。</p>'}
+    <div class="row">${week!==monday()?button('this','回到本周'):''}${week===monday()?button('next','查看下周'):''}</div></details>
+    ${week!==monday()&&item?button('this','回到本周'):''}
+    </section>`
+}
+function coverInbox(){
+  const rows=pending()
+  if(!rows.length)return ''
+  return `<section class="board requests"><h2>替班申请 · ${rows.length}</h2>${rows.map(({id,k})=>`<div class="line">
+  <span><b>${names[id]}</b>　${label(current().roster[k])}</span><button class="primary" data-cover="${k}">查看人选 · ${eligibleCover(k).length}</button></div>`).join('')}</section>`
+}
+function requestCover(k){
+  const w=current(),r=w.roster[k],rows=pending(),cancel=rows.some(x=>x.k===k)
+  if(r.id!==u||shiftStart(r)<=Date.now()||locked().some(x=>indexOfSlot(x)===k))return draw('该班次已开始或已固定，请联系店长。')
+  showEditor(`<div class="row between"><h2 id="editTitle">${cancel?'撤回申请':'找人替班'}</h2><button data-cancel>取消</button></div>
+    <p>${label(r)}</p><p>确认替班前仍由你值班。本机申请仅在当前浏览器可见。异地沟通请复制班次后发给店长。</p>
+    ${cancel?'':`<button id="copyShift">复制替班信息</button><div id="copyResult" role="status"></div>`}
+    <button class="primary" id="sendCover">${cancel?'确认撤回':'提交本机申请'}</button>`)
+  if(!cancel)$('copyShift').onclick=async()=>{
+    const text=`请帮忙协调替班。员工 ${pad(u+1)}，${label(r)}。请确认接班人后回复。`
+    const status=$('copyResult')
+    try{await navigator.clipboard.writeText(text);status.textContent='已复制，请粘贴发给店长。'}
+    catch{status.textContent='请选中并复制下方文字。';const box=document.createElement('textarea');box.value=text;box.readOnly=true;box.setAttribute('aria-label','替班信息');status.append(box);box.select()}
+  }
+  $('sendCover').onclick=()=>{
+    modal().close()
+    if(shiftStart(r)<=Date.now())return draw('班次已经开始，请联系店长。')
+    w.requests=cancel?rows.filter(x=>x.k!==k):[...rows,{k,id:u}]
+    save();draw(cancel?'申请已撤回。':'等待店长确认，原班次仍保留。')
+  }
+}
+function approveCover(k){
+  const w=current(),r=w.roster[k],people=eligibleCover(k)
+  showEditor(`<div class="row between"><h2 id="editTitle">确认替班</h2><button data-cancel>关闭</button></div>
+   <p>${names[r.id]}　${label(r)}</p>
+   ${people.length?`<label>可接整班且当天无班，按周班数排序<select id="relief">${people.map(p=>`<option value="${p.id}">${p.n} · ${p.count} 班</option>`).join('')}</select></label>
+   <div id="trainingStatus" role="status"></div>
+   <p>仅变更并固定这个岗位，其他班次不动。原员工该时段将设为不可用。</p>
+   <label class="choice"><input type="checkbox" id="agreed">已与接班同事确认</label>
+   <button class="primary" id="assign" disabled>确认替班</button>`:'<p>没有合适的人选，原班保留。请与同事核对可用时间后再试。</p>'}
+   <div id="issue" tabindex="-1" role="alert"></div>`)
+  if(!people.length)return
+  $('relief').onchange=()=>{
+    $('agreed').checked=false;$('assign').disabled=true
+    $('trainingStatus').textContent=names[+$('relief').value]+(s.trained[$('relief').value]?'已通过培训':'需在上岗前完成培训')
+  }
+  $('relief').onchange()
+  $('agreed').onchange=()=>{$('assign').disabled=!$('agreed').checked}
+  $('assign').onclick=()=>{
+    const id=+$('relief').value
+    if(s.active)return failEditor('请先结束当前计时。')
+    if(!$('agreed').checked||!pending().some(x=>x.k===k)||!eligibleCover(k).some(x=>x.id===id))return failEditor('安排已变化，请重新确认。')
+    const windows=w.windows.slice(),day=cloneWindows(windows[r.id])
+    day[r.d]=toggleRange(day[r.d],r.t,false);windows[r.id]=day
+    const roster=w.roster.slice();roster[k]={...r,id}
+    const pins=[...w.pins,roster[k]]
+    if(inspectWeek({windows,roster,pins},fixed()).issues.length)return failEditor('存在冲突，请先检查排班看板。')
+    Object.assign(w,{roster,pins,windows,grid:windows.map(toGrid),requests:pending().filter(x=>x.k!==k)})
+    ;(w.covered??=[]).push({k,from:r.id,to:id})
+    modal().close();save();draw(`${names[id]} 已接替 ${names[r.id]}，其余岗位未变。`)
+  }
+}
+function calendarFile(k){
+  const r=current().roster[k]
+  if(r.id!==u||shiftStart(r)<=Date.now())return msg('班次已变动或已开始，请刷新班表。')
+  const start=shiftStart(r)
+  const utc=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace('.000','')
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Yixi Coffee//Roster//ZH','BEGIN:VEVENT',
+    'UID:'+start+'-'+u+'-'+r.bot+'@yixi34','DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(start),'DTEND:'+utc(start+span),
+    'SUMMARY:一席咖啡 · '+r.bot+' 号机值班','BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:准备上岗','END:VALARM','END:VEVENT','END:VCALENDAR','']
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}))
+  a.download='一席咖啡-'+utc(start).slice(0,8)+'.ics';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  msg('请在日历中打开文件并确认提前 15 分钟提醒。调班后请手动更新日历。')
+}
+

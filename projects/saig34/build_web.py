@@ -26,7 +26,7 @@ html=html.replace('<button id="help">操作帮助</button>',f'''<div class="row"
 <h2 id="qrTitle">扫码打开一席咖啡</h2>
 <img src="qr.png" alt="一席咖啡网页版入口二维码" style="display:block;width:min(100%,320px);margin:auto">
 <a href="{home}" style="overflow-wrap:anywhere;color:#105e48">{home}</a>
-<p>扫码进入演示。员工、排班和计时记录仅保存在当前浏览器，不会随二维码分享。</p>
+<p>扫码打开工作台。员工、排班和计时记录仅保存在当前浏览器，不会随二维码分享。</p>
 <button class="primary">关闭</button></form></dialog>''')
 html=html[:html.index('按语音操作，每次')]+'''点击语音操作后每次说一条指令。浏览器识别可能联网，使用前会询问。若内置浏览器不支持麦克风，可在系统浏览器打开。'''+html[html.index('</p>',html.index('按语音操作，每次')):]
 for asset in ['engine.js','app.js','manage.js','views.js','style.css']:

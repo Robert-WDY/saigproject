@@ -18,7 +18,7 @@ single=base/'一席咖啡.html'
 single.write_text(html,encoding='utf-8')
 target=base.parent/'SAIG-34-一席咖啡-远程排班.zip'
 files=['手机扫码.png','一席咖啡.html','一页说明.md','五分钟现场演示.md','验证说明.md','start.cmd','archive.py','test_archive.py','speech.ps1','server.py',
-       'index.html','style.css','engine.js','manage.js','views.js','app.js','cafe.svg','verify.py','verify_views.py','check.cjs','package.py']
+       'index.html','style.css','engine.js','manage.js','views.js','app.js','cafe.svg','verify.py','verify_views.py','verify_mobile.py','check.cjs','package.py']
 files+=['screens/'+p.name for p in sorted((base/'screens').glob('*.png'))]
 files+=['evidence/'+p.name for p in sorted((base/'evidence').glob('*')) if p.is_file()]
 files=[n for n in files if (base/n).is_file()]
@@ -51,6 +51,7 @@ with tempfile.TemporaryDirectory() as tmp:
             assert p.evaluate('s.ledger.length===1')
             p.click('#zoom')
             assert p.locator('html.large').count()
+            p.click('#role')
             p.click('[data-a=team]')
             p.click('[data-a=addStaff]')
             p.fill('#nickname','榛果')

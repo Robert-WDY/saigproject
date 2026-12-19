@@ -38,7 +38,10 @@ with sync_playwright() as pw:
         p.evaluate('window.scrollTo(0,0)')
         p.screenshot(path=screens/(name+'.png'),full_page=True,animations='disabled')
     def click(n):p.click('[data-a="'+n+'"]')
-    def tab(n):p.click('[data-page="%d"]'%n)
+    def tab(n):
+        sel='[data-page="%d"]'%n
+        if not p.locator(sel).is_visible():p.click('#role')
+        p.click(sel)
     def state():return p.evaluate('s')
     def roster():return p.evaluate('current().roster')
     def download(action):
@@ -282,6 +285,7 @@ with sync_playwright() as pw:
         q.set_viewport_size(dict(width=width,height=844))
         for _ in range(2):
             q.click('#zoom')
+            if not q.locator('[data-a=team]').is_visible():q.click('#role')
             for route in ['team','manual']:
                 tap(route)
                 if route=='team':q.click('[data-edit="20"]')
