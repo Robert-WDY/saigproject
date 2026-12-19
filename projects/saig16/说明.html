@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>第16题 · 豚豚性格和「豚豚日记」</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}
+body{margin:0 auto;width:210mm;padding:13mm 15mm 10mm;color:#203959;font:15px/1.68 "Microsoft YaHei",sans-serif;background:white}
+header{position:relative;border-bottom:2px solid #dce9fb;padding-bottom:17px;overflow:hidden}
+#scene{position:absolute;right:-5px;top:0;width:310px}
+h1,h2,p{margin:0}h1{font-size:36px;line-height:1.4;letter-spacing:2px;margin:8px 0}
+h2{font-size:20px;line-height:1.5;margin:21px 0 8px}
+.top,time{font-weight:bold;color:#295bb7}small{color:#466689;font-size:13px}
+header p{max-width:380px}
+.run{background:#edf5ff;border-radius:12px;padding:12px 17px;margin-top:16px}
+.run strong{color:#265abb}
+.row{display:grid;grid-template-columns:123px 1fr;padding:8px 0;border-bottom:1px solid #dce5f4}
+section{display:flex;gap:20px;align-items:center}
+section img{width:151px;border-radius:9px}
+section p{margin:7px 0}
+footer{border-top:1px solid #bacce6;margin-top:19px;padding-top:10px;color:#526885;font-size:13px}
+</style>
+<header><div id="scene"></div>
+<div class="top">SAIG 2026　 /　16　 ·　T02 智能体 A2A 协同</div>
+<h1>豚豚日记</h1>
+<p>泡泡替你和团团商量一件小事。谈妥了什么，还有什么要问你，都写在同一页里。</p></header>
+<div class="run"><strong>解压后双击「启动豚豚日记.cmd」</strong>　浏览器打开 127.0.0.1:8716<br>
+<small>Windows · Python 3.11+ · Edge / Chrome。首次安装依赖需要联网。无比赛密钥也可查看三篇样例、核对原话和导出图片。换机配置见 README.md。</small></div>
+<h2>五分钟现场演示</h2>
+<div class="row"><time>0:00 – 0:45</time><p><b>设定我的泡泡。</b> 在「性格设置」比较三种文字口吻，选活力元气，写下“喜欢靠窗的座位”。保存并刷新，检查偏好仍在。</p></div>
+<div class="row"><time>0:45 – 2:00</time><p><b>现场换个条件。</b> 点「发起商量」，请泡泡约周日下午三点去图书馆自习，二楼三楼都行。给团团填“二楼检修，三楼可以”，选冷静理性。观察四轮发言和靠窗偏好。</p></div>
+<div class="row"><time>2:00 – 3:00</time><p><b>核对日记。</b> 点击第三段编号，查看高亮的两句原话。楼层可以约定，靠窗座位仍要现场看。点「接着商量」可只改时间，带入上篇结尾。</p></div>
+<div class="row"><time>3:00 – 4:15</time><p><b>对照三篇样例。</b> 骑车从两点改到三点半。吃面约在二楼，不辣能否单做还没定。自习时间冲突，双方没有硬凑。切换「查看原话」，对比每只豚豚的前后两句。</p></div>
+<div class="row"><time>4:15 – 5:00</time><p><b>带走一张日记。</b> 点「分享图片」生成长图，检查正文和结果，再保存 PNG。支持文件分享的浏览器可调起系统分享面板。</p></div>
+<h2>从原话到日记</h2>
+<section><div>
+<p>两只豚豚分开读取主人的要求，共享本次发言。大赛模型 <b>deepseek-v4.1-flash</b> 依次生成四轮对话，再以泡泡的口吻回顾。双方都认可方案才显示谈妥。</p>
+<p>每段都能查到对应原话。摘要生成失败时改用原话摘录。样例采用实测对话，正文经逐段润色。网络繁忙时可先演示样例。</p>
+<p><small>每篇结束后保存在当前浏览器。偏好与相关上下文会随委托发给比赛模型。请使用虚构信息，分享前检查正文。</small></p></div>
+<img src="samples/01-东湖骑行.png" alt="东湖骑行分享图"></section>
+<footer>武汉市青年卡 · 第 16 题　｜　原创江豚示意形象仅用于本题，禁止另作商用。<br>两只豚豚只在演示中协商，不对外联系、预约或履约。提交包另附源码、三张分享图和五张操作截图。</footer>
+<script src="web/art.js"></script><script>document.querySelector('#scene').innerHTML=scene('warm')</script>
+</html>

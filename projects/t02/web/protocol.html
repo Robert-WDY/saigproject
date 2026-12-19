@@ -1,0 +1,199 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>一笔互助单的 A2A 报文 · 豚豚互助</title><link rel="icon" href="fin.svg"><link rel="stylesheet" href="docs.css"></head><body>
+<header><a class="brand" href="meal.html"><img alt="" src="fin.svg">豚豚互助</a><nav><a href="guide.html">指南</a><a href="settlement.html">担保</a><a href="rules.html">信用</a><a aria-current="page" href="protocol.html">协议</a><a href="diaries.html">日记</a><a href="explain.html">逐题讲解</a></nav></header>
+<main><article><div class="lead"><div><div class="tag">T02　/　校园互助 · 虚拟积分</div><h1>一笔互助单的 A2A 报文</h1><p>同一单里，接单代理独立报价，发单代理可以还价、拒绝或提交建议。两边本人确认后才成交。下面用临时沙盒调用同一组代理，无法查看任何实际房间或改动积分。</p>
+<div class="actions"><a class="primary" href="meal.html">打开互助单 →</a><a href="schema.json">查看 JSON Schema</a></div></div><figure><img src="entry.png" alt="互助单入口">扫码独立体验</figure></div>
+<section><h2>01　消息在哪里</h2>
+<p>发单后看中栏「协议消息流」，再点「原始报文与回执」。同一笔单使用同一个 contextId，每一次 SendMessage 都有独立的关联 ID。点开某次报价，可核对请求、任务状态、回复、模型调用标识与耗时。</p>
+<div class="loop"><span>发现 AgentCard</span><i>→</i><span>SendMessage</span><i>→</i><span>Task</span><i>→</i><span>双方本人核对</span><i>→</i><span>账本回执</span></div>
+<p>遵循 <a href="https://a2a-protocol.org/latest/specification/">A2A 官方规范</a>，使用协议 1.0 的 JSON-RPC 绑定。AgentCard、Task、Message 和 Part 沿用协议。NegotiationMessage、EscrowEvent、ProgressEvent 与 X-T02-Skill 是本项目约定。消息通过 HTTP 在 4 个进程间传递，共 22 个逻辑身份，使用同一模型服务、各自的条件和任务。网页约每 1.7 秒取一次进度，未启用 SSE 或推送订阅。</p></section>
+<section><h2>02　五种对象怎么读</h2>
+<p><a href="schema.json" download>下载 JSON Schema（Draft 2020-12）</a>。在 $defs 下按对象名查找。仅定义本应用实际用到的字段和状态。权限、资金守恒、时限和接收方身份由服务端另行校验。</p>
+<table><thead><tr><th>对象</th><th>读取位置与用途</th></tr></thead><tbody>
+<tr><td>AgentCard</td><td><a href="https://projects.wuduoyi.cn/t02/agents/2/.well-known/agent-card.json">读取 2 号代理的卡片</a>。从 supportedInterfaces 选 JSONRPC、1.0，取 url，核对 skills 中包含对应技能。0 是求助人，1 至 21 是候选。</td></tr>
+<tr><td>Task</td><td>result.task。id 为接收方任务号，status.state 表示任务进度。status.message.parts[0].text 为可读结果，parts[1].data 为结构化结果。</td></tr>
+<tr><td>NegotiationMessage</td><td>模型提议位于回复 data.negotiation。offer 给出成本、跑腿费和分钟数，counter 提出新的费用或时间，reject 表示不合适。本人决定放在新请求 parts[0].data 中，accept 需要同时看 actor 和 scope。</td></tr>
+<tr><td>EscrowEvent</td><td>请求 parts[0].data。entryId 对应借贷分录。amount、held、returned、paid 单位均为百分之一虚拟积分。后两项为本笔增量，held 为分录后的托管余额。协商中的 cost、fee 使用整积分。</td></tr>
+<tr><td>ProgressEvent</td><td>记录买到、取件、接近、留证、寻找物品（locate）、核对回复（hint）、已找到（found）、提交密封评价。只传阶段，不含图片、门牌、星数。公开试接只校验及返回事件回执。</td></tr>
+</tbody></table></section>
+<section><h2>03　三套状态各管一件事</h2>
+<p><b>询价任务</b>　带饭端收到 offer 请求，在自身约束内给出报价或婉拒。求助端收到 judge 后可 recommend、counter 或 pass。报价和还价进入 TASK_STATE_INPUT_REQUIRED。继续同一任务须带原 taskId，房间内最多两轮互谈。终局或 close 后返回 TASK_STATE_COMPLETED。recommend 和 closed 都没有成交权。</p>
+<p><b>人的决定</b>　正常发单进入等同学本人响应。只询价会先停在比价，选中后才通知一位。接单方确认产生 accept / helper / proposal，求助方审核金额、地点和是否见面后产生 accept / owner / contract。婉拒及撤回用 reject。没有合意时不得购买。</p>
+<p><b>积分</b>　lock 冻结，adjust 退差。交接后可 release 放款。未履约可 refund，发生争议进入 dispute，双方或获授权裁决人决定全退、放款或 split 拆分。<a href="settlement.html">查看状态图</a>。发单前可选的预锁仅记在求助方本地，若成立约定才向中选代理同步。未成交不会向其他候选发送账本。</p>
+<p>双方决定与流水先进数据库，随后单独发送 campus.events 通知。接收端不调用模型，也不会执行付款。回执包含 eventId 和对排序后 JSON 计算的 SHA-256 摘要，仅用于核对内容。失败沿用原消息编号依次重试，本轮最多五次。缺失回执时可手动重发通知，不重做账务。回执只代表服务收到消息，不能推断本人已读。</p></section>
+<section><h2>04　用 curl 发出第一条请求</h2>
+<p>在有 Bash、curl 和 Python 3 的环境运行。一次取临时令牌，分别试接模型和事件技能。请只用示例中的虚构数据。不要将令牌放进网址、分享图或日志。</p>
+<p><a href="meal-request.json">下载询价请求</a>　<a href="events-request.json">下载部分退款通知示例</a></p><pre>#!/usr/bin/env bash
+set -euo pipefail
+base=https://projects.wuduoyi.cn/t02
+curl -fsS &quot;$base/agents/2/.well-known/agent-card.json&quot; | python3 -m json.tool
+token=$(curl -fsS -H &#x27;Content-Type: application/json&#x27; -d &#x27;{}&#x27; &quot;$base/api/lab&quot; | python3 -c &#x27;import sys,json;print(json.load(sys.stdin)[&quot;token&quot;])&#x27;)
+for skill in meal events; do
+  curl -fsS &quot;$base/$skill-request.json&quot; |
+    curl -fsS --max-time 35 &quot;$base/agents/2/rpc&quot; \
+      -H &#x27;Content-Type: application/json&#x27; -H &#x27;A2A-Version: 1.0&#x27; \
+      -H &quot;Authorization: Bearer $token&quot; -H &quot;X-T02-Skill: campus.$skill&quot; \
+      --data-binary @- |
+    python3 -c &#x27;import sys,json;x=json.load(sys.stdin);assert &quot;result&quot; in x,x.get(&quot;error&quot;);t=x[&quot;result&quot;][&quot;task&quot;];print(t[&quot;contextId&quot;],t[&quot;status&quot;][&quot;state&quot;],t[&quot;status&quot;][&quot;message&quot;][&quot;parts&quot;][1][&quot;data&quot;][&quot;action&quot;])&#x27;
+done
+unset token
+
+</pre>
+<p>典型输出为 TASK_STATE_INPUT_REQUIRED offer 和 TASK_STATE_COMPLETED ack。模型也可以拒绝。同一请求重发可验证短期幂等。公开调用仅用临时沙盒，真实房间的决策接口另有授权。</p>
+<details><summary>展开 SendMessage 询价 JSON</summary><pre>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;method&quot;: &quot;SendMessage&quot;,
+  &quot;id&quot;: &quot;example-1&quot;,
+  &quot;params&quot;: {
+    &quot;message&quot;: {
+      &quot;role&quot;: &quot;ROLE_USER&quot;,
+      &quot;messageId&quot;: &quot;example-1&quot;,
+      &quot;contextId&quot;: &quot;sandbox-1&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;mediaType&quot;: &quot;application/json&quot;,
+          &quot;data&quot;: {
+            &quot;action&quot;: &quot;offer&quot;,
+            &quot;brief&quot;: {
+              &quot;dish&quot;: &quot;鸡腿饭&quot;,
+              &quot;shop&quot;: &quot;一食堂&quot;,
+              &quot;avoid&quot;: &quot;不辣&quot;,
+              &quot;backup&quot;: &quot;不替换&quot;,
+              &quot;menu&quot;: {
+                &quot;dish&quot;: 14,
+                &quot;backup&quot;: 0
+              },
+              &quot;mode&quot;: &quot;楼下自取&quot;,
+              &quot;area&quot;: &quot;东区&quot;,
+              &quot;minutes&quot;: 30,
+              &quot;offer&quot;: 3
+            },
+            &quot;history&quot;: []
+          }
+        }
+      ]
+    }
+  }
+}
+</pre></details><details><summary>展开 17 分中退 2 分、放 15 分的通知 JSON</summary><pre>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;method&quot;: &quot;SendMessage&quot;,
+  &quot;id&quot;: &quot;example-1&quot;,
+  &quot;params&quot;: {
+    &quot;message&quot;: {
+      &quot;role&quot;: &quot;ROLE_USER&quot;,
+      &quot;messageId&quot;: &quot;example-1&quot;,
+      &quot;contextId&quot;: &quot;sandbox-1&quot;,
+      &quot;parts&quot;: [
+        {
+          &quot;mediaType&quot;: &quot;application/json&quot;,
+          &quot;data&quot;: {
+            &quot;type&quot;: &quot;EscrowEvent&quot;,
+            &quot;contextId&quot;: &quot;sandbox-1&quot;,
+            &quot;eventId&quot;: &quot;demo-event-1&quot;,
+            &quot;peer&quot;: 2,
+            &quot;at&quot;: 1797622800,
+            &quot;actor&quot;: &quot;ledger&quot;,
+            &quot;action&quot;: &quot;escrow&quot;,
+            &quot;kind&quot;: &quot;split&quot;,
+            &quot;entryId&quot;: &quot;sandbox-1:4&quot;,
+            &quot;unit&quot;: &quot;POINT_0.01&quot;,
+            &quot;amount&quot;: 1700,
+            &quot;held&quot;: 0,
+            &quot;returned&quot;: 200,
+            &quot;paid&quot;: 1500
+          }
+        }
+      ]
+    }
+  }
+}
+</pre></details></section>
+<section><h2>05　让另一只豚豚判断报价</h2>
+<p>以下 Python 示例使用标准库。只开放初始的虚构询价和反向判断，history 必须为空。限定鸡腿饭 14、番茄炒蛋饭 12 或牛肉面 15，菜价须同步更新。模型按自己的条件决定回复。公开接口不接入任意外部 URL、任意私有提示或真实交易。房间内的续谈、人工授权和双方会话可在主站查阅。</p>
+<details><summary>展开可运行的双向 Python 示例</summary><pre>&quot;&quot;&quot;Isolated synthetic meal A2A test. No order, location grant or payment.&quot;&quot;&quot;
+
+import json, uuid
+from urllib.request import Request, urlopen
+
+base = &quot;https://projects.wuduoyi.cn/t02/&quot;
+
+
+def post(url, data, headers=None):
+    request = Request(
+        base + url,
+        json.dumps(data).encode(),
+        {&quot;Content-Type&quot;: &quot;application/json&quot;, **(headers or {})},
+    )
+    with urlopen(request, timeout=32) as response:
+        return json.load(response)
+
+
+def ident():
+    return str(uuid.uuid4())
+
+
+def run():
+    headers = {
+        &quot;A2A-Version&quot;: &quot;1.0&quot;,
+        &quot;X-T02-Skill&quot;: &quot;campus.meal&quot;,
+        &quot;Authorization&quot;: &quot;Bearer &quot; + post(&quot;api/lab&quot;, {})[&quot;token&quot;],
+    }
+    context = ident()
+    brief = dict(
+        dish=&quot;鸡腿饭&quot;,
+        shop=&quot;一食堂&quot;,
+        avoid=&quot;不辣&quot;,
+        backup=&quot;不替换&quot;,
+        menu=dict(dish=14, backup=0),
+        mode=&quot;楼下自取&quot;,
+        area=&quot;东区&quot;,
+        minutes=30,
+        offer=3,
+    )
+
+    def ask(peer, action, **extra):
+        card = json.load(
+            urlopen(base + f&quot;agents/{peer}/.well-known/agent-card.json&quot;, timeout=10)
+        )
+        assert any(x[&quot;id&quot;] == &quot;campus.meal&quot; for x in card[&quot;skills&quot;])
+        rpc = f&quot;agents/{peer}/rpc&quot;
+        assert card[&quot;supportedInterfaces&quot;][0][&quot;url&quot;] == base + rpc
+        data = dict(action=action, brief=brief, history=[], **extra)
+        msg = dict(
+            role=&quot;ROLE_USER&quot;,
+            messageId=ident(),
+            contextId=context,
+            parts=[dict(mediaType=&quot;application/json&quot;, data=data)],
+        )
+        req = dict(
+            jsonrpc=&quot;2.0&quot;, method=&quot;SendMessage&quot;, id=ident(), params=dict(message=msg)
+        )
+        res = post(rpc, req, headers)
+        if &quot;error&quot; in res:
+            raise RuntimeError(res[&quot;error&quot;])
+        task = res[&quot;result&quot;][&quot;task&quot;]
+        assert task[&quot;contextId&quot;] == context and res[&quot;id&quot;] == req[&quot;id&quot;]
+        print(action, task[&quot;status&quot;][&quot;message&quot;][&quot;parts&quot;][1][&quot;data&quot;][&quot;action&quot;])
+        return dict(req=req, res=res)
+
+    first = ask(2, &quot;offer&quot;)
+    q = first[&quot;res&quot;][&quot;result&quot;][&quot;task&quot;][&quot;status&quot;][&quot;message&quot;][&quot;parts&quot;][1][&quot;data&quot;]
+    if q[&quot;action&quot;] == &quot;decline&quot;:
+        return [first]
+    proposal = dict(
+        action=&quot;offer&quot;,
+        use=&quot;原菜&quot;,
+        cost=14,
+        fee=q[&quot;fee&quot;],
+        eta=q[&quot;eta&quot;],
+        item=&quot;鸡腿饭&quot;,
+        say=&quot;请核对提议。&quot;,
+    )
+    return [first, ask(0, &quot;judge&quot;, proposal=proposal)]
+
+
+if __name__ == &quot;__main__&quot;:
+    run()
+</pre></details>
+<p>请求使用临时 Bearer 凭据及 A2A-Version 1.0。-32602 表示字段、角色或版本不符合当前技能，-32001 表示原任务不匹配或已经结束。-32603 表示未得到有效模型回复。HTTP 429 应降低频率，切勿把失败显示成同学拒绝。每个地址每分钟最多试接 6 次模型技能，另有全站上限。</p></section>
+<div class="foot"><a href="guide.html">演示指南</a><a href="https://projects.wuduoyi.cn/t02/">projects.wuduoyi.cn/t02/</a></div></article></main></body></html>

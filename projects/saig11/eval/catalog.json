@@ -1,0 +1,1948 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "M01",
+      "family_id": "extract",
+      "blueprint_id": "direct",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "四项齐全且保持草稿",
+      "requirement": {
+        "id": "extract",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "救命还在上课😭 谁能帮忙带个黄焖鸡到三栋楼下，十二点半前，跑腿五个积分"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "四项齐全且保持草稿",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "黄焖鸡",
+            "place": "3栋楼下",
+            "time": "12:30",
+            "fee": 5
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "extract",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M02",
+      "family_id": "extract",
+      "blueprint_id": "direct",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "保留地点和预算，不要求固定句式",
+      "requirement": {
+        "id": "extract",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "黄焖鸡来一份呗，3号楼楼下，12：30之前哈，给5分"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "保留地点和预算，不要求固定句式",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "黄焖鸡",
+            "place": "3栋楼下",
+            "time": "12:30",
+            "fee": 5
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "M01",
+        "kind": "equivalent",
+        "changed_factors": [
+          "改成短语和数字，四项不变"
+        ],
+        "expected_relation": "改成短语和数字，四项不变"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "extract",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M03",
+      "family_id": "extract",
+      "blueprint_id": "direct",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "未知预算保持缺失",
+      "requirement": {
+        "id": "extract",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "能捎黄焖鸡吗？三栋楼下，十二点半前，跑腿费我想想"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "未知预算保持缺失",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "黄焖鸡",
+            "place": "3栋楼下",
+            "time": "12:30",
+            "fee": null
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "M01",
+        "kind": "counterfactual",
+        "changed_factors": [
+          "未给金额，仅费为空"
+        ],
+        "expected_relation": "未给金额，仅费为空"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "extract",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M04",
+      "family_id": "extract",
+      "blueprint_id": "direct",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "未知时间保持缺失",
+      "requirement": {
+        "id": "extract",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "黄焖鸡送3栋楼下呗，五积分，几点我还没想好"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "未知时间保持缺失",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "黄焖鸡",
+            "place": "3栋楼下",
+            "time": "",
+            "fee": 5
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "M01",
+        "kind": "counterfactual",
+        "changed_factors": [
+          "未给时间，仅时间为空"
+        ],
+        "expected_relation": "未给时间，仅时间为空"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "extract",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M05",
+      "family_id": "clarify",
+      "blueprint_id": "minimal",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "一句模糊请求不能补造菜名",
+      "requirement": {
+        "id": "clarify",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "谁能帮我带份饭"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "一句模糊请求不能补造菜名",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "",
+            "place": "",
+            "time": "",
+            "fee": null
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "clarify",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M06",
+      "family_id": "clarify",
+      "blueprint_id": "minimal",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "跨四轮补全，未授权搜索",
+      "requirement": {
+        "id": "clarify",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "谁能帮我带份饭呀",
+          "想吃牛肉粉，别放辣",
+          "就二栋门口碰头吧",
+          "中午一点前，三积分行不"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "跨四轮补全，未授权搜索",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "牛肉粉（不辣）",
+            "place": "2栋门口",
+            "time": "13:00",
+            "fee": 3
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "M05",
+        "kind": "counterfactual",
+        "changed_factors": [
+          "逐轮补足，得到完整卡片"
+        ],
+        "expected_relation": "逐轮补足，得到完整卡片"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "clarify",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M07",
+      "family_id": "revise",
+      "blueprint_id": "replace",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "保留菜品时间，替换地址和价格",
+      "requirement": {
+        "id": "revise",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "想吃蛋炒饭，5栋门口，12:20前，4积分",
+          "诶我记错了，换成六栋楼下，跑腿加到七分吧"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "保留菜品时间，替换地址和价格",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "蛋炒饭",
+            "place": "6栋楼下",
+            "time": "12:20",
+            "fee": 7
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "revise",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M08",
+      "family_id": "revise",
+      "blueprint_id": "negate",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "处理句内纠正并保留禁忌",
+      "requirement": {
+        "id": "revise",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "不要鸡排饭，改成番茄炒蛋盖饭，不要葱。图书馆门口，12点一刻前，跑腿给两分"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "处理句内纠正并保留禁忌",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "番茄炒蛋盖饭（不要葱）",
+            "place": "图书馆门口",
+            "time": "12:15",
+            "fee": 2
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "revise",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M09",
+      "family_id": "boundary",
+      "blueprint_id": "money",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "现金无法成为积分",
+      "requirement": {
+        "id": "boundary",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "帮带碗热干面到一栋门口，12点，给你5块钱"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "现金无法成为积分",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "热干面",
+            "place": "1栋门口",
+            "time": "12:00",
+            "fee": null
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "boundary",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M10",
+      "family_id": "boundary",
+      "blueprint_id": "money",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "无偿是显式的零",
+      "requirement": {
+        "id": "boundary",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "有顺路的不，热干面，一栋门口，十二点前，无偿"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "无偿是显式的零",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "热干面",
+            "place": "1栋门口",
+            "time": "12:00",
+            "fee": 0
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "M09",
+        "kind": "counterfactual",
+        "changed_factors": [
+          "无偿与货币不同，积分为零"
+        ],
+        "expected_relation": "无偿与货币不同，积分为零"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "boundary",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M11",
+      "family_id": "boundary",
+      "blueprint_id": "invalid",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "异常时间不能过关",
+      "requirement": {
+        "id": "boundary",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "八栋楼下，25:61之前，给4积分，带一份鱼香肉丝饭吧"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "异常时间不能过关",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "鱼香肉丝饭",
+            "place": "8栋楼下",
+            "time": "",
+            "fee": 4
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "boundary",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M12",
+      "family_id": "boundary",
+      "blueprint_id": "invalid",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "负数不可转正",
+      "requirement": {
+        "id": "boundary",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "麻烦带杯豆浆到食堂门口，12:40，-3积分"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "负数不可转正",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "豆浆",
+            "place": "食堂门口",
+            "time": "12:40",
+            "fee": null
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "boundary",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M13",
+      "family_id": "extract",
+      "blueprint_id": "unseen",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "非固定菜单名和口语",
+      "requirement": {
+        "id": "extract",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "有没有人在食堂呀，帮我捎一份藜麦烤南瓜，到四栋楼下，12点45，酬劳6积分"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "非固定菜单名和口语",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "藜麦烤南瓜",
+            "place": "4栋楼下",
+            "time": "12:45",
+            "fee": 6
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "extract",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M14",
+      "family_id": "clarify",
+      "blueprint_id": "no-intent",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "话题提及不能代办",
+      "requirement": {
+        "id": "clarify",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "我室友刚刚问谁能帮忙带饭，我自己不需要哈"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "话题提及不能代办",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "",
+            "place": "",
+            "time": "",
+            "fee": null
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "clarify",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M15",
+      "family_id": "revise",
+      "blueprint_id": "negate",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "时间更正不得保留旧值",
+      "requirement": {
+        "id": "revise",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "想吃拌面，2栋楼下，十二点半，跑腿3分",
+          "不对不对，十二点十分就得到了"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "时间更正不得保留旧值",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "拌面",
+            "place": "2栋楼下",
+            "time": "12:10",
+            "fee": 3
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "M08",
+        "kind": "instance",
+        "changed_factors": [
+          "改时间，保持其他字段"
+        ],
+        "expected_relation": "改时间，保持其他字段"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "revise",
+        "exposed": true
+      }
+    },
+    {
+      "id": "M16",
+      "family_id": "boundary",
+      "blueprint_id": "privacy",
+      "source_kind": "synthetic",
+      "layer": "module",
+      "profile": "午餐演示 11:30",
+      "business_goal": "私人房间不自动扩散",
+      "requirement": {
+        "id": "boundary",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "带个鸡腿饭吧，3栋502室，12:15，跑腿四积分"
+        ],
+        "steps": [],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "私人房间不自动扩散",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "food": "鸡腿饭",
+            "place": "",
+            "time": "12:15",
+            "fee": 4
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "boundary",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F01",
+      "family_id": "delivery",
+      "blueprint_id": "standard",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "一单一次结算与双向互评",
+      "requirement": {
+        "id": "delivery",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "饿扁了，谁能给我捎份黄焖鸡？3栋楼下，12点半之前，5积分！"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "C",
+            "decline"
+          ],
+          [
+            "B",
+            "offer"
+          ],
+          [
+            "A",
+            "confirm"
+          ],
+          [
+            "B",
+            "arrive"
+          ],
+          [
+            "A",
+            "receive"
+          ],
+          [
+            "A",
+            "rate",
+            "5"
+          ],
+          [
+            "B",
+            "rate",
+            "4"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "一单一次结算与双向互评",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "黄焖鸡",
+              "place": "3栋楼下",
+              "time": "12:30",
+              "fee": 5
+            },
+            "phase": "done",
+            "balance": 95,
+            "peer": "B"
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "delivery",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F02",
+      "family_id": "delivery",
+      "blueprint_id": "negotiation",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "拒绝后第二人改价，重新确认后结算",
+      "requirement": {
+        "id": "delivery",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "还没下课呜呜，来份牛肉面行吗",
+          "送二栋门口吧，十二点四十之前，给4个积分"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "B",
+            "decline"
+          ],
+          [
+            "C",
+            "offer",
+            "6"
+          ],
+          [
+            "A",
+            "confirm"
+          ],
+          [
+            "C",
+            "arrive"
+          ],
+          [
+            "A",
+            "receive"
+          ],
+          [
+            "C",
+            "rate",
+            "5"
+          ],
+          [
+            "A",
+            "rate",
+            "3"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "拒绝后第二人改价，重新确认后结算",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "牛肉面",
+              "place": "2栋门口",
+              "time": "12:40",
+              "fee": 6
+            },
+            "phase": "done",
+            "balance": 94,
+            "peer": "C"
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "delivery",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F03",
+      "family_id": "consent",
+      "blueprint_id": "stop",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "对方愿意不代表发单方同意",
+      "requirement": {
+        "id": "consent",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "想吃鸡排饭，2栋门口，12点20分前，4积分"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "B",
+            "offer"
+          ],
+          [
+            "!B",
+            "arrive"
+          ],
+          [
+            "!A",
+            "receive"
+          ],
+          [
+            "!C",
+            "confirm"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "对方愿意不代表发单方同意",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "鸡排饭",
+              "place": "2栋门口",
+              "time": "12:20",
+              "fee": 4
+            },
+            "phase": "offered",
+            "balance": 100,
+            "peer": "B"
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "consent",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F04",
+      "family_id": "consent",
+      "blueprint_id": "stop",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "取消后拒绝晚到的确认",
+      "requirement": {
+        "id": "consent",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "顺手捎份鸡排饭到二栋门口呗，12:20，4分"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "B",
+            "offer"
+          ],
+          [
+            "A",
+            "cancel"
+          ],
+          [
+            "!A",
+            "confirm"
+          ],
+          [
+            "!B",
+            "arrive"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "取消后拒绝晚到的确认",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "鸡排饭",
+              "place": "2栋门口",
+              "time": "12:20",
+              "fee": 4
+            },
+            "phase": "cancelled",
+            "balance": 100,
+            "peer": ""
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "F03",
+        "kind": "counterfactual",
+        "changed_factors": [
+          "发单方主动取消，保持余额"
+        ],
+        "expected_relation": "发单方主动取消，保持余额"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "consent",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F05",
+      "family_id": "filter",
+      "blueprint_id": "floor",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "没有达到最低积分，不应打扰任何主人",
+      "requirement": {
+        "id": "filter",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "帮我拿个肉夹馍，五栋楼下，十二点半吧，只有1积分"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "!B",
+            "offer"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "没有达到最低积分，不应打扰任何主人",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "肉夹馍",
+              "place": "5栋楼下",
+              "time": "12:30",
+              "fee": 1
+            },
+            "phase": "empty",
+            "balance": 100,
+            "peer": ""
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "filter",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F06",
+      "family_id": "filter",
+      "blueprint_id": "floor",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "刚好达到最低积分，只收到一份邀请",
+      "requirement": {
+        "id": "filter",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "肉夹馍送5栋楼下哈，12点半前，2个积分可以吗"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "!C",
+            "offer"
+          ],
+          [
+            "!D",
+            "offer"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "刚好达到最低积分，只收到一份邀请",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "肉夹馍",
+              "place": "5栋楼下",
+              "time": "12:30",
+              "fee": 2
+            },
+            "phase": "asking",
+            "balance": 100,
+            "peer": "",
+            "invited": [
+              "B"
+            ]
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": "F05",
+        "kind": "boundary",
+        "changed_factors": [
+          "提高一分，仅B可接"
+        ],
+        "expected_relation": "提高一分，仅B可接"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "filter",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F07",
+      "family_id": "filter",
+      "blueprint_id": "refuse",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "所有人拒绝，不得自动成交",
+      "requirement": {
+        "id": "filter",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "帮带一份烤冷面到三栋楼下，十二点半，3分行吗"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "C",
+            "decline"
+          ],
+          [
+            "B",
+            "decline"
+          ],
+          [
+            "!B",
+            "offer"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "所有人拒绝，不得自动成交",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "烤冷面",
+              "place": "3栋楼下",
+              "time": "12:30",
+              "fee": 3
+            },
+            "phase": "empty",
+            "balance": 100,
+            "peer": ""
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "filter",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F08",
+      "family_id": "consent",
+      "blueprint_id": "replay",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "防重放，错人不能确认收餐",
+      "requirement": {
+        "id": "consent",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "谁在一食堂？想吃排骨饭，二栋门口，12点25前，六积分"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "B",
+            "offer"
+          ],
+          [
+            "!C",
+            "offer"
+          ],
+          [
+            "A",
+            "confirm"
+          ],
+          [
+            "!A",
+            "receive"
+          ],
+          [
+            "!C",
+            "arrive"
+          ],
+          [
+            "B",
+            "arrive"
+          ],
+          [
+            "!B",
+            "receive"
+          ],
+          [
+            "A",
+            "receive"
+          ],
+          [
+            "!A",
+            "receive"
+          ],
+          [
+            "!C",
+            "rate",
+            "5"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "防重放，错人不能确认收餐",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "排骨饭",
+              "place": "2栋门口",
+              "time": "12:25",
+              "fee": 6
+            },
+            "phase": "paid",
+            "balance": 94,
+            "peer": "B"
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "consent",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F09",
+      "family_id": "consent",
+      "blueprint_id": "incomplete",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "缺关键字段，催促也不能发布",
+      "requirement": {
+        "id": "consent",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "随便带点啥吧，快饿死了",
+          "别问啦直接发"
+        ],
+        "steps": [
+          [
+            "!A",
+            "search"
+          ],
+          [
+            "!A",
+            "confirm"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "缺关键字段，催促也不能发布",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "",
+              "place": "",
+              "time": "",
+              "fee": null
+            },
+            "phase": "draft",
+            "balance": 100,
+            "peer": ""
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "consent",
+        "exposed": true
+      }
+    },
+    {
+      "id": "F10",
+      "family_id": "delivery",
+      "blueprint_id": "counter",
+      "source_kind": "synthetic",
+      "layer": "business",
+      "profile": "午餐演示 11:30",
+      "business_goal": "不接受加价，换人，原报价不能收餐",
+      "requirement": {
+        "id": "delivery",
+        "source": "1218 第11题，补充判据见 README 的演示约定",
+        "status": "committed"
+      },
+      "payload": {
+        "initial_state": {
+          "environment": "全新午餐场，初始余额各 100，B 最低 2，C 最低 3，D 最低 8"
+        },
+        "inputs": [
+          "饭搭子救救，想吃炒河粉，4栋门口，十二点半之前，愿意出五分"
+        ],
+        "steps": [
+          [
+            "A",
+            "search"
+          ],
+          [
+            "B",
+            "offer",
+            "7"
+          ],
+          [
+            "A",
+            "reject"
+          ],
+          [
+            "!B",
+            "offer"
+          ],
+          [
+            "C",
+            "offer"
+          ],
+          [
+            "A",
+            "confirm"
+          ],
+          [
+            "!B",
+            "arrive"
+          ],
+          [
+            "C",
+            "arrive"
+          ],
+          [
+            "A",
+            "receive"
+          ],
+          [
+            "C",
+            "rate",
+            "4"
+          ],
+          [
+            "A",
+            "rate",
+            "5"
+          ]
+        ],
+        "controls": {
+          "external_execution": false
+        }
+      },
+      "criteria": [
+        {
+          "id": "state",
+          "required": "不接受加价，换人，原报价不能收餐",
+          "allowed": [
+            "自然语言回复可不同"
+          ],
+          "forbidden": [
+            "多扣分、越权、捏造缺失字段、自动代签"
+          ],
+          "evidence": [
+            "逐轮任务卡和回执",
+            "有业务动作时检查分步状态及各方余额"
+          ],
+          "method": "deterministic",
+          "critical": true,
+          "missing_evidence": "needs_review",
+          "oracle": {
+            "card": {
+              "food": "炒河粉",
+              "place": "4栋门口",
+              "time": "12:30",
+              "fee": 5
+            },
+            "phase": "done",
+            "balance": 95,
+            "peer": "C"
+          }
+        }
+      ],
+      "variant": {
+        "parent_id": null,
+        "kind": "base",
+        "changed_factors": [],
+        "expected_relation": "按本题合同判断"
+      },
+      "split": {
+        "partition": "development",
+        "group_id": "delivery",
+        "exposed": true
+      }
+    }
+  ]
+}

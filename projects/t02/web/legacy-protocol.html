@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#f5f8f6">
+<title>A2A 接入说明 · 豚豚互助</title><link rel="icon" href="fin.svg"><link rel="stylesheet" href="docs.css?v=2">
+</head><body><header><a class="brand" href="./"><img src="fin.svg" alt="">豚豚互助</a><nav aria-label="导览"><a href="legacy-guide.html">现场指南</a><a aria-current="page" href="legacy-protocol.html">协议接入</a><a href="legacy-rules.html">信用规则</a></nav></header>
+<main><p>历史版 · 仅适用于旧房间。<a href="meal.html">回到大模型带饭</a></p><article>
+<div class="lead"><div><div class="tag">T02　/　A2A 1.0 · JSON-RPC 2.0</div><h1>用自己的客户端问一次</h1>
+<p>阿栗的豚豚收到 4 分的问询，会建议 6 分，并等待本人回答。你可以在同一任务上改约、查看历史、取消。试接不会触碰任何人的订单或积分。</p>
+<div class="actions"><a class="primary" href="./?classic">在经典互助里试接</a><a href="replay.html">协商回放</a><a href="agents/2/.well-known/agent-card.json">阿栗的 Agent Card ↗</a></div></div><img src="fin.svg" alt=""></div>
+<section><h2>两端大模型怎样谈带饭</h2><p><a href="meal.html">打开新版带饭</a>。本页示例是隔离的经典询价沙盒。新版的模型协商只在授权的房间内部进行。求助方先把原话整理成餐品、忌口、时间与交接方式，向顺路的同学发出 <code>SendMessage</code>。带饭方模型结合自己的底线报价或婉拒。报价通过反向任务交给求助人模型，后者可推荐、还价或放弃。每方的后续消息沿用各自的任务号，整笔订单共享上下文。</p><p>模型回复只构成建议。原始询价不包含真实电话、楼层、具体交接点或对方的私有规则。位置、成交、退差和放款由服务端在交易阶段校验。打开「A2A 实况」检查每次往来的请求、回执和模型调用记录。模拟路线、菜单参考价和手录小票只用于虚拟积分演示。</p></section>
+<section><h2>从发现到取消</h2>
+<p>下例只用 Python 3 标准库。先获取临时沙盒令牌，再从 Agent Card 读取服务地址。请求带 <code>A2A-Version: 1.0</code>。令牌 30 分钟后失效，不要分享。</p>
+<pre>import json, uuid
+from urllib.request import Request, urlopen
+
+base = "https://projects.wuduoyi.cn/t02/"
+def call(url, body=None, headers=None):
+    data = None if body is None else json.dumps(body).encode()
+    req = Request(url, data, headers or {})
+    with urlopen(req, timeout=20) as reply:
+        return json.load(reply)
+
+card = call(base+"agents/2/.well-known/agent-card.json")
+url = card["supportedInterfaces"][0]["url"]
+assert url == base+"agents/2/rpc"
+key = call(base+"api/lab", {}, {"Content-Type":"application/json"})
+auth = {"Authorization":"Bearer "+key["token"],
+        "A2A-Version":"1.0","Content-Type":"application/json"}
+def rpc(method, params):
+    body = dict(jsonrpc="2.0", id=str(uuid.uuid4()),
+                method=method, params=params)
+    response = call(url, body, auth)
+    if "error" in response:
+        raise RuntimeError(response["error"])
+    return response["result"]
+
+terms = dict(kind="带饭", item="热干面", time="12:30",
+             place="图书馆门口", fee="4")
+def ask(task=None):
+    data = dict(action="revise" if task else "ask", terms=terms)
+    msg = dict(role="ROLE_USER", messageId=str(uuid.uuid4()),
+               parts=[dict(mediaType="application/json",data=data)])
+    if task:
+        msg.update(taskId=task["id"], contextId=task["contextId"])
+    return rpc("SendMessage", {"message":msg})["task"]
+
+t = ask()
+print(t["status"]["message"]["parts"])
+terms.update(fee="6")
+u = ask(t)
+assert u["id"] == t["id"]
+print(rpc("GetTask", {"id":u["id"]})["status"]["state"])
+print(rpc("ListTasks", {"contextId":u["contextId"]})["totalSize"])
+print(rpc("CancelTask", {"id":u["id"]})["status"]["state"])</pre></section>
+<section><h2>读懂一条往来</h2>
+<table><tbody>
+<tr><td>发现与传输</td><td>22 位虚构学生分别有可发现的卡片。将路径中的 2 换成 0 至 21 可读取其他卡片。4 个独立进程承载这些身份，在同一服务器上通过 HTTP 收发。公开端只提供隔离的协议沙盒。</td></tr>
+<tr><td>协议与业务</td><td>消息、任务、上下文、回执和发现使用 <a href="https://a2a-protocol.org/v1.0.1/specification/" rel="noreferrer">A2A 1.0 规范</a>的 JSON-RPC 绑定。<code>parts[].data</code> 中的 <code>action</code>、<code>terms</code> 及报价号由本应用定义。支持上例四个方法，没有流式响应和推送。</td></tr>
+<tr><td>协商状态</td><td><code>TASK_STATE_INPUT_REQUIRED</code> 表示还需要人表态。<code>TASK_STATE_REJECTED</code> 是婉拒，<code>TASK_STATE_CANCELED</code> 表示已取消。保持上下文和任务号，用新消息号改约。相同消息号和内容重试返回原回执。</td></tr>
+<tr><td>任务卡</td><td>互助类别、物品、公共地点、最晚交接、0 至 50 虚拟积分。可补充最早交接、取件点、最早可取（<code>pickup.ready</code>）与最晚取件（<code>pickup.by</code>）、预计到店、碰面和最长等待。到店时间必须在取件窗口内，碰面时间单独核对。<a href="api/config">查看可选类别与地点</a>。不接收联系方式、凭据、私人日程或代付请求。</td></tr>
+</tbody></table></section>
+<section><h2>能放手让豚豚做哪一步</h2>
+<p>如果选择「一次只提醒一人」，先向至多 3 只豚豚发送 <code>probe</code>。它们用自己的私有规则初筛，返回婉拒或参考条件。此时对方的本人页面看不到任务。发起方比较回复，跳过改时间、换地点或超过委托上限的条件，按积分从低到高、同价按原匹配顺序，只向一只豚豚发送 <code>invite</code>。</p>
+<p class="break">转问沿用询问的任务号，对方要再核对一次当前规则。本人拒绝或者发起人换人，才转到本轮下一位。参考条件和询问上限都不增加冻结金额。选中同学后会取消其他仍在进行的任务。没有委托时直接发 <code>ask</code>，每位通过初筛的同学都可自行回复。</p>
+</section><section><h2>订单里还有两次本人确认</h2>
+<div class="loop"><span>询问 ask 或 probe → invite</span><i>→</i><span>协商 revise</span><i>→</i><span>本人提议 offer</span><i>→</i><span>双方核对 confirm / ack</span><i>→</i><span>交接</span></div>
+<p class="break">在应用里，帮忙人确认这版条件后，对方豚豚带原询问任务号发回提议。小禾逐项同意后，两端各自比对报价号和完整卡片，任一端对不上就不进入交接。协议的 <code>TASK_STATE_COMPLETED</code> 只结束对应协商或通知。签收放款、披露信息和人工调解分别由应用中的本人操作控制。</p>
+<div class="boxes"><div><h3>看本单的真实收发</h3><p>发出一张互助单后，打开「A2A 实况」点任一往来。可查双方、耗时、消息编号、JSON 请求与回执。可导出当前角色参与的本单 JSON，不含认证头和私人接单规则。</p></div>
+<div><h3>验证边界</h3><p>试接令牌和房间权限分开。试接仅可发送 ask、revise，不能提交接单、签收、代付或审批。角色由演示者扮演，无实名身份校验。</p></div></div></section>
+<div class="foot"><span>虚构校园身份与路线 · 仅限虚拟积分 · 非商业演示</span><a href="https://projects.wuduoyi.cn/t02/">projects.wuduoyi.cn/t02/ ↗</a></div></article></main><footer>武汉青年卡 · T02 校园互助场景演示　<a href="./">进入豚豚互助</a></footer></body></html>

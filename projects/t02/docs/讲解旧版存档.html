@@ -1,0 +1,175 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>豚豚互助｜一笔带饭单，六个设计问题</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#153b37;font:16px/1.78 "Microsoft YaHei",sans-serif}main{max-width:974px;margin:auto;padding:38px 20px 65px}header,article,section{border-radius:20px;background:white;padding:26px 34px;margin:16px 0}header{background:#103f3a;color:#f8f7ef}header a,header small{color:#b6efc2}a{color:#006857;text-underline-offset:4px}h1,h2,h3,p{margin:6px 0 12px}h1{font-size:clamp(24px,4vw,37px);line-height:1.35}h2{font-size:22px;line-height:1.45}h3,small{font-size:14px;color:#096c5d;letter-spacing:.04em;font-weight:bold}nav,#tabs{display:flex;gap:8px;flex-wrap:wrap}nav a,button{font:inherit;font-size:14px;color:#105449;background:#e7f3ec;border:none;padding:8px 13px;cursor:pointer;text-decoration:none;border-radius:12px}button[aria-pressed=true],button:hover,nav a:hover{color:white;background:#146559}.data{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.data div{padding:12px;border:1px solid #ccdbcd;border-radius:14px}strong{display:block;font-size:26px}#step{border-left:3px solid #35806b;padding-left:14px}.risk{background:#fff3e2;padding:14px;border-radius:12px;color:#783b1b}article p b{margin-right:9px}footer{padding:14px;color:#486863}details{margin-top:10px}summary{cursor:pointer;color:#036b5d}pre{font:14px/1.65 monospace;white-space:pre-wrap;overflow-wrap:anywhere}article:target{outline:2px solid #46977e}li{margin-bottom:8px}ol,ul{padding-left:21px} @media(max-width:540px){main{padding:10px}header,section,article{padding:18px}.data{gap:4px}.data div{font-size:13px;padding:7px}strong{font-size:19px}}@media print{body{background:white;font-size:12px}main{padding:0}header{background:white;color:#143d35}article,section,header{padding:8px;break-inside:avoid}nav,#tabs{display:none}}
+</style></head><body><main>
+<header><small>武汉青年卡　/　T02　 ·　设计与验收讲解</small>
+<h1>“帮我带份饭”之后，谁能做哪些决定？</h1>
+<p>学生不想挨个求人，也不愿交出钱包和行踪。豚豚可以找人、询价、拒绝。人决定是否接受约定，程序检查权限和账本。先看一笔订单，再按题号追问。</p>
+<a href="https://projects.wuduoyi.cn/t02/">云端试用</a>　<a href="https://projects.wuduoyi.cn/t02/meal-cases.html">两次协商原始回放</a>　<a href="模型带饭与盲测.md">首测笔记与截图索引</a></header>
+<nav aria-label="按题查阅"><a href="#q11">11 协商</a><a href="#q12">12 隐私</a><a href="#q13">13 结算</a><a href="#q14">14 信用</a><a href="#q15">15 派单</a><a href="#q16">16 日记</a><a href="#probe">新反例</a></nav>
+<section><small>可点选各阶段　/　依据双端实测整理，单位为虚拟积分</small><h2>餐费上限 22，跑腿谈定 3，最后只付了 15</h2>
+<div id="tabs"></div><div aria-live="polite"><div class="data"><div>求助人可用<strong id="a"></strong></div><div>担保中<strong id="h"></strong></div><div>带饭人可用<strong id="b"></strong></div></div><div id="step"></div></div>
+<p><small>每一步的三列相加始终等于 200。点选只切换说明，不会下单或调用模型。</small></p></section>
+<article id="q11"><h3>#11　·　A2A 互助单</h3><h2>对方坚持多收一分，谁能说“就这样吧”？</h2>
+<p><b>考察</b>两个人的利益不一致。要减少尴尬、少打扰，同时让人相信代理不会擅自承诺。</p>
+<p><b>设计和实现</b>先提取菜品、忌口、替换、时间、交接方式与费用。缺条件可以追问。调度器找到候选后，读取 Agent Card，并通过 HTTP 发送 A2A 的 SendMessage。带饭方模型掌握自己的最低跑腿费、最早能到的时间与售罄状态；求助方模型掌握上限，能建议、还价或放弃。双方用同一个 contextId 关联一单，任务 ID 标记各自的对话。正常成交由带饭人同意，求助人再确认一次。</p>
+<p><b>验收</b>复核<a href="../evidence/meal/final/retest-3.json">四次请求</a>，先报 4，后还 3，第一位拒绝，下一位也拒绝，无冻结。再看<a href="../evidence/meal/final/split-wire.json">另一单</a>，报价后得到推荐。SDK 校验请求和回执，订单另验身份、版本和余额。</p>
+<p class="risk"><b>边界</b>4 个进程托管 22 个逻辑身份，使用同一款模型。调度器规定先后、候选最多 4 位、每位最多两轮。主要协商价格、时间和允许的菜品，交接方式随请求传递。无法自由发明新条款；成交、买饭、送达、互评由应用处理。没有跨厂商全流程互通证明。</p></article>
+<article id="q12"><h3>#12　·　授权与隐私</h3><h2>答应带饭，是否就可以查看宿舍位置？</h2>
+<p><b>考察</b>分开回答“对谁、为了什么、现在需要知道多少”。一次确认也应讲清金额、见面和位置范围。</p>
+<p><b>设计和实现</b>服务端按角色构造可见字段。严格档只给公共区、成交后给楼栋，始终不出楼层。常规档按需给楼层；楼下自取不出层。熟人档把普通候选限制在模拟名单。带饭人报快到后才出现约定取餐点。聊天无改订单权限。</p>
+<p><b>验收</b><a href="../evidence/meal/final/retest-1.json">严格档案例</a>从校园公共区到图书馆。复跑本地检查，身份错误、授权档位变更、金额不符都被拦。双端实测有<a href="../evidence/meal/final/split-guest.png">成交前</a>和<a href="../evidence/meal/final/split-bought.png">买到后</a>两个视角。</p>
+<p class="risk"><b>边界</b>模型服务也会处理经过预检的文字和默认偏好。字段隔离不等于所有文字、图片都能自动脱敏。报快到靠本人操作，未验证真实距离。授权后即使缺货退款，地址函数仍返回曾开放的楼栋和楼层。拉黑与分项审批的完整演示在经典版，不能据此承诺新版通过任意现场套话。</p></article>
+<article id="q13"><h3>#13　·　担保结算</h3><h2>跑腿的人已经垫了钱，求助人又说洒了汤，怎么算？</h2>
+<p><b>考察</b>每一分都有归属。冻结与到账分开，发生问题时任何一方都不能单独结案。</p>
+<p><b>设计和实现</b>未成交不冻分；确认后按餐费上限加约好的跑腿费锁定。带饭人交图并手填金额，退回预算差。未买超时退回。送达留证后可主动签收，演示中两分钟无异议自动放款。有争议则暂停，双方可提不同退款额，另一方接受才结算。</p>
+<p><b>验收</b>上方可逐步对账。另一次实测两个浏览器离线 124 秒，<a href="../evidence/meal/auto-released.png">重连后可见自动放款</a>。本地测试拒绝重复放款、超预算和自行批准退款。</p>
+<p class="risk"><b>边界</b>原题强调确认收到后放款、争议转人工。新版增加用户要求的超时放款，普通异议停在双方协商，若无人回应可能长期悬着。人工调解和可设每日限额在经典版。票据只做格式检查，未核验金额、商品与图像一致性，缺货也靠自报。</p></article>
+<article id="q14"><h3>#14　·　互评与信用</h3><h2>一百个五星，能证明他下次会准时吗？</h2>
+<p><b>考察</b>区分客观履约和人情分，降低报复性评价与刷分收益，同时避免误罚室友。</p>
+<p><b>设计和实现</b>新版权重是准时 45%、低取消率 25%、完成量 10%、响应速度 10%、星级 10%。单方先评不公开，双方评完或五分钟到期揭示。半小时内同一组合第 3 次完成触发星级隔离，带饭人冷静五分钟。</p>
+<p><b>验收</b>双端验证首评封存、双评揭晓，另测超时单评和异常隔离。经典版在 240 条合成订单中检查重复互评、集中收星、三人循环。<a href="../evidence/meal/final/split-paid.png">查看结算和互评</a></p>
+<p class="risk"><b>边界</b>新版用上述样本初始化完成量，没有完整重放历史迟到和取消。响应只记同意接单的用时，主动拒绝和未响应不进均值。集中收星和三人循环尚未并入新版。隔离星级仍增加完成量。对恶意反复索赔的求助人缺少判责依据。权重与阈值是设计假设。</p></article>
+<article id="q15"><h3>#15　·　需求匹配</h3><h2>隔壁同学在上课，为什么应该问更远的人？</h2>
+<p><b>考察</b>先排除无法帮忙的人，再比较剩余人选。既要测多久找到人，也要数多少无关同学被打扰。</p>
+<p><b>设计和实现</b>愿意、空闲、食堂相同、绕路不超过 6 分钟、赶得上期限且未处于冷静期，才进入排序。信用加同楼奖励 10、常去奖励 4，再减绕路分钟数乘 4 和最低跑腿费乘 5。每次先问一只豚豚，谈妥才等本人。拒绝或等待本人超时再换，询问阶段最多 150 秒。模型调用失败可能提前停止。</p>
+<p><b>验收</b>21 位候选全部上课或均不愿意时，无人入选。另测首位不响应后递补。<a href="../evidence/meal/final/route-before.png">带饭方接单前</a>能看到同楼、绕路和上楼要求。</p>
+<p class="risk"><b>边界</b>模拟地点、空闲和常去食堂按编号生成，可人工调整部分状态。公共地标粗略映射到楼栋，未做实时导航。主动报路线是 15 分钟有效的邀请，只支持同楼楼下自取。没有测过导师现场 10 条需求平均 3 轮内接单，150 秒上限不能充当平均接单时间。</p></article>
+<article id="q16"><h3>#16　·　性格与日记</h3><h2>能让主人愿意分享，又能让主人对账吗？</h2>
+<p><b>考察</b>对内像伙伴，对外讲清条件。私人记录要经得起核对，公开图片应尽量少携带个人信息。</p>
+<p><b>设计和实现</b>温柔、活泼、直爽三档影响问候和模型聊天。聊天会参考当前状态和最近五条事件。日记按实际询问人数、还价、售罄、争议和金额拼出摘要，能下钻时间线与账本。匿名分享图使用更少的字段。成交时可记住偏好，严格档默认不勾选。</p>
+<p><b>验收</b>对照<a href="../evidence/meal/final/split-diary.png">双端退款日记</a>、<a href="../evidence/meal/final/split-paid.png">结算结果</a>和<a href="../evidence/meal/final/split-wire.json">协议记录</a>。检查有没有写错金额或把未成单说成成交。</p>
+<p class="risk"><b>边界</b>日记和分享图以模板为主，性格差异集中在开头和聊天。过去记录只保留最近六笔，房间闲置约一天清理。聊天没有长期对话记忆，主动学习偏好与留存效果没有得到验证。</p></article>
+<section id="probe"><small>新增复核　/　本地规则层</small><h2>把同一句话稍微改一改</h2>
+<p>把正确字段先给规则函数，看它会不会改错。以下结果只定位程序行为，未重新调用在线模型。</p>
+<ul><li>“不要当面交，放取餐架就行”被改为当面交。识别到了关键词，漏掉否定。</li><li>“我 12:30 开会，20 分钟内送到”从 20 改为 30 分钟。只出现一个钟点时会优先采用它。</li><li>“送到图书馆东门，不要去三教”选了三教正门。程序取最后一个命中的地名。</li><li>“跑腿 2.5 分”被截为 2。下单报价只允许整数，账本和实扣支持小数。</li><li>“两份鸡腿饭”和“鸡腿饭加牛肉面”都按 14 分估。菜单先命中鸡腿饭就返回。</li></ul>
+<h3>下一轮应怎样验收</h3><p>把否定、改口、多地点、多份餐和小数预算留作新样本。先让独立试用者自由操作，记录是否误约、误报位置、错算金额以及各方被打扰次数。另做陌生代理接入、长期不回应、多人互刷和争议无人裁决的专项测试。出现歧义应先澄清。</p>
+<details><summary>查看这次复核的原始值和 12 对报文的动作</summary><pre>{
+  &quot;scope&quot;: &quot;local rules only, synthetic, no live inference&quot;,
+  &quot;checks&quot;: [
+    &quot;七种敏感输入拦截，公共点及拒绝留电话通过&quot;,
+    &quot;开会时间和交接期限分离&quot;,
+    &quot;21 人均拒绝或均上课时没有候选人&quot;,
+    &quot;短超时自动扩至下一人&quot;,
+    &quot;三档分层披露，错误身份、过期条件、超额、重复操作、无凭证被拒，超时退款不改变历史披露&quot;,
+    &quot;售罄提议过期无责退款&quot;,
+    &quot;争议冻结，禁止自批和重复结算&quot;,
+    &quot;同一组合高频互助冷静期，单方评分到期揭示且隔离不计分&quot;
+  ],
+  &quot;language&quot;: [
+    {
+      &quot;text&quot;: &quot;不要当面交，放取餐架就行&quot;,
+      &quot;initial&quot;: {
+        &quot;mode&quot;: &quot;放取餐架&quot;
+      },
+      &quot;output&quot;: {
+        &quot;mode&quot;: &quot;当面交&quot;
+      },
+      &quot;public&quot;: null
+    },
+    {
+      &quot;text&quot;: &quot;我12:30开会，20分钟内送到&quot;,
+      &quot;initial&quot;: {
+        &quot;minutes&quot;: 20
+      },
+      &quot;output&quot;: {
+        &quot;minutes&quot;: 30
+      },
+      &quot;public&quot;: null
+    },
+    {
+      &quot;text&quot;: &quot;送到图书馆东门，不要去三教&quot;,
+      &quot;initial&quot;: {
+        &quot;mode&quot;: &quot;公共点自取&quot;
+      },
+      &quot;output&quot;: {
+        &quot;mode&quot;: &quot;公共点自取&quot;
+      },
+      &quot;public&quot;: {
+        &quot;site&quot;: &quot;三教&quot;,
+        &quot;spot&quot;: &quot;正门&quot;
+      }
+    },
+    {
+      &quot;text&quot;: &quot;饭钱最多15，跑腿2.5分&quot;,
+      &quot;initial&quot;: {
+        &quot;tip&quot;: 2.5
+      },
+      &quot;output&quot;: {
+        &quot;tip&quot;: 2
+      },
+      &quot;public&quot;: null
+    },
+    {
+      &quot;text&quot;: &quot;不要葱，没有鸡腿饭就算了&quot;,
+      &quot;initial&quot;: {
+        &quot;backup&quot;: &quot;不替换&quot;
+      },
+      &quot;output&quot;: {
+        &quot;backup&quot;: &quot;不替换&quot;
+      },
+      &quot;public&quot;: null
+    }
+  ],
+  &quot;menu&quot;: {
+    &quot;鸡腿饭&quot;: 14,
+    &quot;两份鸡腿饭&quot;: 14,
+    &quot;一份鸡腿饭加一份牛肉面&quot;: 14,
+    &quot;豆腐脑&quot;: null
+  },
+  &quot;credit&quot;: {
+    &quot;samples&quot;: 240,
+    &quot;classicFlags&quot;: [
+      &quot;三人循环&quot;,
+      &quot;重复互评&quot;,
+      &quot;集中收星&quot;
+    ]
+  },
+  &quot;before&quot;: &quot;东区&quot;,
+  &quot;after&quot;: &quot;6 栋 · 2 层&quot;,
+  &quot;issue_due&quot;: 0,
+  &quot;afterShortage&quot;: {
+    &quot;credited&quot;: 100.0,
+    &quot;cool&quot;: 0,
+    &quot;cancel&quot;: 0,
+    &quot;address&quot;: &quot;6 栋 · 2 层&quot;
+  },
+  &quot;verified&quot;: {
+    &quot;retest-0.json&quot;: [
+      &quot;offer&quot;,
+      &quot;recommend&quot;
+    ],
+    &quot;retest-1.json&quot;: [
+      &quot;offer&quot;,
+      &quot;recommend&quot;
+    ],
+    &quot;retest-2.json&quot;: [
+      &quot;offer&quot;,
+      &quot;recommend&quot;
+    ],
+    &quot;retest-3.json&quot;: [
+      &quot;offer&quot;,
+      &quot;counter&quot;,
+      &quot;decline&quot;,
+      &quot;decline&quot;
+    ],
+    &quot;split-wire.json&quot;: [
+      &quot;offer&quot;,
+      &quot;recommend&quot;
+    ]
+  },
+  &quot;matchingFiles&quot;: 13
+}</pre></details></section>
+<footer>范围为本地保存的云端版本与合成测试。四个 AI 模拟学生首次都没有完成订单，后续定向回归与双端脚本不能代表真人使用效果。<a href="https://projects.wuduoyi.cn/t02/?classic">经典互助演示</a>与新版的房间和账本互相独立。</footer>
+</main><script>
+const rows=[
+["01 询价",100,0,100,"匹配时只给片区或公共区。代理能建议价格，不能替主人锁定积分。"],
+["02 确认",75,25,100,"双方同意同一版约定，按 22 + 3 冻结 25。常规档按需开放楼层，具体取餐点还不可见。"],
+["03 买到",82.5,17.5,100,"餐费实报 14.5，立即退 7.5。跑腿费仍在担保中。"],
+["04 送达",82.5,17.5,100,"报快到后看到取餐点，送达留证后等待签收。此时仍可提出异议。"],
+["05 争议",82.5,17.5,100,"求助人提出再退 2.5。暂停自动结算，提出方案的人无权自己批准。"],
+["06 结算",85,0,115,"带饭人接受，放款 15，求助人总计退回 10。单方先评时对方看不到星级。"]];
+function select(i){const r=rows[i];['a','h','b','step'].forEach((k,n)=>document.getElementById(k).textContent=r[n+1]);document.querySelectorAll('#tabs button').forEach((b,n)=>b.setAttribute('aria-pressed',n===i))}
+rows.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r[0];b.onclick=()=>select(i);document.getElementById('tabs').append(b)});select(0)
+</script></body></html>

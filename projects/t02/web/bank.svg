@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 288" fill="none">
+<title>校园河岸</title>
+<defs><linearGradient id="lake" x1="0" y1="0" x2="0.05" y2="1"><stop stop-color="#8cd8cf"/><stop offset="1" stop-color="#4fb9b1"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#dff5ec"/><stop offset=".8" stop-color="#dff5ec" stop-opacity="0"/></linearGradient>
+</defs>
+<circle cx="357" cy="116" r="84" fill="#ffdf86"/>
+<path d="M209 60q2-14 15-13q11-23 31-6q17-6 23 12h14q4 7-3 7ZM411 82q2-11 17-13q21-26 36 0q15-7 18 7h13q3 6-3 6Z" fill="#fffef1"/>
+<path d="M0 202Q99 171 164 178Q222 129 321 161Q365 122 407 148Q468 113 520 127V213H0" fill="#b9e3d4"/>
+<path d="M94 203Q100 164 178 163Q235 113 269 170Q314 163 361 176Q429 139 459 153Q494 140 520 142V220H0" fill="#93cfbf"/>
+<g transform="translate(352 87)" stroke-linejoin="round">
+<path d="M0 111V55H141V111" fill="#ffedc9"/>
+<path d="M-5 60L5 47H133L148 59Z" fill="#387671"/>
+<path d="M37 110V29H104V110" fill="#fff7e2"/>
+<path d="M23 36L31 30L69 9L113 30L119 36L77 33Z" fill="#316c66"/>
+<path d="M26 32H114M-4 58H145" stroke="#265e57" stroke-width="3"/>
+<path d="M41 46H102M5 87H138M45 77H96" stroke="#efbd76" stroke-width="3"/>
+<path d="M46 72V54M58 72V54M82 72V54M94 72V54M17 81V69M29 81V69M113 81V69M126 81V69" stroke="#549995" stroke-width="6"/>
+<path d="M57 111V96Q69 79 81 96V111Z" fill="#55988e"/>
+<path d="M52 30V19H87V30Z" fill="#fff6dc"/>
+<path d="M48 19L71 3L93 19Z" fill="#358176"/><path d="M71 3V-8" stroke="#316c66" stroke-width="2"/>
+</g>
+<path d="M24 208C65 169 152 189 163 181C194 155 234 192 236 193C277 183 326 159 358 177Q397 172 412 198Q451 183 467 190Q493 159 520 180V219H0Z" fill="#4fa593"/>
+<g fill="#3b8c78"><ellipse cx="356" cy="174" rx="13" ry="22"/><ellipse cx="499" cy="160" rx="12" ry="31"/><ellipse cx="472" cy="178" rx="13" ry="19"/></g>
+<path d="M0 205Q232 212 520 202V288H0Z" fill="url(#lake)"/>
+<path d="M314 222H405M281 240H180M132 225H152M101 247H154M427 237H489M361 275H399M478 267H520M233 279H288M45 233H100" stroke="#c0eee0" stroke-width="4" stroke-linecap="round"/>
+<path d="M136 109Q148 98 157 110Q164 101 174 104M448 30Q456 24 461 32Q466 26 473 27M412 45Q419 41 424 47Q429 41 434 43" stroke="#538e87" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M155 195C165 198 188 217 196 211Q199 201 193 198Q208 199 220 224M379 215Q405 180 413 194Q412 200 407 204Q433 197 443 203C420 208 414 221 410 227Z" fill="#e7fff9"/>
+<ellipse cx="300" cy="242" rx="100" ry="13" fill="#54afa8"/><ellipse cx="300" cy="243" rx="103" ry="13" stroke="#e2fff8" stroke-width="4" stroke-dasharray="179 30"/>
+<path fill="url(#fade)" d="M0 0H258V288H0Z"/>
+</svg>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f5f8f6" />
+    <title>一笔互助的 16 次往来 · 豚豚互助</title>
+    <link rel="icon" href="fin.svg" />
+    <link rel="stylesheet" href="docs.css?v=3" />
+    <script defer src="recording.js"></script>
+    <script defer src="replay.js"></script>
+  </head>
+  <body class="replay">
+    <header>
+      <a class="brand" href="https://projects.wuduoyi.cn/t02/"><img src="fin.svg" alt="" />豚豚互助</a>
+      <nav aria-label="导览">
+        <a href="https://projects.wuduoyi.cn/t02/legacy-guide.html">现场指南</a
+        ><a aria-current="page" href="replay.html">协商回放</a
+        ><a href="https://projects.wuduoyi.cn/t02/legacy-protocol.html">协议接入</a>
+      </nav>
+    </header>
+    <main>
+      <article>
+        <div class="tag">T02　/　一次云端演练 · 只读回放</div>
+        <h1>豚豚谈到 6 分，谁说了算？</h1>
+        <p>“帮我带份鸡腿饭，不辣，12:30 前送到图书馆门口，给 4 积分。”</p>
+        <p>小禾允许豚豚问到 6 分。沿着这笔订单，看谁收到了提醒，谁可以拒绝，积分何时转手。</p>
+        <noscript>请启用 JavaScript 查看这一笔合成演示单的消息。</noscript>
+        <div id="review">
+          <div id="steps" role="group" aria-label="选择回放阶段"></div>
+          <div id="moment">
+            <div class="meter" aria-live="polite">
+              <div><small>小禾 · 可用</small><b id="free"></b></div>
+              <div><small>担保 · 冻结</small><b id="held"></b></div>
+              <div><small>阿栗 · 可用</small><b id="paid"></b></div>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <h2 id="heading"></h2>
+              <p id="detail"></p>
+              <div id="decision"></div>
+            </div>
+            <div id="pager">
+              <button id="previous">← 上一步</button>
+              <span id="counter"></span>
+              <button class="primary" id="next">下一步 →</button>
+            </div>
+            <div class="history">
+              <h3>本步的 A2A 消息</h3>
+              <span class="small">点开看原始请求和回执</span>
+            </div>
+            <div id="receipts"></div>
+          </div>
+        </div>
+        <div class="foot">
+          <div>
+            <b>2026 年 12 月 18 日 · 虚构同学与虚拟积分</b>
+            <p id="context"></p>
+            <p>
+              16 对消息取自本次演示导出。本人操作和余额依据同一场演练的界面与账本标注。<br />回放不会创建订单，协议里的“完成”只代表该项任务已结束。
+            </p>
+          </div>
+          <a id="download" download="T02-sample.json">保存完整 JSON ↓</a>
+        </div>
+        <div class="actions">
+          <a class="primary" href="https://projects.wuduoyi.cn/t02/">亲自试一次 →</a
+          ><a href="https://projects.wuduoyi.cn/t02/legacy-settlement.html">担保流转图</a
+          ><a href="https://projects.wuduoyi.cn/t02/legacy-protocol.html">接入自己的客户端</a>
+        </div>
+      </article>
+    </main>
+    <footer>武汉青年卡 · T02 校园互助场景演示</footer>
+  </body>
+</html>

@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="app/web/fin.svg" />
+    <title>历史版演练 · T02 旧迭代存档</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font:
+          16px/1.68 "Segoe UI",
+          "PingFang SC",
+          "Microsoft YaHei",
+          sans-serif;
+        background: #f5f8f6;
+        color: #143336;
+        overflow-wrap: anywhere;
+      }
+      main,
+      header,
+      footer {
+        width: min(1120px, 94%);
+        margin: auto;
+      }
+      header,
+      header > a,
+      nav,
+      .actions,
+      .statement,
+      .line,
+      footer {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        flex-wrap: wrap;
+      }
+      header,
+      footer {
+        justify-content: space-between;
+        padding: 23px 0;
+        font-size: 14px;
+      }
+      header > a,
+      nav a {
+        color: #163939;
+        text-decoration: none;
+        font-weight: 620;
+      }
+      header > a {
+        font-size: 20px;
+        gap: 10px;
+      }
+      header img {
+        width: 46px;
+      }
+      a {
+        color: #087466;
+        text-underline-offset: 4px;
+      }
+      a:focus-visible,
+      summary:focus-visible {
+        outline: 3px solid #e38433;
+        outline-offset: 2px;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      h1,
+      h2,
+      h3,
+      p,
+      figure {
+        margin: 0;
+      }
+      p,
+      small,
+      footer {
+        color: #446261;
+      }
+      h1 {
+        font-size: clamp(29px, 4vw, 47px);
+        line-height: 1.3;
+        letter-spacing: -0.035em;
+        margin: 12px 0 14px;
+      }
+      h2 {
+        font-size: clamp(21px, 2.8vw, 29px);
+        line-height: 1.45;
+        margin: 6px 0 8px;
+      }
+      h3 {
+        font-size: 18px;
+        margin: 0 0 6px;
+      }
+      .panel {
+        border: 1px solid #dce8e1;
+        background: #fff;
+        padding: clamp(19px, 3vw, 37px);
+        border-radius: 22px;
+        margin: 0 0 18px;
+      }
+      .intro {
+        display: grid;
+        grid-template-columns: 1fr 164px;
+        align-items: center;
+        gap: 30px;
+        background: #def4eb;
+        border: 1px solid #c7e7db;
+      }
+      .intro p {
+        max-width: 725px;
+        line-height: 1.88;
+      }
+      .intro figure {
+        background: white;
+        padding: 8px;
+        border-radius: 16px;
+        text-align: center;
+      }
+      .intro figure img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 1;
+      }
+      .intro figcaption {
+        font-size: 13px;
+        font-weight: 600;
+        padding-bottom: 6px;
+      }
+      .kicker,
+      .number {
+        color: #087567;
+        letter-spacing: 0.07em;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .actions {
+        margin-top: 20px;
+        gap: 12px;
+      }
+      .actions a {
+        border-radius: 11px;
+        padding: 10px 17px;
+        background: white;
+        font-weight: 650;
+        font-size: 15px;
+        text-decoration: none;
+      }
+      .actions .start {
+        background: #087567;
+        color: white;
+      }
+      .actions a:hover {
+        box-shadow: 0 0 0 2px #5ca598;
+      }
+      .line {
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 15px;
+      }
+      .line a {
+        font-size: 14px;
+      }
+      .statement {
+        border-top: 1px solid #dce8e1;
+        padding-top: 15px;
+        margin-top: 22px;
+        justify-content: space-between;
+        font-size: 14px;
+      }
+      .story,
+      .gallery,
+      .posters {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 13px;
+        margin-top: 18px;
+      }
+      .shot,
+      .poster {
+        display: block;
+        text-decoration: none;
+        font-size: 14px;
+        color: #153b3a;
+        min-width: 0;
+      }
+      .shot b {
+        display: block;
+        font-size: 15px;
+        margin: 9px 0 4px;
+      }
+      .shot small,
+      .poster small {
+        display: block;
+        font-size: 13px;
+      }
+      .shot img,
+      .poster img {
+        height: auto;
+        width: 100%;
+        display: block;
+        border: 1px solid #d7e6df;
+        border-radius: 12px;
+        background: #f1f6f4;
+      }
+      .shot img {
+        aspect-ratio: 1/1;
+        object-fit: contain;
+      }
+      .shot:hover img,
+      .poster:hover img {
+        outline: 2px solid #139183;
+        outline-offset: 1px;
+      }
+      .shot i {
+        font-size: 12px;
+        margin-right: 8px;
+        font-style: normal;
+        color: #087567;
+      }
+      details {
+        border-top: 1px solid #dce8e1;
+        margin: 0;
+        padding: 0;
+      }
+      summary {
+        padding: 16px 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        list-style: none;
+        font-weight: 650;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "＋";
+        font-weight: 500;
+        color: #087567;
+        margin-left: auto;
+      }
+      details[open] summary:after {
+        content: "−";
+      }
+      details[open] summary {
+        padding-bottom: 5px;
+      }
+      summary span {
+        background: #e4f4ee;
+        color: #006d60;
+        font-weight: 670;
+        border-radius: 8px;
+        padding: 2px 9px;
+        font-size: 14px;
+        flex: none;
+      }
+      details .gallery {
+        margin: 10px 0 23px;
+      }
+      details p {
+        font-size: 14px;
+        padding: 3px 0 6px;
+      }
+      .posters,
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .poster img {
+        aspect-ratio: 3/4;
+        margin-bottom: 10px;
+      }
+      .grid {
+        gap: 14px;
+      }
+      .grid > div {
+        background: #f2f8f5;
+        padding: 19px;
+        border-radius: 14px;
+        min-width: 0;
+      }
+      .grid p {
+        font-size: 14px;
+        margin-top: 6px;
+      }
+      .grid a {
+        display: block;
+        margin-top: 9px;
+        font-size: 14px;
+      }
+      kbd {
+        background: #e7f2ec;
+        padding: 2px 6px;
+        border-radius: 5px;
+        font-family: inherit;
+      }
+      .note {
+        max-width: 900px;
+        font-size: 14px;
+        margin-top: 16px;
+      }
+      #more .line {
+        margin-bottom: 12px;
+      }
+      @media (max-width: 830px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .intro {
+          grid-template-columns: 1fr;
+        }
+        .intro figure {
+          display: none;
+        }
+        .story,
+        .gallery {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .posters {
+          gap: 12px;
+        }
+      }
+      @media (max-width: 585px) {
+        header,
+        nav {
+          gap: 12px;
+        }
+        header {
+          padding: 15px 4px 18px;
+        }
+        nav {
+          font-size: 13px;
+        }
+        .story,
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .posters {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .actions {
+          gap: 9px;
+        }
+        .actions a {
+          font-size: 14px;
+          padding: 9px 12px;
+        }
+        summary {
+          gap: 9px;
+          font-size: 15px;
+        }
+        summary span {
+          padding: 2px 7px;
+        }
+        .statement {
+          gap: 9px;
+        }
+        article.panel {
+          padding: 17px;
+        }
+        .panel {
+          border-radius: 17px;
+        }
+        p {
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a href="#top"><img alt="" src="app/web/fin.svg" />豚豚互助</a>
+      <nav aria-label="现场材料">
+        <a href="#meal">带饭</a><a href="#flower">取花</a><a href="#more">六个问题</a><a href="#diary">日记样例</a
+        ><a href="#run">运行与复验</a>
+      </nav>
+    </header>
+    <main id="top">
+      <p style="padding:18px;border-radius:12px;background:#ffefce;color:#553d21">历史版演练 · 以下截图、房间和测试均为旧迭代记录。<a href="00-从这里开始.html"><strong>回到当前六题讲解与实测 →</strong></a></p>
+      <section class="panel intro">
+        <div>
+          <div class="kicker">武汉青年卡　/　T02　·　校园互助</div>
+          <h1>让豚豚去问，<wbr /><span style="white-space: nowrap">让同学自己决定。</span></h1>
+          <p>
+            带饭人报 4 分，小禾最多出 3 分。两只豚豚会怎么谈？<br />看看谈不拢时的一笔订单，再看洒汤后双方如何算账。
+          </p>
+          <div class="actions">
+            <a class="start" href="https://projects.wuduoyi.cn/t02/">打开云端演示 ↗</a
+            ><a href="app/web/meal-cases.html">看大模型报价与还价 →</a
+            ><a href="pdf/04-豚豚带饭-大模型协商与盲测.pdf">带饭指南 · PDF</a>
+          </div>
+        </div>
+        <figure>
+          <img alt="公网独立体验入口" src="app/web/entry.png" />
+          <figcaption>扫码独立体验</figcaption>
+        </figure>
+      </section>
+      <article class="panel" id="meal">
+        <div class="kicker">大模型带饭　/　同一个房间中的六道题</div>
+        <div class="line"><h2>三台设备发一单，谁能接？</h2><a href="app/docs/整合版验收.md">查看整合版验收与局限</a></div>
+        <p>求助人先邀请同学报顺路，再说想吃什么。两位带饭人在不同浏览器加入，同一轮还有一位模拟候选。点图可查看三端测试和另一次双端退款实测。</p>
+        <p><a href="app/docs/分题评测.html"><b>12 月 19 日 · 六题实测、三人盲测与未通过的案例 →</b></a></p><p><a href="app/web/guide.html">使用指南</a>　<a href="app/web/rules.html">信用</a>　<a href="app/web/settlement.html">担保</a>　<a href="app/web/protocol.html">协议</a>　<a href="app/docs/模型带饭与盲测.md">早期盲测与改版</a></p>
+        <div class="gallery"><a class="shot" href="app/evidence/meal/integrated/pool-batch.png"><img alt="一次问三位" src="app/evidence/meal/integrated/pool-batch.png"><b>一次问三位</b><small>两份鸡腿饭加 500ml 可乐，估价 31 分。</small></a>
+<a class="shot" href="app/evidence/meal/integrated/pool-winner.png"><img alt="仅一位出发" src="app/evidence/meal/integrated/pool-winner.png"><b>仅一位出发</b><small>两台设备报路线，先同意的一位接单。</small></a>
+<a class="shot" href="app/evidence/meal/integrated/split-refund.png"><img alt="退多少双方谈" src="app/evidence/meal/integrated/split-refund.png"><b>退多少双方谈</b><small>出现争议暂停放款。</small></a>
+<a class="shot" href="app/evidence/meal/integrated/pool-risk.png"><img alt="核对异常" src="app/evidence/meal/integrated/pool-risk.png"><b>核对异常</b><small>历史样本中有三类可疑互评。</small></a>
+<a class="shot" href="app/evidence/meal/integrated/pool-poster.png"><img alt="匿名分享" src="app/evidence/meal/integrated/pool-poster.png"><b>匿名分享</b><small>分享前先预览。</small></a></div>
+        <div class="statement"><span>下方保留经典版的其他互助场景。两版的订单和积分分开。</span><a href="app/web/replay.html">经典版七步回放 →</a></div>
+      </article>
+      <article class="panel" id="order">
+        <div class="kicker">01　/　从一句话到签收</div>
+        <div class="line">
+          <h2>这笔 6 分的跑腿费，谁说了算？</h2>
+          <a href="app/evidence/cloud/delegated-wire.json">打开本单 16 对原始报文</a>
+        </div>
+        <p>下面五张图来自同一场云端演练。点图片查看原图，或进回放逐条核对请求与回执。</p>
+        <div class="story">@@STORY@@</div>
+        <div class="statement">
+          <span>小禾最初有 100 分，签收后剩 94 分。阿栗从 100 分变成 106 分。</span
+          ><a href="app/web/replay.html#step-6">看第 6 步，为什么报到后没有放款 →</a>
+        </div>
+      </article>
+      <article class="panel" id="flower">
+        <div class="kicker">02　/　三位子代理的临场选择</div>
+        <div class="line">
+          <h2>一束花，为什么选到店更晚的人？</h2>
+          <a href="app/docs/云端三人演练.md">读三位角色的决定与改版经过</a>
+        </div>
+        <p>小禾刚想起，花店 12:20 才能保证包好。两位同学都报了 9 分，她选了 12:23 到店的麦子。原本计划 12:00 就到的星子担心，没约成会不会算自己失约？</p>
+        <p>这次云端模拟促成了两处改动。求助人可以提前说明最早可取时间，没约成的同学会收到明确通知。下面是新版双端复测，星子可以改时间再提议。</p>
+        <div class="gallery">@@FLOWER@@</div>
+        <div class="statement">
+          <span>小禾和麦子各有 100 分，签收后分别为 91 分和 109 分。星子仍有 100 分。</span>
+          <a href="app/evidence/live-actors-cloud.json">核对首次演练的 16 次操作与 15 对报文 →</a>
+        </div>
+      </article>
+      <article class="panel" id="more">
+        <div class="kicker">03　/　需求对照</div>
+        <div class="line">
+          <h2>同一场互助里的六个问题</h2>
+          <small>展开每个问题可看五张现场截图</small>
+        </div>
+        @@GALLERIES@@
+        <p class="note">
+          这里同时收录了双端带饭、一次只提醒一人、打印店临时补款等不同演练。单机演示者可扮演尚未被接管的角色，双人联演须通过本单的一次性邀请进入。
+        </p>
+      </article>
+      <article class="panel" id="diary">
+        <div class="kicker">04　/　可以带走的记录</div>
+        <h2>同学能分享什么？</h2>
+        <p>三张图都由应用根据当次订单生成。日记有不同口吻，互助是否成功取决于实际记录。点开可保存原图。</p>
+        <div class="posters">@@POSTERS@@</div>
+      </article>
+      <article class="panel" id="run">
+        <div class="kicker">05　/　运行与复验</div>
+        <div class="line">
+          <h2>换一台电脑，照样能演</h2>
+          <a href="https://projects.wuduoyi.cn/t02/protocol.html">公开 A2A 试接文档 ↗</a>
+        </div>
+        <div class="grid">
+          <div>
+            <h3>现场说明</h3>
+            <p>随包 PDF 已更新到本轮主入口。六题共七份，完整目录在新版首页。</p>
+            <a href="pdf/01-豚豚互助-五分钟现场指南.pdf">五分钟现场指南</a>
+            <a href="pdf/02-担保状态流转图.pdf">担保状态流转图</a>
+            <a href="pdf/03-互助信用公开规则.pdf">信用计算与异常复核</a>
+          </div>
+          <div>
+            <h3>本机操作</h3>
+            <p>
+              先解压。装有 Python 3.11 或新版的 Windows 电脑，双击 <kbd>app/启动豚豚.cmd</kbd>。其他系统进入
+              <kbd>app</kbd> 后运行 <kbd>python3 start.py</kbd>。
+            </p>
+            <a href="http://127.0.0.1:19502/t02/">启动后打开本机演示</a
+            ><a href="app/README.md">运行说明与限制</a>
+          </div>
+          <div>
+            <h3>看验证过程</h3>
+            <p>一次只核对一件事，现场也可以重跑。</p>
+            <a href="app/docs/需求与验收.md">真实问题与验收设计</a>
+            <a href="app/docs/消息协议.md">A2A 与双方授权</a>
+            <a href="app/docs/验收记录.md">演练记录与局限</a>
+            <a href="app/evidence/crosscheck.json">SDK 格式核对与信用比对</a>
+          </div>
+        </div>
+        <p class="note">
+          只使用虚构同学、路线和积分，不要填真实隐私或付款信息。新版在线由两端 Qwen 协商，本机保留真实报文只读回放，经典版可离线操作。演示未接学校账户、商业支付或真实调解服务。测试使用模拟角色，不能据此估计学生实际接单率。
+        </p>
+      </article>
+    </main>
+    <footer><span>豚豚互助 · 2026 年 12 月 18 日</span><a href="#top">返回顶部 ↑</a></footer>
+  </body>
+</html>
