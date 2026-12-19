@@ -2,9 +2,9 @@
 
 把“我是室友”当成一次普通来信。代理拿不到完整档案，服务端逐项检查花费、见面和位置授权，快到交接点才披露最后一段方向。
 
-[交互作品](https://projects.wuduoyi.cn/t02/meal.html) · [展示视频](https://projects.wuduoyi.cn/t02-media/12.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-12.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/12/backend.html)
+[交互作品](https://projects.wuduoyi.cn/t02/12/) · [展示视频](https://projects.wuduoyi.cn/t02-media/12.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-12.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/12/backend.html)
 
-在同一套豚豚互助中体验。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
+以下截图和视频保留了上一版界面。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
 
 ## 01　隐私档位
 

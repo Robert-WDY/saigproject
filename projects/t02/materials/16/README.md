@@ -2,9 +2,9 @@
 
 同一笔换菜经历可以换三种口吻重读。主人能追查谁同意、实付多少，分享时只导出匿名竖图，私聊与精确交接点留在房间里。
 
-[交互作品](https://projects.wuduoyi.cn/t02/meal.html) · [展示视频](https://projects.wuduoyi.cn/t02-media/16.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-16.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/16/backend.html)
+[交互作品](https://projects.wuduoyi.cn/t02/16/) · [展示视频](https://projects.wuduoyi.cn/t02-media/16.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-16.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/16/backend.html)
 
-在同一套豚豚互助中体验。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
+以下截图和视频保留了上一版界面。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
 
 ## 01　缺货换菜请求
 

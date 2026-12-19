@@ -2,9 +2,9 @@
 
 先排除没空、不顺路或不愿接的人，每轮最多问三位。能解释为什么选他，也能解释为什么没打扰其他人。无人接单会停止扩圈并退回预锁。
 
-[交互作品](https://projects.wuduoyi.cn/t02/meal.html) · [展示视频](https://projects.wuduoyi.cn/t02-media/15.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-15.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/15/backend.html)
+[交互作品](https://projects.wuduoyi.cn/t02/15/) · [展示视频](https://projects.wuduoyi.cn/t02-media/15.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-15.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/15/backend.html)
 
-在同一套豚豚互助中体验。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
+以下截图和视频保留了上一版界面。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
 
 ## 01　虚拟校园档案
 

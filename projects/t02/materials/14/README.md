@@ -2,9 +2,9 @@
 
 用 240 笔仿真记录做信用复算。点一单就能比较去掉它前后的分数，异常先隔离再复核，双方独立评价，减少同学间的人情压力。
 
-[交互作品](https://projects.wuduoyi.cn/t02/meal.html) · [展示视频](https://projects.wuduoyi.cn/t02-media/14.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-14.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/14/backend.html)
+[交互作品](https://projects.wuduoyi.cn/t02/14/) · [展示视频](https://projects.wuduoyi.cn/t02-media/14.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-14.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/14/backend.html)
 
-在同一套豚豚互助中体验。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
+以下截图和视频保留了上一版界面。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
 
 ## 01　账户与信用
 

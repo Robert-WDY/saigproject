@@ -2,9 +2,9 @@
 
 一句话说清总预算、忌口和替代菜，两边的豚豚用 A2A 询价、比价。人只在承诺时拍板，缺货按约替换，事后每次决定都能追到原报文。
 
-[交互作品](https://projects.wuduoyi.cn/t02/meal.html?show=1) · [展示视频](https://projects.wuduoyi.cn/t02-media/11.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-11.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/11/backend.html)
+[交互作品](https://projects.wuduoyi.cn/t02/11/) · [展示视频](https://projects.wuduoyi.cn/t02-media/11.mp4) · [截图打包](https://projects.wuduoyi.cn/t02-media/T02-11.zip) · [源码](../../) · [只读后台记录](https://projects.wuduoyi.cn/t02-media/11/backend.html)
 
-在同一套豚豚互助中体验。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
+本次询价用时约 82 秒。虚拟身份与积分仅供测试，不提供真实交易。后台记录是接口返回值的只读摘要。视频展示实操片段，等待时间经剪辑。多人模式请在各自设备确认。
 
 ## 01　一句话委托
 
