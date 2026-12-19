@@ -25,7 +25,7 @@ function printPage(){
  productionControls()+
  (!S.pending&&S.version>1?`<div class="mt12">${box("全套按本版总量。增改包按上版全数完工计算，若已部分下单，请先对照改版通知核实已印数与停印项。","warn")}</div>`:"")+
  `<section class="proofTools rowbetween wrap"><label class="search">${icon("search",17)}<input id="printSearch" aria-label="搜索印件" value="${esc(printFilter)}" placeholder="编号或画面文字"></label>
- <div class="row">${btn("检查规格","quality","clipboard","small")}${isPress()?pageBtn("home","交接清单","clipboard","small"):btn("核对物料","rates","receipt","small")}</div></section>
+ <div class="row">${btn("一键试印前检查","dpiLab","","small")}${btn("检查规格","quality","clipboard","small")}${isPress()?pageBtn("home","交接清单","clipboard","small"):btn("核对物料","rates","receipt","small")}</div></section>
  <div class="artGrid" id="gallery">${gallery()}</div>
  <p class="tipline">上传设计稿会替代联动排版。画面和原稿留在本机，导出后请按项目权限保管。RGB 样稿请与印厂核实颜色与拼接。</p>`;
  $("#printSearch").oninput=e=>{printFilter=e.target.value;$("#gallery").innerHTML=gallery()}

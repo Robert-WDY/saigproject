@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>场记 · 蜂鸟创意</title>
+<link rel="stylesheet" href="core.css"><script src="workspace.js"></script></head><body class="pressPage"><header class="apphead"><div class="bar">
+<a class="brand" href="core.html" aria-label="场记首页"><svg viewBox="0 0 46 40" width="43" height="40" aria-hidden="true"><path fill="currentColor" d="M2 2l23 9 6 11-18-5zm12 18 15 5-7 3-12 10 5-13z"/><path fill="var(--orange)" d="m20 2 13 9-3 6zm10 16 5-7 11 1-9 3-4 7z"/></svg>场记<span>蜂鸟创意</span></a>
+<div class="mainnav">
+<a data-symbol="home" href="core.html" id="toHome">工作台</a>
+<a data-symbol="time" href="core.html#history" id="toHistory">历史记录</a>
+<a data-symbol="press" href="bleed.html" id="toPress">印刷出血</a>
+<details id="more"><summary data-symbol="tools">更多工具</summary><div><a href="roadshow.html">点位与图稿</a><a href="studio.html#A/29">物料印前检查</a><a href="studio.html#A/28">现场验收</a><a href="../?desk=1">完整工作台</a></div></details>
+</div><button id="theme" aria-label="切换风格">夜间</button></div></header>
+<main><div id="autosave" role="status"></div>
+<div class="pageTitle"><div class="kicker">印前检查</div><h1>印刷 PDF 加出血</h1><p>逐页检查成品尺寸、出血和图像分辨率。保留已有出血，缺少时从边缘延展。</p></div>
+<section id="intake"><label class="primary" for="source" tabindex="0" role="button" data-symbol="up">选择印刷 PDF</label><input id="source" disabled hidden multiple type="file" accept="application/pdf"><label class="field">每边出血（mm）<input id="mm" type="number" min="1" max="10" step=".5" value="3"></label><label class="check"><input id="marks" type="checkbox">加裁切线，每侧另留 8 mm</label></section>
+<div id="status" role="status">正在加载印刷工具，请稍候</div><section id="list"></section><div class="actions"><button class="primary" id="all" hidden>下载全部 PDF 和检查单</button></div>
+<footer>原稿不缩放，不改色彩配置。文字、折线、底色和成品规格仍需签样。含密码、签名或不规则页面请另行处理。</footer>
+<script src="vendor/fflate.js"></script><script src="vendor/pdf-lib.min.js"></script><script src="bleed.js"></script></body></html>

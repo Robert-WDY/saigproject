@@ -15,7 +15,7 @@ function catalog(){
  ];
  return specs.filter(r=>r[9]&&(a||['M01','M05','M06'].includes(r[0]))).map(([id,p,name,w,h,b,material,finish,dpi,q])=>({id,p,name,w,h,b,material,finish,dpi,q,sides:['M06','M08'].includes(id)?2:1}))
 }
-function filename(m){return m.id+'_'+m.name.replaceAll(' ','')+'_'+m.w+'x'+m.h+'mm_出血'+m.b+'mm_'+m.material}
+function filename(m){return m.id+'_'+m.name.replaceAll(' ','')+'_'+m.w+'x'+m.h+'mm_出血'+m.b+'mm_'+m.material+'_'+m.finish.replaceAll(' ','')+'_'+m.q+'件'}
 function checkArt(m){
  const pic=artFiles[m.id];
  if(!m.q)return {ok:false,status:'数量为零'};
@@ -30,7 +30,7 @@ function artOps(m,back=false){
  const ink=a?'#062450':'#612c22',bright=a?'#75d8fe':'#f1b674',accent=a?'#1654a0':'#b55a37',paper=a?'#f1f7ff':'#fff1d8';
  const bg=light?paper:ink,fg=light?ink:paper,sub=light?accent:bright,ops=[];
  const box=(x,y,w,h,c)=>ops.push(['rect',x,y,w,h,c]),text=(t,x,y,size,c=fg)=>ops.push(['text',x,y,t,size,c]),path=(d,c,t)=>ops.push(['path',0,0,d,t,c]);
- const title=({'M01':a?'江岸科技沙龙':'江岸造物集','M02':'签到处','M03':'数字江岸','M04':'城市新生','M05':a?'欢迎入场':'欢迎光临','M06':a?'导师席':'手作体验','M07':'嘉宾','M08':back?'活动议程':'江岸科技沙龙','M09':'会场入口','M10':'请往右走'})[id];
+ const title=({'M01':cfg.title,'M02':'签到处','M03':'数字江岸','M04':'城市新生','M05':a?'欢迎入场':'欢迎光临','M06':a?'导师席':'手作体验','M07':'嘉宾','M08':back?'活动议程':'江岸科技沙龙','M09':'会场入口','M10':'请往右走'})[id];
  const X=w*.085;
  box(-b,-b,w+2*b,h+2*b,id==='M01'?'#ffffff':bg);box(0,0,w,h,bg);
  const lineY=vert?.62:.65;
@@ -43,8 +43,8 @@ function artOps(m,back=false){
  text(a?'JIANG AN    /    TECH SALON':'JIANG AN    /    CRAFT MARKET',X+s*.09,h*.105+s*.036,Math.min(s*.028,w*.022),sub);
  const size=Math.min(w*.8/title.length,s*(id==='M06'?.23:.155));
  text(title,X,h*(vert?.34:.445),size);
- const slogan=({M01:'连接灵感   共创未来',M02:'欢迎来到江岸',M03:'技术与生活的交汇',M04:'从灵感到应用',M05:'江岸科技沙龙',M06:'特邀嘉宾',M07:'活动通行证',M08:back?'主题分享   圆桌交流   自由体验':'技术分享与圆桌对话',M09:'请沿指引前行',M10:'会场入口'})[id];
- text(a?slogan:'手作与生活',X,h*(vert?.42:.56),Math.min(w*.047,s*.057),sub);
+ const slogan=({M01:'连接灵感   共创未来',M02:'欢迎来到江岸',M03:'技术与生活的交汇',M04:'从灵感到应用',M05:cfg.title,M06:'特邀嘉宾',M07:'活动通行证',M08:back?'主题分享   圆桌交流   自由体验':'技术分享与圆桌对话',M09:'请沿指引前行',M10:'会场入口'})[id];
+ text(a?slogan:'手作与生活',X,h*(vert?.42:.56),Math.min(w*.047,s*.057,w*.8/(a?slogan.length:5)),sub);
  if(['M09','M10'].includes(id)){
   const xx=w*.79,yy=h*.49;
   path('M'+(xx-s*.12)+' '+yy+' H'+(xx+s*.06)+' M'+(xx-s*.01)+' '+(yy-s*.07)+' L'+(xx+s*.06)+' '+yy+' L'+(xx-s*.01)+' '+(yy+s*.07),sub,s*.018)
@@ -71,7 +71,7 @@ function printPage(){
  $('#content').innerHTML=`<div class="stack">
  <div class="card"><div class="pair"><div><h2>本机 Python 印前工作台　${pill(bad.length?bad.length+' 项拦截':list.length+' 款通过尺寸预检',bad.length?'danger':'')}</h2>
  <p>Python 在浏览器本地执行，批量包内附源码和任务文件。矢量字形转路径。自带位图按成品尺寸验算 DPI，外扩边缘补出血，M01 留白。每侧另留 12 mm 放裁切标记。</p></div>
- <div class="ops">${btn('下载尺寸表','artCsv')+btn('批量导出设计与 PDF','artZip','main')}</div></div></div>
+ <div class="ops">${location.protocol==='file:'?'':'<a class="btn" href="bleed.html">印刷 PDF 加出血</a>'}${btn('下载尺寸表','artCsv')+btn('批量导出设计与 PDF','artZip','main')}</div></div></div>
  <div class="split"><section class="card">${table(['选择物料','点位','净尺寸 mm','出血','最低 DPI','状态'],list.map((r,i)=>[btn(r.id+' '+r.name,'chooseArt','sm'+(i===currentArt?' active':''),'data-i="'+i+'"'),r.p,r.w+' × '+r.h,r.b+' mm',r.dpi,pill(checkArt(r).status,checkArt(r).ok?'':'danger')]),'printTable')}
  <div class="note op">${isA()?'M03 / M04 按款分配展板，M05 按展架数量出稿。M07、M08、M10 是额外工艺测试，M09 对应追加需求。额外印件不计入基准报价。':'B 场地只列打卡墙、门型展架与桌卡。十款工艺自测请切换 A 场地。'}</div>
  ${isA()?'<div class="note amber op">待签样 · P05 报价为 A4 对折，M06 测试稿为 200 × 100 mm 双面。须先确认展开及折后尺寸。M08 四色工艺需印厂按其 ICC 转换打样。</div>':''}
@@ -81,7 +81,7 @@ function printPage(){
  <div id="artVerdict" role="status" class="note ${ch.ok?'':'rejected'}">${pic?pic.width+' × '+pic.height+' px　':''}${ch.status} · ${m.dpi} DPI 门槛。${pic&&!ch.ok?'拦截导出，成品至少需要 '+Math.ceil(m.dpi*m.w/25.4)+' × '+Math.ceil(m.dpi*m.h/25.4)+' px，请核对比例与安全区。':''}${pic&&m.sides===2?'替换图用于正反两面，出厂前核对。':''}</div>
  ${m.id==='M05'&&pic&&isA()?'<label><input type="checkbox" id="artSafe" '+(pic.safe?'checked':'')+'> 核实底部 100 mm 内没有关键信息</label>':''}
  <div class="ops"><label class="btn">换稿 JPG / PNG<input id="artPick" type="file" accept="image/png,image/jpeg" hidden></label>${btn('恢复矢量稿','clearArt')+btn('下载 PDF','artOne','main')}</div>
- ${isA()?'<div class="ops">'+btn('M10 低清测试','demoLow','sm')+btn('换高清复检','demoHigh','sm')+btn('下载低清原图','downloadTrap','sm')+'</div>':''}
+ ${isA()?'<div class="ops">'+btn('M10 低清测试','demoLow','sm')+btn('换高清复检','demoHigh','sm')+btn('下载低清原图','downloadTrap','sm')+'</div>':'<div class="ops">'+btn('M06 低清测试','cardTrial','sm','data-k="1"')+btn('换高清复检','cardTrial','sm','data-k="12"')+'</div>'}
  <small>设计稿不联网，仅在本页内存使用。屏幕颜色不作为印厂色样，批量文件须经工艺确认。</small></section></div></div>`;
  $('#artPick').onchange=async e=>{try{const url=await imageURL(e.target.files[0]);const img=await bitmap(url);artFiles[m.id]={url,width:img.naturalWidth,height:img.naturalHeight};printPage()}catch(err){toast(err.message)}};
  if($('#artSafe'))$('#artSafe').onchange=e=>{pic.safe=e.target.checked;printPage()}
