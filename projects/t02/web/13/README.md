@@ -9,3 +9,7 @@
 [服务端入口](../../server.py)　·　[订单逻辑](../../meals.py)　·　[界面验证](../../tests/loop_sites.py)
 
 [前后台截图及核验记录](../../materials/13/)　·　[分章节观看](https://projects.wuduoyi.cn/t02-media/13/)
+
+## 使用方法
+
+先设置支出上限，核对预锁后发起委托。成交后对照凭证、退款、放款和账户流水。 从同一个标签页打开[后台记录](https://projects.wuduoyi.cn/t02/13/#activity)核对变化。首次打开只显示当前新会话，录像中的订单不会复制到你的账户。
