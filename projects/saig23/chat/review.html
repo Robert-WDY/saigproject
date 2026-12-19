@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听见江岸 · 核验后台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4eb;color:#193f37;font:15px/1.65 "Microsoft YaHei",sans-serif}
+header{background:#133f36;color:#fff}nav,main{width:min(1160px,94vw);margin:auto}nav,.row,.item{display:flex;align-items:center;justify-content:space-between}
+nav{height:76px;gap:24px}nav strong,h1,h2{font-family:STSong,SimSun,serif}nav strong{font-size:26px;letter-spacing:3px}nav span{margin-right:auto;color:#d7e4dd}
+button,input,select{font:inherit;color:inherit;border:1px solid #d4d9cd;background:white;padding:10px 16px;border-radius:9px}
+button,select{cursor:pointer}button:hover{background:#edece3}
+nav button{border:none;background:transparent;border-radius:0;padding:24px 8px 21px;border-bottom:3px solid transparent}
+nav button.active,nav button:hover{background:transparent;color:#ffcf98;border-color:#ffb372}
+main{padding:28px 0}h1,h2,p{margin:0}h1{font-size:30px}h2{font-size:25px}small,.muted{color:#60756e}small{font-size:14px}a{color:#a24020;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:20px}article,aside,.bar{border:1px solid #e2dfd2;background:#fffefa;border-radius:15px;padding:24px 30px}
+aside{padding:16px}input{width:100%;margin-bottom:10px}.item{width:100%;border:none;padding:10px 14px;background:transparent}
+.item.active{background:#e3eee6;color:#124c3c;font-weight:bold}b,code{color:#a84020}code{font:600 14px monospace;background:#f8eadc;padding:4px 8px;border-radius:5px;margin-right:9px}
+.ref{border-top:1px solid #e6e4da;margin-top:18px;padding-top:16px}.ref p{margin-top:9px;line-height:1.9}em{background:#e4efe6;color:#24604e;font-style:normal;border-radius:6px;padding:5px 12px;font-size:14px}
+.bar{margin:20px 0;gap:16px;padding:18px 22px}.bar select{margin-right:auto}.bar button{background:#184f41;color:white;border:none;min-width:132px}
+.round{margin:14px 0}.round h2{font:600 19px "Microsoft YaHei",sans-serif;margin:12px 0 6px}.round p{white-space:pre-line;font-size:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.row,nav{flex-wrap:wrap;gap:6px}nav{height:auto}nav span{display:none}.bar select{max-width:100%}}
+</style>
+<header><nav><strong>听见江岸</strong><span>内容核验后台　/　本机只读</span><button class="active">史料库</button><button>问答复测</button></nav></header>
+<main>
+<section><div class="row"><h1>老街建筑档案</h1><span id="stats"></span></div>
+<div class="grid"><aside><input aria-label="搜索史料" placeholder="查找楼名、地址或故事线索"><div id="list"></div></aside><article id="detail"></article></div></section>
+<section hidden><div class="row"><h1>多轮问答复测</h1><small>公网接口　projects.wuduoyi.cn/jiang-an/api/chat</small></div>
+<div class="row bar"><label for="test">测试用例</label><select id="test"></select><button id="run">开始复测</button></div>
+<div id="status" role="status"></div><div id="result"></div>
+<small>核验范围为两轮会话标识是否一致，以及返回的资料编号、摘要、链接是否与本机史料库一致。回答含义仍需人工复核。</small>
+</section></main>
+<script type="module">
+const $=q=>document.querySelector(q)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const {catalog,tests}=await (await fetch('/catalog')).json()
+document.querySelectorAll('nav button').forEach((b,i)=>b.onclick=()=>{
+  document.querySelectorAll('section').forEach((s,j)=>s.hidden=i!==j)
+  document.querySelectorAll('nav button').forEach(t=>t.classList.toggle('active',t===b))
+})
+$('#stats').innerHTML='<b>'+catalog.length+'</b> 栋建筑　 /　 <b>'+catalog.flatMap(p=>p.refs).length+'</b> 条史料　 /　 <b>'+catalog.flatMap(p=>p.tracks).length+'</b> 段讲解音频'
+function render(){
+  const query=$('input').value.trim().toLowerCase()
+  const items=catalog.filter(p=>[p.zh,p.en,p.addr,...p.refs.map(r=>r.text)].join(' ').toLowerCase().includes(query))
+  $('#list').replaceChildren()
+  $('#detail').textContent='没有匹配的史料'
+  for(const p of items){
+    const btn=document.createElement('button')
+    btn.className='item'
+    btn.innerHTML=esc(p.zh)+'<small>'+p.refs.length+' 条</small>'
+    $('#list').append(btn)
+    btn.onclick=()=>{
+      document.querySelectorAll('.item').forEach(t=>t.classList.toggle('active',t===btn))
+      $('#detail').innerHTML='<div class="row"><h2>'+esc(p.zh)+'</h2><em>本地音频　'+p.tracks.map(t=>t==='zh'?'中文':'英文').join(' / ')+'</em></div><small>'+esc(p.en)+'　·　'+esc(p.addr)+'</small>'+p.refs.map(r=>'<div class="ref"><code>'+esc(r.key)+'</code><a rel="noopener" target="_blank" href="'+esc(r.url)+'">'+esc(r.label)+' ↗</a><p>'+esc(r.text)+'</p></div>').join('')
+    }
+  }
+  $('.item')?.click()
+}
+$('input').oninput=render
+render()
+tests.forEach((t,i)=>$('#test').add(new Option(['年代与地址','线索识别与儿童讲解'][i]+'　·　'+t[0],i)))
+$('#test').onchange=()=>{
+  $('#result').replaceChildren()
+  $('#status').textContent='将使用新会话请求公网服务，第二轮追问“'+tests[$('#test').value][1]+'”'
+}
+$('#test').onchange()
+$('#run').onclick=async()=>{
+  $('#test').disabled=$('#run').disabled=true
+  $('#status').textContent='正在请求公网服务，请稍候…'
+  $('#result').replaceChildren()
+  try{
+    const rows=await (await fetch('/test/'+$('#test').value,{method:'POST'})).json()
+    if(rows.error)throw Error(rows.error)
+    $('#status').textContent='两轮会话一致　·　完成于 '+new Date().toLocaleString('zh-CN')
+    rows.forEach((r,i)=>{
+      const ok=r.refs.length&&r.refs.every(x=>x.match)
+      const links=[...new Set(r.refs.map(x=>'<code>'+esc(x.key)+'</code>'+esc(x.label)))].join('　')
+      $('#result').insertAdjacentHTML('beforeend','<article class="round"><div class="row"><b>第 '+(i+1)+' 轮　/　'+(i?'追问':'首问')+'</b><small>路由　'+esc(r.route)+'　 ·　 '+r.ms+' ms</small></div><h2>'+esc(r.q)+'</h2><p>'+esc(r.text)+'</p><div class="row ref"><span>'+links+'</span>'+(ok?'<em>引用一致</em>':'<b>需人工检查</b>')+'</div></article>')
+    })
+  }catch(e){$('#status').textContent=e.message}
+  finally{$('#test').disabled=$('#run').disabled=false;$('#run').textContent='重新复测'}
+}
+</script></html>

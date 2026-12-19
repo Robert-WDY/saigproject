@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e6">
+<title>沿江会客厅 · 江岸文化活动</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+<script defer src="brief.js"></script>
+<script defer src="proposal.js"></script>
+<script defer src="events.js"></script></head>
+<body>
+<header><div class="bar">
+<div class="logo"><b>江<br>岸</b><span>沿江会客厅<small>JIANG’AN &nbsp;·&nbsp; CULTURE CLUB</small></span></div>
+<button id="share" hidden>工作台二维码</button><span id="guestLabel" hidden>活动报名</span>
+</div></header>
+<main>
+<nav id="menu"></nav>
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="screen">正在打开活动…</div>
+</main>
+<footer>江岸文化共创计划　·　沿江会客厅</footer>
+<dialog id="dialog"><button id="dismiss" aria-label="关闭">×</button><h2>扫码打开工作台</h2><img src="qr.png" alt="主办方工作台二维码"><p>在手机上新建活动。<br>已建活动请在原浏览器管理。</p></dialog>
+<dialog id="lightbox" aria-label="查看活动海报"><button type="button" id="closePoster" aria-label="关闭大图">×</button><div id="pan"><img id="largePoster" alt="活动海报大图"></div></dialog>
+<dialog id="editor" aria-labelledby="editorTitle"></dialog></body></html>
