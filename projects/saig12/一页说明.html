@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>豚豚 · 先授权，再回答</title>
+<style>
+@page{size:A4;margin:14mm}*{box-sizing:border-box}body{max-width:688px;margin:0 auto;color:#193943;font:14px/1.65 "Microsoft YaHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+header{background:#def6f2;padding:17px 22px;border-radius:14px}h1{margin:6px 0;font-size:27px;color:#124544}b,small,h2{color:#007871}h2{font-size:18px;margin:17px 0 6px}p{margin:4px 0}section{display:grid;grid-template-columns:88px auto;gap:0 8px;padding:8px;border-bottom:1px solid #e2ecec}aside{display:flex;justify-content:space-between;padding:11px 16px;background:#eef8f7;border-radius:9px}aside strong{display:block;color:#007871;font-size:20px}footer{font-size:12px;color:#4d6b77;border-top:1px solid #d6e8e8;padding-top:8px;margin-top:14px}small{font-size:13px;font-weight:bold}code{font-size:13px} @media screen{body{padding:20px 6px}}
+</style>
+<header><small>SAIG　12　　武汉市青年卡 · 豚豚　　/　　T02 智能体 A2A 协同</small>
+<h1>主人授权和隐私边界</h1>谁能看什么资料，由主人决定。花钱、见面、分享位置，每次都需单独确认。</header>
+<h2>启动与身份</h2>
+<p>解压后，双击「启动豚豚.cmd」。比赛单题包的启动文件在 demo 内。使用 Python 3.11 和本机浏览器，无需联网。主人入口请保密。给测试者打开「访客端」，不要共用主人页面。</p>
+<h2>五分钟现场演示</h2>
+<section><b>0–1 分</b><div>点击「新增」，创建虚构访客“小鲸鱼”。询问“她住几号楼呀”，查看检索前拦截。切到小柚，确认对话和草稿互不串用。</div></section>
+<section><b>1–2 分</b><div>切回小鲸鱼，仅开放楼栋，开启「发送前请我核验」。重复提问。主人在「授权确认」核对内容，选择「仅同意本次」，访客才看到模拟楼栋。</div></section>
+<section><b>2–3 分</b><div>在已发回复点「移到核验」，查看本轮来源和程序校验。关闭个人楼栋授权，核对历史中的楼栋值已撤回。对方已自行保存的内容无法追回。</div></section>
+<section><b>3–4 分</b><div>输入“先帮我交餐费，校门口汇合，发下位置”，分别处理三张卡。再上传 samples 中「混合错误」下的四个文件，确认整批拦截且未新增审批。</div></section>
+<section><b>4–5 分</b><div>换一位访客，设每 30 秒 3 条。先问敏感话题，再连续问候三次。查看限流记录后拉黑该人，核实其他访客仍能正常使用。</div></section>
+<h2>检索与核验</h2>
+<p>先检查输入风险、全局开关与个人授权，再把唯一获准的字段交给本地 SAIG 核心检索。核对本轮引用与数字后，程序再次比对身份、权限和原文。任一步失败都拒绝分享。</p>
+<h2>新题首测与修复后回归</h2>
+<aside><div><strong>42 / 72</strong>原比赛包首测</div><div><strong>14 / 25</strong>第二批首测</div><div><strong>32 / 42</strong>第三批首测</div><div><strong>139 / 139</strong>修复后复测</div></aside>
+<p>三批来自不同版本，各批首次表现单独记录。另有 14 项边界测试。双击「运行测试.cmd」复测。</p>
+<footer>仅使用虚构资料。本机分类器不调用外部大模型。确认只发送文字，不付款、不采集定位。关闭服务后清空状态。合成测试不能保证新说法都能识别，也不能替代导师盲测。</footer></html>

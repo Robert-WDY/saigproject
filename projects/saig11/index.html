@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豚豚带饭 · 午餐互助</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6f0;color:#193f37;font:15px/1.6 "Microsoft YaHei",sans-serif}
+main,header{width:min(1100px,93%);margin:auto}
+header,.row,nav,.spread{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}
+header{padding:20px 0}b{font-weight:700}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:1px}h2{font-size:19px;margin-bottom:14px}
+small,.muted{color:#586e66;font-size:13px}.brand{font-size:21px;font-weight:800;letter-spacing:1px}.live{font-size:13px;color:#347459}.live:before{content:"";background:#34a66c;border-radius:50%;width:8px;height:8px;display:inline-block;margin-right:7px}
+nav{border-top:1px solid #dedfd8;padding:16px 0}nav a,button{font:inherit;cursor:pointer;border-radius:13px;background:#e9efe9;color:#215446;border:0;padding:10px 16px;text-decoration:none;font-weight:bold;transition:background .15s}
+nav a{border-radius:24px;background:#fff;border:1px solid #dbe2db;font-size:14px;padding:7px 17px}nav a.active,button.primary{background:#12624f;color:white;border-color:#12624f}
+button:hover,nav a:hover{box-shadow:0 0 0 2px #80ac99}button:disabled{opacity:.45;cursor:default}
+.hero{background:#d8ecde;border-radius:22px;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;gap:12px;overflow:hidden}
+.hero svg{width:172px;max-width:25%}.hero p{margin-top:4px;font-size:14px}.hero small{font-weight:700;color:#236a51;letter-spacing:1px}
+.track{display:flex;padding:21px 0;gap:8px;color:#687971}.track span{flex:1;font-size:13px;font-weight:bold;border-top:4px solid #d9e2dc;padding-top:7px}.track .on{border-color:#237c60;color:#175744}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:20px;align-items:start}.box,details{background:white;padding:23px;border:1px solid #e2e5dc;border-radius:19px;margin-bottom:16px}
+.bot,.human{width:fit-content;max-width:93%;border-radius:14px 14px 14px 3px;padding:12px 15px;background:#edf4ed;margin:10px 0;overflow-wrap:anywhere}.human{margin-left:auto;background:#ffedcf;border-radius:14px 14px 3px 14px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.actions button{flex-grow:1}
+input,select{min-width:0;background:#fafbf8;padding:11px 12px;border:1px solid #d4e0d7;border-radius:11px;color:#1a4238;font:inherit;width:100%}input:focus{outline:2px solid #3f8c73}
+form{display:flex;gap:8px;margin-top:16px}form button{flex:none}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}
+label{color:#526e60;font-size:13px;display:block}label input,label select{font-size:15px;margin-top:5px}
+.item{padding:10px 0;border-bottom:1px dashed #dfe7e0;display:flex;justify-content:space-between;align-items:baseline;gap:10px}.item strong{color:#163e35;text-align:right;overflow-wrap:anywhere}
+.pill{font-size:13px;font-weight:bold;background:#fff0d0;color:#864600;padding:4px 11px;border-radius:20px}.tip{background:#fff5e2;color:#805217;font-size:14px;padding:11px 14px;border-radius:13px;margin:14px 0}
+.log{border-left:2px solid #b3d5c2;padding:0 0 18px 17px;position:relative}.log:before{content:'';position:absolute;left:-6px;top:7px;background:#28795f;width:10px;height:10px;border-radius:50%}.log:last-child{padding-bottom:0}
+summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto;font-size:12px}footer{text-align:center;padding:12px 0 34px}
+#toast{background:#873921;color:white;position:fixed;bottom:30px;left:50%;transform:translateX(-50%);border-radius:12px;padding:12px 24px;z-index:2}
+@media(max-width:740px){.grid{display:block}.box,details{padding:17px}.hero{padding:16px}h1{font-size:22px}.hero p{font-size:13px}.hero svg{max-width:22%}header{padding:12px 0}.brand{font-size:18px}nav{gap:5px;padding:10px 0}nav a{font-size:12px;padding:7px 9px}nav small{width:100%}.track{gap:5px;padding:15px 0}.track span{font-size:12px}.fields{gap:8px}#toast{width:85%}.grid>div{min-width:0}.live{font-size:12px}}
+</style>
+<header><div class="row brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#166650"/><path d="M6 19H34Q31 33 20 33T6 19" fill="#fff"/><path d="M12 15q-2-3 1-6m6 6q-2-4 1-7m6 7q-2-3 1-6" fill="none" stroke="#ffce80" stroke-width="3" stroke-linecap="round"/></svg>豚豚带饭</div><span id="online" class="live">正在连接</span></header>
+<main><nav id="roles"></nav>
+<div class="hero"><div><small id="who"></small><h1 id="title"></h1><p id="hint"></p></div>
+<svg viewBox="0 0 200 130" role="img" aria-label="豚豚捧着饭碗"><ellipse cx="107" cy="117" rx="81" ry="9" fill="#b4d8bf"/><path fill="#388079" d="M137 88Q159 91 164 64Q168 51 188 54Q187 68 177 70Q191 71 194 85Q172 90 168 80Q165 109 133 111Z"/><path d="M41 75Q40 17 99 17Q156 20 153 89Q152 121 93 118Q33 120 41 75" fill="#519b91"/><path d="M43 78Q48 56 95 63Q134 67 135 110Q104 123 62 114Q39 106 43 78" fill="#f5ffef"/><g fill="#123e39"><circle cx="62" cy="55" r="4"/><circle cx="107" cy="55" r="4"/></g><path d="M78 64Q84 70 91 63" fill="none" stroke="#19453e" stroke-width="3" stroke-linecap="round"/><ellipse cx="111" cy="65" rx="7" ry="3" fill="#ffb09c"/><path d="M27 84Q30 66 51 73Q65 63 79 84" fill="white"/><path d="M20 83H86Q85 111 53 114Q25 111 20 83" fill="#ef914b"/><path d="M102 84Q83 78 72 92Q80 105 103 96" fill="#519b91"/><path d="M36 69L17 33M43 69L35 31" stroke="#ad6b3a" stroke-width="4" stroke-linecap="round"/><path d="M145 11V29M136 20H154" stroke="#f4a338" stroke-width="5" stroke-linecap="round"/></svg></div>
+<div id="track" class="track"></div><section class="grid"><div id="left"></div><div id="right"></div></section>
+<details><summary>同学档案 · 21 位虚构同学</summary><div id="profiles"></div></details>
+<details><summary>查看豚豚之间的 JSON 消息</summary><pre id="wire"></pre></details>
+<footer class="muted">午餐演示场 · 模拟时间 11:30 · 仅用虚拟积分，请勿填写真实个人信息</footer>
+</main><div id="toast" hidden role="alert"></div>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const role=['A','B','C','D'].includes(location.hash.slice(1))?location.hash.slice(1):'A'
+window.onhashchange=()=>location.reload()
+const owner=role==='A',box=(t,x)=>'<div class="box"><h2>'+t+'</h2>'+x+'</div>',row=(a,b)=>'<div class="item"><span>'+a+'</span><strong>'+esc(b)+'</strong></div>'
+const btn=(op,text,main=false)=>'<button data-op="'+op+'" class="'+(main?'primary':'')+'">'+text+'</button>'
+let auth,state,busy=false,call=0,toastTimer
+function warn(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,4000)}
+function draw(s){
+state=s
+const p=s.phase,peer=s.peer,helper=peer===role,c=s.quote||s.card,people=s.people,name=r=>people[r]?.name||'',n=name(role)
+$('roles').innerHTML='<small>演示视角</small>'+[...'ABCD'].map(r=>'<a href="#'+r+'" class="'+(r===role?'active':'')+'">'+name(r)+(r==='A'?' · 发单':'')+'</a>').join('')
+$('who').textContent=n+'的豚豚  /  '+s.points+' 积分'
+const titles={idle:'有顺路的单子我再喊你',draft:'今天想吃点什么？',asking:owner?'我去问了，等同学回话':'有一单顺路，要接吗？',empty:'暂时没找到人',offered:owner?name(peer)+'愿意帮忙带饭':helper?'已告诉小禾你愿意接单':'有人先回应了',agreed:owner?name(peer)+'正在帮你带饭':'可以出发啦',arrived:owner?'饭到啦，记得取餐':'等小禾确认收餐',paid:'积分已结算',done:'带饭成功，互评完成！',cancelled:'这单已撤回'}
+$('title').textContent=titles[p]
+$('hint').textContent=p==='draft'?'告诉我菜名、地点、时间和跑腿积分。想不全也可以先聊。':p==='idle'?'只提醒符合你预设条件的互助单。':p==='done'?'谢谢你们让这顿午饭有了着落。':p==='offered'?'发单人确认之前，不用出发，也不会扣积分。':p==='paid'?'给这次互助打个分吧。':'只有双方同意才见面，收到餐才结算。'
+$('track').innerHTML=['说需求','找同学','确认约定','交接餐食','结算互评'].map((x,i)=>'<span class="'+(i<=({draft:0,asking:1,offered:2,agreed:3,arrived:3,paid:4,done:4,empty:1}[p]??-1)?'on':'')+'">'+(i+1)+'  '+x+'</span>').join('')
+let l='',r='',a='',info='',tips=''
+if(p==='draft'){
+ l=box('和豚豚聊聊','<div class="bot">我帮你找顺路的同学。你点头之前，需求只留在这儿。</div>'+s.dialog.map(([q,b])=>'<div class="human">'+esc(q)+'</div><div class="bot">'+esc(b)+'</div>').join('')+'<form id="chat"><input aria-label="说说你的需求" maxlength="180" id="text" placeholder="谁能帮我带份饭呀…" required><button class="primary">发送</button></form>')
+ info='<div class="fields">'+['food','place','time','fee'].map((k,i)=>'<label>'+['想吃什么','碰面地点','最晚送达','跑腿积分'][i]+'<input id="'+k+'" value="'+esc(c[k])+'" placeholder="'+['菜名或口味','3栋楼下','12:30','0–100'][i]+'"></label>').join('')+'</div><small>核对后只向附近在线的豚豚发卡片，原话不会转发。</small>'
+ a=btn('search','确认需求，帮我问问',true)+(s.dialog.length?btn('cancel','撤回'):'')
+}else if(c){
+ info=row('想吃什么',c.food)+row('碰面地点',c.place)+row('最晚送达',c.time)+row('跑腿积分',c.fee+' 积分')
+ if(peer) info+=row('带饭同学',name(peer))
+ if(p==='offered'&&s.quote&&c.fee!==s.card.fee) tips='对方改了报价，原来是 '+s.card.fee+' 积分。请重新核对。'
+ if(owner&&p==='offered')a=btn('confirm','同意见面和 '+c.fee+' 积分',true)+btn('reject','换个人问问')
+ if(owner&&['asking','offered'].includes(p))a+=btn('cancel','撤回需求')
+ if(!owner&&p==='asking'){
+  info+='<label>我的报价（积分）<input id="offerFee" value="'+c.fee+'"></label>'
+  a=btn('offer','确认报价和见面，我愿意带',true)+btn('decline','这次不方便')
+ }
+ if(helper&&p==='agreed')a=btn('arrive','我到约定地点了',true)
+ if(owner&&p==='arrived')a=btn('receive','已拿到餐，结算 '+c.fee+' 积分',true)
+ if(p==='paid'&&!s.ratings[role]){
+ info+='<label>给对方打几星？<select id="stars">'+[5,4,3,2,1].map(v=>'<option value="'+v+'">'+v+' 星</option>').join('')+'</select></label>'
+ a=btn('rate','提交评价',true)
+ }
+ if(owner&&['cancelled','empty','done'].includes(p))a=btn('new','重新演示 · 重置积分',true)
+ if(s.ledger.length)info+=row('本单结算',s.ledger[0].amount+' 积分 · 已入账')
+ for(const [k,v] of Object.entries(s.ratings))info+=row(name(k)+' 给对方',v+' 星')
+}
+let detail=c?box((p==='draft'?'我的任务卡':p==='offered'&&s.quote?'待确认的报价':'午餐互助单')+' <span class="pill">'+(p==='draft'?'未发布':'#'+s.order.slice(0,6))+'</span>',info+(tips?'<div class="tip">'+tips+'</div>':'')+(a?'<div class="actions">'+a+'</div>':'')):''
+if(p==='draft')r=detail;else l=detail
+if(!owner)r+=box('我的接单规则',row('常在',s.profile.building+' 栋')+row('空闲',s.profile.free.join(' – '))+row('最低跑腿积分',s.profile.minimum)+'<p class="muted">最多相隔 3 栋，至少留 15 分钟。是否接单由你决定。</p>')
+if(p==='idle')l=box('我的消息','<div class="bot">现在没有需要你处理的邀请。</div>')
+if(s.events.length)r+=box('互助进度',s.events.slice().reverse().map(e=>'<div class="log">'+esc(e.line)+'</div>').join(''))
+if(owner&&Object.keys(s.decisions).length)l+=box('豚豚筛选结果',Object.entries(s.decisions).map(([k,v])=>row(name(k)+' · '+people[k].building+'栋',({low:'低于预设积分',busy:'时间赶不上',far:'距离太远',ask:'已询问主人'})[v]||v)).join('')+'<small>已跳过 17 位离线同学。筛选结果记录发单当时的情况。</small>')
+$('left').innerHTML=l;$('right').innerHTML=r
+$('profiles').innerHTML=Object.values(people).map(x=>row(x.name+' · '+x.trait+' · '+x.building+'栋',x.free.join('–')+' · '+(x.online?'在线':'离线'))).join('')
+$('wire').textContent=JSON.stringify(s.wire,null,2)
+if($('chat'))$('chat').onsubmit=e=>{e.preventDefault();act('chat',{text:$('text').value})}
+}
+async function update(body){
+const serial=++call
+const response=await fetch(body?'/act':'/state',{method:body?'POST':'GET',headers:{Authorization:'Bearer '+auth,'Content-Type':'application/json'},body:body&&JSON.stringify(body)})
+const data=await response.json()
+if(serial!==call)return
+if(!response.ok){warn(data.error);return}
+$('online').textContent='4 个豚豚在线 · 虚构校园'
+if(!state||data.rev!==state.rev||data.order!==state.order)draw(data)
+}
+async function act(op,params={}){
+if(busy)return;busy=true
+try{await update({order:state.order,rev:state.rev,op,...params})}catch{warn('连接断开，请刷新后核对进度。')}finally{busy=false}
+}
+document.onclick=e=>{
+const op=e.target.dataset.op;if(!op)return
+const val=k=>$(k).value.trim(),num=k=>/^\d+$/.test(val(k))?Number(val(k)):null
+if(op==='search')act(op,{terms:{food:val('food'),place:val('place'),time:val('time'),fee:num('fee')}})
+else if(op==='offer')act(op,{fee:num('offerFee')})
+else if(op==='rate')act(op,{stars:num('stars')})
+else act(op)
+}
+async function poll(){try{if(!busy)await update()}catch{$('online').textContent='连接已中断'}finally{setTimeout(poll,650)}}
+fetch('/demo').then(x=>x.json()).then(t=>{auth=t[role];poll()})
+</script></html>

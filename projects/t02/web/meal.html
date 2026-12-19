@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#f4f7f4" />
+    <title>豚豚互助 · 顺路带饭与取件</title>
+    <link rel="icon" href="fin.svg" />
+    <link rel="stylesheet" href="meal.css" />
+    <script defer src="loop.js"></script>
+    <script defer src="meal.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="logo" href="meal.html"><img src="fin.svg" alt="" />豚豚互助</a>
+        <nav>
+          <button data-a="home">互助单</button><button data-a="diary">日记与账本</button
+          ><button data-a="wire">A2A 实况</button>
+        </nav>
+        <span id="identity">连接中</span>
+      </div>
+    </header>
+    <div id="tools" aria-label="我的工具" hidden></div>
+    <main>
+      <section id="content" aria-live="polite">正在连接豚豚…</section>
+      <section id="relay" aria-label="A2A 协商和派单" hidden></section>
+      <aside id="aside"></aside>
+    </main>
+    <footer>
+      <span
+        >虚构校园 · 模拟 12:00 开始 · 虚拟积分 · 闲置 24 小时清理<br />自绘江豚 · 仅用于本题演示，不作商用</span
+      >
+      <div>
+        <a href="guide.html">使用指南</a>　<a href="explain.html">六题讲解与实测</a>　<a href="settlement.html">担保规则</a>　<a href="rules.html"
+          >信用规则</a
+        >　<a href="./?classic">旧版归档（独立房间）</a>　<a href="protocol.html">协议接入</a>　<button
+          data-a="fresh"
+        >
+          新房间
+        </button>
+      </div>
+    </footer>
+    <dialog id="modal"></dialog>
+    <div id="notice" role="status" hidden></div>
+  </body>
+</html>

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>豚豚互助 · 校园需求匹配</title>
+<script id="engine">
+'use strict'
+const places=[
+ ['图书馆',353,116,/图书馆|借阅室/],
+ ['一食堂',146,84,/食堂|餐厅|饭堂|餐馆/],
+ ['东门',643,117,/东门|东校门/],
+ ['教学楼',484,58,/教学楼|教室|课室|实验楼/],
+ ['宿舍区',236,202,/宿舍|寝室|公寓/],
+ ['快递站',521,189,/快递站|驿站|快递点|取件点/],
+ ['体育场',81,182,/体育|操场|球场|运动场/],
+ ['南门',393,222,/南门|南校门/]
+]
+const types=[
+ ['取送物品',/取件|快递|驿站|取书|还.{0,4}书|借书|送书|包裹|送到|拿书|取送|跑腿/],
+ ['带餐饮品',/饭|餐|奶茶|咖啡|早餐|宵夜|饮料|饮品|面包/],
+ ['学习答疑',/学习|答疑|自习|作业|辅导|高数|复习|英语|编程|讲解/],
+ ['借用物品',/借|充电|雨伞|数据线/],
+ ['搬运协助',/搬|抬|行李|重物|挪/],
+ ['活动搭伴',/搭伴|一起|陪|球|活动|运动|跑步|搭子|拍照/],
+ ['其他互助',/其他互助/]
+]
+const samples=[
+ '13:30 在图书馆帮忙还两本书，约 15 分钟',
+ '11:40 去一食堂带一份午餐，约 20 分钟',
+ '15:30 在教学楼讲解高数，约 30 分钟',
+ '17:10 到快递站帮拿一个包裹，约 15 分钟',
+ '18:00 在体育场找羽毛球搭子，约 45 分钟',
+ '08:30 到宿舍区帮搬行李，约 20 分钟',
+ '14:10 在东门借把雨伞，约 10 分钟',
+ '16:20 南门帮忙拍照，约 15 分钟',
+ '19:00 在图书馆一起复习英语，约 60 分钟',
+ '10:15 在教学楼借个充电宝，约 30 分钟'
+]
+const pad=n=>String(n).padStart(2,'0')
+const clock=m=>pad(Math.floor(m/60)%24)+':'+pad(m%60)
+function parse(text) {
+ const p=places.map(([,,,re])=>text.search(re)).map(i=>i<0?Infinity:i)
+ const loc=p.indexOf(Math.min(...p))
+ const kind=[4,1,2,0,3,5,6].find(i=>types[i][1].test(text))
+ const tm=text.match(/(上午|下午|中午|晚上|早上)?\s*(\d{1,2})(?:[:：](\d{1,2})|点(?:(半)|([0-9]{1,2})(?!\d|分钟)分?)?)/)
+ let h=tm?+tm[2]:12, m=tm?+(tm[3]??tm[5]??(tm[4]?30:0)):0
+ if(tm&&['下午','晚上','中午'].includes(tm[1])&&h<12)h+=12
+ const dm=text.match(/(\d+)\s*(分钟|小时)|半小时/)
+ const duration=dm?(dm[0]==='半小时'?30:+dm[1]*(dm[2]==='小时'?60:1)):20
+ return {text,loc,kind:kind??6,start:h>23||m>59?NaN:h*60+m,duration,
+ missing:[!p.some(Number.isFinite)&&'地点',kind===undefined&&'类型',!tm&&'时间',!dm&&'时长'].filter(Boolean)}
+}
+function valid(q){
+ return !!q.text.trim()&&q.text.length<=120&&Number.isInteger(q.start)&&q.start>=0&&q.start<1440&&Number.isInteger(q.duration)&&q.duration>=5&&q.duration<=90&&!!places[q.loc]&&!!types[q.kind]
+}
+// Stable pseudo-random streams for synthetic data and private replies.
+function draw(...keys){
+ let n=2166136261
+ for (const c of keys.join('/')) n=Math.imul(n^c.charCodeAt(0),16777619)
+ n=Math.imul(n^(n>>>16),0x7feb352d)
+ n=Math.imul(n^(n>>>15),0x846ca68b)
+ return ((n^(n>>>16))>>>0)/4294967296
+}
+const pool=Array.from({length:72},(_,i)=>({
+ id:i+1,name:'豚豚 '+pad(i+1),x:Math.round(40+draw(i,'x')*613),y:Math.round(36+draw(i,'y')*184),
+ credit:65+Math.floor(draw(i,'c')*36),
+ wishes:types.map((_,k)=>15+Math.floor(draw(i,'w',k)*86))
+}))
+function rank(q,people=pool) {
+ if(!valid(q))throw Error('请检查求助、地点、时间及预计用时（5–90 分钟）')
+ const [,x,y]=places[q.loc]
+ return people.map(a=>{
+  const d=Math.round(Math.hypot(a.x-x,a.y-y)*3)
+  const walk=Math.ceil(d/75),wish=a.wishes[q.kind]
+  const slot=Math.floor(q.start/120)
+  const free=draw(a.id,slot,'busy')<0.19?0:Math.max(0,Math.floor(70+draw(a.id,slot,'end')*155)-q.start%120)
+  const slack=free-walk-q.duration
+  const parts=[Math.max(0,2100-d)/6,250*Math.min(60,Math.max(0,slack))/60,5*wish/2,3*a.credit/2].map(Math.round)
+  const score=parts.reduce((a,b)=>a+b,0)/10
+  return {...a,d,walk,wish,free,slack,parts,score}
+ }).filter(a=>a.slack>=0&&a.wish>=25).sort((a,b)=>b.score-a.score||a.d-b.d||a.id-b.id)
+}
+function reply(q,a){
+ const r=draw('reply',a.id,q.loc,q.kind,q.start,q.duration)
+ const chance=0.06+0.46*(a.wish/100)+0.1*Math.min(1,a.slack/60)-0.12*(a.walk/30)
+ if(r<chance)return '愿意接单'
+ if(r>0.89)return '回复超时'
+ return ['临时有事','行程有变','手头有事'][a.id%3]
+}
+function create(q,people=pool){
+ const list=rank(q,people)
+ return {q:{...q},list,rounds:[],winner:null,done:!list.length}
+}
+function next(run,respond=reply){
+ if(run.done)return run
+ const offset=run.rounds.length*3
+ const group=run.list.slice(offset,offset+3)
+ const answers=group.map(a=>respond(run.q,a))
+ const winner=group.find((a,i)=>answers[i]==='愿意接单')
+ run.rounds.push(group.map((a,i)=>({a,answer:answers[i]==='愿意接单'?(a===winner?'已接单':'愿接 · 已收回'):answers[i]})))
+ run.winner=winner||null
+ run.done=!!winner||offset+group.length>=run.list.length
+ return run
+}
+function complete(run,respond=reply){while(!run.done) next(run,respond);return run}
+function stats(runs){
+ const rounds=runs.flatMap(r=>r.rounds)
+ const hits=runs.filter(r=>r.winner)
+ return {hits:hits.length,mean:hits.length?hits.reduce((s,r)=>s+r.rounds.length,0)/hits.length:null,
+ max:Math.max(0,...rounds.map(a=>a.length)),count:rounds.flat().length,
+ duplicates:runs.some(r=>new Set(r.rounds.flat().map(v=>v.a.id)).size!==r.rounds.flat().length)}
+}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#192f48;font:14px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;--blue:#1764e9;--muted:#63768e;--line:#e4ebf3}
+button,input,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;display:inline-flex;justify-content:center;align-items:center;gap:7px;transition:background .15s,color .15s}button:disabled{cursor:default;opacity:.45}button:not(:disabled):hover{color:#1055ce}button:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #98c8ff;outline-offset:1px}svg{vertical-align:middle;flex:none}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:.5px}h2{font-size:19px}h3{font-size:16px}small,.small{font-size:13px}small,.muted,.small{color:var(--muted)}strong,b{font-weight:650}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1176px,92%);margin:auto}.bar,.between,.row,nav,.brand,.tabs,.safe{display:flex;align-items:center}.bar{height:74px;gap:66px}.brand{font-size:21px;font-weight:750;letter-spacing:.8px;gap:10px}.between{justify-content:space-between;gap:12px}.row{gap:9px}nav{height:100%;gap:34px}nav button{height:100%;font-size:15px;color:#576a83;font-weight:600;position:relative}nav .active{color:var(--blue)}nav .active:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--blue);border-radius:4px}
+.safe{gap:7px;color:#197863;font-size:13px;margin-left:auto}.rules{border-left:1px solid var(--line);padding-left:22px;margin-left:-45px;color:#49617a}.intro{margin:30px 0 22px}.intro p{margin-top:4px;color:var(--muted);font-size:14px}.intro .row{gap:14px}.intro .tag{background:white;border:1px solid var(--line);font-size:13px;color:#516880;padding:8px 14px}.columns{display:grid;grid-template-columns:364px 1fr;gap:23px;align-items:start}
+.panel{background:white;border:1px solid #e3eaf3;border-radius:21px;box-shadow:0 5px 16px #34537a07;overflow:hidden;min-width:0}
+.form{padding:24px 25px}.link{color:var(--blue);font-weight:550;font-size:13px}.field{margin-top:20px;display:block;font-weight:600}.field>span{display:block;margin-bottom:8px}.field small{font-weight:400}textarea,input,select{border:1px solid #d8e2ed;border-radius:10px;padding:10px 12px;display:block;width:100%;font-weight:400;background:white;min-width:0}textarea{resize:vertical;line-height:1.7;min-height:82px}select,input{height:44px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}.pair>*{min-width:0}.hint{display:flex;align-items:flex-start;gap:8px;margin:20px 0 17px;background:#f0f6ff;border-radius:12px;color:#425f88;font-size:13px;padding:13px}.hint svg{margin-top:2px;color:var(--blue)}
+.btn{background:var(--blue);border-radius:11px;color:white;padding:12px 20px;font-size:15px;font-weight:600}.btn:not(:disabled):hover{color:white;background:#0754cc}.btn.sub{background:#eef4ff;color:var(--blue)}.btn.sub:not(:disabled):hover{color:var(--blue);background:#deebff}.form .btn{width:100%}.auto{margin:13px auto 0;display:flex;color:#496785;font-size:13px}
+.map{position:relative;overflow:hidden;background:#deefe8}.map>svg{width:100%;height:auto;display:block}.mapkey{position:absolute;top:15px;left:16px;background:#ffffffef;border-radius:9px;font-size:12px;padding:6px 10px;display:flex;align-items:center;gap:7px;box-shadow:0 2px 6px #163a5812;color:#4a6177}.dot{width:9px;height:9px;border-radius:50%;background:var(--blue);display:inline-block}.orange{background:#fa7342}.tag{border-radius:30px;display:inline-flex;align-items:center;gap:6px;font-size:12px;background:#eaf2ff;color:#205fd1;padding:4px 10px;white-space:nowrap;font-weight:600}.ok{background:#e3f8ee!important;color:#087355!important}.warn{background:#fff2e3!important;color:#955111!important}
+.picks{padding:21px 25px 9px}.picks .between{margin-bottom:5px}.person{display:flex;align-items:center;width:100%;gap:13px;text-align:left;padding:16px 0;border-top:1px solid #edf1f6}.person:first-child{border:0}.person b{font-size:16px}.person .details{flex:1;min-width:0}.detail{display:flex;gap:7px 15px;font-size:13px;color:#61758e;flex-wrap:wrap;margin-top:5px}.detail span{display:flex;align-items:center;gap:4px}.detail svg{color:#8196ad}.ava{position:relative}.rank{position:absolute;right:-3px;bottom:-2px;background:var(--blue);border:2px solid white;border-radius:50%;font-size:11px;color:white;font-weight:700;width:20px;height:20px;display:grid;place-items:center}.score{text-align:right;color:var(--blue);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}.score small{font-size:12px;display:block;font-weight:400;margin-top:-3px}.reason{margin-left:9px;color:#347965;background:#eaf8f2;padding:3px 8px;border-radius:6px;font-size:12px}.summary{font-size:13px;color:#58728c;padding:13px 25px;background:#f9fbfd;border-top:1px solid var(--line)}.notice{padding:13px 16px;border-radius:12px;margin:12px 0 5px;line-height:1.7}.foot{padding:21px 0 30px;color:#718399;font-size:12px;text-align:center}
+dialog{border:0;border-radius:20px;max-width:min(94vw,760px);width:100%;max-height:87vh;color:inherit;padding:0;box-shadow:0 25px 70px #092e6030}dialog::backdrop{background:#16325266}.dlgtitle{padding:19px 25px;background:white;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.close{font-size:25px;width:32px;line-height:30px;border-radius:50%;background:#f1f5fa}.inside{padding:22px 25px}.inside p{margin:8px 0 18px;color:#4e657d;line-height:1.8}.inside h3{margin:12px 0 6px}.inside h3:first-child{margin-top:0}.meter{background:#edf2fa;height:8px;overflow:hidden;border-radius:6px;margin-top:6px}.meter div{height:100%;background:var(--blue)}.factor{margin:17px 0}.factor small{display:block;margin-top:5px}.factor b{font-size:15px}.factor strong{color:var(--blue)}.scroll{overflow:auto}table{border-spacing:0;width:100%;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{background:#f4f8fd;color:#526981;font-size:13px}tr:last-child td{border:0}.selected{background:#f1f7ff}.batch{padding:24px}.batch textarea{min-height:285px;line-height:1.9;margin:16px 0}.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.metrics{display:grid;grid-template-columns:repeat(4,1fr);background:#f1f6fe;margin:20px 0;border-radius:14px;padding:15px 0}.metrics>div{padding:0 23px;border-right:1px solid #dee8f5}.metrics>div:last-child{border:none}.metrics b{display:block;font-size:26px;color:var(--blue)}.batch input,.batch select{font-size:13px;height:37px;padding:5px;min-width:86px}.batch .sentence{min-width:230px;max-width:465px;white-space:normal;overflow-wrap:anywhere}.sentence input{min-width:230px}.batch .small{margin-top:5px}.error{color:#b33329;margin:10px 0;display:block}.error:empty,[hidden]{display:none!important}.batch .scroll{margin:14px 0}.batch .id{color:#6c819c}.history{background:#f7f9fc;border-radius:12px;padding:13px;margin-bottom:14px}.history .person{padding:10px 0}.history .score{font-size:18px}
+@media(max-width:1060px){.columns{grid-template-columns:320px 1fr;gap:16px}.wrap{width:95%}.picks,.form{padding:18px}.picks{padding-bottom:6px}.bar{gap:40px}.rules{margin-left:-24px}.detail{gap:5px 10px}.person{gap:10px}.reason{display:none}}
+@media(max-width:850px){.wrap{width:92%;max-width:680px}.columns{grid-template-columns:1fr}.intro{margin:19px 0 16px}.intro .tag{display:none}.bar{height:auto;gap:0;flex-wrap:wrap;padding-top:12px}.brand{font-size:18px}.rules{margin-left:12px;padding-left:10px;font-size:13px}nav{order:4;width:100%;height:48px;gap:28px}nav button{font-size:14px}h1{font-size:24px}.form{display:grid;grid-template-columns:1fr 1fr;gap:13px}.form>*{grid-column:1/-1}.form>.half{grid-column:auto;min-width:0}.hint,.field,.auto{margin:0}.metrics{grid-template-columns:1fr 1fr;gap:12px}.metrics>div{padding:0 14px}.batch,.inside,.dlgtitle{padding:15px}.batch .between{flex-wrap:wrap}.metric b{font-size:21px}.batch textarea{min-height:330px}.safe{font-size:12px}.person>.ava svg{width:42px;height:42px}}
+@media(max-width:550px){.mapkey{top:6px;left:6px;font-size:10px;padding:3px 5px}.person{gap:8px}.person .detail{display:grid;grid-template-columns:auto auto;font-size:12px;gap:3px 8px}.person .detail svg,.person>svg,.safe svg{display:none}.score{font-size:18px}.person b{font-size:14px}.picks{padding:15px 13px 4px}.picks .between{flex-wrap:wrap;gap:5px}.person .tag{padding:2px 5px;font-size:11px}.person .row{flex-wrap:wrap;gap:4px}.history{padding:8px}.history .ava{display:none}.field>span{font-size:13px}.summary{padding:12px}.intro p{font-size:13px}.btn{font-size:14px;padding:11px}.safe{font-size:11px}.brand{gap:5px}.bar .brand svg{width:34px}.form{padding:15px}.wrap{width:94%}.map>svg{min-height:150px}.hint{padding:10px}.batch textarea{font-size:13px}.detail span{white-space:nowrap}.metrics b{font-size:21px}.inside .person .ava{display:none}}
+@media(min-width:851px) and (max-height:840px){.bar{height:58px}.intro{margin:13px 0}.intro p{margin:0}.form{padding:17px 21px}.field{margin-top:13px}.field>span{margin-bottom:5px}.hint{margin:14px 0}.picks{padding:13px 21px 4px}.person{padding:10px 0}.summary{padding:9px 21px}.auto{margin-top:10px}.form textarea{min-height:70px}.map>svg{max-height:240px}.map{background:#e5f3ed}}
+</style></head>
+<body>
+<header><div class="bar wrap">
+<div class="brand"><span id="logo"></span>豚豚互助</div>
+<nav><button id="one" class="active">需求匹配</button><button id="ten">十单验收</button></nav>
+<div class="safe"><i data-icon="shield"></i>全虚拟演示</div><button class="rules" id="rules"><i data-icon="book"></i>匹配规则</button>
+</div></header>
+<main class="wrap">
+<section id="single">
+<div class="between intro"><div><h1>校园需求匹配</h1><p>先问最合适的 3 个豚豚，没人接再扩大范围。</p></div><span class="tag"><i data-icon="users"></i>72 个虚拟豚豚</span></div>
+<div class="columns">
+<div class="panel form">
+<div class="between"><h2>发起求助</h2><button class="link" id="swap"><i data-icon="swap"></i>换个示例</button></div>
+<label class="field"><span class="between" style="display:flex">求助内容 <small>仅限虚构场景</small></span><textarea rows="2" id="text" maxlength="120" placeholder="例：下午 3 点到东门帮忙搬行李"></textarea></label>
+<label class="field half"><span>互助类型</span><select id="kind"></select></label>
+<label class="field half"><span>求助地点</span><select id="loc"></select></label>
+<div class="pair"><label class="field"><span>出发时间</span><input type="time" id="start" required></label>
+<label class="field"><span>预计用时 <small>（分钟）</small></span><input type="number" min="5" max="90" step="1" id="duration" required></label></div>
+<div class="hint"><i data-icon="info"></i><span id="hint"></span></div>
+<button class="btn" id="ask"></button>
+<button class="auto" id="auto"></button>
+</div>
+<div class="panel" id="right"><div id="map" class="map"></div><div class="picks" id="picks" aria-live="polite"></div><div id="summary" class="summary between"></div></div>
+</div></section>
+<section id="multi" hidden></section>
+<div class="foot">SAIG 2026　 /　 T02 智能体 A2A 协同　 /　 第 15 题　 ·　 离线模拟，不发送真实消息</div>
+</main>
+<dialog id="dialog" aria-labelledby="modalTitle"><div class="between dlgtitle"><h2 id="modalTitle"></h2><button class="close" aria-label="关闭">×</button></div><div class="inside" id="content"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={
+ shield:'M12 2 3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6',
+ users:'M9 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M2 21v-2q1-5 7-5t7 5v2 M16 4q6 4 0 8 M18 15q4 1 4 6',
+ book:'M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15',
+ swap:'M3 8h17l-4-4 M21 16H4l4 4',
+ info:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 11v6 M12 7v.5',
+ arrow:'M4 12h16l-6-6m6 6-6 6',chev:'M9 6l6 6-6 6',play:'M5 4l15 8-15 8Z',
+ pin:'M12 22Q4 14 4 10a8 8 0 1 1 16 0q0 4-8 12 M12 13a3 3 0 1 0 0-6 3 3 0 1 0 0 6',
+ time:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20 M12 6v6l4 2',
+ heart:'M12 21 4 13C-3 4 8 0 12 7c4-7 15-3 8 6Z',
+ star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1Z',
+ log:'M3 11a9 9 0 1 1 2 7 M3 4v7h6 M12 7v5l4 2',
+ check:'M4 12l5 5L20 6'
+}
+const icon=(key,n=17)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>'
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon))
+function dolphin(i,n=48){
+ const [bg,c]=[['#deeeff','#3689f5'],['#d8f5ee','#13b49d'],['#eee6ff','#9270ee'],['#ffefdc','#f8a04d']][i%4]
+ return `<svg viewBox="0 0 52 52" width="${n}" height="${n}" aria-hidden="true">
+ <rect width="52" height="52" rx="${i===0&&n===42?16:26}" fill="${i===0&&n===42?'#1764e9':bg}"/>
+ <g transform="rotate(-10 26 26)"><path fill="${n===42?'white':c}" d="M9 29Q12 15 24 15Q27 9 34 10Q31 13 32 17Q39 20 39 31Q44 27 48 29Q46 33 42 34Q46 37 44 41Q39 40 36 36Q24 45 12 35Q4 35 6 31Z"/>
+ <path fill="${n===42?'#aeeaff':'white'}" d="M8 33Q13 35 22 31Q29 28 36 35Q20 44 8 33"/>
+ <circle cx="17" cy="25" r="2.3" fill="#19364c"/><circle cx="17.6" cy="24.5" r=".7" fill="white"/>
+ <ellipse cx="21" cy="28.8" rx="3" ry="1.6" fill="#ffb9b2"/>
+ <path d="M9 31q3 2 6 0" fill="none" stroke="#19364c" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M26 31q1 6 8 5l-3-5" fill="${n===42?'white':c}"/></g>
+ <circle cx="12" cy="14" r="2" fill="white"/><circle cx="17" cy="9" r="1.4" fill="white"/></svg>`
+}
+$('logo').innerHTML=dolphin(0,42)
+function campus(q,group,win){
+ const [,x,y]=places[q.loc]
+ const road='M-10 46H220Q259 46 259 86V280 M-12 129H286L436 142H704 M185-10V248 M416-15V130L390 272 M610-8V270 M340 0V140 M517 127V267 M20 0V268 M0 237H266 M422 88H608 M574 86V220 M252 183H410'
+ const trees=Array.from({length:93},(_,i)=>{
+  const a=Math.round(draw('a',i)*700),b=Math.round(draw('b',i)*260),s=3+draw('s',i)*4
+  if(Math.abs(b-130)<14||Math.abs(a-415)<12||Math.abs(a-185)<10||Math.abs(a-610)<10||Math.abs(a-260)<10)return ''
+  return `<circle cx="${a+1}" cy="${b+2}" r="${s}" fill="#a7d9bf"/><circle cx="${a}" cy="${b}" r="${s}" fill="${i%2?'#95d9b1':'#b0e4af'}"/>`
+ }).join('')
+ const blocks=[[57,64,38,21],[100,64,36,21],[60,93,79,13],[201,63,35,37],[284,66,32,41],[287,156,62,21],[283,197,72,19],[206,154,26,36],[354,61,42,29],[434,26,90,19],[434,55,90,15],[538,26,42,42],[444,159,49,32],[538,156,21,46],[635,50,43,33],[635,167,35,35],[276,12,36,18],[643,213,43,21]]
+ const houses=blocks.map(([a,b,w,h],i)=>`<g transform="translate(${a} ${b})"><rect width="${w}" height="${h}" y="5" rx="4" fill="#b8d2d4"/><rect width="${w}" height="${h}" rx="4" fill="${['#e4edf2','#f6ece0','#eaf1f5'][i%3]}" stroke="white" stroke-width="2"/><path d="M5 ${h/2}h${w-10}" stroke="white" stroke-width="2"/></g>`).join('')
+ // Displace overlapping number badges only. Dotted routes still start at the actual locations.
+ const points=[[x,y]]
+ const badges=group.map((a,i)=>{
+  let u=a.x,v=a.y
+  for(let j=0;j<80&&(points.some(([px,py])=>Math.hypot(px-u,py-v)<41)||(u<182&&v<56)||(Math.abs(x-u)<47&&Math.abs(y-v)<40));j++){
+   u=Math.max(19,Math.min(681,a.x+(42+j)*Math.cos(j*2)))
+   v=Math.max(20,Math.min(232,a.y+(42+j)*Math.sin(j*2)))
+  }
+  points.push([u,v])
+  return `<path d="M${a.x} ${a.y}L${u} ${v}" stroke="#1764e9" stroke-width="1.6"/><circle cx="${u}" cy="${v+2}" r="15" fill="#25498629"/><circle cx="${u}" cy="${v}" r="14" stroke="white" stroke-width="3" fill="${a===win?'#13946e':'#1764e9'}"/><text x="${u}" y="${v+5}" fill="white" font-size="14" font-weight="700">${i+1}</text>`
+ }).join('')
+ return `<svg viewBox="0 0 700 254" role="img" aria-label="虚拟校园，求助地点为${places[q.loc][0]}" text-anchor="middle">
+ <rect width="700" height="254" fill="#e5f3ed"/>
+ <path d="M-10 60L173 60V118H-10ZM33 145H160V225H33ZM272 148H388V255H272ZM426 2H595V83H426ZM618 10H700V237H618Z" fill="#d5efdc"/>
+ <path d="${road}" fill="none" stroke="#d6e6e2" stroke-width="13"/><path d="${road}" fill="none" stroke="white" stroke-width="10"/>
+ <path d="M-10 129H286L436 142H704 M416-15V130L390 272" fill="none" stroke="#fff" stroke-width="16"/>
+ <path d="M-30 8Q116 20 205 16T355 4 Q390 14 386 84T488 112T636 97T768 0 M419 283Q472 204 566 232T734 203" fill="none" stroke="#a8dff5" stroke-width="23"/>
+ <path d="M-30 8Q116 20 205 16T355 4 Q390 14 386 84T488 112T636 97T768 0 M419 283Q472 204 566 232T734 203" fill="none" stroke="#bbe7f9" stroke-width="17"/>
+ <path d="M185 -2V35M260 0V34M416 88V131M610 79V119M610 217V259M517 198V245" stroke="#fff" stroke-width="11"/>
+ ${trees}<g transform="translate(43 151)"><rect width="104" height="66" rx="33" fill="#edb598"/><rect x="5" y="5" width="94" height="56" rx="28" fill="none" stroke="white"/><rect x="10" y="10" width="84" height="46" rx="23" fill="#9bdcb1" stroke="#fff"/><path d="M52 11V55" stroke="white"/><circle cx="52" cy="33" r="11" fill="none" stroke="white"/></g>
+ ${houses}
+ ${places.map(([name,a,b],i)=>i===q.loc?'':`<text x="${a}" y="${b+5}" font-size="12" stroke="#f5fffc" stroke-width="3" paint-order="stroke" fill="#5c7979" font-weight="600">${name}</text>`).join('')}
+ ${group.map(a=>`<path d="M${a.x} ${a.y}Q${(x+a.x)/2} ${(y+a.y)/2-30} ${x} ${y}" fill="none" stroke="#2777ed" stroke-dasharray="5 5" stroke-width="2.2"/>`).join('')}
+ <circle cx="${x}" cy="${y}" r="25" fill="#ff78452a"/><g transform="translate(${x} ${y})"><path d="M0 4Q-15-9-15-18a15 15 0 1 1 30 0Q15-9 0 4Z" fill="#f77242" stroke="white" stroke-width="2.5"/><circle cy="-18" r="5" fill="white"/><rect x="-32" y="6" width="64" height="23" fill="white" rx="7"/><text font-size="13" font-weight="700" fill="#a44821" y="22">${places[q.loc][0]}</text></g>
+ ${badges}</svg><div class="mapkey"><span class="dot orange"></span>求助点　<span class="dot"></span>候选豚豚${win?'<span class="dot" style="background:#13946e"></span>已接单':''}</div>`
+}
+const opts=(arr,n)=>arr.map(([v],i)=>`<option value="${i}" ${i===n?'selected':''}>${v}</option>`).join('')
+$('loc').innerHTML=opts(places)
+$('kind').innerHTML=opts(types)
+let run,index=0,missing=[],modalRun,batchRuns=[],draft=samples.join('\n'),review=null
+function loadText(text){
+ if($('text').value!==text)$('text').value=text
+ const q=parse(text)
+ missing=q.missing
+ for(const k of ['loc','kind','duration'])$(k).value=q[k]
+ $('start').value=Number.isFinite(q.start)?clock(q.start):''
+ resetRun()
+}
+function readTime(s){const [h,m]=s.split(':');return s?Number(h)*60+Number(m):NaN}
+function resetRun(){
+ const q={text:$('text').value,loc:+$('loc').value,kind:+$('kind').value,duration:+$('duration').value,start:readTime($('start').value)}
+ run=valid(q)?create(q):null
+ render()
+}
+function modal(title,content,r){
+ modalRun=r
+ $('modalTitle').textContent=title
+ $('content').innerHTML=content
+ if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
+}
+$('dialog').querySelector('.close').onclick=()=>$('dialog').close()
+$('dialog').onclick=e=>{if(e.target===$('dialog')&&(e.clientX<$('dialog').getBoundingClientRect().left||e.clientX>$('dialog').getBoundingClientRect().right))$('dialog').close()}
+$('rules').onclick=()=>modal('匹配规则',`
+<h3>先看能不能帮</h3><p>72 个虚拟豚豚各有位置、空闲时段、分类意愿和信用。每 2 小时模拟一次日程。按每分钟 75 米步行，去求助点的时间向上取整。空闲时间不足以覆盖步行和任务，或该类意愿低于 25 分，就不询问。</p>
+<h3>再按四项得分排序</h3><p>距离 35 分，直线距离每增加 60 米减 1 分。空闲 25 分，扣除步行与任务后每多 1 分钟加 25/60 分，60 分钟封顶。意愿 25 分、信用 15 分，按百分制折算。分项四舍五入到一位小数再相加。同分先选近的，再按编号从小到大排。</p>
+<h3>每轮最多问 3 个</h3><p>每个受邀豚豚按分类意愿、时间余量和路程独立模拟回复。回复使用固定种子，相同条件可复现。每轮结算时若多人愿接，只确认排名最高的一位，收回其余邀请。全员拒绝或超时才会问下一组，问完仍无人接就停止。预览不会发出邀请。</p>
+<h3>十单如何计分</h3><p>十条作为独立场景分别运行。仅当 10 条都接单且平均不超过 3 轮才显示达标。失败单独列出，不计为零轮成功。演示不读取真实位置或学生资料，刷新页面即重置。</p>`)
+function person(a,i,answer=''){
+ const reason=a.d<=250?'就在附近':a.wish>=85?'意愿很高':a.slack>=60?'时间充裕':a.credit>=90?'信用良好':'时间合适'
+ return `<button class="person" data-person="${a.id}"><span class="ava">${dolphin(i+1)}<span class="rank">${i+1}</span></span>
+ <span class="details"><span class="row"><b>${a.name}</b>${answer?`<span class="tag ${answer==='已接单'?'ok':''}">${answer}</span>`:`<span class="reason">${reason}</span>`}</span>
+ <span class="detail"><span>${icon('pin',15)}${a.d} 米</span><span>${icon('time',15)}空闲 ${a.free} 分钟</span><span>${icon('heart',15)}意愿 ${a.wish}%</span><span>${icon('star',15)}信用 ${a.credit}</span></span></span>
+ <span class="score">${a.score.toFixed(1)}<small>匹配分</small></span>${icon('chev',16)}</button>`
+}
+function explain(r,id){
+ const a=r.list.find(v=>v.id===id),pos=r.list.indexOf(a)
+ const parts=[['距离',35,`距${places[r.q.loc][0]} ${a.d} 米，预计步行 ${a.walk} 分钟。`],
+ ['空闲时间',25,`空闲 ${a.free} 分钟 − 步行 ${a.walk} 分钟 − 任务 ${r.q.duration} 分钟，剩余 ${a.slack} 分钟。`],
+ ['接单意愿',25,`对「${types[r.q.kind][0]}」的意愿为 ${a.wish}%，折算权重 25%。`],
+ ['互助信用',15,`虚拟信用为 ${a.credit} / 100，折算权重 15%。`]]
+ const other=r.list[pos+1]
+ const diffs=other?a.parts.map((v,i)=>(v-other.parts[i])/10):[]
+ const best=diffs.indexOf(Math.max(...diffs))
+ const comparison=other?(a.score===other.score?`与下一位${other.name}同分，按${a.d===other.d?'编号':'距离'}排在前面。`:`比下一位${other.name}高 ${(a.score-other.score).toFixed(1)} 分，优势最大的是${parts[best][0]}，该项多 ${diffs[best].toFixed(1)} 分。`):'这是最后一位符合条件的候选。'
+ modal(a.name+' 的匹配理由',`<div class="between"><div class="row">${dolphin((pos%3)+1)}<h3>第 ${pos+1} 名 / 共 ${r.list.length} 位</h3></div><strong class="score">${a.score.toFixed(1)} 分</strong></div><div class="hint">${comparison}</div>`+parts.map(([name,max,desc],i)=>`<div class="factor"><div class="between"><b>${name}</b><strong>${(a.parts[i]/10).toFixed(1)} / ${max}</strong></div><div class="meter"><div style="width:${a.parts[i]*10/max}%"></div></div><small>${desc}</small></div>`).join('')+`<div class="between"><button class="link" data-rank>查看完整排名</button>${r.rounds.length?'<button class="link" data-history>查看询问记录</button>':''}</div>`,r)
+}
+function ranking(r){
+ modal('候选排名 · '+r.list.length+' 位',`<p>按匹配分从高到低排列，点击编号查看分项得分。另有 ${pool.length-r.list.length} 位空闲不足或意愿过低。只有标有回复的豚豚收到过邀请。</p><div class="scroll"><table><thead><tr><th>名次</th><th>豚豚</th><th>距离</th><th>空闲</th><th>意愿</th><th>信用</th><th>匹配分</th><th>回复</th></tr></thead><tbody>`+r.list.map((a,i)=>`<tr class="${i<3?'selected':''}"><td>${i+1}</td><td><button class="link" data-person="${a.id}">${pad(a.id)}</button></td><td>${a.d} m</td><td>${a.free} 分</td><td>${a.wish}%</td><td>${a.credit}</td><td><b>${a.score.toFixed(1)}</b></td><td>${r.rounds[Math.floor(i/3)]?.[i%3]?.answer||'未询问'}</td></tr>`).join('')+'</tbody></table></div>',r)
+}
+function historyView(r){
+ modal('逐轮询问记录',`<h3>${esc(r.q.text)}</h3><p>${places[r.q.loc][0]}　${types[r.q.kind][0]}　${clock(r.q.start)} 出发　${r.q.duration} 分钟<br>共询问 ${r.rounds.flat().length} 位，${r.winner?r.winner.name+' 已接单':r.done?'无人接单':'尚未接单'}。</p>`+r.rounds.map((g,i)=>`<div class="history"><div class="between"><b>第 ${i+1} 轮　询问 ${g.length} 位</b><span class="tag ${g.some(v=>v.answer==='已接单')?'ok':'warn'}">${g.some(v=>v.answer==='已接单')?'已停止询问':'本轮无人接单'}</span></div>${g.map((v,j)=>person(v.a,j,v.answer)).join('')}</div>`).join('')+'<button data-rank class="link">查看完整排名</button>',r)
+}
+function render(){
+ const ask=$('ask'),auto=$('auto')
+ ask.disabled=auto.disabled=!run
+ if(!run){
+  $('hint').textContent='请填写虚构求助、有效时间和 5–90 分钟的用时。'
+  $('map').innerHTML=campus({loc:+$('loc').value},[])
+  $('picks').innerHTML='<p class="error">补全求助后即可预览。</p>'
+  $('summary').innerHTML='尚未询问'
+  ask.textContent='等待填写';auto.textContent='';return
+ }
+ const {q,list,rounds,winner,done}=run,n=rounds.length,last=rounds.at(-1)
+ const g=last||list.slice(0,3).map(a=>({a}))
+ const count=Math.min(3,list.length-n*3)
+ $('hint').textContent=done?(winner?'已停止询问。可查看逐轮记录，也可修改字段开始新一单。':'已无合适人选。请调整出发时间或任务用时。'):n?'本轮无人接单。下一轮按原排名继续，每位豚豚只问一次。':missing.length?'请核对默认值（'+missing.join('、')+'）。下方选项决定匹配结果。':'已识别求助条件，可手动调整。点击候选人查看匹配理由。'
+ ask.innerHTML=done?'重新匹配 '+icon('swap'):n?'询问下 '+count+' 个豚豚 '+icon('arrow'):'询问这 '+g.length+' 个豚豚 '+icon('arrow')
+ auto.innerHTML=done?icon('log')+' 查看询问记录':icon('play',15)+' 自动运行至结束'
+ $('map').innerHTML=campus(q,g.map(v=>v.a),winner)
+ const banner=n||done?`<div class="notice ${winner?'ok':'warn'}">${winner?`<b>${winner.name} 已接单</b>　共 ${n} 轮，已停止询问。`:done?'暂无人接单，已停止询问。':`本轮无人接单。下一轮将询问第 ${n*3+1} 至 ${n*3+count} 名。`}</div>`:''
+ $('picks').innerHTML=`<div class="between"><div class="row"><h2>${n?'第 '+n+' 轮回复':'优先询问'}</h2><span class="tag">${n?'已询问 '+g.length+' 位':'第 1 轮预览'}</span></div><button data-rank class="link">全部排名 ${icon('chev',15)}</button></div>${banner}<div>${g.map(({a,answer},i)=>person(a,i,answer)).join('')}</div>`
+ $('summary').innerHTML=`<span>${list.length} 位符合条件　已询问 ${rounds.flat().length} 位</span>${n?'<button class="link" data-history>'+icon('log')+' 逐轮记录</button>':'<span>每轮最多 3 位</span>'}`
+}
+$('ask').onclick=()=>{if(run.done){resetRun();return}next(run);render();if(innerWidth<=850)$('right').scrollIntoView({block:'nearest'})}
+$('auto').onclick=()=>{if(run.done)return historyView(run);complete(run);render();if(innerWidth<=850)$('right').scrollIntoView({block:'nearest'})}
+$('swap').onclick=()=>loadText(samples[index=(index+1)%samples.length])
+$('text').oninput=()=>loadText($('text').value)
+for(const k of ['kind','loc','start','duration'])$(k).oninput=()=>{missing=missing.filter(s=>s!==({kind:'类型',loc:'地点',start:'时间',duration:'时长'})[k]);resetRun()}
+const multiTitle='<div class="intro"><h1>十单验收</h1><p>分别模拟 10 条独立求助，检查接单轮数和每轮询问人数。</p></div>'
+function batch(){
+ $('multi').innerHTML=multiTitle+`<div class="panel batch"><div class="between"><h2>输入 10 条虚构求助</h2><div class="actions"><button id="clear" class="link">清空输入</button><button class="link" id="sample">载入示例</button></div></div>
+ <p class="small">每行一条，可粘贴。示例地点有图书馆、一食堂、东门、教学楼、宿舍区、快递站、体育场和南门。请勿填写个人信息。</p>
+ <textarea id="lines" rows="10" maxlength="2400" aria-label="十条求助" placeholder="每行一条，例：15:30 到教学楼讲解高数，约 30 分钟"></textarea>
+ <span class="error" id="error" role="alert"></span><div class="between"><span id="count" class="muted"></span><button class="btn" id="preview">核对匹配条件 ${icon('arrow')}</button></div></div>`
+ const lines=$('lines')
+ const split=()=>lines.value.split(/\n/).map(s=>s.trim()).filter(Boolean)
+ lines.oninput=()=>{draft=lines.value;$('count').textContent='已输入 '+split().length+' / 10 条';$('error').textContent=''}
+ lines.value=draft;lines.oninput()
+ $('clear').onclick=()=>{lines.value='';lines.oninput();lines.focus()}
+ $('sample').onclick=()=>{lines.value=samples.join('\n');lines.oninput()}
+ $('preview').onclick=()=>{
+  const texts=split()
+  if(texts.length!==10||texts.some(t=>t.length>120)){$('error').textContent='请输入恰好 10 条非空求助，每条不超过 120 个字符。';return}
+  review=texts.map(parse);editBatch()
+ }
+}
+function editBatch(){
+ $('multi').innerHTML=multiTitle+`<div class="panel batch"><div class="between"><h2>核对匹配条件</h2><button class="link" id="back">返回输入</button></div><p class="small">逐行调整类型、地点、出发时间和用时。未识别的字段会标注默认值，以表格选项为准。</p>
+ <div class="scroll"><table><thead><tr><th>序号</th><th>虚构求助</th><th>类型</th><th>地点</th><th>出发</th><th>用时 / 分钟</th></tr></thead><tbody>${review.map((q,i)=>`<tr><td class="id">${pad(i+1)}</td><td class="sentence">${esc(q.text)} ${q.missing.length?'<small class="tag warn">默认 '+q.missing.join('、')+'</small>':''}</td><td><select aria-label="类型${i+1}">${opts(types,q.kind)}</select></td><td><select aria-label="地点${i+1}">${opts(places,q.loc)}</select></td><td><input type="time" aria-label="时间${i+1}" value="${Number.isFinite(q.start)?clock(q.start):''}"></td><td><input type="number" aria-label="时长${i+1}" value="${q.duration}" min="5" max="90"></td></tr>`).join('')}</tbody></table></div>
+ <span class="error" id="error" role="alert"></span><div class="between"><span class="small">每单从首轮开始，互不影响。</span><button id="go" class="btn">运行 10 条求助 ${icon('play')}</button></div></div>`
+ $('back').onclick=batch
+ $('go').onclick=()=>{
+  const qs=[...$('multi').querySelectorAll('tbody tr')].map((tr,i)=>{
+   const [kind,loc,start,duration]=tr.querySelectorAll('select,input')
+   return {...review[i],kind:+kind.value,loc:+loc.value,start:readTime(start.value),duration:+duration.value}
+  })
+  const bad=qs.findIndex(q=>!valid(q))
+  if(bad!==-1){$('error').textContent='请检查第 '+(bad+1)+' 条的时间和用时（5–90 分钟）。';return}
+  review=qs;batchRuns=qs.map(q=>complete(create(q)));results();window.scrollTo(0,0)
+ }
+}
+function results(){
+ const s=stats(batchRuns),pass=s.hits===10&&s.mean<=3&&s.max<=3&&!s.duplicates
+ $('multi').innerHTML=multiTitle+`<div class="panel batch"><div class="between"><div class="row"><h2>本次结果</h2><span class="tag ${pass?'ok':'warn'}">${pass?'模拟达标':'未达标'}</span></div><div class="actions"><button id="again" class="link">调整条件</button><button id="new" class="link">重新输入</button><button id="export" class="link">导出记录 ↓</button></div></div>
+ <div class="metrics">${[['已接单',s.hits+' / 10'],[s.hits===10?'平均接单轮数':'仅成功单平均轮数',s.mean===null?'—':s.mean.toFixed(2)],['单轮最多询问',s.max+' 位'],['累计询问',s.count+' 人次']].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('')}</div>
+ <p class="small">未接单 ${10-s.hits} 条　 /　 ${s.duplicates?'有':'无'}单内重复询问　 /　 目标为全部接单且平均 ≤ 3 轮，每轮 ≤ 3 位</p>
+ <div class="scroll"><table><thead><tr><th>序号</th><th>虚构求助</th><th>接单豚豚</th><th>轮数</th><th>各轮人数</th><th>复核</th></tr></thead><tbody>${batchRuns.map((r,i)=>`<tr><td class="id">${pad(i+1)}</td><td class="sentence">${esc(r.q.text)}</td><td><span class="tag ${r.winner?'ok':'warn'}">${r.winner?.name||'未接单'}</span></td><td><b>${r.rounds.length}</b></td><td>${r.rounds.map(g=>g.length).join(' → ')||'—'}</td><td><button class="link" data-case="${i}">逐轮记录 ${icon('chev',14)}</button></td></tr>`).join('')}</tbody></table></div></div>`
+ $('again').onclick=editBatch
+ $('new').onclick=batch
+ $('export').onclick=()=>{
+  const data={simulation:true,stats:s,pass,requests:batchRuns.map(r=>({text:r.q.text,kind:types[r.q.kind][0],location:places[r.q.loc][0],start:clock(r.q.start),duration:r.q.duration,winner:r.winner?.name||null,rounds:r.rounds.map(g=>g.map(({a,answer})=>({agent:a.name,meters:a.d,freeMinutes:a.free,walkMinutes:a.walk,wish:a.wish,credit:a.credit,score:a.score,answer})))}))}
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='SAIG15-十单模拟记录.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }
+}
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ const data=btn.dataset,r=btn.closest('dialog')?modalRun:run
+ if('person'in data)explain(r,+data.person)
+ if('rank'in data)ranking(r)
+ if('history'in data)historyView(r)
+ if('case'in data)historyView(batchRuns[+data.case])
+})
+function switchTo(ten){
+ $('single').hidden=ten;$('multi').hidden=!ten
+ $('one').classList.toggle('active',!ten);$('ten').classList.toggle('active',ten)
+ if(ten&&!$('multi').innerHTML)batch()
+}
+$('one').onclick=()=>switchTo(false)
+$('ten').onclick=()=>switchTo(true)
+loadText(samples[0])
+</script>
+</body></html>

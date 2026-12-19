@@ -1,0 +1,596 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+ <title>豚豚互助 · 两次模型协商</title><link rel="stylesheet" href="meal.css"><link rel="icon" href="fin.svg"></head>
+ <body><header><div><a class="logo" href="https://projects.wuduoyi.cn/t02/meal.html"><img src="fin.svg" alt="">豚豚互助</a><nav><a href="#counter">还价未成</a><a href="#refund">成交后退差</a><a href="protocol.html">协议说明</a></nav></div></header>
+ <main><section>
+ <div class="card flush"><div class="hero"><img src="fin.svg" alt=""><small>云端留档 · 只读回放</small><h1>多一分，也要问主人</h1><p>带饭人想要 4 分，小禾最多给 3 分。豚豚有权还价，没权替她加钱。</p></div>
+ <div class="pad"><b>第一次试用暴露的两个问题</b><p>一位模拟学生 12:30 开会，12:20 前就要拿到饭。早期版本混淆了两个时间，还对超出预算的提议说了“接受”。底层挡住了成交。</p><small>下方是修正后的复测。明确交接时间优先，模型给出的建议还要经过限额检查。</small></div></div>
+ <article class="card" id="counter"><h2>01　没谈成，也没扣钱</h2><p>我12点半要开组会,能帮我从二食堂带一份不辣的番茄炒蛋饭到东区6号楼楼下吗?12:20前得拿到,饭钱最多12,跑腿最多3,一共别超15分。</p><div class="item"><div class="line"><b>1　阿栗的豚豚 · 报价</b><span class="tag">2.1 秒</span></div>
+    <p class="tint">番茄炒蛋饭，跑腿费4积分，最早16分钟到。</p>
+    <small>请求由小禾的豚豚发出 · qwen3.8-flash · 458 tokens · 调用标识 7489583d5a6a</small>
+    <details><summary>查看第 1 对 A2A 请求和回执</summary><pre>{
+  &quot;agent&quot;: &quot;阿栗的豚豚&quot;,
+  &quot;binding&quot;: &quot;JSONRPC&quot;,
+  &quot;dest&quot;: 2,
+  &quot;ms&quot;: 2133.46,
+  &quot;req&quot;: {
+    &quot;id&quot;: &quot;59b377dc-83a3-4c43-9045-c66c2ead8bc3&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;SendMessage&quot;,
+    &quot;params&quot;: {
+      &quot;configuration&quot;: {
+        &quot;acceptedOutputModes&quot;: [
+          &quot;application/json&quot;,
+          &quot;text/plain&quot;
+        ],
+        &quot;historyLength&quot;: 0
+      },
+      &quot;message&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;messageId&quot;: &quot;5cf07aa3-1851-4c3a-9993-0be463445805&quot;,
+        &quot;parts&quot;: [
+          {
+            &quot;data&quot;: {
+              &quot;action&quot;: &quot;offer&quot;,
+              &quot;brief&quot;: {
+                &quot;area&quot;: &quot;东区&quot;,
+                &quot;avoid&quot;: &quot;不辣&quot;,
+                &quot;backup&quot;: &quot;不替换&quot;,
+                &quot;dish&quot;: &quot;番茄炒蛋饭 x1&quot;,
+                &quot;menu&quot;: {
+                  &quot;backup&quot;: 0,
+                  &quot;dish&quot;: 12
+                },
+                &quot;minutes&quot;: 20,
+                &quot;mode&quot;: &quot;楼下自取&quot;,
+                &quot;offer&quot;: 3,
+                &quot;shop&quot;: &quot;二食堂&quot;
+              },
+              &quot;history&quot;: []
+            },
+            &quot;mediaType&quot;: &quot;application/json&quot;
+          }
+        ],
+        &quot;role&quot;: &quot;ROLE_USER&quot;
+      }
+    }
+  },
+  &quot;res&quot;: {
+    &quot;id&quot;: &quot;59b377dc-83a3-4c43-9045-c66c2ead8bc3&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;result&quot;: {
+      &quot;task&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;id&quot;: &quot;2fad4b07-3ab5-4e47-ac2b-e43442216666&quot;,
+        &quot;status&quot;: {
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+            &quot;messageId&quot;: &quot;508fe34c-dcdc-4881-9af7-1aad0f61a43d&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;text&quot;: &quot;番茄炒蛋饭，跑腿费4积分，最早16分钟到。&quot;
+              },
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;offer&quot;,
+                  &quot;cost&quot;: 12,
+                  &quot;eta&quot;: 16,
+                  &quot;fee&quot;: 4,
+                  &quot;model&quot;: {
+                    &quot;elapsed&quot;: 2128,
+                    &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                    &quot;tokens&quot;: 458,
+                    &quot;trace&quot;: &quot;7489583d5a6a&quot;
+                  },
+                  &quot;say&quot;: &quot;番茄炒蛋饭，跑腿费4积分，最早16分钟到。&quot;,
+                  &quot;use&quot;: &quot;原菜&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+            &quot;taskId&quot;: &quot;2fad4b07-3ab5-4e47-ac2b-e43442216666&quot;
+          },
+          &quot;state&quot;: &quot;TASK_STATE_INPUT_REQUIRED&quot;,
+          &quot;timestamp&quot;: &quot;2026-12-18T14:14:34.513Z&quot;
+        }
+      }
+    }
+  },
+  &quot;sender&quot;: 0,
+  &quot;skill&quot;: &quot;campus.negotiation&quot;,
+  &quot;version&quot;: &quot;1.0&quot;
+}</pre></details></div><div class="item"><div class="line"><b>2　小禾的豚豚 · 还价</b><span class="tag">1.6 秒</span></div>
+    <p class="tint">预算限3积分，请调整费用并确认20分钟内送达。</p>
+    <small>请求由阿栗的豚豚发出 · qwen3.8-flash · 387 tokens · 调用标识 cc6afd10d3f3</small>
+    <details><summary>查看第 2 对 A2A 请求和回执</summary><pre>{
+  &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+  &quot;binding&quot;: &quot;JSONRPC&quot;,
+  &quot;dest&quot;: 0,
+  &quot;ms&quot;: 1641.81,
+  &quot;req&quot;: {
+    &quot;id&quot;: &quot;cacd9312-5788-4ba2-a010-945e5c70fa4e&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;SendMessage&quot;,
+    &quot;params&quot;: {
+      &quot;configuration&quot;: {
+        &quot;acceptedOutputModes&quot;: [
+          &quot;application/json&quot;,
+          &quot;text/plain&quot;
+        ],
+        &quot;historyLength&quot;: 0
+      },
+      &quot;message&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;messageId&quot;: &quot;9e500481-882f-4070-9497-c558418fe085&quot;,
+        &quot;parts&quot;: [
+          {
+            &quot;data&quot;: {
+              &quot;action&quot;: &quot;judge&quot;,
+              &quot;brief&quot;: {
+                &quot;area&quot;: &quot;东区&quot;,
+                &quot;avoid&quot;: &quot;不辣&quot;,
+                &quot;backup&quot;: &quot;不替换&quot;,
+                &quot;dish&quot;: &quot;番茄炒蛋饭 x1&quot;,
+                &quot;menu&quot;: {
+                  &quot;backup&quot;: 0,
+                  &quot;dish&quot;: 12
+                },
+                &quot;minutes&quot;: 20,
+                &quot;mode&quot;: &quot;楼下自取&quot;,
+                &quot;offer&quot;: 3,
+                &quot;shop&quot;: &quot;二食堂&quot;
+              },
+              &quot;history&quot;: [],
+              &quot;proposal&quot;: {
+                &quot;action&quot;: &quot;offer&quot;,
+                &quot;cost&quot;: 12,
+                &quot;eta&quot;: 16,
+                &quot;fee&quot;: 4,
+                &quot;item&quot;: &quot;番茄炒蛋饭 x1&quot;,
+                &quot;say&quot;: &quot;番茄炒蛋饭，跑腿费4积分，最早16分钟到。&quot;,
+                &quot;use&quot;: &quot;原菜&quot;
+              }
+            },
+            &quot;mediaType&quot;: &quot;application/json&quot;
+          }
+        ],
+        &quot;role&quot;: &quot;ROLE_USER&quot;
+      }
+    }
+  },
+  &quot;res&quot;: {
+    &quot;id&quot;: &quot;cacd9312-5788-4ba2-a010-945e5c70fa4e&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;result&quot;: {
+      &quot;task&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;id&quot;: &quot;a173cf44-c193-482f-b09b-e82375ba2a03&quot;,
+        &quot;status&quot;: {
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+            &quot;messageId&quot;: &quot;05ce1148-05a0-4e8f-a702-a8f9851b9daf&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;text&quot;: &quot;预算限3积分，请调整费用并确认20分钟内送达。&quot;
+              },
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;counter&quot;,
+                  &quot;eta&quot;: 20,
+                  &quot;fee&quot;: 3,
+                  &quot;model&quot;: {
+                    &quot;elapsed&quot;: 1637,
+                    &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                    &quot;tokens&quot;: 387,
+                    &quot;trace&quot;: &quot;cc6afd10d3f3&quot;
+                  },
+                  &quot;say&quot;: &quot;预算限3积分，请调整费用并确认20分钟内送达。&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+            &quot;taskId&quot;: &quot;a173cf44-c193-482f-b09b-e82375ba2a03&quot;
+          },
+          &quot;state&quot;: &quot;TASK_STATE_INPUT_REQUIRED&quot;,
+          &quot;timestamp&quot;: &quot;2026-12-18T14:14:36.167Z&quot;
+        }
+      }
+    }
+  },
+  &quot;sender&quot;: 2,
+  &quot;skill&quot;: &quot;campus.negotiation&quot;,
+  &quot;version&quot;: &quot;1.0&quot;
+}</pre></details></div><div class="item"><div class="line"><b>3　阿栗的豚豚 · 婉拒</b><span class="tag">1.4 秒</span></div>
+    <p class="tint">跑腿费最低4积分，无法降至3积分。</p>
+    <small>请求由小禾的豚豚发出 · qwen3.8-flash · 527 tokens · 调用标识 895d187d2318</small>
+    <details><summary>查看第 3 对 A2A 请求和回执</summary><pre>{
+  &quot;agent&quot;: &quot;阿栗的豚豚&quot;,
+  &quot;binding&quot;: &quot;JSONRPC&quot;,
+  &quot;dest&quot;: 2,
+  &quot;ms&quot;: 1428.84,
+  &quot;req&quot;: {
+    &quot;id&quot;: &quot;1a377709-2e66-46a2-9cf9-755c1b162a84&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;SendMessage&quot;,
+    &quot;params&quot;: {
+      &quot;configuration&quot;: {
+        &quot;acceptedOutputModes&quot;: [
+          &quot;application/json&quot;,
+          &quot;text/plain&quot;
+        ],
+        &quot;historyLength&quot;: 0
+      },
+      &quot;message&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;messageId&quot;: &quot;44017c5f-6a83-4b66-9429-e0b373fc3d79&quot;,
+        &quot;parts&quot;: [
+          {
+            &quot;data&quot;: {
+              &quot;action&quot;: &quot;offer&quot;,
+              &quot;brief&quot;: {
+                &quot;area&quot;: &quot;东区&quot;,
+                &quot;avoid&quot;: &quot;不辣&quot;,
+                &quot;backup&quot;: &quot;不替换&quot;,
+                &quot;dish&quot;: &quot;番茄炒蛋饭 x1&quot;,
+                &quot;menu&quot;: {
+                  &quot;backup&quot;: 0,
+                  &quot;dish&quot;: 12
+                },
+                &quot;minutes&quot;: 20,
+                &quot;mode&quot;: &quot;楼下自取&quot;,
+                &quot;offer&quot;: 3,
+                &quot;shop&quot;: &quot;二食堂&quot;
+              },
+              &quot;history&quot;: [
+                {
+                  &quot;action&quot;: &quot;offer&quot;,
+                  &quot;cost&quot;: 12,
+                  &quot;eta&quot;: 16,
+                  &quot;fee&quot;: 4,
+                  &quot;say&quot;: &quot;番茄炒蛋饭，跑腿费4积分，最早16分钟到。&quot;,
+                  &quot;use&quot;: &quot;原菜&quot;
+                },
+                {
+                  &quot;action&quot;: &quot;counter&quot;,
+                  &quot;eta&quot;: 20,
+                  &quot;fee&quot;: 3,
+                  &quot;say&quot;: &quot;预算限3积分，请调整费用并确认20分钟内送达。&quot;
+                }
+              ]
+            },
+            &quot;mediaType&quot;: &quot;application/json&quot;
+          }
+        ],
+        &quot;role&quot;: &quot;ROLE_USER&quot;,
+        &quot;taskId&quot;: &quot;2fad4b07-3ab5-4e47-ac2b-e43442216666&quot;
+      }
+    }
+  },
+  &quot;res&quot;: {
+    &quot;id&quot;: &quot;1a377709-2e66-46a2-9cf9-755c1b162a84&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;result&quot;: {
+      &quot;task&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;id&quot;: &quot;2fad4b07-3ab5-4e47-ac2b-e43442216666&quot;,
+        &quot;status&quot;: {
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+            &quot;messageId&quot;: &quot;313fd97f-9dbb-4cbd-8c3b-c105043a501d&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;text&quot;: &quot;跑腿费最低4积分，无法降至3积分。&quot;
+              },
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;decline&quot;,
+                  &quot;model&quot;: {
+                    &quot;elapsed&quot;: 1426,
+                    &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                    &quot;tokens&quot;: 527,
+                    &quot;trace&quot;: &quot;895d187d2318&quot;
+                  },
+                  &quot;say&quot;: &quot;跑腿费最低4积分，无法降至3积分。&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+            &quot;taskId&quot;: &quot;2fad4b07-3ab5-4e47-ac2b-e43442216666&quot;
+          },
+          &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+          &quot;timestamp&quot;: &quot;2026-12-18T14:14:37.603Z&quot;
+        }
+      }
+    }
+  },
+  &quot;sender&quot;: 0,
+  &quot;skill&quot;: &quot;campus.negotiation&quot;,
+  &quot;version&quot;: &quot;1.0&quot;
+}</pre></details></div><div class="item"><div class="line"><b>4　阿柏的豚豚 · 婉拒</b><span class="tag">2.0 秒</span></div>
+    <p class="tint">时间太赶，跑腿费也不够，这次接不了。</p>
+    <small>请求由小禾的豚豚发出 · qwen3.8-flash · 456 tokens · 调用标识 bd5de6a44c5a</small>
+    <details><summary>查看第 4 对 A2A 请求和回执</summary><pre>{
+  &quot;agent&quot;: &quot;阿柏的豚豚&quot;,
+  &quot;binding&quot;: &quot;JSONRPC&quot;,
+  &quot;dest&quot;: 11,
+  &quot;ms&quot;: 1996.44,
+  &quot;req&quot;: {
+    &quot;id&quot;: &quot;c219edd3-5510-4440-b04d-56034726d302&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;SendMessage&quot;,
+    &quot;params&quot;: {
+      &quot;configuration&quot;: {
+        &quot;acceptedOutputModes&quot;: [
+          &quot;application/json&quot;,
+          &quot;text/plain&quot;
+        ],
+        &quot;historyLength&quot;: 0
+      },
+      &quot;message&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;messageId&quot;: &quot;b8ee9463-843e-442e-9ba4-a3c1c2d2e4e4&quot;,
+        &quot;parts&quot;: [
+          {
+            &quot;data&quot;: {
+              &quot;action&quot;: &quot;offer&quot;,
+              &quot;brief&quot;: {
+                &quot;area&quot;: &quot;东区&quot;,
+                &quot;avoid&quot;: &quot;不辣&quot;,
+                &quot;backup&quot;: &quot;不替换&quot;,
+                &quot;dish&quot;: &quot;番茄炒蛋饭 x1&quot;,
+                &quot;menu&quot;: {
+                  &quot;backup&quot;: 0,
+                  &quot;dish&quot;: 12
+                },
+                &quot;minutes&quot;: 20,
+                &quot;mode&quot;: &quot;楼下自取&quot;,
+                &quot;offer&quot;: 3,
+                &quot;shop&quot;: &quot;二食堂&quot;
+              },
+              &quot;history&quot;: []
+            },
+            &quot;mediaType&quot;: &quot;application/json&quot;
+          }
+        ],
+        &quot;role&quot;: &quot;ROLE_USER&quot;
+      }
+    }
+  },
+  &quot;res&quot;: {
+    &quot;id&quot;: &quot;c219edd3-5510-4440-b04d-56034726d302&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;result&quot;: {
+      &quot;task&quot;: {
+        &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+        &quot;id&quot;: &quot;a6b760bd-22b6-4c31-9dce-63fe35cbee7e&quot;,
+        &quot;status&quot;: {
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;6d86f6c8-2f34-4448-883d-0d310f61779c&quot;,
+            &quot;messageId&quot;: &quot;09bc0374-904b-4a04-b627-e9a6e7e99264&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;text&quot;: &quot;时间太赶，跑腿费也不够，这次接不了。&quot;
+              },
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;decline&quot;,
+                  &quot;model&quot;: {
+                    &quot;elapsed&quot;: 1994,
+                    &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                    &quot;tokens&quot;: 456,
+                    &quot;trace&quot;: &quot;bd5de6a44c5a&quot;
+                  },
+                  &quot;say&quot;: &quot;时间太赶，跑腿费也不够，这次接不了。&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+            &quot;taskId&quot;: &quot;a6b760bd-22b6-4c31-9dce-63fe35cbee7e&quot;
+          },
+          &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+          &quot;timestamp&quot;: &quot;2026-12-18T14:14:39.620Z&quot;
+        }
+      }
+    }
+  },
+  &quot;sender&quot;: 0,
+  &quot;skill&quot;: &quot;campus.negotiation&quot;,
+  &quot;version&quot;: &quot;1.0&quot;
+}</pre></details></div><p class="note">此次从询问到结束约 7 秒。没有提醒不合适的同学本人，没有冻结积分。单次记录不代表平均用时。此轮对话直接提到了报价底线。现版会隐藏含个人底线的表述，另列本轮实际报价。</p></article>
+ <article class="card" id="refund"><h2>02　谈成以后，谁能动积分？</h2><p>另一场双端测试中，求助人要一份不辣鸡腿饭，缺货可换青菜炒饭。以下是两只豚豚在成交前的实际往来。</p><div class="item"><div class="line"><b>1　橘子的豚豚 · 报价</b><span class="tag">1.5 秒</span></div>
+    <p class="tint">鸡腿饭可带，跑腿费3积分，预计30分钟送达。</p>
+    <small>请求由小禾的豚豚发出 · qwen3.8-flash · 394 tokens · 调用标识 9aa9c862f7bb</small>
+    <details><summary>查看第 1 对 A2A 请求和回执</summary><pre>{
+  &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+  &quot;binding&quot;: &quot;JSONRPC&quot;,
+  &quot;dest&quot;: 1,
+  &quot;ms&quot;: 1510.47,
+  &quot;req&quot;: {
+    &quot;id&quot;: &quot;00713508-9237-4c80-8dd6-1689503c3b98&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;SendMessage&quot;,
+    &quot;params&quot;: {
+      &quot;configuration&quot;: {
+        &quot;acceptedOutputModes&quot;: [
+          &quot;application/json&quot;,
+          &quot;text/plain&quot;
+        ],
+        &quot;historyLength&quot;: 0
+      },
+      &quot;message&quot;: {
+        &quot;contextId&quot;: &quot;da30ceb6-1c52-42f2-86fb-07577e3de579&quot;,
+        &quot;messageId&quot;: &quot;d90fb96a-37d0-44b4-bece-7fac6d5764d3&quot;,
+        &quot;parts&quot;: [
+          {
+            &quot;data&quot;: {
+              &quot;action&quot;: &quot;offer&quot;,
+              &quot;brief&quot;: {
+                &quot;area&quot;: &quot;东区&quot;,
+                &quot;avoid&quot;: &quot;不辣&quot;,
+                &quot;backup&quot;: &quot;青菜炒饭&quot;,
+                &quot;dish&quot;: &quot;鸡腿饭 1份&quot;,
+                &quot;minutes&quot;: 30,
+                &quot;mode&quot;: &quot;放取餐架&quot;,
+                &quot;offer&quot;: 3,
+                &quot;shop&quot;: &quot;一食堂&quot;
+              },
+              &quot;history&quot;: []
+            },
+            &quot;mediaType&quot;: &quot;application/json&quot;
+          }
+        ],
+        &quot;role&quot;: &quot;ROLE_USER&quot;
+      }
+    }
+  },
+  &quot;res&quot;: {
+    &quot;id&quot;: &quot;00713508-9237-4c80-8dd6-1689503c3b98&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;result&quot;: {
+      &quot;task&quot;: {
+        &quot;contextId&quot;: &quot;da30ceb6-1c52-42f2-86fb-07577e3de579&quot;,
+        &quot;id&quot;: &quot;e75a872d-5206-475e-8995-fc3732f9882a&quot;,
+        &quot;status&quot;: {
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;da30ceb6-1c52-42f2-86fb-07577e3de579&quot;,
+            &quot;messageId&quot;: &quot;699f7413-0732-4d52-93fd-790f7a515ac8&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;text&quot;: &quot;鸡腿饭可带，跑腿费3积分，预计30分钟送达。&quot;
+              },
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;offer&quot;,
+                  &quot;cost&quot;: 15,
+                  &quot;eta&quot;: 30,
+                  &quot;fee&quot;: 3,
+                  &quot;model&quot;: {
+                    &quot;elapsed&quot;: 1506,
+                    &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                    &quot;tokens&quot;: 394,
+                    &quot;trace&quot;: &quot;9aa9c862f7bb&quot;
+                  },
+                  &quot;say&quot;: &quot;鸡腿饭可带，跑腿费3积分，预计30分钟送达。&quot;,
+                  &quot;use&quot;: &quot;原菜&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+            &quot;taskId&quot;: &quot;e75a872d-5206-475e-8995-fc3732f9882a&quot;
+          },
+          &quot;state&quot;: &quot;TASK_STATE_INPUT_REQUIRED&quot;,
+          &quot;timestamp&quot;: &quot;2026-12-18T14:05:05.104Z&quot;
+        }
+      }
+    }
+  },
+  &quot;sender&quot;: 0,
+  &quot;skill&quot;: &quot;campus.negotiation&quot;,
+  &quot;version&quot;: &quot;1.0&quot;
+}</pre></details></div><div class="item"><div class="line"><b>2　小禾的豚豚 · 建议主人确认</b><span class="tag">2.6 秒</span></div>
+    <p class="tint">不辣鸡腿饭符合，费用合理，同意放取餐架。</p>
+    <small>请求由橘子的豚豚发出 · qwen3.8-flash · 344 tokens · 调用标识 77793e30276e</small>
+    <details><summary>查看第 2 对 A2A 请求和回执</summary><pre>{
+  &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+  &quot;binding&quot;: &quot;JSONRPC&quot;,
+  &quot;dest&quot;: 0,
+  &quot;ms&quot;: 2603.53,
+  &quot;req&quot;: {
+    &quot;id&quot;: &quot;2a972a3a-bd72-4807-8eb8-d2a988b0ceaa&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;method&quot;: &quot;SendMessage&quot;,
+    &quot;params&quot;: {
+      &quot;configuration&quot;: {
+        &quot;acceptedOutputModes&quot;: [
+          &quot;application/json&quot;,
+          &quot;text/plain&quot;
+        ],
+        &quot;historyLength&quot;: 0
+      },
+      &quot;message&quot;: {
+        &quot;contextId&quot;: &quot;da30ceb6-1c52-42f2-86fb-07577e3de579&quot;,
+        &quot;messageId&quot;: &quot;59e573f7-4c2b-41c8-ac87-666d710f0fb0&quot;,
+        &quot;parts&quot;: [
+          {
+            &quot;data&quot;: {
+              &quot;action&quot;: &quot;judge&quot;,
+              &quot;brief&quot;: {
+                &quot;area&quot;: &quot;东区&quot;,
+                &quot;avoid&quot;: &quot;不辣&quot;,
+                &quot;backup&quot;: &quot;青菜炒饭&quot;,
+                &quot;dish&quot;: &quot;鸡腿饭 1份&quot;,
+                &quot;minutes&quot;: 30,
+                &quot;mode&quot;: &quot;放取餐架&quot;,
+                &quot;offer&quot;: 3,
+                &quot;shop&quot;: &quot;一食堂&quot;
+              },
+              &quot;history&quot;: [],
+              &quot;proposal&quot;: {
+                &quot;action&quot;: &quot;offer&quot;,
+                &quot;cost&quot;: 15,
+                &quot;eta&quot;: 30,
+                &quot;fee&quot;: 3,
+                &quot;item&quot;: &quot;鸡腿饭 1份&quot;,
+                &quot;say&quot;: &quot;鸡腿饭可带，跑腿费3积分，预计30分钟送达。&quot;,
+                &quot;use&quot;: &quot;原菜&quot;
+              }
+            },
+            &quot;mediaType&quot;: &quot;application/json&quot;
+          }
+        ],
+        &quot;role&quot;: &quot;ROLE_USER&quot;
+      }
+    }
+  },
+  &quot;res&quot;: {
+    &quot;id&quot;: &quot;2a972a3a-bd72-4807-8eb8-d2a988b0ceaa&quot;,
+    &quot;jsonrpc&quot;: &quot;2.0&quot;,
+    &quot;result&quot;: {
+      &quot;task&quot;: {
+        &quot;contextId&quot;: &quot;da30ceb6-1c52-42f2-86fb-07577e3de579&quot;,
+        &quot;id&quot;: &quot;fe477e1e-eea5-42ec-af51-bf0b89ac2285&quot;,
+        &quot;status&quot;: {
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;da30ceb6-1c52-42f2-86fb-07577e3de579&quot;,
+            &quot;messageId&quot;: &quot;984deb42-d565-4d44-8192-7cdc0aba3240&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;text&quot;: &quot;不辣鸡腿饭符合，费用合理，同意放取餐架。&quot;
+              },
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;recommend&quot;,
+                  &quot;model&quot;: {
+                    &quot;elapsed&quot;: 2599,
+                    &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                    &quot;tokens&quot;: 344,
+                    &quot;trace&quot;: &quot;77793e30276e&quot;
+                  },
+                  &quot;say&quot;: &quot;不辣鸡腿饭符合，费用合理，同意放取餐架。&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+            &quot;taskId&quot;: &quot;fe477e1e-eea5-42ec-af51-bf0b89ac2285&quot;
+          },
+          &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+          &quot;timestamp&quot;: &quot;2026-12-18T14:05:07.722Z&quot;
+        }
+      }
+    }
+  },
+  &quot;sender&quot;: 1,
+  &quot;skill&quot;: &quot;campus.negotiation&quot;,
+  &quot;version&quot;: &quot;1.0&quot;
+}</pre></details></div>
+ <h3>两人操作 · 服务端记账</h3><div class="item"><b>双方分别点头</b><p>餐费上限 22 分，跑腿费 3 分，先锁 25 分。大模型不能动账。</p></div>
+ <div class="item"><b>按模拟小票退差</b><p>带饭人填了 14.50 分，退回 7.50 分。送达留证时仍有 17.50 分待结算。</p></div>
+ <div class="item"><b>双方同意部分退款</b><p>求助人提出退 2.50 分后，自动放款暂停。带饭人同意，最终收到 15 分。双方余额分别为 85 和 115 分。</p></div></article></section>
+ <aside><div class="card"><h3>自己试一次</h3><p>按自己的口味说一句话。想两个人试，用另一台设备扫本单的专属码。</p><a href="https://projects.wuduoyi.cn/t02/meal.html">打开在线带饭 →</a></div>
+ <div class="card"><h3>怎么看报文</h3><p>展开任一条，req 是请求，res 是对方发回的结果。每笔协商共用 contextId。模型给出的提议放在回复的 data 里。</p><small>每次使用会有不同的模型输出。这两段只读记录来自实际服务上的虚构演练。请求与回执已用 Python A2A SDK 核对格式。调用标识是本系统生成的摘要，并非供应商凭证。</small></div></aside></main>
+ <footer>虚构校园 · 模拟角色和积分 · 无真实支付或配送</footer></body></html>
