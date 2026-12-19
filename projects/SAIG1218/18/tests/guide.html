@@ -1,0 +1,20 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>第 18 题 · 陶仙居店主语音账本</title>
+<style>@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;padding:12mm 15mm;font:14px/1.68 "Microsoft YaHei",sans-serif;color:#1e352d}header{background:#144f40;color:white;border-radius:16px;position:relative;padding:22px 26px}header img{width:175px;position:absolute;right:10px;bottom:6px}header span{color:#ffda9e;font-weight:bold;letter-spacing:1.2px}h1{margin:4px 0;font-size:27px}h2{margin:19px 0 7px;color:#125844;font-size:18px;border-bottom:1px solid #d5e2d9;padding-bottom:5px}p{margin:5px 0}b{color:#105841}strong{color:#c24920}.tip{margin:14px 0 0;padding:10px 15px;border-radius:9px;background:#eef6ef}table{font-size:13.6px;width:100%;border-collapse:collapse}td{padding:5px 8px;border-bottom:1px solid #e7ece6}td:first-child{font-weight:bold;white-space:nowrap;color:#176249}footer{margin-top:12px;color:#5e6c65;font-size:12px}</style>
+<header><span>SAIG 2026　 /　 #18　 /　 T03 小店与本地生活</span><h1>陶仙居 · 店主语音记账和备料建议</h1>收工时说清今天的买卖，核对收支，再看明天备多少面。<img src="../web/bowl.svg"></header>
+<div class="tip"><b>本机启动　</b> Windows 10 / 11 x64，完整解压，双击「启动账本.cmd」。用 Chrome 或 Edge 访问 http://127.0.0.1:18218/，保持启动窗口开启。内含离线运行环境，无需 API 密钥。</div>
+<h2>五分钟现场演示</h2>
+<table><tr><td>0:00 – 0:30</td><td>打开演示账本。30 天共 240 笔模拟流水，可切换日期。刷新即重置。</td></tr>
+<tr><td>0:30 – 2:00</td><td>允许麦克风，点「开始说话」。说“卖了十二碗热干面，每碗六块钱”，结束并确认。再说“进了二十斤面条，一共花了六十元”。可在入账前修正。</td></tr>
+<tr><td>2:00 – 3:00</td><td>核对日报及周报，销售加 72 元、进货加 60 元，差额加 12 元。点周报日期可查当日，点流水可修改或删除。收支差额未扣人工、房租等费用。</td></tr>
+<tr><td>3:00 – 4:10</td><td>刷新恢复样例。打开明日备料，在小雨与晴天间切换，说明销量、天气系数和配方如何影响数量。天气需按当地预报手选。</td></tr>
+<tr><td>4:10 – 5:00</td><td>打开店主账户并新建空账。试记一笔，锁账后再解锁，展示演示账与个人账隔离。</td></tr></table>
+<h2>怎样复算备料量</h2>
+<p>近 7 天面食销量 ÷ 有面食销售的天数 × 天气系数，向上取整。假设雨天到店人数减少，小雨乘 0.90，晴天乘 1.05。分品种按销量占比分配，余数大的先补齐。配方和系数均为演示假设。</p>
+<p><b>12 月 18 日样例　</b>846 ÷ 7 × 0.90 ≈ 108.77，备 109 碗。每碗用面 150 克，需 16.35 公斤，向上取到 16.4 公斤。采购前扣除可用库存。无销量时不做推算。</p>
+<h2>十句语音自测 · 更多分组结果见审计</h2>
+<p><strong>10 / 10 句匹配</strong>　3 种普通话合成音色，10 段 WAV 共 11 笔。通过模拟麦克风和录音导入测试，逐笔核对类型、品名、数量、单位和金额。含一句多笔、单价、总价及小数。真人口音及现场噪声仍需实测。</p>
+<p>可从「文字录入 → 导入录音」选 tests 下的 1.wav 至 10.wav。销售漏报金额时按示例菜单估算，进货需给出金额。只报总额按一笔记，不计销量。核对金额再保存，特别留意“元”和“角”。</p>
+<h2>店主账户和隐私</h2>
+<p>真实流水只记入自己的账户。本机识别录音，不留音频文件。账本用口令派生密钥加密，只保存在当前浏览器。离开时请锁账。清除站点数据、无痕窗口关闭或遗忘口令会导致账本无法恢复。</p>
+<footer>陶仙居鱼籽炸酱面　·　SenseVoiceSmall（Alibaba / FunAudioLLM）与 sherpa-onnx　·　截图见 screens 目录</footer>
+</html>

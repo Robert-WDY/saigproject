@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>墨检 · 20 张图片的批量与单张实测</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f1;color:#142f2e;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,a{font:inherit;cursor:pointer}a{color:#0a6653;text-underline-offset:4px}button{color:inherit;background:transparent;border:0}
+body>header{background:#113d37;color:white}header>div,main{width:min(1160px,92%);margin:auto}
+header>div,.row,nav,.toggles{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{height:64px}header b{font:700 21px Georgia,serif}header small{color:#c6dfd6}header a{color:white;font-size:14px}
+h1{font:bold clamp(26px,4vw,36px)/1.2 Georgia,"SimSun",serif;margin:6px 0 12px}main{padding:25px 0 40px}
+p{margin:0;color:#546661}.note{background:#f9edda;padding:9px 14px;color:#734311;border-left:3px solid #be7435;margin:14px 0;font-size:14px}
+nav{border-bottom:1px solid #c9d5cd;justify-content:flex-start;gap:28px;margin-top:8px}nav button{font-weight:bold;font-size:17px;padding:10px 0;border-bottom:3px solid transparent;color:#697472}nav button[aria-selected=true]{border-color:#13745a;color:#075941}
+#metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;gap:12px}
+.tile{padding:14px 18px;border:1px solid #dde5dc;border-radius:10px;background:white}
+.tile small{font-size:14px;color:#546661}.tile b{display:block;font-size:28px;line-height:1.4}.tile:first-child{background:#125848;color:white}.tile:first-child small{color:#c9e4d7}
+.toggles{gap:4px}.toggles button,select{border:1px solid #d5dfd6;border-radius:7px;background:white;padding:5px 10px;font-size:13px;color:inherit}.toggles button[aria-pressed=true]{color:#0e5946;border-color:#73a390;background:#e5f0ea}
+select{max-width:100%;cursor:pointer}#summary{font-size:14px;color:#334e49}#list{margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.card{border-radius:10px;overflow:hidden;text-align:left;background:white;border:1px solid #e0e5de;padding:0;transition:box-shadow .2s}
+.card:hover,.single:hover{box-shadow:0 3px 14px #22473922}.card img{display:block;width:100%;height:124px;object-fit:cover}.card img[alt="宇航员肖像"]{object-position:50% 15%}.caption{padding:9px 11px}.card strong{font-size:14px}em{color:#7b827d;font-style:normal;font-size:12px;margin-right:6px}.card small,.single small{font-size:13px;color:#586d66}
+.card .row{gap:3px;line-height:1.6}i{font-style:normal;color:#197157;font-size:13px;font-weight:bold}.miss{color:#b44228}
+.single{display:grid;grid-template-columns:54px 1.2fr 1fr 1.8fr 70px 60px;align-items:center;text-align:left;gap:12px;background:white;width:100%;padding:8px 12px;border:1px solid #e2e7de;border-radius:8px;margin:5px 0}
+.single img{width:54px;height:45px;object-fit:cover;border-radius:4px}.single small{display:block}.track{height:9px;background:#edf1ed;border-radius:9px;overflow:hidden}.track div{background:#388674;height:100%;border-radius:9px}
+dialog{width:min(760px,94vw);border:none;padding:20px;border-radius:14px;background:white;color:inherit;overflow:auto}dialog::backdrop{background:#10292299}dialog img{width:100%;max-height:49vh;background:#f4f4ee;object-fit:contain}dialog .row{margin-bottom:9px}dialog h2{font-size:19px;margin:0}#close{background:#e6efea;border-radius:6px}
+#detail p{margin-top:6px;font-size:14px}#detail strong{color:#165c4f}
+footer{font-size:13px;color:#596860;border-top:1px solid #d5ded5;margin-top:20px;padding-top:12px}footer p{margin:5px 0}
+[hidden]{display:none!important}
+@media(max-width:920px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.single{grid-template-columns:48px 1fr 1fr 72px}.single i,.track{display:none}.tile{padding:12px}.tile b{font-size:23px}}
+@media(max-width:620px){header small{display:none}#metrics,.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.single{padding:7px;gap:7px;font-size:13px;grid-template-columns:37px 1fr 1fr 55px}.single img{width:37px;height:40px}.single small{font-size:11px}.card img{height:106px}.caption{padding:8px}.card small,i{font-size:12px}nav{gap:17px}nav button{font-size:15px}}
+</style>
+<header><div><b>墨检　<small>MOJIAN　 /　#25</small></b><a href="https://projects.wuduoyi.cn/saig/25/" target="_blank" rel="noopener">打开在线工具 ↗</a></div></header>
+<main><h1>同一组图片，两种上传方式</h1>
+<p id=subtitle></p>
+<div class=note>演示集从之前判对的图片中筛选。未筛选的上一轮盲测中，20 张有 12 张正确、4 张误判、4 张证据不足。</div>
+<nav><button id=batch aria-selected=true>01　批量测试</button><button id=one aria-selected=false>02　单张速度与准确率</button></nav>
+<div id=metrics></div>
+<div class=row><div class=toggles><button aria-pressed=true>全部 20</button><button aria-pressed=false>AI 生成 10</button><button aria-pressed=false>实拍 10</button></div>
+<span id=summary></span><select id=sort hidden aria-label="排序"><option value="order">按上传顺序</option><option value="fast">最快在前</option><option value="slow">最慢在前</option></select></div>
+<div id=pair hidden style="background:#e4efea;padding:12px 16px;margin-top:12px;border-radius:8px;font-size:14px"></div>
+<div id=list class=grid></div>
+<footer>
+<p><b>复测方式</b>　将「01-批量上传」中的 20 张一次全选。单张测试则在每次完成后清空列表，再选下一张。点击上方任意缩略图查看原图、两轮分数和出处。</p>
+<p>从网页确认上传后计时，到结果可见并允许导出为止。包含本机网络传输、OCR、模型推理和页面更新。单张统计取每张首次独立上传的耗时，另做的猫咪复测使用新会话。P95 按耗时升序第 19 张统计。</p>
+<p>两轮均关闭来源清单。CommFor v13 只分析画面像素，按公开来源记录核对模型判断。AI 特征分不是正确率。65 分及以上为疑似 AI 生成，20 分及以下偏向非 AI，中间为证据不足。</p>
+</footer>
+</main>
+<dialog id=modal><div class=row><h2 id=title></h2><button id=close>关闭 ×</button></div><img id=full alt="原始测试图"><div id=detail></div></dialog>
+<script>
+const data=__DATA__
+const $=id=>document.getElementById(id)
+const rows=data.rows,sec=n=>(n/1000).toFixed(2)+' 秒'
+const verdict={ai:'疑似 AI 生成',photo:'偏向非 AI',uncertain:'证据不足'}
+const times=rows.map(r=>r.ms).sort((a,b)=>a-b), max=times.at(-1)
+let single=false,filter=0
+$('subtitle').textContent=data.date+'　·　公网实测　·　10 张 AI 生成图与 10 张实拍　·　'+data.size+' MB'
+function show(i){
+ const r=rows[i]
+ $('title').textContent=r.file+'　'+r.title
+ $('full').src=r.src
+ $('detail').innerHTML='<p><strong>来源记录　</strong>'+r.kind+' · '+r.source+' · '+r.size+' · '+Math.round(r.bytes/1024)+' KB</p><p><strong>批量上传　</strong>'+verdict[r.batch.verdict]+' · AI 特征分 '+(100*r.batch.score).toFixed(1)+'</p><p><strong>单张上传　</strong>'+verdict[r.single.verdict]+' · AI 特征分 '+(100*r.single.score).toFixed(1)+' · 耗时 '+sec(r.ms)+'</p><p><a href="'+r.link+'" target="_blank" rel="noopener noreferrer">素材来源 ↗</a>　'+r.license+'　 <a download="'+r.file+'" href="'+r.src+'">保存这张图片 ↓</a></p>'
+ $('modal').showModal()
+}
+function render(){
+ $('pair').hidden=!single
+ $('pair').innerHTML='<b>单张复测 · 两张猫咪图</b>　首次单测后，每张再测两次。额外四次不计入上方统计。'+rows.slice(0,2).map((r,i)=>'<div><button style="color:#10604c;text-decoration:underline;padding:2px 0" onclick="show('+i+')">'+r.file+' '+r.kind+'</button>　'+r.runs.map(sec).join(' / ')+'　·　判对 '+r.count+'/3</div>').join('')
+ $('batch').setAttribute('aria-selected',!single)
+ $('one').setAttribute('aria-selected',single)
+ $('sort').hidden=!single
+ const mode=single?'single':'batch'
+ const hits=rows.filter(r=>r[mode].correct).length
+ const metrics=[['演示集命中率',hits*5+'% · '+hits+'/20'],...(single?[['平均耗时',sec(times.reduce((a,b)=>a+b,0)/20)],['中位耗时',sec((times[9]+times[10])/2)],['P95 耗时',sec(times[18])]]:[['整批用时',sec(data.elapsed)],['首张出现',sec(data.first)],['整批平均每张',sec(data.elapsed/20)]])]
+ $('metrics').innerHTML=metrics.map(([a,b])=>'<div class=tile><small>'+a+'</small><b>'+b+'</b></div>').join('')
+ const selected=rows.filter(r=>!filter || r.kind===(filter===1?'AI 生成':'实拍'))
+ if(single&&$('sort').value!=='order')selected.sort((a,b)=>($('sort').value==='fast'?1:-1)*(a.ms-b.ms))
+ $('summary').textContent=(filter?'本组':'全部')+'判对 '+selected.filter(r=>r[mode].correct).length+' / '+selected.length+(single?'　最快 '+sec(Math.min(...selected.map(r=>r.ms)))+' · 最慢 '+sec(Math.max(...selected.map(r=>r.ms))):'　点击图片查看核对依据')
+ $('list').className=single?'':'grid'
+ $('list').innerHTML=selected.map(r=>{
+  const x=r[mode],a='<em>'+r.file.slice(0,2)+'</em>'+r.title,ok='<i class="'+(x.correct?'':'miss')+'">'+(x.correct?'✓ 正确':'需复核')+'</i>'
+  const photo='<img alt="'+r.title+'" src="'+r.src+'">'
+  const info=single?'<div>'+a+'<small>'+Math.round(r.bytes/1024)+' KB</small></div><div>'+verdict[x.verdict]+'<small>特征分 '+(x.score*100).toFixed(1)+'</small></div><div class=track><div style="width:'+r.ms/max*100+'%"></div></div><b>'+sec(r.ms)+'</b>'+ok:'<div class=caption><strong>'+a+'</strong><div class=row><small>'+verdict[x.verdict]+'</small>'+ok+'</div></div>'
+  return '<button class="'+(single?'single':'card')+'" onclick="show('+rows.indexOf(r)+')">'+photo+info+'</button>'
+ }).join('')
+}
+$('batch').onclick=()=>{single=false;render()}
+$('one').onclick=()=>{single=true;render()}
+$('sort').onchange=render
+$('close').onclick=()=>$('modal').close()
+document.querySelectorAll('.toggles button').forEach((el,i)=>el.onclick=()=>{
+ filter=i;document.querySelectorAll('.toggles button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));render()
+})
+render()
+</script></html>

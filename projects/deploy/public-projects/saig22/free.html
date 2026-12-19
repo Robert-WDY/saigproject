@@ -1,0 +1,46 @@
+<dialog id="free" aria-labelledby="editorName">
+<div class="studioTop">
+<div class="studioBrand"><button id="leaveFree" title="返回作品" aria-label="返回作品">‹</button><h2 id="editorName">文创定制</h2></div>
+<nav id="modes" aria-label="产品"><button data-mode="1">帆布袋</button><button data-mode="0">明信片</button><button data-mode="2">冰箱贴</button></nav>
+<div class="deliver"><button id="exportPDF" class="primary">下载 PDF</button>
+<details id="moreExports"><summary aria-label="更多下载" title="更多下载">⌄</summary>
+<div><button id="exportScene">下载效果图 PNG</button><button id="freeZip">下载生产包 ZIP</button><button id="keep">存为素材</button><button id="toBag">放入帆布袋</button></div></details></div>
+</div>
+<div class="freeLayout">
+<section class="pool"><div class="row"><h3>图片素材</h3><label class="import">＋ 导入<input type="file" multiple accept="image/png,image/jpeg,image/webp" hidden id="localFiles"></label></div>
+<input id="assetQuery" placeholder="搜索地点或作品" aria-label="搜索素材"><div id="shelf"></div></section>
+<section class="desk">
+<div class="row toolsOne"><div class="toolsA"><button id="undoFree" aria-label="撤销" title="撤销">↶</button><button id="redoFree" aria-label="重做" title="重做">↷</button><button id="addText">＋ 文字</button></div>
+<div id="views"><button id="designView">编辑</button><button id="backView" hidden>背面</button><button id="sceneView">效果图</button></div></div>
+<div id="freeShapes"></div>
+<div id="workpad"><canvas id="surface" tabindex="0" aria-label="拖动图层，按删除键移除"></canvas><div id="hint"></div></div>
+<div class="underCanvas"><span id="freeSize"></span><button id="exportPhoto" hidden>下载效果图</button></div>
+<p id="freeInfo" role="status"></p>
+</section>
+<section id="properties">
+<div id="parts">
+<div class="row"><h3>图层</h3><button id="delLayer">删除</button></div>
+<div id="layerList"></div>
+<div id="freeFields"></div>
+<details id="moreLayers"><summary>更多编辑</summary>
+<select id="arrange" aria-label="图片版式"><option value="">图片版式</option><option value="row">居中横排</option><option value="grid">整齐网格</option><option value="scatter">错落拼贴</option></select>
+<div id="layerOps"><button id="upLayer">置顶</button><button id="forward">上移</button><button id="backward">下移</button><button id="bottom">置底</button><button id="copyLayer">复制</button></div>
+<div id="filters"><button data-filter="all">图文</button><button data-filter="image">纯图片</button><button data-filter="text">纯文字</button></div>
+<p id="modeHelp"></p><button id="emptyBoard">清空当前画布</button></details>
+</div>
+<div id="postFields" hidden>
+<h3>明信片背面</h3><p>可全部留白。寄送信息只在当前页面处理。</p>
+<p id="postAlert" role="alert"></p>
+<label>寄语<textarea id="oneWords" maxlength="75" rows="3" placeholder="每行 15 字，最多 5 行"></textarea></label>
+<label>收件人<input id="oneRecipient" maxlength="16" autocomplete="off"></label>
+<label>邮编<input id="oneCode" inputmode="numeric" placeholder="6 位数字" autocomplete="off"></label>
+<label>地址<textarea id="oneAddress" maxlength="48" rows="2" placeholder="两行，每行最多 24 字"></textarea></label>
+<label>字体<select id="oneFont"><option value="LongCang">手写</option><option value="MaShanZheng">毛笔</option></select></label>
+<button id="clearPost">清空收件信息</button>
+</div>
+<div id="sceneFields" hidden><h3>效果图</h3>
+<label>背景<select id="oneBg"><option value="stone">竹影石台</option><option value="wood">暖木书桌</option><option value="plain">纯色</option></select></label>
+<input type="color" id="oneColor" aria-label="背景颜色" value="#b6c6bc" hidden>
+<label id="fabricLine">袋身颜色<select id="oneCloth"><option value="#ffffff">原色</option><option value="#bbccbb">鼠尾草绿</option><option value="#869fb5">雾蓝</option><option value="#ce8871">砖红</option><option value="#394450">藏青</option></select></label>
+<p>场景和袋身仅用于展示，PDF 保留印刷内容。</p></div>
+</section></div></dialog>

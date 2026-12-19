@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>核价台 · 5 分钟现场演示</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f7f5;color:#183938;margin:0;font:16px/1.7 "Segoe UI","Microsoft YaHei",sans-serif}
+main{max-width:820px;padding:32px 24px;margin:auto}
+nav,header,article,footer{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+nav{justify-content:space-between;font-weight:600;color:#116c59}a{color:#0b6c59;text-underline-offset:4px}
+h1{font-size:clamp(27px,5vw,38px);line-height:1.35;margin:24px 0 8px;letter-spacing:-1px}h2{font-size:18px;margin:0 0 5px}
+p{margin:0}header{margin:20px 0 28px}
+header a{display:inline-block;border:1px solid #bfd2cc;background:white;text-decoration:none;padding:9px 14px;font-size:14px;font-weight:600;border-radius:8px}
+header a:first-child{color:white;background:#0b725e;border-color:#0b725e}
+article{align-items:baseline;border-top:1px solid #cfded9;padding:19px 0}time{font-weight:650;color:#0b725e;font-variant-numeric:tabular-nums;width:115px;font-size:14px}
+section{flex:1;min-width:245px}p{color:#395452}b{color:#103e3c}
+aside{background:#e0eee8;border-radius:10px;padding:18px;margin-top:12px;font-size:14px}
+footer{font-size:13px;color:#57726b;margin-top:20px;justify-content:space-between}
+@media print{body{background:white;font-size:13px}main{padding:0}article{padding:12px 0}header,footer{display:none}h1{font-size:25px}h2{font-size:16px}article{break-inside:avoid}}
+</style></head><body><main>
+<nav><span>核价台　/　5 分钟演示</span><a href="./">进入核价台 →</a></nav>
+<h1>总价对得上，报价就没错吗？</h1>
+<p>用一张市集报价单讲清怎么算钱，再用两份阅读节 Excel 演示怎么找漏项。所有演示数据均为模拟数据。</p>
+<header><a href="./#excel" target="_blank" rel="noopener">直接看 Excel 对比</a>
+<a download="07-阅读节基准.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,BASE_SAMPLE">下载基准表</a>
+<a download="08-阅读节待核.xlsx" href="data:application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;base64,EDIT_SAMPLE">下载待核表</a></header>
+<article><time>0:00 – 0:35</time><section><h2>开场 · 先看一张有问题的报价</h2>
+<p>“活动布置里，喷绘按面积、横幅按米、展架按套。人手算时容易漏一个点位，或者单价改了，总额和大写还停在上一版。我们拿一张故意改错的报价现场对一遍。”</p></section></article>
+<article><time>0:35 – 1:40</time><section><h2>打开核价台，先看主舞台的高清喷绘</h2>
+<p>“6.4 米乘 2.8 米是 17.92 平方米。约定每平米 24.5 元，这里把单价写成了 245 元，放大了十倍。点<b>按依据修正</b>，未税 439.04 元，加 6% 的税 26.34 元，含税就是 465.38 元。其他行若给的是含税价，工具会拆出税额，避免再加一次。”</p></section></article>
+<article><time>1:40 – 2:40</time><section><h2>修正剩余四处，观察金额变化</h2>
+<p>“旗帜税率改回 13%，吊牌数量恢复到 30 张，导视区漏了 4 套展架，点<b>补入报价</b>。最后点<b>按小写修正</b>。现在税额是 112.51 元，含税合计 <b>1,803.85 元</b>，大写尾数是捌角伍分。最初的 9 条提示里，有 4 条是跟着明细变化的金额差异。”</p></section></article>
+<article><time>2:40 – 3:50</time><section><h2>点顶部「Excel 演示」，展示总价不变的陷阱</h2>
+<p>“阅读节两版都写 2,900 元，但出口的 140 元展架被删了，背景布又多填了 140 元，正好抵消。对照原件还能查出屏幕次数、指示架数量和桌椅单价变了。右侧<b>与基准不同</b>列出 5 处，点<b>定位原行</b>可以回到对应行。”</p></section></article>
+<article><time>3:50 – 5:00</time><section><h2>请导师亲手改一份</h2>
+<p>“请把基准表另存一份，改五处，保留表头和工作表名。我先导入您改的文件，再点<b>添加基准 Excel</b>选未改原件。我们按改动字段和漏项逐个核对，公式联动不重复计分。”</p></section></article>
+<aside><b>如果被问到隐私和准确率</b><p>“网页在浏览器本机读表，文件无需上传。单表能查算术错误，完整查漏需要可信的基准。四份公开报价改错后，最终带基准回归命中了 20 处。没有基准时，只有 8 个改动行出现算术异常，另有 4 处空行疑点。特殊计费仍需人工确认。”</p></aside>
+<footer><span>Excel 文件只读，公式取已保存的值。工作台可编辑和核税。</span><a href="license.html">SheetJS 开源许可</a></footer>
+</main></body></html>

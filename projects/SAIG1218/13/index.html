@@ -1,0 +1,49 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>豚豚 · 托管账房</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#202e31;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;--brand:#125755}header{background:var(--brand);color:white;padding:25px 5% 44px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:5%;top:5%;width:280px;height:280px;border-radius:50%;border:35px double #ffffff20;box-shadow:0 0 0 32px #ffffff11,0 0 0 58px #ffffff11;pointer-events:none}h1{font-size:clamp(28px,4vw,45px);letter-spacing:.04em;margin:10px 0}header b{color:#ffe4a9;letter-spacing:.15em}main,nav,footer{max-width:1140px;margin:auto;padding:0 18px}nav{display:flex;position:relative;margin:-23px auto 22px;gap:6px;flex-wrap:wrap}button,select,input,textarea{font:inherit;color:inherit;background:white;padding:10px 15px;border:1px solid #ced7d3;border-radius:10px;max-width:100%;min-width:0}input,select,textarea{width:100%}textarea{min-height:92px}button{cursor:pointer;margin:3px 2px;font-weight:600}button:hover{border-color:var(--brand)}button.active,.primary{background:#ffda82;color:#272418;border-color:#ffda82}nav button{flex:1;min-width:fit-content;box-shadow:0 3px 9px #0001}button:focus-visible,input:focus-visible{outline:4px solid #459bf0}section{background:white;padding:24px;border-radius:18px;margin-bottom:17px;border:1px solid #e0e5e2;overflow-wrap:anywhere}h2,h3,p{margin:0 0 14px}small,footer{color:#55666a}footer{padding-bottom:35px}.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:15px}.stats strong{color:var(--brand);font-size:1.7em;display:block}.line{padding:13px 0;border-bottom:1px solid #e8edeb}.tag,mark{background:#ecf2eb;color:#244b33;padding:4px 9px;border-radius:7px;display:inline-block}label{display:block;margin-bottom:12px}#notice:not(:empty){background:#fff1ce;padding:14px;margin-bottom:15px;border-radius:10px}a{color:var(--brand)}@media(max-width:620px){section{padding:15px}header:after{display:none}nav button{font-size:14px;padding:10px}main,nav{padding:0 10px}}
+</style><header><b>T02　/　互助积分沙盒</b><h1>豚豚 · 托管账房</h1>先冻结，收货再放款。每一分都能追到对应的单据。</header><nav id="menu"></nav><main><div id="notice" role="status" aria-live="polite"></div><div id="screen"></div></main><footer>虚拟积分仅作演示，100 分等于 1 元模拟额度。单页单机模拟不同角色，无真实支付。浏览器本机保存，每次仅开一个窗口。每日限额按本地自然日累计下单，退款不恢复额度。</footer>
+<script>
+const $=s=>document.getElementById(s),v=s=>$(s).value.trim(),e=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),say=x=>$('notice').textContent=x,btn=(label,act,c='')=>'<button class="'+c+'" onclick="'+act+'">'+label+'</button>',box=(title,s)=>'<section><h2>'+title+'</h2>'+s+'</section>',line=s=>'<div class="line">'+s+'</div>',field=(label,id,value='',type='text')=>'<label>'+label+'<input type="'+type+'" id="'+id+'" value="'+e(value)+'"></label>',stats=obj=>'<div class="stats">'+Object.entries(obj).map(([l,n])=>'<section><small>'+l+'</small><strong>'+e(n)+'</strong></section>').join('')+'</div>',tabs=["\u53d1\u8d77\u4e92\u52a9", "\u8ba2\u5355\u5904\u7406", "\u9010\u7b14\u6d41\u6c34", "\u98ce\u63a7\u8bbe\u7f6e", "\u72b6\u6001\u6d41\u8f6c"];
+let page=1;
+function go(i,msg=''){page=i;$('menu').innerHTML=tabs.map((t,k)=>'<button data-view="'+(k+1)+'" class="'+(i===k+1?'active':'')+'" onclick="go('+(k+1)+')">'+t+'</button>').join('');say(msg);$('screen').innerHTML=view(i)}
+function save(name,body,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const seed=()=>({balance:50000,paid:0,list:[],logs:[],cap:5000,day:12000})
+let db=JSON.parse(localStorage.getItem('tun13v2')||'null')||seed()
+const yuan=n=>(n/100).toFixed(2),money=s=>/^\d{1,6}(\.\d{1,2})?$/.test(s)?Math.round(+s*100):0,held=()=>db.list.filter(x=>x.s<3).reduce((a,x)=>a+x.f,0),used=()=>db.list.filter(x=>x.day===new Date().toDateString()).reduce((a,x)=>a+x.f,0),states=['待接单','已接单','争议中','已放款','已退款']
+function sync(){db=JSON.parse(localStorage.getItem('tun13v2')||'null')||seed()}
+function txn(fn){return navigator.locks?navigator.locks.request('tun13-book',()=>{sync();fn()}):(sync(),fn())}
+addEventListener('storage',ev=>{if(ev.key==='tun13v2'){sync();if(page===2||page===3)go(page,'账本已同步')}})
+function settle(id,a){if(a.startsWith('仲裁')&&!confirm('仅限模拟人工仲裁员。请核实凭据，确认执行'+a+'？'))return;txn(()=>{let ok=act(id,a);go(2,ok?'处理完成':'已变更，拒绝重复操作')})}
+function store(){localStorage.setItem('tun13v2',JSON.stringify(db))}
+function record(x,reason){db.logs.unshift({id:x.id,t:new Date().toLocaleString(),reason,f:x.f,b:db.balance,h:held(),p:db.paid});store()}
+function start(name,f,sec){
+ if(!name||!Number.isInteger(f)||f<=0||!Number.isInteger(sec)||sec<1||sec>86400)return '请填写事项、正金额与 1–86400 的整数秒数'
+ if(f>db.cap||used()+f>db.day||f>db.balance)return '超过单笔、每日上限或可用余额'
+ let x={name,id:db.list.length+1,f,s:0,until:Date.now()+sec*1000,day:new Date().toDateString()}
+ db.list.unshift(x);db.balance-=f;record(x,'冻结');return '已冻结'
+}
+function act(id,a,now=Date.now()){
+ let x=db.list.find(x=>x.id===id);if(!x)return false
+ if(x.s===0&&now>=x.until)a='超时退回'
+ let next=[{'接单':1,'超时退回':4},{'确认收货':3,'提出争议':2},{'仲裁退回':4,'仲裁放款':3}][x.s]?.[a]
+ if(!Number.isInteger(next)||a==='超时退回'&&now<x.until)return false
+ x.s=next;if(next===3)db.paid+=x.f;if(next===4)db.balance+=x.f;record(x,a);return true
+}
+function scan(){let changed=false;for(let x of db.list)if(!x.s&&x.until<=Date.now())changed=act(x.id,'超时退回')||changed;if(changed)go(page,'超时未接单，已自动退回')}
+setInterval(()=>txn(scan),750)
+function send(){let s=start(v('name'),money(v('fee')),+v('sec'));if(s==='已冻结')go(2,s);else say(s)}
+function limits(){let a=money(v('single')),b=money(v('daily'));if(!a||b<a||a>5000)return say('单笔须在 0.01–50，每日不低于单笔');db.cap=a;db.day=b;store();go(4,'已保存，已有订单不受影响')}
+function view(i){
+ let head=stats({'主人可用':yuan(db.balance),'担保冻结':yuan(held()),'跑腿员所得':yuan(db.paid)})
+ let list=db.list.map(x=>line('<mark>#'+x.id+'　'+states[x.s]+'</mark>　'+e(x.name)+'　¥'+yuan(x.f)+(x.s?'':'　截止 '+new Date(x.until).toLocaleTimeString())+' '+([['接单'],['确认收货','提出争议'],['仲裁退回','仲裁放款'],[],[]][x.s]).map(a=>btn(a,"settle("+x.id+",'"+a+"')")).join(''))).join('')
+ return head+[
+ box('创建一笔托管',field('帮我做什么','name','食堂带一份午餐')+field('跑腿费 · 元','fee','6.50')+field('超时秒数','sec','60','number')+btn('确认冻结并发布','txn(send)','primary')+' 今日已用 '+yuan(used())+' / '+yuan(db.day)),
+ box('处理队列',list||'暂时没有订单。发起一笔后在这里接单、确认或仲裁。')+box('角色说明','接单由跑腿员操作。收货与争议由主人发起，争议只能由人工仲裁。'),
+ box('资金守恒 · 合计 '+yuan(db.balance+held()+db.paid),db.logs.map(l=>line('#'+l.id+' '+l.t+'　'+l.reason+'　¥'+yuan(l.f)+'　余额 '+yuan(l.b)+' · 冻结 '+yuan(l.h)+' · 所得 '+yuan(l.p))).join('')||'期初主人余额 500.00，尚无流水'),
+ box('下单前校验',field('单笔上限（最高50）','single',yuan(db.cap))+field('每日上限','daily',yuan(db.day))+btn('保存上限','txn(limits)','primary')+btn('重置虚拟账本',"if(confirm('重置演示积分及流水？')){db=seed();store();go(1)}")),
+ box('担保路径',['发起 → 限额与余额校验 → 冻结 → 待接单','待接单 → 到时未接 → 原账户退回','已接单 → 主人确认收到 → 放款','已接单 → 提出争议 → 暂停结算 → 人工仲裁 → 放款或退回','已结算 → 拒绝重复操作'].map(line).join(''))][i-1]
+}
+window.core={start,act,held,money};txn(scan)
+
+go(1)
+</script></html>

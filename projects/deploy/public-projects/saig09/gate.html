@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>寻帧 · 演示入口</title>
+<style>body{margin:14vh auto;max-width:460px;padding:22px;font:16px/1.7 system-ui;color:#1b363c;background:#f6f8f9}h1{color:#006e63}</style>
+<style>input,button{box-sizing:border-box;width:100%;padding:13px;border:1px solid #aac5c2;border-radius:10px;font:inherit}button{background:#006e63;color:white;margin-top:10px;cursor:pointer}</style>
+<h1>寻帧</h1><p id="msg" role="status">请粘贴完整的演示链接或邀请码。</p>
+<form id="entry"><input type="text" aria-label="演示链接或邀请码" required autocomplete="off" placeholder="演示链接或邀请码"><button>进入演示图库</button></form>
+<script>
+function openDemo(value){
+ const code=value.trim().split('#').pop().replace(/\/$/,'').split('/').pop()
+ const msg=document.getElementById('msg')
+ msg.textContent='正在打开演示图库…'
+ if(/^[a-f0-9]{24}$/.test(code)){location.replace('/saig09/d/'+code+'/');return}
+ fetch('/saig09/unlock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(code)})
+ .then(r=>{if(r.ok)location.reload();else msg.textContent='链接无效，请重新打开完整的邀请链接。'})
+ .catch(()=>msg.textContent='连接失败，请重新打开邀请链接。')
+}
+document.getElementById('entry').onsubmit=e=>{e.preventDefault();openDemo(e.target.elements[0].value)}
+if(location.hash){const v=location.hash;history.replaceState(null,'',location.pathname+location.search);openDemo(v)}
+</script></html>

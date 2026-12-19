@@ -1,0 +1,527 @@
+[
+  {
+    "q": "大清早到了能不能先拿钥匙",
+    "expected": "checkin",
+    "required": "3 点",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "checkin",
+        "zh": "下午 3 点起可以入住。早到的话，先到前台问问有没有收拾好的房间，提前入住要看当天房态。",
+        "en": "Check-in starts at 3 pm. Arriving early? Ask the front desk if your room is ready. Early check-in depends on availability.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Could I stay until 2 pm at an extra cost?",
+    "expected": "checkout",
+    "required": "noon",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "checkout",
+        "zh": "请在中午 12 点前退房。想多留一会儿，建议提前问前台能延到几点、是否收费。",
+        "en": "Please check out by noon. If you’d like a little longer, ask the front desk what time you can stay until and whether there’s a fee.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "工作日几点开始吃早饭？",
+    "expected": "weekday",
+    "required": "7 点",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "weekday",
+        "zh": "周一至周五早餐从早上 7 点供应到 10 点。中西式单点，是否含早请看订单，另点按菜品计费。",
+        "en": "Monday through Friday, breakfast is served from 7 to 10 am. There’s a choice of Chinese and Western dishes à la carte. Check your booking to see if breakfast is included. Extras are priced per dish.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Can we have a Western breakfast on Saturday?",
+    "expected": "weekend",
+    "required": "10:30",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "weekend",
+        "zh": "周六和周日早上 7 点开餐，10:30 结束，比平日多半小时。中西式单点，是否含早请看订单，另点按菜品计费。",
+        "en": "On Saturdays and Sundays, breakfast runs from 7 to 10:30 am, ending half an hour later than on weekdays. Chinese and Western dishes are served à la carte. Check your booking to see if breakfast is included. Extras are priced per dish.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "你们大堂无线网络免费吗？",
+    "expected": "wifi",
+    "required": "公共区域",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "wifi",
+        "zh": "公共区域有免费 Wi-Fi。客房网络、名称和密码请向前台确认，这里不展示密码。",
+        "en": "Wi-Fi is free in public areas. For in-room access, the network name or the current password, please check with the front desk.",
+        "refs": [
+          [
+            "携程 · 服务及设施",
+            "Ctrip · Amenities",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Do you offer dry cleaning?",
+    "expected": "laundry",
+    "required": "fee",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "laundry",
+        "zh": "酒店有收费洗衣、干洗和熨衣服务，也列有熨斗或挂烫机。具体费用和送回时间请先问前台。",
+        "en": "Laundry, dry cleaning and pressing are available for a fee. Ask the front desk if you need an iron or a steamer. Ask the desk about prices and turnaround times.",
+        "refs": [
+          [
+            "携程 · 服务及设施",
+            "Ctrip · Amenities",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "我想在天亮前去健身房",
+    "expected": "gym",
+    "required": "24 小时",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "gym",
+        "zh": "酒店有 24 小时健身房，早起或晚归都能安排锻炼。",
+        "en": "The gym is open 24 hours, so you can work out whenever it suits you.",
+        "refs": [
+          [
+            "携程 · 酒店简介",
+            "Ctrip · Hotel profile",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Can our baby sleep in a cot?",
+    "expected": "children",
+    "required": "Cots",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "children",
+        "zh": "酒店欢迎儿童入住。各房型可提供婴儿床，加床政策因房型而异，建议提前确认。",
+        "en": "Children are welcome. Cots are listed for all room types, but extra beds depend on the room. Ask ahead to make sure one is available.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "有没有地方停我的车？",
+    "expected": "parking",
+    "required": "停车场",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "parking",
+        "zh": "酒店设施表列有停车场，没写清收费和剩余车位。开车前请先联系前台确认入口和费用。",
+        "en": "The listing shows parking, but doesn’t confirm rates or available spaces. Call ahead to check the entrance and cost.",
+        "refs": [
+          [
+            "携程 · 服务及设施",
+            "Ctrip · Amenities",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Can staff speak English at check-in?",
+    "expected": "international",
+    "required": "Mandarin",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "international",
+        "zh": "酒店接待各国家和地区的住客，办理入住的人需年满 18 岁。前台可用中英文沟通。证件请在现场办理时出示，别在聊天里发送。",
+        "en": "International guests are welcome. The person checking in must be at least 18. Staff speak English and Mandarin. Show your ID in person at reception, never in this chat.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "Trip.com · 酒店服务",
+            "Trip.com · Services",
+            "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel/?locale=en-US"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "从汉口火车站过来要转车吗",
+    "expected": "airport_hankou",
+    "required": "江汉路站",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "airport_hankou",
+        "zh": "从天河机场或汉口火车站来，可乘地铁 2 号线到江汉路站，再打车到洞庭街 73 号。去程反向乘坐，赶飞机请确认列车终点是天河机场。",
+        "en": "From Tianhe Airport or Hankou Railway Station, take Line 2 to Jianghan Road, then a taxi to 73 Dongting Street. Heading back? Reverse the route and check the train destination, especially for the airport.",
+        "refs": [
+          [
+            "高德 · 武汉地铁线路",
+            "Amap · Wuhan Metro",
+            "https://amap.net/ssr/subway/wuhan-4201"
+          ],
+          [
+            "高德 · 地址与电话",
+            "Amap · Address & phone",
+            "https://www.amap.com/place/B0JU3C3BHI"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Which exit at Dazhi Road gets me closest?",
+    "expected": "metro",
+    "required": "Exit A",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "metro",
+        "zh": "可坐地铁 1 号线或 6 号线到大智路站。从 A 口出来，走到酒店约 1 公里，约 16 分钟。",
+        "en": "Take Metro Line 1 or 6 to Dazhi Road. From Exit A, it’s about a kilometre to the hotel, roughly a 16-minute walk.",
+        "refs": [
+          [
+            "携程 · 大智路步行距离",
+            "Ctrip · Walk from Dazhi Rd",
+            "https://m.ctrip.com/html5/hotel/hoteldetail/124576571.html"
+          ],
+          [
+            "高德 · 武汉地铁线路",
+            "Amap · Wuhan Metro",
+            "https://amap.net/ssr/subway/wuhan-4201"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "出了门夜宵去哪吃？",
+    "expected": "food",
+    "required": "蔡锷路",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "food",
+        "zh": "想尝汉口味道，可以从兰陵路一路逛吃，找老字号去吉庆街，想吃宵夜可以看看蔡锷路。",
+        "en": "Try Lanling Road for a bite, Jiqing Street for old local favourites or Cai’e Road for a late-night snack.",
+        "refs": [
+          [
+            "武汉市商务局 · 江岸美食",
+            "Wuhan Commerce Bureau · Local food",
+            "https://sw.wuhan.gov.cn/xwdt/gzdt/202305/t20230523_2204406.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Any suggestions for an evening stroll?",
+    "expected": "nearby",
+    "required": "riverfront",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "nearby",
+        "zh": "出门可以先沿黎黄陂路看老房子、喝杯咖啡。还有时间就逛逛江汉路步行街，傍晚去汉口江滩吹江风。",
+        "en": "Start on Lihuangpi Road for old buildings and coffee. If you have a little longer, explore Jianghan Road pedestrian street and finish with an evening stroll along the Hankou riverfront.",
+        "refs": [
+          [
+            "武汉市商务局 · 江岸美食",
+            "Wuhan Commerce Bureau · Local food",
+            "https://sw.wuhan.gov.cn/xwdt/gzdt/202305/t20230523_2204406.shtml"
+          ],
+          [
+            "武汉市商务局 · 步行街指南",
+            "Wuhan Commerce Bureau · Walking guide",
+            "https://sw.wuhan.gov.cn/xwdt/gzdt/202609/t20260908_2844581.shtml"
+          ],
+          [
+            "武汉市政府 · 巴公房子复活记",
+            "City of Wuhan · Restoring Bagong House",
+            "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "这里以前住的是什么人呀",
+    "expected": "history",
+    "required": "银行职员",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "history",
+        "zh": "“巴公”是人们对俄国茶商巴诺夫兄弟的称呼。兄弟俩合建的这栋公寓 1901 年动工，1910 年落成。最早住在这里的有银行职员和洋行雇员。今天的酒店就开在这座老公寓里。",
+        "en": "“Bagong” was a local nickname for the Panoff brothers, two Russian tea merchants. Work on their apartment building began in 1901 and finished in 1910. Bank clerks and trading firm employees once lived where guests now stay.",
+        "refs": [
+          [
+            "武汉市政府 · 巴公房子复活记",
+            "City of Wuhan · Restoring Bagong House",
+            "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+          ],
+          [
+            "武汉市政府 · 江岸被世界看见",
+            "City of Wuhan · Life in Jiang’an",
+            "https://www.wuhan.gov.cn/sy/kwh/202607/t20260706_2817301.shtml"
+          ],
+          [
+            "武汉市政府 · 百年巴公房子变身酒店",
+            "City of Wuhan · From apartments to hotel",
+            "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Is this building on the UNESCO list?",
+    "expected": "heritage",
+    "required": "tentative",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "heritage",
+        "zh": "巴公房子是中俄万里茶道的重要遗存。2019 年列入《中国世界文化遗产预备名单》，2021 年列为湖北省文物保护单位。进入预备名单不等于已列入世界遗产名录。",
+        "en": "Bagong House is a landmark on the tea route between China and Russia. It joined China’s tentative list for World Heritage in 2019 and received provincial protection in 2021. A tentative listing is only a nomination step.",
+        "refs": [
+          [
+            "武汉市政府 · 百年巴公房子变身酒店",
+            "City of Wuhan · From apartments to hotel",
+            "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+          ],
+          [
+            "武汉市政府 · 巴公房子复活记",
+            "City of Wuhan · Restoring Bagong House",
+            "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "楼里有没有万里茶道展览",
+    "expected": "gallery",
+    "required": "巴诺夫",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "gallery",
+        "zh": "这里曾与中俄茶叶贸易密切相关。酒店里的万里茶道展览馆讲述巴诺夫兄弟和茶道的故事。开放时间和参观安排请先问前台。",
+        "en": "The house has ties to the tea trade between China and Russia. The hotel’s Tea Route gallery tells the brothers’ story. Check opening hours and access with the front desk before you visit.",
+        "refs": [
+          [
+            "携程 · 酒店简介",
+            "Ctrip · Hotel profile",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "武汉市政府 · 百年巴公房子变身酒店",
+            "City of Wuhan · From apartments to hotel",
+            "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "When did this place become a hotel?",
+    "expected": "hotel_open",
+    "required": "2024",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "hotel_open",
+        "zh": "修缮后的武汉风貌巴公邸酒店于 2024 年开业，有 45 间客房。",
+        "en": "Hotel Banov Townscape Wuhan opened in the restored building in 2024 and has 45 rooms.",
+        "refs": [
+          [
+            "携程 · 酒店简介",
+            "Ctrip · Hotel profile",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "武汉市政府 · 百年巴公房子变身酒店",
+            "City of Wuhan · From apartments to hotel",
+            "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "我房间空调一直响",
+    "expected": "request",
+    "required": "前台",
+    "ok": true,
+    "lang": "zh",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "request",
+        "zh": "这件事需要工作人员处理。请直接致电前台说明需求，聊天不会自动派单。",
+        "en": "The hotel team can help with that. Please call reception and tell them what you need. This chat doesn’t place service requests.",
+        "refs": [
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ],
+          [
+            "高德 · 地址与电话",
+            "Amap · Address & phone",
+            "https://www.amap.com/place/B0JU3C3BHI"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "How do I reach reception by phone?",
+    "expected": "desk",
+    "required": "5932 5588",
+    "ok": true,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "desk",
+        "zh": "酒店前台 24 小时服务，可用中文或英文沟通。点“致电前台”拨打酒店公开电话 027-59325588，请接线员转前台。",
+        "en": "The desk is staffed 24/7 in English and Mandarin. Tap “Call reception” to dial +86 27 5932 5588 and ask for the front desk.",
+        "refs": [
+          [
+            "高德 · 地址与电话",
+            "Amap · Address & phone",
+            "https://www.amap.com/place/B0JU3C3BHI"
+          ],
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "Trip.com · 酒店服务",
+            "Trip.com · Services",
+            "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel/?locale=en-US"
+          ]
+        ]
+      }
+    ]
+  }
+]

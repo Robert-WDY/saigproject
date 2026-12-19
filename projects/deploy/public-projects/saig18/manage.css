@@ -1,0 +1,43 @@
+.skyNote{display:block;margin-top:12px}.buySummary,#stockSummary,.stockBar,.stockBar>div{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.buySummary{background:#edf5ed;padding:14px 18px;border-radius:12px;margin:16px 0;color:var(--green)}
+.buySummary b,#stockSummary b{font:700 21px Arial}.buySummary span:last-child{margin-left:auto;font-size:20px;font-weight:700}
+.supplyRow{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1.1fr;gap:8px;text-align:right;padding:13px 3px;border-top:1px solid var(--line);font-size:15px;align-items:center;cursor:pointer;list-style:none}
+.supplyRow::-webkit-details-marker{display:none}.supplyRow>:first-child{text-align:left;overflow-wrap:anywhere}.supplyTitle{font-size:13px;color:var(--muted);border:0;padding:5px 3px 10px;cursor:auto}.supplyRow b:before{content:'› ';color:#507060}details[open] .supplyRow b:before{content:'⌄ '}
+.derive,.warnStock{font-size:13px;background:#f3f7f2;margin:0 0 10px;border-radius:8px;padding:9px 14px;line-height:1.8}.warnStock{background:#fff1dc;color:#8a4319}
+.trend{font-size:26px;font-weight:700;color:var(--green);margin:12px 0}
+#stockForm{display:grid;gap:18px;min-width:0}#stockForm section{min-width:0}
+.stockFields,.forecastFields,.factorFields,.priceGrid{display:grid;gap:12px;margin:14px 0 0}
+.stockFields{grid-template-columns:1.2fr 1.4fr repeat(4,1fr)}
+.stockItem{padding:2px 0 12px;border-bottom:1px solid var(--line)}.stockItem:last-child{border:0;padding-bottom:0}
+.stockResult{font-size:13px;margin:8px 0 0;color:var(--green)}.stockResult button{padding:4px;font-size:13px;flex:none}
+#stockForm label{font-size:13px;color:#52625c;min-width:0}#stockForm input,#stockForm select{margin-top:5px;display:block;background:#fbfcfa}
+.forecastFields{grid-template-columns:1fr 1fr}.factorFields{grid-template-columns:repeat(6,1fr)}.priceGrid{grid-template-columns:repeat(4,1fr)}
+.info{font-size:13px;color:#61716b;margin:9px 0;line-height:1.7}
+.stockBar{position:sticky;bottom:12px;padding:14px 20px;justify-content:space-between;background:white;border-radius:15px;border:1px solid #dfebe3;box-shadow:0 4px 26px #132f2517}
+#stockSummary{font-size:14px;color:#125841}.stockBar .primary{font-size:14px}
+@media(max-width:1100px){.stockFields{gap:8px}#stockForm input,#stockForm select{padding-inline:6px}}
+@media(max-width:990px){nav button{width:24%;font-size:12px}.stockBar{bottom:calc(77px + env(safe-area-inset-bottom))}}
+@media(max-width:740px){
+ .stockFields{grid-template-columns:1fr 1fr;gap:9px 12px}
+ .stockFields label:nth-child(3){grid-row:3;grid-column:1}
+ #stockForm input,#stockForm select{font-size:16px;padding:7px}
+ .priceGrid{grid-template-columns:repeat(2,1fr)}.factorFields{grid-template-columns:repeat(3,1fr)}
+ .buySummary{padding:9px;gap:9px;font-size:13px}.buySummary b,.buySummary span:last-child{font-size:16px}
+ .supplyRow{font-size:12px;gap:3px;grid-template-columns:1.35fr 1fr 1fr .85fr 1.15fr;padding:12px 0;overflow-wrap:anywhere}
+ .stockBar{padding:9px 13px;gap:3px}.stockBar>div{justify-content:space-between;width:100%;gap:5px}
+ #stockSummary{font-size:12px}#stockSummary b{font-size:17px}.stockBar .primary{padding:8px 12px}
+ .stockResult{font-size:12px}.stockResult span{overflow-wrap:anywhere}.stockResult button{min-height:36px}
+ .stockItem input{scroll-margin-bottom:210px}
+}
+@media(max-width:390px){.priceGrid label,.forecastFields label,#stockForm label{font-size:12px}}
+
+.livePill{display:inline-flex;align-items:center;gap:6px;background:#e8f6ee;color:#116145;font-size:12px;font-weight:600;padding:5px 10px;border-radius:20px}
+.livePill:before{content:"";width:7px;height:7px;background:#269b6b;border-radius:50%}
+.stockMeter,.forecastBody{width:100%;min-width:0}.forecastBody{flex:1}
+.meterLabels{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:500}.meterLabels b{font:700 17px Arial}
+.salesTrack{margin:9px 0 3px;height:9px;background:#deede5;border-radius:6px;overflow:hidden}
+.salesTrack i{display:block;height:100%;border-radius:inherit;background:#22805e}
+.stockDelta{display:flex;align-items:center;gap:2px 9px;flex-wrap:wrap;font-size:12px;color:#126444;line-height:1.6;margin-top:8px;font-weight:600}
+.stockDelta span{overflow-wrap:anywhere}.stockDelta b{font-size:11px;padding:0 5px;border-radius:5px;border:1px solid currentColor}.forecast .stockDelta{color:#ffdda0}.forecast .salesTrack{background:#ffffff38}.forecast .salesTrack i{background:#ffd58c}
+.forecast .meterLabels{font-size:15px}.forecast .stockMeter{margin-bottom:12px}.preview .stockMeter{grid-column:1/-1}
+@media(max-width:740px){.preview .stockMeter{grid-row:3}.preview .link{margin:0}.forecastBody{flex:auto}.forecast .meterLabels{font-size:13px}}

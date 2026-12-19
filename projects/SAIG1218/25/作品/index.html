@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name=viewport content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,"><title>墨检 · 作品标识自查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#1d3533;font:15px/1.6 'Microsoft YaHei',sans-serif}header,.row{display:flex;align-items:center;gap:12px;justify-content:space-between}header{padding:18px 5vw;background:#133c38;color:white}header b{font: bold 26px serif}small{font-size:13px;color:#617472}header small{color:#b7d6cb}header i{color:#f4bd73}main{max-width:1260px;margin:auto;padding:25px 24px}h1,h2,h3,p{margin:0 0 9px}h1{font: bold 34px/1.4 serif}h2{font-size:19px}button,.btn{display:inline-block;background:#136253;color:white;font:inherit;font-weight:bold;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}button.alt{background:#e3ece7;color:#164c41}button:hover,.btn:hover{filter:brightness(.91)}button:disabled{opacity:.55;cursor:default}.grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px;margin-top:18px}.panel{border:1px solid #dce1d8;background:white;border-radius:15px;padding:20px;min-width:0}.side{max-height:750px;overflow:auto;padding:10px}.item{display:flex;align-items:center;text-align:left;gap:12px;color:inherit;font-weight:400;background:white;width:100%;border:1px solid transparent;padding:10px}.item.on{background:#ecf7f1;border-color:#5a9d89}.item img{width:72px;height:55px;object-fit:cover;border-radius:6px}.item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.item small{display:block}.stats{display:flex;gap:14px;margin:17px 0}.stat{background:#fff;border:1px solid #dce1d8;padding:12px 20px;border-radius:12px;flex:1}.stat b{font: bold 27px/1.35 Georgia;display:block}.good{color:#14775b}.warn{color:#ac4d14}.tag{background:#ebf5ef;padding:5px 10px;border-radius:6px}.warn.tag{background:#fff2de}.stage{display:grid;grid-template-columns:1fr 1fr;gap:20px}.preview{background:#f2f3ed;border-radius:9px;width:100%;height:285px;object-fit:contain}.detail{padding:7px 0;overflow-wrap:anywhere;min-width:0}pre{font:14px/1.45 Consolas,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:155px;overflow:auto;background:#f5f6f1;border-radius:8px;padding:12px}label{display:block;font-size:14px}input,select{border:1px solid #b9c9be;padding:9px;border-radius:7px;background:#fff;width:100%;font:inherit;color:inherit}hr{margin:19px 0;border:0;border-top:1px solid #e0e5df}.blank{padding:44px 5%;border:1px dashed #7eafa5;text-align:center;border-radius:14px;background:#fcfdf9}.blank strong{font:bold 75px Georgia;color:#1e6657}.bar{height:5px;border-radius:5px;background:#e5e5df;overflow:hidden}.bar div{background:#ce772e;height:100%;transition:width .15s}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin:14px 0}.notice{font-size:13px;color:#76521f;background:#faf1dd;border-radius:8px;padding:9px 13px;margin-top:14px}footer{text-align:center;margin:20px}#info{color:#9a4d13}#title{overflow-wrap:anywhere}a{color:#136253}
+@media(max-width:780px){main{padding:14px}.row{flex-wrap:wrap}.grid,.stage,.fields{grid-template-columns:1fr}.stats{display:grid;grid-template-columns:1fr 1fr;gap:7px}.side{max-height:205px}header small{display:none}.panel{padding:13px}h1{font-size:27px}.stat{padding:8px}.preview{height:230px}}
+[hidden]{display:none!important}
+button:focus-visible,a:focus-visible{outline:3px solid #cc8123;outline-offset:3px}
+.actions,.tools,.trial{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.actions{justify-content:flex-end}
+.trial{margin-top:17px;font-size:14px}
+.trial small{margin-right:auto}
+.trial button,.tools button{font-size:14px;padding:7px 12px}
+.link{background:transparent;color:#136253;padding:6px;text-decoration:underline;text-underline-offset:4px}
+.tools{padding:12px 0}.tools input{width:auto;min-width:130px;flex:1}
+.tools label{font-weight:bold}.tools small{margin-left:auto}
+#info,#storage{font-size:14px;color:#904110}
+#info:not(:empty),#storage:not(:empty){margin-top:8px}
+.item span{min-width:0;flex:1}.item small{overflow:hidden;text-overflow:ellipsis}
+.item img{width:59px;height:52px}.item{font-size:14px;padding:9px}
+.side{max-height:680px}.grid{margin-top:4px}
+.blank svg{width:58px;height:58px;margin-bottom:12px;color:#136253}
+.blank p{font-size:14px;color:#54706a;margin-bottom:18px}
+.blank h2{font-size:23px}.blank button{min-width:190px}
+.dragging main{outline:3px dashed #14775b;outline-offset:-5px}
+.fields{grid-template-columns:1.6fr 1fr 1fr}.fields label{min-width:0}
+.fields input,.fields select,#proof{margin-top:4px}
+#proof{margin-bottom:14px}.stage pre{margin:8px 0 12px}
+#output a{font-weight:bold}.detail{padding:0}#meta{max-height:164px}
+#title{font-size:18px}.panel>.row:first-child{margin-bottom:12px}
+.stat b{font-variant-numeric:tabular-nums}.stat:nth-child(2) b{color:#14775b}
+.stat:nth-child(3) b{color:#a34b14}.stat:last-child b{color:#136253}
+@media(max-width:780px){
+ .tools label,.tools input,.trial small{flex-basis:100%}
+ .trial,.actions,.tools{gap:7px}.actions button{padding:9px 12px;font-size:14px}
+ .fields{grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1/-1}
+ .tools small{margin-left:0}.blank{padding:28px 8px}.blank h2{font-size:20px}
+ .stats{margin:12px 0}.stat:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:4px 12px}.stat b{font-size:23px}.side{max-height:180px}
+ header{font-size:13px;padding:10px 16px}header b{font-size:23px}.trial{margin-top:12px}
+}
+#reference{background:#eef5f0;border-left:3px solid #267864;border-radius:5px;padding:10px 14px;margin:10px 0 14px;overflow-wrap:anywhere}
+#reference small{display:block}#refLink{margin-left:8px;font-size:13px}
+.mixed{border:1px solid #cbded5;background:#edf5f0;border-radius:12px;padding:12px 16px}
+.mixed b{font-size:16px}.mixed small{margin-right:0}.mixed div{margin-right:auto}
+.mixed button{font-size:14px}.mixed a{font-size:13px}.mixed .credit{color:#536963}
+.mixed small,.trial small{line-height:1.6}
+.trial:not(.mixed){margin-top:8px}
+@media(max-width:780px){.mixed{padding:10px}.mixed div{width:100%}.mixed .credit{font-size:12px}.mixed button{font-size:13px}.trial a{font-size:13px}.trial:not(.mixed) button{font-size:13px;padding:6px}}
+#assessment{background:#f2f5f1;border-radius:10px;padding:14px 16px;margin:10px 0 16px;--ink:#856021}
+#assessment[data-verdict=ai]{--ink:#a44518;background:#fff5e9}
+#assessment[data-verdict=photo]{--ink:#126254;background:#eaf5ef}
+#assessment #verdict,#score{font-size:19px;color:var(--ink)}
+#assessment summary{cursor:pointer;color:#265c53;font-size:13px;text-decoration:underline;text-underline-offset:3px}
+#assessment details{font-size:13px;margin-top:4px}#track{height:6px;background:#0001;border-radius:6px;margin:8px 0}
+#fill{height:100%;border-radius:6px;background:var(--ink)}
+#assessment .notice{margin-top:6px;color:#824316}
+#reference{background:#f5f6f4;border-left-color:#9aa99d}
+.stat:nth-child(2) b{color:#a44518}.stat:nth-child(3) b{color:#14775b}
+@media(max-width:780px){.stat:last-child{grid-column:auto;display:block;padding:8px}#assessment .row{gap:2px}#assessment{padding:12px}#assessment #verdict,#score{font-size:17px}}
+
+body[data-mode=local] .online,#camera{display:none}
+nav{display:flex;gap:20px;align-items:center;margin:12px 0 8px}
+nav a,nav button{font:600 14px/1.5 system-ui,sans-serif;color:#125d50;background:none;padding:6px 0;text-decoration:none}
+nav a:hover,nav button:hover{text-decoration:underline}
+#historyCount{display:inline-block;font:600 13px/22px system-ui;min-width:22px;text-align:center;padding:0 5px;background:#daeae1;border-radius:16px}
+dialog{padding:22px;color:inherit;border:none;border-radius:16px;width:min(700px,94vw);max-height:88vh;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:#0c2c2a88}
+dialog h2{margin:0}dialog p{font-size:14px;margin:10px 0;color:#536963}
+dialog a{color:#136253}dialog .row button{font-size:14px;padding:8px 12px}
+#share{width:min(390px,94vw);text-align:center}#share img{width:228px;max-width:100%;display:block;margin:auto}
+#share a{overflow-wrap:anywhere;font-size:14px}#share .actions{justify-content:center;margin-top:16px}
+#logTools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0}
+#logTools input{flex:1 1 155px;min-width:0}#logTools button{font-size:14px;padding:9px}
+#erase{color:#944222}
+#historyRows>article{border-top:1px solid #d9e4dd;padding:14px 0;overflow-wrap:anywhere}
+#historyRows summary{cursor:pointer;list-style-position:inside}
+#historyRows summary strong{color:#14584d}
+#historyRows summary span{display:inline-block}#historyRows small{display:block;margin-top:4px}
+#historyRows .row{flex-wrap:nowrap;align-items:flex-start}
+#historyRows details{min-width:0;flex:1}
+#historyRows .link{flex:none;color:#825034}
+#historyRows p{white-space:pre-line;padding:10px 12px;background:#f3f7f4;border-radius:6px}
+#size,#title,.panel,.stage>div,.detail{min-width:0;overflow-wrap:anywhere}
+@media(pointer:coarse),(max-width:780px){#camera{display:inline-block}}
+@media(max-width:780px){
+ main{display:flex;flex-direction:column}
+ nav{gap:16px;flex-wrap:wrap;margin:6px 0}
+ .trial{order:3}footer{order:4}
+ .actions{justify-content:flex-start;width:100%}
+ main>.row .actions{display:grid;grid-template-columns:1fr 1fr}
+ #upload,#camera{grid-row:1}
+ #upload{grid-column:1}#camera{grid-column:2}
+ #clear[hidden]+#export{display:none}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));margin:6px 0}
+ .stat,.stat:last-child{display:block;grid-column:auto;padding:6px 8px}
+ .stat b{font-size:18px}.stat small{font-size:11px}
+ .side{max-height:160px}#list:has(.item:only-child){display:none}
+ .grid{gap:8px}.tools{padding:8px 0}
+ input,select{font-size:16px}dialog{padding:16px}
+ .stage,.grid{grid-template-columns:minmax(0,1fr)}
+ #dragHint{display:none} .blank{padding:18px 8px}.blank h2{font-size:18px}.blank svg{height:43px}
+}
+#recent{width:100%;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:10px 14px;background:#e4efe9;color:#14584d;text-align:left;font-size:14px;margin:0 0 8px}
+#historyRows select{max-width:230px;font-size:14px}
+</style>
+<body data-mode="local">
+<header><b>墨检 <i>◩</i> <small>MOJIAN　 /　江岸 · 作品工作台</small></b><span id="mode">●　本机离线自查</span></header>
+<main>
+<div class=row>
+ <div><h1>AI 图片鉴别与标识自查</h1><small id="privacy">仅在本机处理图片。历史和来源保存在此浏览器，请及时导出。</small></div>
+ <div class=actions><button class=link id=clear hidden>清空列表</button><button class=alt id=export disabled>导出登记表</button>
+ <button id=upload>＋ 批量上传</button><button id=camera class=alt>拍照上传</button><input hidden id=capture type=file accept="image/*" capture="environment"><input hidden id=files type=file multiple accept="image/jpeg,image/png,.jpg,.jpeg,.png"></div>
+</div>
+<label id=arkChoice hidden><input style="width:auto" type=checkbox id=ark> 使用豆包 Seed 2.0 Pro（画面将提交火山方舟）<small id=balance></small><br><small>60 张对比测试中，豆包单独判对 34 张，像素模型判对 46 张，双尺度复核判对 48 张。请结合来源核实。</small></label>
+<nav aria-label="检测工具">
+ <button id=historyOpen>检测历史 <span id=historyCount>0</span></button>
+ <a class=online id=reportLink href="report.html" target="_blank" rel="noopener">实测报告 ↗</a>
+ <button class=online id=shareOpen>手机扫码</button>
+ <a class=online href="selected25.zip" download="墨检-筛选演示20张.zip">下载筛选演示图（20 张）↓</a>
+</nav>
+<button id=recent hidden></button>
+<div class="online trial mixed" id=selectedPanel style="order:0">
+ <div><b>筛选演示 · 20 张</b><br><small id=selectedHint>按历史结果筛选，实时检测可能不同。仅供演示，不能代表新图准确率。</small></div>
+ <button id=selectedTrial>导入演示图并实测</button>
+ <div id=selectedScore role=status hidden style="width:100%;font-weight:bold"></div>
+</div>
+<div class="trial mixed">
+ <div><b>原始对照组（未筛选）</b>　<small>10 张实拍、5 张 Seedream、5 张 GPT 系列</small><br>
+ <small>这 20 张都没有明显的 AI 文字声明。试试对比前两张猫咪，再看第 3 张的内容凭证。</small></div>
+ <button id=compare>载入 20 张对照图</button>
+ <a id=mixedKit href="mixed/mixed-20.zip" download="墨检-实拍与AI对照组.zip">下载对照包 ↓</a>
+ <a class=credit href="mixed/CDLA-Permissive-2.0.txt" target="_blank" rel="noopener">评测集许可</a>
+</div>
+<div class=trial>
+ <small>基础组 · 20 张程序绘图，覆盖显式与隐式标识的四种组合</small>
+ <button id=sample class=alt>试用两张合成样图</button>
+ <button id=sample20 class=alt>载入 20 张测试图</button>
+ <a id=kit href="demo/test-20.zip" download="墨检-20张测试图与素材来源.zip">下载基础包 ↓</a>
+</div>
+<div class=stats id=stats></div><div class=bar><div id=bar></div></div>
+<div id=info role=status></div><div id=storage role=alert></div>
+<div class=tools id=tools hidden>
+ <label for=batch>批量登记素材来源</label>
+ <input id=batch placeholder="同一来源的作者、平台或项目名称" maxlength=500>
+ <button id=apply>仅补空白</button><button class=alt id=missing>下一张待登记</button>
+ <small id=queue role=status></small>
+</div>
+<section class=grid id=work>
+ <aside class="panel side" id=list aria-label="上传队列"></aside>
+ <article class=panel id=detail>
+  <div class=blank id=empty>
+   <svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 13V9a4 4 0 0 1 4-4h33a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4h-3"/><rect x="4" y="15" width="38" height="35" rx="5"/><path d="m5 43 11-12 9 10 6-6 10 10"/><circle cx="31" cy="25" r="3.2"/></svg>
+   <h2>上传图片，判断是否疑似 AI 生成</h2><small id=dragHint>电脑可直接将图片拖入页面</small><p id=limits></p>
+   <button id=choose>选择图片（可多选）</button><p style="margin:14px auto 0">无需预先登记来源。每张图片都会单独分析像素、文字和元数据。</p>
+  </div>
+  <p id=message hidden></p>
+  <div id=record hidden>
+   <div class=row><h2 id=title></h2><small id=size></small></div>
+   <section id=assessment>
+    <div class=row><b>图像模型判断　<strong id=verdict></strong></b><span>AI 特征分　<b id=score></b></span></div>
+    <div id=track><div id=fill></div></div>
+    <small id=modelInfo></small>
+    <details id=scoreHelp><summary>分数怎么看？</summary>仅用图像中央区域的 RGB 像素计算。65 分及以上为疑似 AI 生成，20 分及以下偏向非 AI，中间为证据不足。分数不是准确率。截图、压缩、绘画和特殊摄影可能误判，不建议仅凭此结果定性。</details>
+    <div class=notice id=pixelComparison hidden></div><details id=dual hidden><summary>查看双尺度复核（实验）</summary><b id=secondVerdict></b><br>综合两种取景尺度。特征分 ≥20 判为疑似 AI，≤18 偏向非 AI，中间证据不足。第二轮新图验证判对 48/60，其中实拍仅判对 21/30，请结合原图与凭证核实。</details>
+    <div class=notice id=caution hidden></div>
+   </section>
+   <div class=stage>
+    <div><a id=zoom target=_blank rel=noopener><img class=preview id=preview alt="点击放大原图"></a><small id=fingerprint></small></div>
+    <div class=detail>
+     <div class=row><b>01　显式标识</b><span id=visible></span></div><pre id=text></pre>
+     <b>02　隐式标识与内容凭证</b><pre id=meta></pre>
+     <div id=output hidden><a id=download>副本回读成功 · 下载副本 ↓</a></div>
+    </div>
+   </div>
+   <hr><h2>03　素材来源与授权登记</h2>
+   <div id=reference><b id=refName></b><a id=refLink target=_blank rel="noopener noreferrer">查看来源 ↗</a><small id=refNote></small></div>
+   <div class=fields>
+    <label>素材来源<input id=source maxlength=500 placeholder="作者、平台或项目名称"></label>
+    <label>权利状态<select id=rights><option>待核实</option><option>原创自有</option><option>已获许可</option><option>限制使用</option></select></label>
+    <label>生成服务名称<input id=author maxlength=80 placeholder="如实填写"></label>
+   </div>
+   <label>原始链接或授权凭证（选填）<input id=proof maxlength=1000 placeholder="作品网址、授权书编号或文件位置"></label>
+   <div class=row><small id=saved></small><button id=write>写入 AI 标识副本</button></div>
+  </div>
+ </article>
+</section>
+<div class=notice>请逐张放大复核。模型判断和标识检查相互独立，均不能证明来源、权属或合规性。仅对已获授权的生成作品写入副本，保留原图和已有标识。</div>
+<footer><small>墨检　 /　按文件 SHA-256 匹配登记信息。对照组来源可查，基础组标识为模拟。</small></footer>
+</main>
+<dialog id=historyDialog aria-labelledby=historyHeading>
+ <div class=row><h2 id=historyHeading>检测历史</h2><button class=alt id=historyClose>关闭 ×</button></div>
+ <p>仅保留此浏览器最近 100 条结果，不保存原图。手机和电脑各自记录，清除浏览器数据会丢失。展开文件名查看详情。</p>
+ <div id=logTools><input type=search id=historySearch placeholder="搜索文件、判断或来源" aria-label="搜索检测历史"><button class=alt id=historyExport>导出记录</button><button class=link id=erase>清空历史</button></div>
+ <small id=reviewStats></small><div id=historyRows></div>
+</dialog>
+<dialog id=share aria-labelledby=shareTitle>
+ <div class=row><h2 id=shareTitle>手机扫码上传</h2><button class=alt id=shareClose>关闭 ×</button></div>
+ <img id=qr alt="墨检云端工具二维码">
+ <a id=address href="https://projects.wuduoyi.cn/saig/25/">https://projects.wuduoyi.cn/saig/25/</a>
+ <p>扫码后可从相册多选或拍照上传。<br>手机和电脑的检测历史分别保留。</p>
+ <div class=actions><button id=copyLink>复制链接</button><a class=btn style="color:white" href="qr.png" download="墨检-手机扫码.png">下载二维码</a></div>
+</dialog>
+<script src="app.js"></script></body></html>

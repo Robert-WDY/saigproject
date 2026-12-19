@@ -1,0 +1,21 @@
+#revise{width:min(92vw,480px);text-align:left;background:#fffdf6;padding:clamp(18px,4vw,30px)}
+#revise h2{margin:6px 0;overflow-wrap:anywhere}
+#revise p,#mail p{font-size:13px;margin:6px 0 14px}
+#revise textarea+.row{color:#56655d;font-size:12px;gap:4px;margin:6px 0 12px}
+#revise textarea,#mail textarea{resize:vertical}
+#revise label,#mail label{display:block;font-weight:bold;font-size:14px}
+#revise textarea:focus,#mail :is(input,textarea):focus{outline:2px solid #377464;outline-offset:1px}
+#mail{border-top:1px solid #dedbd0;padding-top:12px}
+#mail .mailPair{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin:0 0 10px}
+#mail .mailPair label{min-width:0}
+#mail input,#mail textarea{display:block;width:100%;min-width:0;padding:9px 10px;font-size:16px;font-weight:400;margin-top:4px;line-height:1.5}
+#mail h3{font-size:18px}
+#clearMail{padding:5px 8px;font-size:12px}
+#mail [aria-invalid=true]{border:1px solid #b13515;background:#fff7f0}
+#mailError{color:#9b3218;font-size:13px;margin:6px 0 10px}
+#postcode{letter-spacing:.08em}
+#postcode::placeholder{letter-spacing:0}
+#revise,#mail{line-height:1.6}
+@media(min-width:901px){.preview{grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:4%}}
+@media(max-width:420px){.card .actions button{font-size:12px;padding:9px 5px}}
+

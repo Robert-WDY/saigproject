@@ -1,0 +1,20 @@
+#custom{padding:20px 0;margin:24px 0;border-block:1px solid #d6cfbf}
+#gallery,#addCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#gallery button,#addCards button{padding:5px;background:#fffdf7;overflow:hidden}
+#gallery img,#addCards img{display:block;width:100%;aspect-ratio:1.5;object-fit:cover;border-radius:3px;margin-bottom:5px}
+#gallery button{font-size:15px}
+#bagEditor button{font-size:13px;padding:6px 9px}
+#bagEditor [aria-pressed=true]{background:#153e35;color:white}
+#layouts,#cuts,#layers{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+#layers{border-bottom:1px solid #ccc3b1;padding-bottom:12px}
+#adjust label{display:grid;grid-template-columns:5em 1fr 4em;gap:6px;align-items:center;font-size:13px}
+#adjust input{margin:0;min-width:0;width:100%;padding:0;height:32px;accent-color:#163e35}
+#adjust output{text-align:right}
+#adjust{margin-top:12px}
+#production{margin-top:10px;font-weight:bold;color:#963f23}
+@media(max-width:900px){#edit:has(#bagEditor:not([hidden])) #art{position:static;width:min(100%,420px)}#gallery button{font-size:13px}
+#bagEditor #adjust{scroll-margin-top:30vh}
+#bagEditor:focus-within #mini{display:block;position:fixed;right:10px;top:8px;width:min(36vw,22vh);border:3px solid white;box-shadow:0 3px 14px #0002;pointer-events:none;z-index:4}
+}
+#mini{display:none}
+

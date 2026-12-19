@@ -1,0 +1,44 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>沿江会客厅</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#202e31;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;--brand:#824035}header{background:var(--brand);color:white;padding:25px 5% 44px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:5%;top:5%;width:280px;height:280px;border-radius:50%;border:35px double #ffffff20;box-shadow:0 0 0 32px #ffffff11,0 0 0 58px #ffffff11;pointer-events:none}h1{font-size:clamp(28px,4vw,45px);letter-spacing:.04em;margin:10px 0}header b{color:#ffe4a9;letter-spacing:.15em}main,nav,footer{max-width:1140px;margin:auto;padding:0 18px}nav{display:flex;position:relative;margin:-23px auto 22px;gap:6px;flex-wrap:wrap}button,select,input,textarea{font:inherit;color:inherit;background:white;padding:10px 15px;border:1px solid #ced7d3;border-radius:10px;max-width:100%;min-width:0}input,select,textarea{width:100%}textarea{min-height:92px}button{cursor:pointer;margin:3px 2px;font-weight:600}button:hover{border-color:var(--brand)}button.active,.primary{background:#ffda82;color:#272418;border-color:#ffda82}nav button{flex:1;min-width:fit-content;box-shadow:0 3px 9px #0001}button:focus-visible,input:focus-visible{outline:4px solid #459bf0}section{background:white;padding:24px;border-radius:18px;margin-bottom:17px;border:1px solid #e0e5e2;overflow-wrap:anywhere}h2,h3,p{margin:0 0 14px}small,footer{color:#55666a}footer{padding-bottom:35px}.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:15px}.stats strong{color:var(--brand);font-size:1.7em;display:block}.line{padding:13px 0;border-bottom:1px solid #e8edeb}.tag,mark{background:#ecf2eb;color:#244b33;padding:4px 9px;border-radius:7px;display:inline-block}label{display:block;margin-bottom:12px}#notice:not(:empty){background:#fff1ce;padding:14px;margin-bottom:15px;border-radius:10px}a{color:var(--brand)}@media(max-width:620px){section{padding:15px}header:after{display:none}nav button{font-size:14px;padding:10px}main,nav{padding:0 10px}}
+</style><header><b>T04　/　江岸文化共创计划</b><h1>沿江会客厅</h1>从一个主题出发，把筹备、邀约和到场记录放在一起。</header><nav id="menu"></nav><main><div id="notice" role="status" aria-live="polite"></div><div id="screen"></div></main><footer>仅限本活动，使用虚构报名昵称。数据限当前浏览器标签会话，演示后请主动清空名单。自动提醒需要保持页面打开，不发短信或外部消息。</footer>
+<script>
+const $=s=>document.getElementById(s),v=s=>$(s).value.trim(),e=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),say=x=>$('notice').textContent=x,btn=(label,act,c='')=>'<button class="'+c+'" onclick="'+act+'">'+label+'</button>',box=(title,s)=>'<section><h2>'+title+'</h2>'+s+'</section>',line=s=>'<div class="line">'+s+'</div>',field=(label,id,value='',type='text')=>'<label>'+label+'<input type="'+type+'" id="'+id+'" value="'+e(value)+'"></label>',stats=obj=>'<div class="stats">'+Object.entries(obj).map(([l,n])=>'<section><small>'+l+'</small><strong>'+e(n)+'</strong></section>').join('')+'</div>',tabs=["\u6d3b\u52a8\u5de5\u4f5c\u53f0", "\u6267\u884c\u6e05\u5355", "\u6d77\u62a5\u6587\u6848", "\u62a5\u540d\u7b7e\u5230", "\u6d3b\u52a8\u590d\u76d8"];
+let page=1;
+function go(i,msg=''){page=i;$('menu').innerHTML=tabs.map((t,k)=>'<button data-view="'+(k+1)+'" class="'+(i===k+1?'active':'')+'" onclick="go('+(k+1)+')">'+t+'</button>').join('');say(msg);$('screen').innerHTML=view(i)}
+function save(name,body,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+let now=()=>Date.now(),fmt=t=>new Date(t).toLocaleString('zh-CN',{hour12:false}),local=t=>new Date(t-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16)
+let a={name:'江岸街角 · 老建筑速写会',place:'黎黄陂路街区集合点',time:now()+86400000,limit:20},members=[{name:'小陶',in:true},{name:'舟舟',in:false}],alarm=0,notice='',review=''
+let rehearsal=0
+function persist(){sessionStorage.setItem('an24',JSON.stringify({a,members,alarm,notice,review}))}
+function create(){let name=v('n'),place=v('p'),time=new Date(v('t')).getTime(),limit=+v('l')
+if(!name||name.length>20||!place||place.length>25||!(time>now())||!Number.isInteger(limit)||limit<1||limit>300)return say('请填未来时间、20字以内主题、25字以内地点和1至300人名额')
+if(members.length&&!confirm('新活动将清除当前活动的报名数据，确认？'))return
+a={name,place,time,limit};members=[];notice=review='';alarm=rehearsal=0;persist();go(2,'新活动已创建')}
+const copy=()=>a.name+'｜'+fmt(a.time)+'，相约'+a.place+'。带上你喜欢的江岸故事，参加90分钟的主题交流。限'+a.limit+'人，免费预约，雨天请关注现场通知。'
+const plan=()=>[['前一天','统筹','确认场地许可、天气与室内备选，分成 '+Math.ceil(a.limit/5)+' 个小组'],['提前30分钟','志愿者','摆放签到桌与指引牌，检查急救包，发放 '+a.limit+' 份观察卡'],['0–15分钟','主持人','签到、安全说明，介绍「'+a.name+'」创作方向'],['15–60分钟','小组长',/讲|论坛|分享/.test(a.name)?'讲者介绍主题与三段实例，志愿者收取提问卡':/音乐|戏曲|演出|音乐会/.test(a.name)?'暖场介绍及分段演出，控制音量并保持过道畅通':'围绕主题采集街角细节，不拍未同意的人像，不阻塞通道'],['60–85分钟','主持人',/讲|论坛|分享/.test(a.name)?'按问题卡交流并由讲者答疑':'分组分享感受，记录每组一条发现'],['85–90分钟','后勤','清点人数、回收材料、离场复盘']]
+function join(n,ok){
+ if(!ok||!n||n.length>15||members.length>=a.limit||members.some(x=>x.name===n)||now()>=a.time)return false
+ members.push({name:n,in:false});if(!alarm&&!notice)alarm=Math.max(now()+1000,a.time-1800000);persist();return true
+}
+function register(){go(4,join(v('nick'),$('grant').checked)?'已报名 · 页面保留时自动提醒':'请核对授权、昵称、剩余名额和时间')}
+function check(){if(rehearsal&&now()>=rehearsal){say('演练提醒 · '+a.name);rehearsal=0}if(alarm&&now()>=alarm){notice='活动即将开始 · '+a.name+' · 请到'+a.place+'集合';alarm=0;persist();say(notice)}}
+alarm=a.time-1800000
+if(sessionStorage.getItem('an24'))({a,members,alarm,notice,review}=JSON.parse(sessionStorage.getItem('an24')))
+setInterval(check,350)
+function poster(){let c=$('art');if(!c)return;let g=c.getContext('2d')
+g.fillStyle='#f8e9ca';g.fillRect(0,0,1080,1440);g.fillStyle='#a33f27';g.beginPath();g.arc(780,590,204,0,7);g.fill()
+for(let i=0;i<10;i++){let h=182+(i*57)%275;g.fillStyle=['#924328','#392f2d','#b97739'][i%3];g.fillRect(i*112,1060-h,111,h);g.fillStyle='#f7e4a7';for(let j=0;j<3;j++)g.fillRect(i*112+j*33+12,1080-h,15,46)}
+g.fillStyle='#392f2d';g.font='bold 54px system-ui';g.fillText('JIANG’AN   /   江岸会客厅',64,108);g.font='bold 86px system-ui';[a.name.slice(0,10),a.name.slice(10)].forEach((l,i)=>g.fillText(l,64,260+i*108,945));g.font='44px system-ui';[fmt(a.time),a.place,'免费预约    /    限 '+a.limit+' 人    /    AI 辅助设计'].forEach((l,i)=>g.fillText(l,64,1160+94*i,945))}
+function dl(){poster();let link=document.createElement('a');link.href=$('art').toDataURL();link.download='江岸活动.png';link.click()}
+function summary(){let n=members.filter(x=>x.in).length;return a.name+' · '+fmt(a.time)+' · '+a.place+'\n报名 '+members.length+' 人，实到 '+n+' 人，到场率 '+(members.length?(100*n/members.length).toFixed(1)+'%':'暂无')+'。\n'+review}
+function view(i){
+ if(i===1)return '<div class="cols">'+box('策划一场活动',field('主题','n',a.name)+field('场地','p',a.place)+field('开始时间','t',local(a.time),'datetime-local')+field('名额','l',a.limit,'number')+btn('生成新活动','create()','primary'))+box('正在筹备',e(copy())+'<hr>已报名 '+members.length+' 人。当前名单只服务本场，生成新活动前请先导出复盘。')+'</div>'
+ if(i===2)return box(e(a.name),plan().map(x=>line('<mark>'+x[0]+'</mark>　<b>'+x[1]+'</b>　'+e(x[2]))).join(''))+box('预算估算','场地按公益借用，纸笔每人 6 元，指引与应急物料 80 元。合计 ¥'+(6*a.limit+80))
+ if(i===3){setTimeout(poster);return '<div class="cols">'+box('活动海报','<canvas width="1080" height="1440" style="width:100%;max-width:350px" id="art"></canvas>')+box('邀请文案',e(copy())+'<p>'+btn('下载海报','dl()','primary')+btn('保存文案',"save('邀请.txt',copy())")+'</p>')+'</div>'}
+ if(i===4)return box('报名 · '+e(a.name),field('昵称或代号','nick')+'<label><input id="grant" type="checkbox" style="width:auto"> 同意仅用于本场签到与页面提醒</label>'+btn('报名','register()','primary')+btn('10 秒提醒演练',"rehearsal=now()+10000;go(4,'已开始演练，不改变正式提醒')")+'<p>'+(alarm?'下次提醒 '+fmt(alarm):e(notice))+'</p>')+box('到场确认',members.map((x,j)=>line(e(x.name)+'　'+btn(x.in?'已到 · 撤销':'签到','members['+j+'].in=!members['+j+'].in;persist();go(4)'))).join('')||'等第一位来宾')
+ return box('活动小结','<p>'+e(summary())+'</p><label>观察记录和改进<textarea oninput="review=this.value;persist()">'+e(review)+'</textarea></label>'+btn('下载小结',"save('小结.txt',summary())",'primary')+btn('清空名单',"if(confirm('确认清空本场名单？')){members=[];alarm=rehearsal=0;persist();go(5)}"))
+}
+
+go(1)
+</script></html>

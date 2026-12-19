@@ -1,0 +1,10 @@
+<dialog id="revise" aria-labelledby="reviseTitle">
+<small>单独重绘</small>
+<h2 id="reviseTitle"></h2>
+<p>只换这一张，另两张保留。结果另存为新版。</p>
+<label for="changes">修改意见（选填）</label>
+<textarea id="changes" maxlength="200" rows="4" placeholder="例如，把白天改成蓝调夜晚，左上角加一轮明月，保留原来的建筑轮廓。" autocomplete="off" autofocus></textarea>
+<div class="row"><span>留空则沿用原画风自由重绘</span><span id="letterCount">0 / 200</span></div>
+<p>修改意见会发给绘图服务。请勿填写收件信息或其他隐私。</p>
+<div class="row"><button type="button" id="cancelRevision">取消</button><button type="button" class="primary" id="sendRevision">确认重绘</button></div>
+</dialog>
