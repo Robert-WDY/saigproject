@@ -1,6 +1,6 @@
 # T06-31　问策 · 企业 AI 转型快速诊断
 
-[在线诊断](https://projects.wuduoyi.cn/saig31/) · [复核后台](https://projects.wuduoyi.cn/saig31/audit.html) · [演示视频 · 4 分 32 秒](https://projects.wuduoyi.cn/saig31/demo.mp4) · [讲解稿](demo/分章讲解稿.txt) · [13 张前后台截图](demo/screens/) · [字幕](demo/saig31.srt) · [使用说明](https://projects.wuduoyi.cn/saig31/help.html)
+[在线诊断](https://projects.wuduoyi.cn/saig31/) · [复核后台](https://projects.wuduoyi.cn/saig31/audit.html) · [演示视频 · 4 分 32 秒](https://projects.wuduoyi.cn/saig31/demo.mp4) · [成片备份](demo/saig31.mp4) · [讲解稿](demo/分章讲解稿.txt) · [13 张前后台截图](demo/screens/) · [字幕](demo/saig31.srt) · [使用说明](https://projects.wuduoyi.cn/saig31/help.html)
 
 两个仓库同时把最后一件货卖掉，买一套新系统能解决吗？先请店员用表格副本重演同一笔撞单。要是接单时看不到另一边刚做的预留，日报再准也挡不住超卖。问策先帮企业确定该验证哪一步，再讨论定制。
 
