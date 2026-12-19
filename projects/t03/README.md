@@ -17,6 +17,10 @@
 在模拟美团提交五星漏汤投诉，查看店主提醒、修改回复并发回来源平台。再看近七天归因以及撤评同步。  
 [前端](static/reviews.js) · [后端](care.py)
 
+**[T03-20 门店海报与图文 · 播放演示](https://projects.wuduoyi.cn/t03-video/#20)**  
+对照已生成的门头海报和实拍参考，检查标题与提示词。单独生成小红书和大众点评文案，发布到模拟账号，核对点赞和周分析。  
+[前端](static/studio.js) · [后端](operations.py)
+
 [顾客和店主同屏体验](https://projects.wuduoyi.cn/t03/try.html) ｜ [店主工作台](https://projects.wuduoyi.cn/t03/) ｜ [一页操作说明](https://projects.wuduoyi.cn/t03/guide.html)
 
 [双手机模拟工作台](https://projects.wuduoyi.cn/t03/try.html?view=platforms) 同时展示两部独立手机。每部手机切换小程序、美团和饿了么时使用自己的券包。小红书和大众点评展示商家图文，可以阅读、点赞、取消赞。店主能看到模拟顾客昵称和互动记录。
