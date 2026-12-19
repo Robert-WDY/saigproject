@@ -1,0 +1,8 @@
+handle_path /saig22/api/* {
+    request_body {
+        max_size 16MB
+    }
+    reverse_proxy 127.0.0.1:19322 {
+        header_up X-Real-IP {remote_host}
+    }
+}

@@ -1,0 +1,20 @@
+[Unit]
+Description=SAIG 22 public design queue
+After=network.target
+[Service]
+User=saig22
+WorkingDirectory=/srv/public-projects/services/saig22
+ExecStart=/usr/bin/python3 -B server.py
+Restart=on-failure
+RestartSec=3
+StateDirectory=saig22
+LoadCredential=worker.key:/etc/public-projects/saig22.key
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+MemoryMax=420M
+UMask=0077
+[Install]
+WantedBy=multi-user.target

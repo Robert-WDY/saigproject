@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>沿街散步 · 实景文创工作室</title><link rel="stylesheet" href="style.css?v=die1"></head>
+<body><header><button id="home"><strong>沿街散步</strong></button><span><span id="online">正在连接</span>　<button id="openFree">文创定制</button> <button id="openLibrary">我的历史 <span id="count"></span></button><button id="scan">手机扫码</button></span></header>
+<main><section id="hero">
+<div class="tag">POSTCARD STUDIO</div><h1>从一个地名，寄出三张明信片。</h1>
+<form><input aria-label="地点" maxlength="40" placeholder="输入城市和具体地标、街道或街区" required>
+<select aria-label="画风"><option>旅行水粉</option><option>木刻版画</option><option>钢笔淡彩</option></select>
+<button class="primary">查看或生成　→</button></form>
+<p>同一地点和画风，7 天内优先打开已完成的作品。可单独重绘一张，或整组重新生成。新图通常需要几分钟。</p>
+<p class="fine">只输入公开地点。地名和作品按地点共享，寄语只留在本机。</p>
+
+<dialog><h2>手机打开设计助手</h2><img src="qr.png" width="230" height="230" alt="扫码打开设计助手首页"><button id="dismiss">关闭</button></dialog>
+</section>
+<section id="showcase">
+<div class="row"><h2>街景案例</h2><span>AI 生成 · 点击查看每组 3 幅作品</span></div>
+<div class="shelf" id="cases"></div>
+</section>
+<section id="library" hidden>
+<div class="row"><h1>我的历史</h1><button id="backHome">＋ 新建作品</button></div>
+<p>打开任一已完成的版本，点图下的「单独重绘」即可另存新版。这个浏览器记住最近 100 条记录，云端作品保存 30 天，收藏不会延长保存期。</p>
+<div class="filterBar"><input type="search" id="findWork" placeholder="搜索地名、作品名或备注" aria-label="搜索历史">
+<button id="liked" aria-pressed="false">☆ 只看收藏</button><button id="clearList">清空记录</button></div>
+<div class="row"><p id="matches" role="status"></p><button id="undo" hidden>撤销移除</button></div>
+<div class="shelf" id="records"></div>
+</section>
+<section id="progress" hidden><div class="row"><h2 id="status" role="status"></h2><span id="elapsed"></span></div><div class="row meterTitle"><span>生成进度 · 按完成步骤计算</span><strong id="percent"></strong></div>
+<div id="meter" role="progressbar" aria-label="生成进度" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+<div id="steps"></div><p id="detail"></p><div class="tools"><button id="retry" hidden>重新生成</button><button id="star">☆ 收藏这组</button><a id="older" hidden>查看上一版 ↗</a></div></section>
+<section id="results" hidden><div class="row"><h2 id="heading"></h2><button id="pack" class="primary">原版整组 ZIP</button></div>
+<div id="grid"></div>
+<div hidden inert id="batchControls"><section id="edit" hidden>
+<div class="row"><h2 id="selected"></h2><button id="close">收起预览</button></div>
+<div class="row tabs"><div id="types"><button>明信片正面</button><button>明信片背面</button><button>帆布袋</button><button>冰箱贴</button></div></div>
+<div class="preview"><div id="art"></div><div><div id="lettering" class="setting" role="group" aria-label="明信片字体"><strong>字体</strong><button value="LongCang">手写</button><button value="MaShanZheng">毛笔</button><span id="typeStatus" role="status"></span></div><section id="mail">
+<div class="row"><h3>收件信息</h3><button type="button" id="clearMail">清空收件信息</button></div>
+<p>可全部留白手写。每张单独填写，仅在本页保留，下载后会印在背面。</p>
+<div class="mailPair">
+<label>收件人<input id="recipient" autocomplete="off" maxlength="16" placeholder="姓名" aria-describedby="mailError"></label>
+<label>邮政编码<input id="postcode" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" placeholder="6 位数字" aria-describedby="mailError"></label>
+</div>
+<label>收件地址<textarea id="address" rows="2" maxlength="48" autocomplete="off" placeholder="地址分两行，每行最多 24 字" aria-describedby="mailError"></textarea></label>
+<div id="mailError" role="alert"></div>
+<label for="words">给收件人的话</label><textarea id="words" rows="3" maxlength="75" autocomplete="off" placeholder="可留白手写。每行 15 字，最多 5 行。"></textarea>
+</section>
+<div id="shapes" hidden>
+<h3>选择外形</h3>
+<div id="dieOptions" role="group" aria-label="选择冰箱贴外形"></div>
+<div id="framing">
+<label>左右取景<input type="range" id="pan" min="0" max="100" value="50"><output for="pan"></output></label>
+<label>上下取景<input type="range" id="panY" min="0" max="100" value="50"><output for="panY"></output></label>
+<label>画面缩放<input type="range" id="zoom" min="100" max="200" value="100"><output for="zoom"></output></label>
+<div class="row"><small>取景空间不足时自动放大</small><button id="centerCrop">复位</button></div>
+</div>
+<p>印刷图铺满出血边。将刀线 SVG 与 PDF 等大对齐后裁切，刀线无需印刷。</p>
+</div>
+<p id="toteInfo" hidden>袋宽约 36 厘米。布色只用于预览，印刷稿只含正面印花。</p>
+<section id="bagEditor" hidden>
+<div class="row"><h3>印花版式</h3><button id="resetBag">恢复单图</button></div>
+<div id="layouts"></div>
+<p>点击下方图片添加，可重复添加。选择图层后调整外形和取景。</p>
+<div id="addCards"></div><div id="layers"></div>
+<div id="cuts"></div>
+<div class="row"><button id="raise">移到最前</button><button id="drop">移除这张</button></div>
+<div id="adjust"></div><canvas id="mini" width="330" height="330"></canvas>
+<p id="actual"></p></section>
+<button id="production" hidden>下载生产包 ZIP</button>
+<section id="studio">
+<div class="setting"><strong>背景</strong><div id="surfaces" role="group" aria-label="背景场景"></div></div>
+<div class="setting" id="backgroundSet" hidden><strong>底色</strong><input type="color" id="backgroundPicker" aria-label="自定义背景色" title="自定义背景色"></div>
+<div class="setting" id="fabricSet" hidden><strong>布色</strong></div>
+<div class="setting" id="inks"><strong>题字</strong><span>同步印刷</span></div>
+<button id="proof">下载效果图 PNG</button>
+</section>
+<p id="measure"></p><button id="pdf" class="primary">下载双面明信片 PDF</button><button id="knife" hidden>下载刀线 SVG</button><button id="transparent" hidden>下载透明图</button><p>插画由 AI 生成，文字由浏览器本机排版。请核对史实与建筑细节，再交给印厂打样。</p></div></div>
+</section>
+</div><details><summary>查看搜索、取材与绘图记录</summary><div id="sources"></div></details>
+</section>
+<div id="feedback" role="status"></div>
+<footer>AI 生成　 /　原始网页仅用于查证文字信息。插画、帆布袋及场景底图由 AI 生成。　 ·　寄语和收件信息只在当前页面处理。<a href="fonts.html" target="_blank" rel="noopener">字体授权</a></footer>
+<dialog id="revise" aria-labelledby="reviseTitle">
+<small>单独重绘</small>
+<h2 id="reviseTitle"></h2>
+<p>只换这一张，另两张保留。结果另存为新版。</p>
+<label for="changes">修改意见（选填）</label>
+<textarea id="changes" maxlength="200" rows="4" placeholder="例如，把白天改成蓝调夜晚，左上角加一轮明月，保留原来的建筑轮廓。" autocomplete="off" autofocus></textarea>
+<div class="row"><span>留空则沿用原画风自由重绘</span><span id="letterCount">0 / 200</span></div>
+<p>修改意见会发给绘图服务。请勿填写收件信息或其他隐私。</p>
+<div class="row"><button type="button" id="cancelRevision">取消</button><button type="button" class="primary" id="sendRevision">确认重绘</button></div>
+</dialog>
+<dialog id="free" aria-labelledby="editorName">
+<div class="studioTop">
+<div class="studioBrand"><button id="leaveFree" title="返回作品" aria-label="返回作品">‹</button><h2 id="editorName">文创定制</h2></div>
+<nav id="modes" aria-label="产品"><button data-mode="1">帆布袋</button><button data-mode="0">明信片</button><button data-mode="2">冰箱贴</button></nav>
+<div class="deliver"><button id="exportPDF" class="primary">下载 PDF</button>
+<details id="moreExports"><summary aria-label="更多下载" title="更多下载">⌄</summary>
+<div><button id="exportScene">下载效果图 PNG</button><button id="freeZip">下载生产包 ZIP</button><button id="keep">存为素材</button><button id="toBag">放入帆布袋</button></div></details></div>
+</div>
+<div class="freeLayout">
+<section class="pool"><div class="row"><h3>图片素材</h3><label class="import">＋ 导入<input type="file" multiple accept="image/png,image/jpeg,image/webp" hidden id="localFiles"></label></div>
+<input id="assetQuery" placeholder="搜索地点或作品" aria-label="搜索素材"><div id="shelf"></div></section>
+<section class="desk">
+<div class="row toolsOne"><div class="toolsA"><button id="undoFree" aria-label="撤销" title="撤销">↶</button><button id="redoFree" aria-label="重做" title="重做">↷</button><button id="addText">＋ 文字</button></div>
+<div id="views"><button id="designView">编辑</button><button id="backView" hidden>背面</button><button id="sceneView">效果图</button></div></div>
+<div id="freeShapes"></div>
+<div id="workpad"><canvas id="surface" tabindex="0" aria-label="拖动图层，按删除键移除"></canvas><div id="hint"></div></div>
+<div class="underCanvas"><span id="freeSize"></span><button id="exportPhoto" hidden>下载效果图</button></div>
+<p id="freeInfo" role="status"></p>
+</section>
+<section id="properties">
+<div id="parts">
+<div class="row"><h3>图层</h3><button id="delLayer">删除</button></div>
+<div id="layerList"></div>
+<div id="freeFields"></div>
+<details id="moreLayers"><summary>更多编辑</summary>
+<select id="arrange" aria-label="图片版式"><option value="">图片版式</option><option value="row">居中横排</option><option value="grid">整齐网格</option><option value="scatter">错落拼贴</option></select>
+<div id="layerOps"><button id="upLayer">置顶</button><button id="forward">上移</button><button id="backward">下移</button><button id="bottom">置底</button><button id="copyLayer">复制</button></div>
+<div id="filters"><button data-filter="all">图文</button><button data-filter="image">纯图片</button><button data-filter="text">纯文字</button></div>
+<p id="modeHelp"></p><button id="emptyBoard">清空当前画布</button></details>
+</div>
+<div id="postFields" hidden>
+<h3>明信片背面</h3><p>可全部留白。寄送信息只在当前页面处理。</p>
+<p id="postAlert" role="alert"></p>
+<label>寄语<textarea id="oneWords" maxlength="75" rows="3" placeholder="每行 15 字，最多 5 行"></textarea></label>
+<label>收件人<input id="oneRecipient" maxlength="16" autocomplete="off"></label>
+<label>邮编<input id="oneCode" inputmode="numeric" placeholder="6 位数字" autocomplete="off"></label>
+<label>地址<textarea id="oneAddress" maxlength="48" rows="2" placeholder="两行，每行最多 24 字"></textarea></label>
+<label>字体<select id="oneFont"><option value="LongCang">手写</option><option value="MaShanZheng">毛笔</option></select></label>
+<button id="clearPost">清空收件信息</button>
+</div>
+<div id="sceneFields" hidden><h3>效果图</h3>
+<label>背景<select id="oneBg"><option value="stone">竹影石台</option><option value="wood">暖木书桌</option><option value="plain">纯色</option></select></label>
+<input type="color" id="oneColor" aria-label="背景颜色" value="#b6c6bc" hidden>
+<label id="fabricLine">袋身颜色<select id="oneCloth"><option value="#ffffff">原色</option><option value="#bbccbb">鼠尾草绿</option><option value="#869fb5">雾蓝</option><option value="#ce8871">砖红</option><option value="#394450">藏青</option></select></label>
+<p>场景和袋身仅用于展示，PDF 保留印刷内容。</p></div>
+</section></div></dialog>
+</main><script src="print.js?v=die1"></script><script src="samples.js"></script><script src="app.js?v=die1"></script></body></html>

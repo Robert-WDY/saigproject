@@ -35,7 +35,7 @@
 | 14–16 | [互助任务](projects/saig14/) · [需求匹配](projects/saig15/) · [豚豚日记](projects/saig16/) | T02 |
 | 17–19 | [扫码点单](projects/saig17-live/) · [语音账本](projects/saig18/) · [外卖评价](projects/saig19/) | T03 |
 | 20–21 | [海报工作室](projects/saig20/) · [熟客复购](projects/saig21/) | T03 |
-| 22 | [沿街散步 · 老街文创](projects/saig22/) | [开发版](projects/saig22-dev/) · [演示版](projects/saig22-live/) |
+| 22 | [沿街散步 · 老街文创](projects/saig22/) | [在线版源码](projects/deploy/public-projects/saig22/) · [开发版](projects/saig22-dev/) · [演示版](projects/saig22-live/) |
 | 23–25 | [听见江岸](projects/saig23/) · [沿江会客厅](projects/saig24/) · [墨检 · 标识自查](projects/SAIG1218/25/作品/) | |
 | 26–27 | [场地提案](projects/saig26/) · [核价台](projects/saig27/) | [场地演示版](projects/saig26-live/) · T05 |
 | 28–29 | [蜂鸟搭建](projects/SAIG1218/28/作品/) · [江岸印务](projects/SAIG1218/29/saig29/) | T05 |
