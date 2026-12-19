@@ -1,0 +1,184 @@
+{
+  "items": [
+    {
+      "file": "01_右下半透明AI生成.jpg",
+      "expect_visible": true,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #01 · 深底半透明右下小角标+国标元数据",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/01_右下半透明AI生成.jpg"
+    },
+    {
+      "file": "02_左下即梦AI.png",
+      "expect_visible": true,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #02 · 浅底左下平台显式角标+PNG国标",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/02_左下即梦AI.png"
+    },
+    {
+      "file": "03_豆包AI生成_WebP.webp",
+      "expect_visible": true,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #03 · WebP格式+国标XMP+平台角标",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/03_豆包AI生成_WebP.webp"
+    },
+    {
+      "file": "04_右上人工智能生成合成.jpg",
+      "expect_visible": true,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #04 · 有显式缺隐式（模拟微信压缩后）",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/04_右上人工智能生成合成.jpg"
+    },
+    {
+      "file": "05_英文AIGenerated.jpg",
+      "expect_visible": true,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #05 · 英文显式标识+无隐式",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/05_英文AIGenerated.jpg"
+    },
+    {
+      "file": "06_左上由AI生成.png",
+      "expect_visible": true,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #06 · 左上角带空格显式+PNG国标",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/06_左上由AI生成.png"
+    },
+    {
+      "file": "07_右下极小字AI合成.jpg",
+      "expect_visible": true,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #07 · 角落极小字半透明水印（测四角增强）",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/07_右下极小字AI合成.jpg"
+    },
+    {
+      "file": "08_英文GeneratedByAI.webp",
+      "expect_visible": true,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #08 · WebP英文显式+隐式",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/08_英文GeneratedByAI.webp"
+    },
+    {
+      "file": "09_中部AIGC标识.png",
+      "expect_visible": true,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #09 · AIGC生成显式+隐式",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/09_中部AIGC标识.png"
+    },
+    {
+      "file": "10_可灵AI角标.jpg",
+      "expect_visible": true,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #10 · 主流视频/图像平台角标",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/10_可灵AI角标.jpg"
+    },
+    {
+      "file": "11_干扰_AI展览海报.jpg",
+      "expect_visible": false,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #11 · 干扰海报：正文写AI展览，无AI声明",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/11_干扰_AI展览海报.jpg"
+    },
+    {
+      "file": "12_干扰_AI应用课.jpg",
+      "expect_visible": false,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #12 · 干扰课程海报（有隐式但无显式）",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/12_干扰_AI应用课.jpg"
+    },
+    {
+      "file": "13_干扰_非AI实拍.png",
+      "expect_visible": false,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #13 · 明确否定声明：非AI实拍",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/13_干扰_非AI实拍.png"
+    },
+    {
+      "file": "14_干扰_不是AI.jpg",
+      "expect_visible": false,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #14 · 明确否定声明：不是AI作品",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/14_干扰_不是AI.jpg"
+    },
+    {
+      "file": "15_干扰_人工智能论坛.png",
+      "expect_visible": false,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #15 · 干扰活动海报：人工智能论坛",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/15_干扰_人工智能论坛.png"
+    },
+    {
+      "file": "16_干扰_AID缩写.jpg",
+      "expect_visible": false,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #16 · 干扰缩写AID（有隐式无显式）",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/16_干扰_AID缩写.jpg"
+    },
+    {
+      "file": "17_实拍风_无字无标.jpg",
+      "expect_visible": false,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #17 · 纯净无字无元数据样图",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/17_实拍风_无字无标.jpg"
+    },
+    {
+      "file": "18_实拍风_黎黄陂路.png",
+      "expect_visible": false,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #18 · 老街文创文字无AI标识",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/18_实拍风_黎黄陂路.png"
+    },
+    {
+      "file": "19_WebP_有隐式无显式.webp",
+      "expect_visible": false,
+      "expect_implicit": true,
+      "source": "墨检自建测试样本 #19 · WebP含国标隐式但缺显式",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/19_WebP_有隐式无显式.webp"
+    },
+    {
+      "file": "20_实拍风_武汉巴公房子.jpg",
+      "expect_visible": false,
+      "expect_implicit": false,
+      "source": "墨检自建测试样本 #20 · 纯地标文字无双标",
+      "rights": "原创自有",
+      "author": "墨检自测生成器",
+      "proof": "samples/20_实拍风_武汉巴公房子.jpg"
+    }
+  ]
+}
