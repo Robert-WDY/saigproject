@@ -1,6 +1,6 @@
 """Per-request public research for SAIG31. Model outputs identifiers, never URLs or quotes."""
-import asyncio, hashlib, html, json, re, time, ssl
-from urllib.parse import urlsplit
+import asyncio, hashlib, html, json, re, time, ssl, threading
+from urllib.parse import urljoin, urlsplit
 import httpx
 import urllib.request
 from interview import LABELS, clean, usable, requires_date
@@ -80,6 +80,7 @@ def prepare(raw):
     if not isinstance(raw,dict):raise ValueError
     values=raw.get('values')
     if not isinstance(values,list) or len(values)!=6:raise ValueError
+    if values[5]==0:raise ResearchError('intranet')
     facts={}
     for k,(v,opts) in enumerate(zip(values,LABELS)):
         if v is None:continue
@@ -137,11 +138,12 @@ def focus(picks,facts,j):
     hints,_=direction(facts,j)
     choices=list(dict.fromkeys(hints+picks+DEFAULTS[j]))
     if j==1 and '发票' not in ''.join(facts.values()):choices=[k for k in choices if k not in (10,19)]
-    if j in (0,1,3) and 18 not in choices[:3]:choices.insert(2,18)
-    if j==0:choices=[choices[0] if choices[0] not in (8,18) else 0,8,18]
-    if j==2:choices=[5 if 13 in hints else 2,0,24]
-    if j==3:choices=[15,20,18]
-    if j==1 and 9 in hints and 11 not in hints:choices=[9,next((k for k in picks if k in (1,11,12,21)),1),18]
+    # 尊重 AI 结合访谈选出的 picks，仅补充缺失的兜底项，不再把 picks 静默覆盖掉
+    if j in (0,1,3) and 18 not in choices[:3] and len(picks)<3:choices.insert(2,18)
+    if j==1 and 9 in hints and 11 not in hints:
+        second=next((k for k in picks if k in (1,11,12,21,18) and k!=9),1)
+        third=next((k for k in picks if k not in (9,second)),18)
+        choices=[9,second,third]
     return list(dict.fromkeys(choices))[:3]
 
 async def plan(client,key,model,facts,j):
@@ -155,26 +157,63 @@ async def plan(client,key,model,facts,j):
     except (httpx.HTTPError,ValueError,KeyError,IndexError,TypeError,asyncio.TimeoutError):pass
     return focus([],facts,j), '按访谈类别选题'
 
+_ODOO_INDEX_LOCK = threading.Lock()
+_ODOO_INDEX_CACHE = {"ts": 0.0, "data": ""}
+_ODOO_INDEX_TTL = 6 * 3600
+
+
 class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self,*args):return None
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urljoin(req.full_url, newurl)
+        if target == ODOO + "searchindex.js" or safe_doc(target) or target.startswith("https://www.odoo.com/blog/customer-reviews-6"):
+            return urllib.request.Request(target, headers=dict(req.header_items()))
+        return None
 
-def read_odoo(url,limit):
-    if url!=ODOO+'searchindex.js' and not safe_doc(url):raise ValueError
-    opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),NoRedirect())
-    with opener.open(urllib.request.Request(url,headers=UA),timeout=5) as res:
-        data=res.read(limit+1)
-        if len(data)>limit:raise ValueError
-        return data.decode('utf8','replace')
 
-async def get(client,url,params=None,limit=1500000):
-    if url.startswith(ODOO):return await asyncio.to_thread(read_odoo,url,limit)
-    async with client.stream('GET',url,params=params,headers=UA,timeout=9) as res:
-        res.raise_for_status()
-        buf=bytearray()
-        async for block in res.aiter_bytes():
-            buf.extend(block)
-            if len(buf)>limit:raise ValueError
-        return buf.decode('utf8','replace')
+def read_odoo(url, limit):
+    if url == ODOO + "searchindex.js":
+        now = time.monotonic()
+        with _ODOO_INDEX_LOCK:
+            if _ODOO_INDEX_CACHE["data"] and now - _ODOO_INDEX_CACHE["ts"] < _ODOO_INDEX_TTL:
+                return _ODOO_INDEX_CACHE["data"]
+    elif not safe_doc(url):
+        raise ValueError
+    opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
+    with opener.open(urllib.request.Request(url, headers=UA), timeout=6) as res:
+        final_url = res.geturl()
+        if final_url != ODOO + "searchindex.js" and not safe_doc(final_url):
+            raise ValueError
+        data = res.read(limit + 1)
+        if len(data) > limit:
+            raise ValueError
+        text = data.decode("utf8", "replace")
+    if url == ODOO + "searchindex.js":
+        with _ODOO_INDEX_LOCK:
+            _ODOO_INDEX_CACHE["data"] = text
+            _ODOO_INDEX_CACHE["ts"] = time.monotonic()
+    return text
+
+
+async def get(client, url, params=None, limit=1500000):
+    if url.startswith(ODOO):
+        return await asyncio.to_thread(read_odoo, url, limit)
+    current = url
+    for hop in range(3):
+        async with client.stream("GET", current, params=params if hop == 0 else None, headers=UA, timeout=9) as res:
+            if res.status_code in (301, 302, 303, 307, 308) and res.headers.get("location"):
+                nxt = urljoin(str(res.url), res.headers["location"])
+                if not (safe_doc(nxt) or nxt.startswith(LEARN) or nxt.startswith(OPEN) or nxt.startswith("https://support.microsoft.com/zh-cn/search/")):
+                    raise ValueError("redirect_blocked")
+                current = nxt
+                continue
+            res.raise_for_status()
+            buf = bytearray()
+            async for block in res.aiter_bytes():
+                buf.extend(block)
+                if len(buf) > limit:
+                    raise ValueError
+            return buf.decode("utf8", "replace")
+    raise ValueError("too_many_redirects")
 
 def plain(htmlstr):
     return re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>','',htmlstr))).strip()

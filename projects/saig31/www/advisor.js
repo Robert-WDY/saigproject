@@ -37,7 +37,8 @@ function readFund(raw,asked=false,turn=0){
 }
 function fundText(f){return f?.value==null?'未定':fee(f.value)}
 function fundEditor(){
- return '<div class="fundEdit"><label for="fund">试错上限（元，可留空）</label><input type="text" id="fund" inputmode="numeric" maxlength="6" placeholder="未定" value="'+(trialFund?.value??'')+'"><small>不新增采购填 0。只用来判断是否值得定制，不影响估价。</small></div>';
+ const v=Number.isSafeInteger(trialFund?.value)&&trialFund.value>=0&&trialFund.value<=999999?String(trialFund.value):'';
+ return '<div class="fundEdit"><label for="fund">试错上限（元，可留空）</label><input type="text" id="fund" inputmode="numeric" maxlength="6" placeholder="未定" value="'+esc(v)+'"><small>不新增采购填 0。只用来判断是否值得定制，不影响估价。</small></div>';
 }
 function bindFund(){
  const field=$('#fund');

@@ -664,3 +664,7 @@ button:active:not(:disabled){scale:.98}
  .agentReport{border:0}
  .agentReport .sourceRow,.agentReport .design,.agentReport .smallTrial{break-inside:avoid}
 }
+
+@media(max-width:1010px){.work nav .demoLink{display:none}}
+@media(max-width:560px){.work nav .auditNav{font-size:12px}.work nav a[href="help.html"]{font-size:0;gap:0}}
+@media(max-width:365px){.work nav a[href="help.html"]{display:none}}

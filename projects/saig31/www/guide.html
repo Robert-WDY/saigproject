@@ -25,16 +25,4 @@ header{position:sticky;top:0;background:var(--surface)}time{font:700 21px monosp
 <article><b>04:05 – 05:00</b><div><b>导出与复查</b><p>导出 PDF 和带摘录的 HTML。在历史记录中重开版本，核对原始描述。最后对比 <a href="index.html?sample=2" target="_blank">样例二</a>、<a href="index.html?sample=3" target="_blank">样例三</a>，看不同业务如何改变调查目标和优先行动。</p></div></article>
 <div class="foot">仅用脱敏信息。对话与调研会使用云端 AI。演示企业均为虚构，外部案例以发布者原文为准。价格为人力估算，不作收益承诺。</div>
 </main>
-<script>
-let left=300000,end=0;
-const button=document.querySelector('#start');
-function update(){
- if(end)left=Math.max(0,end-Date.now());
- const s=Math.ceil(left/1000);
- document.querySelector('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
- if(!s){end=0;button.textContent='重新计时'}
-}
-button.onclick=()=>{if(end){update();end=0;button.textContent='继续'}else{if(!left)left=300000;end=Date.now()+left;button.textContent='暂停'}update()};
-document.querySelector('#reset').onclick=()=>{left=300000;end=0;button.textContent='开始计时';update()};
-setInterval(update,200);
-</script></body></html>
+<script defer src="guide-init.js"></script></body></html>
