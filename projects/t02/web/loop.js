@@ -264,7 +264,8 @@ function disclosure() {
 
 // Same hand-drawn vector as the header. Only shapes go into the public illustration.
 async function drawFin(g, ink, paper, tone, parcel) {
-  const mascot = document.querySelector(".logo img");
+  const mascot = document.querySelector(".word img, .logo img");
+  if (!mascot) throw Error("未找到日记插画，请刷新后重试。");
   await mascot.decode();
   const accent = { 温柔: "#f18966", 直爽: "#e59f41", 活泼: "#f06735" }[tone];
   const path = (d, color, paint = false, width = 7) => {

@@ -28,6 +28,14 @@ def check(page, i):
         page.click("[data-a=activity]")
         expect(page.locator(".auditView")).to_be_visible()
         page.click("dialog [data-a=close]")
+    if i == 16:
+        # Exercise the actual header image and canvas used by the share button.
+        assert page.evaluate("""async () => {
+          const c=document.createElement('canvas');c.width=1080;c.height=1440;
+          const g=c.getContext('2d');
+          await drawFin(g, '#111', '#eee', '温柔', false);
+          return c.toDataURL().length > 10000;
+        }""")
     if i == 12:
         page.click("[data-a=privacy0]")
         expect(page.locator(".metric")).to_have_text("严格")
