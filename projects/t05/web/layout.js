@@ -12,15 +12,15 @@ function briefForm(isNew=false,enquiry=null){
  }
  briefDraft={isNew,i,enquiry:enquiry?{id:enquiry.id,rev:enquiry.rev}:null};
  modal(isNew?(enquiry?"继续补充询价":"新建活动"):"编辑活动需求",`<form id="briefForm" class="stack">
-  ${isNew&&!enquiry?entryShortcuts():""}
+  ${isNew&&!enquiry?newCases()+entryShortcuts()+(location.protocol==='file:'?'':'<p><a href="review/roadshow.html" target="_blank" rel="noopener">已有布置方案？导入 PDF 或多点位项目底稿 ↗</a></p>'):""}
   <div class="brief">
   ${area("客户发来的需求", "notes",i.notes,"例如，12月26日办《沿江手作市集》，场地 20 × 14 米，12 个摊位，含税预算 7200 元，通道 2.4 米。",3,'maxlength="800"')}
   <div class="rowbetween wrap mt8"><small>客户原话仅内部可见</small><div class="actions">${btn("生成追问","askClient","file","small light")}${btn("提取需求","parse","wand","small")}</div></div>
   <div id="parseResult"></div></div>
   <div class="formgrid">
-  ${field("主要来宾","audience",i.audience||"",'maxlength="24" placeholder="谁会来，例如亲子家庭"')}
-  ${field("希望来宾做什么","goal",i.goal||"",'maxlength="40" placeholder="例如每一排都能逛到，愿意停下选购"')}
-  </div><small>来宾和目标用于生成客户提案。尚未问清时可留空。${isNew?"资料不齐可暂存，场次、主通道和颜色为可改建议值。":""}</small>
+  ${field("主要来宾","audience",i.audience||"",'list="visitorList" maxlength="24" placeholder="选择来宾或直接输入"')}
+  ${field("希望来宾做什么","goal",i.goal||"",'list="targetList" maxlength="40" placeholder="选择到场目标或直接输入"')}
+  </div>${visitOptions()}<small>来宾和目标用于生成客户提案。尚未问清时可留空。${isNew?"资料不齐可暂存，场次、主通道和颜色为可改建议值。":""}</small>
   <div class="formgrid three">
   ${field("活动名称","title",i.title,'required maxlength="32" placeholder="客户提案标题"',"text","mobile-span")}
   ${field("客户（内部）","client",i.client,'maxlength="40"')}
@@ -85,7 +85,7 @@ async function nextBrief(){
 function mapView(){
  const j=S.job;
  const active=j.points.find(p=>p.id===activePoint)||j.points[0];activePoint=active.id;
- return `<div class="mapTop"><div class="segment">
+ return `${editTools()}<div class="mapTop"><div class="segment">
  <button data-action="mode" data-mode="move" class="${layoutAction==='move'?'on':''}">${icon("move",15)}移动点位</button>
  <button data-action="mode" data-mode="zone" class="${layoutAction==='zone'?'on':''}">${icon("square",15)}框选禁摆区</button></div>
  <div class="actions gap6">${btn("添加点位","addPoint","plus","small")}${tool("重新排布","autoArrange","refresh")}</div></div>
@@ -103,7 +103,7 @@ function layoutPage(){
  <div class="tablebox"><table><thead><tr>${["编号","名称","小组","左距 / 上距","占地与高度","印刷画面","安装备注",""].map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>
  ${j.points.map(p=>`<tr class="clickrow" data-action="rowPoint" data-code="${p.id}"><td><b class="mono">${p.id}</b></td><td>${esc(p.name)}</td><td>${esc(p.team)}</td><td>${p.x} / ${p.y}</td><td>${spec(p)}</td><td>${p.art?esc(p.id+"-P  "+p.art.text):"—"}</td><td><div class="shortText">${esc(p.note||"—")}</div></td><td>${icon("right",15)}</td></tr>`).join("")}
  </tbody></table></div></section>`;
- inspector();installDrag()
+ inspector();installDrag();refreshEdits()
 }
 function inspector(){
  const p=spot(activePoint),i=S.job.info;
@@ -123,7 +123,7 @@ function installDrag(){
  const mmPos=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return [p.x,p.y].map(n=>Math.round(n/50)*50)};
  svg.addEventListener("pointerdown",e=>{
   const g=e.target.closest("g[data-point]");
-  if(layoutAction==="move"&&!g||e.button!==0)return;
+  if(editState.busy||layoutAction==="move"&&!g||e.button!==0)return;
   const [x,y]=mmPos(e);
   drag={x,y,cx:e.clientX,cy:e.clientY,g,p:g?spot(g.dataset.point):null,pid:e.pointerId,moved:false};
   if(layoutAction==="zone"){

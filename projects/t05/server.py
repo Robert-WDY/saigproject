@@ -412,12 +412,22 @@ class Handler(BaseHTTPRequestHandler):
                 s.check_files(pid,proposed)
                 tender.unchanged(before,proposed)
                 return self.respond(dict(proposal_preview(proposed,before),scheduleAudit=tender.audit(proposed) if "schedule" in proposed else None))
+        if path=="/api/fieldPhoto":
+            code,v,seq=d["code"],d["v"],d["seq"]
+            with connect(app.path) as s:
+                s.read(pid,rev=d["rev"],version=v)
+                require(v and not s.job(pid,v).get("schedule",{}).get("archive"),"仅可为当前施工版提交现场照片")
+                data,analysis=s.inspect(pid,v,code,seq,data_bytes(d["image"]))
+            with connect(app.path,True) as s:
+                s.read(pid,rev=d["rev"],version=v)
+                entry=s.submit(pid,v,code,seq,"负责人代录","",data,analysis)
+            return self.respond({"status":entry["status"]})
         if path=="/api/add":
             with connect(app.path) as s:
                 s.read(pid,rev=d["rev"])
                 job=s.job(pid)
                 require(order_type(job)=="event","请在清单内添加点位")
-                return self.respond(free_point(job,d["kind"]))
+                return self.respond(free_point(job,d["kind"],d.get("size")))
         if path=="/api/upload":
             with connect(app.path,True) as s:
                 s.read(pid,rev=d["rev"])

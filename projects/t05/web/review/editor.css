@@ -1,0 +1,24 @@
+.editTools,.caseShelf{background:#f3f7f5;padding:10px 16px;border-bottom:1px solid #dce8e1}
+.editTools,.caseShelf,.editTools .actions,.caseShelf .actions,.audienceOptions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.editTools,.caseShelf{justify-content:space-between}
+.editTools .btn:disabled{opacity:.42;cursor:default}
+.caseShelf{border:1px solid #dce8e1;border-radius:12px;gap:10px}
+.caseShelf>div:first-child{width:100%}
+.visual.concept:before{content:"AI 生成效果示意 · 非实景照片";inset:10px 12px auto auto;background:#142420db;padding:4px 9px;color:#fff;font-size:12px;border-radius:5px;pointer-events:none}
+@media(max-width:650px){.visual.concept .spinCount{top:42px}.visual.concept:before{top:8px;right:8px;font-size:11px}}
+.audienceOptions{margin-top:-6px}
+.studioSlides{position:relative}.visual,.studioSlides{touch-action:pan-y pinch-zoom}
+button.spin,.studioSlides button.spin{position:absolute;z-index:3;top:50%;transform:translateY(-50%);height:38px;width:38px;padding:0;line-height:1;border:1px solid #ffffff85;border-radius:50%;color:white;background:#102d31c2;font:26px/1 Arial,sans-serif;display:grid;place-items:center;cursor:pointer}
+button.spin:hover,.studioSlides button.spin:hover{background:#103c36}
+.leftSpin{left:10px}.rightSpin{right:10px}
+.spinCount{position:absolute;left:50%;top:10px;height:25px;transform:translateX(-50%);border-radius:16px;background:#122b27b8;padding:4px 11px;font-size:12px;color:white;pointer-events:none}
+.photoLab{display:grid;gap:12px}
+.photoLab img{max-height:225px;width:100%;object-fit:contain;background:#f3f6f5;border-radius:10px}
+.photoLab .diagnostic{display:grid;gap:6px}
+.diagnostic>div{padding:8px 12px;background:#f2f6f4;border-radius:7px;display:flex;gap:15px;font-size:13px}
+.diagnostic b{flex:0 0 62px}
+.diagnostic .fail{background:#fff1e9;color:#963917}
+.diagnostic .review{color:#825313;background:#fffaeb}
+.photoLab .actions{flex-wrap:wrap}
+.photoLab input[type=file]{width:100%}
+@media(max-width:640px){.editTools{padding:8px}.editTools .btn{min-height:36px;padding:6px 9px}.spinCount{top:6px}.leftSpin{left:4px}.rightSpin{right:4px}}

@@ -32,6 +32,7 @@ async function loadState(id,pageName=page,nav=false){
  const n=++boot;
  const d=await request("/api/state?"+qstr({pid:id}));
  if(n!==boot)return;
+ if(editState.id!==d.id||(!editState.busy&&editState.rev!==d.rev)) resetEdits(d);
  if(S?.id!==d.id){undoJob=null;hero="";activePoint='';filterStatus="all";fieldTeam="";fieldText="";costFilter="";printFilter="";orderTab="all";orderSearch="";fieldMode="list";siteSearch=""}
  S=d;
  if(activeProject!==id){activeProject=id;localStorage.setItem("cj-project",id)}
@@ -43,20 +44,15 @@ async function start(){
  const [key,current,example]=location.hash.substring(1).split("/");
  joint.launch=current==='check'?example:'';
  const id=[key,localStorage.getItem("cj-project")].find(k=>projects.some(p=>p.id===k&&!p.archived))||projects.find(p=>!p.archived)?.id||projects[0]?.id;
- await loadState(id,current||"home",true)
+ await loadState(id,current||"home",true);
+ if(new URLSearchParams(location.search).has("new")){history.replaceState({},"",location.pathname+location.hash);actions.new()}
  }catch(e){$("#content").innerHTML=`<div class="card empty"><h2>暂时无法打开项目</h2><p>${esc(e.message)}</p>${btn("重新加载","reload","refresh")}</div>`}
 }
 async function updated(msg,pageName=page){
  await loadState(S.id,pageName,pageName!==page);if($("#modal").open)closeModal();if(msg)toast(msg)
 }
 async function saveJob(job,reason,msg=reason,back=true){
- const previous=copy(S.job);
- await post("save",{job,reason});
- hero="";
- await updated(msg);
- if(back&&JSON.stringify(previous)!==JSON.stringify(S.job))undoJob={job:previous,rev:S.rev,id:S.id};
- else undoJob=null;
- renderTop()
+ return saveEdit(job,reason,msg,back)
 }
 function renderRail(){
  const pending=Object.values(S.tasks).filter(t=>["suspect","review","issue","redo"].includes(t.status)).length;
@@ -75,7 +71,7 @@ function renderTop(){
  <button class="allcrumb" data-action="projects">${icon('folder',17)}活动项目</button><span class="desktop slash">/</span>
  <button class="picker" data-action="projects"><b class="trunc">${esc(info.title)}</b>${icon("down",15)}</button>
  ${S.demo?pill("示例","sample"):""}</div>
- <div class="row topActions">${undoJob?.id===S.id&&undoJob.rev===S.rev?btn("撤销修改","undo","undo","light small desktop"):""}
+ <div class="row topActions">${page!=="layout"&&undoJob?.id===S.id&&undoJob.rev===S.rev?btn("撤销修改","undo","undo","light small desktop"):""}
  <span class="saved">${icon("check",15)}已保存</span><span class="vline"></span>
  ${btn("新建项目","new","plus","dark desktop")}${tool("更多操作","projects","more",'class="morebtn"')}</div>`
 }
@@ -105,7 +101,7 @@ function heroInner(enlarged=false){
  return `<div class="visual ${hero} ${enlarged?'large':''}">
  ${hero==='map'?drawMap(S.job,{uid:enlarged?'full':'hero',base:i.plan?asset(i.plan,"plan"):"",click:enlarged?null:"mapTo"}):`<img alt="${esc(modes.find(m=>m[0]===hero)[1])}" src="${urlImage}">`}
  ${hero==='photo'?`<div class="photoTag">${i.photo.endsWith('.jpg')?'场地参考 · 非实测':'内部场地照片'}</div>`:""}
- <div class="sceneTools"><div class="switcher" aria-label="切换预览">${modes.map(([key,label])=>`<button data-action="hero" data-mode="${key}" class="${hero===key?'on':''}">${label}</button>`).join("")}</div>
+ ${spinButtons(modes,hero)}<div class="sceneTools"><div class="switcher" aria-label="切换预览">${modes.map(([key,label])=>`<button data-action="hero" data-mode="${key}" class="${hero===key?'on':''}">${label}</button>`).join("")}</div>
  ${enlarged?'':tool("全屏查看","enlarge","expand")}</div></div>`
 }
 function budgetBox(){
@@ -198,7 +194,7 @@ function projects(){
 Object.assign(actions,{
  go:d=>openPage(d.page),
  switch:async d=>{await loadState(d.id,"home",true)},
- undo:async()=>{if(undoJob&&S.rev===undoJob.rev)await saveJob(undoJob.job,"撤销上次草稿修改","已恢复上次草稿",false)},
+ undo:()=>replayEdit(false),
  projects,versions,publish,
  endDesk:()=>modal("退出这台电脑上的工作台？",box("所有项目的打卡链接会失效。请先确认工人都拿到了提交回执，其他页面没有未保存的编辑。已保存的项目留在本机。","warn"),btn("继续工作","close")+btn("结束本机服务","endNow","","danger")),
  endNow:async()=>{

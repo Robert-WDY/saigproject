@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>场记 · 多点位方案</title>
+<link rel="stylesheet" href="roadshow.css"><link rel="stylesheet" href="toolskin.css"><script src="workspace.js"></script></head><body>
+<header><a id="home" href="core.html">场记　/　点位与图稿</a><span id="autosave" role="status">仅本机处理</span><a href="core.html#history">历史记录</a><button id="theme">夜间</button>
+<label class="button">打开底稿<input type="file" id="open" accept=".json" hidden></label>
+<label class="button" id="pdfButton">导入 PDF<input type="file" id="pdf" accept=".pdf" hidden></label>
+<label class="button">独立核价<input id="excel" type="file" accept=".xlsx" hidden></label><button id="save" hidden>保存底稿</button></header>
+<main><div id="start"><small>T05　 /　 项目接收</small><h1>把布置方案拆到每个点位</h1><p>总图定位　 →　 分项询价　 →　 印前交接　 →　 现场核对</p>
+<div class="grid"><article><h2>已有项目底稿</h2><p>保留已拆分的点位、原稿页码、清单和检查项。导入后可以接着改。</p><label class="button main" for="open">打开项目底稿 .json</label></article>
+<article><h2>从客户的 PDF 开始</h2><p>按页提取预览。指定总图，再为各点位选取参考页，填写要核实的内容。不会推算实物尺寸或报价。</p><label class="button main" for="pdf">选择本机 PDF</label></article></div><article><h2>独立核对供应商报价</h2><p>本机读取首表明细，复核单价、数量、合计范围及同名汇总差异。支持含图片的 XLSX。</p><label class="button" for="excel">选择 Excel 报价单</label></article></div>
+<section id="work" hidden><div class="line"><div><small id="meta"></small><h1 id="title"></h1><div id="sub"></div></div><div class="line"><button id="book">导出清单 CSV</button><button class="main" id="print">生成新提案 PDF</button></div></div>
+<nav id="tabs"></nav><div id="view"></div></section></main>
+<aside id="notice" hidden role="status"></aside>
+<dialog id="zoom"><button>关闭</button><img alt="原稿局部放大"></dialog>
+<section id="deck"></section>
+<script src="../ledger.js"></script><script src="../vendor/xlsx.full.min.js"></script><script src="stledger.js"></script><script src="stvision.js"></script><script src="vendor/fflate.js"></script><script src="roadquote.js"></script><script src="concept.js"></script><script src="roadshow.js"></script></body></html>

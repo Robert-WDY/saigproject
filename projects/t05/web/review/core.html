@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>场记 · 蜂鸟创意</title>
+<link rel="stylesheet" href="core.css"><script src="workspace.js"></script></head><body class="workspace">
+<header class="apphead"><div class="bar">
+<a class="brand" href="core.html" aria-label="场记首页"><svg viewBox="0 0 46 40" width="43" height="40" aria-hidden="true"><path fill="currentColor" d="M2 2l23 9 6 11-18-5zm12 18 15 5-7 3-12 10 5-13z"/><path fill="var(--orange)" d="m20 2 13 9-3 6zm10 16 5-7 11 1-9 3-4 7z"/></svg>场记<span>蜂鸟创意</span></a>
+<div class="mainnav">
+<a data-symbol="home" href="core.html" id="toHome">工作台</a>
+<a data-symbol="time" href="core.html#history" id="toHistory">历史记录</a>
+<a data-symbol="press" href="bleed.html" id="toPress">印刷出血</a>
+<details id="more"><summary data-symbol="tools">更多工具</summary><div><a href="roadshow.html">点位与图稿</a><a href="studio.html#A/29">物料印前检查</a><a href="studio.html#A/28">现场验收</a><a href="../?desk=1">完整工作台</a></div></details>
+</div><button id="theme" aria-label="切换风格">夜间</button></div></header>
+<main>
+<div id="autosave" role="status"></div>
+<div id="intro">
+<section id="intake">
+<div class="lead"><div class="kicker">活动项目工作台</div>
+<h1>从客户原件<span>开始核对</span></h1><p>从需求生成新方案，核对物料与报价。</p>
+<div class="actions"><label for="src" class="primary" data-symbol="up" tabindex="0" role="button">选择客户文件</label><a href="studio.html#A/26">场景规划 · 施工点位图</a><button id="blank" data-symbol="plus">新建策划方案</button></div>
+<small>支持 Excel、Word、PDF 及已保存的 JSON 项目</small></div>
+<svg class="scene" viewBox="0 -43 530 323" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern id="mesh" width="58" height="28" patternUnits="userSpaceOnUse"><path d="M0 0l58 28M0 28 58 0" fill="none" stroke="currentColor" stroke-width=".65"/></pattern>
+<linearGradient id="screen" x2=".85" y2=".8"><stop stop-color="#385be6"/><stop offset="1" stop-color="#151f59"/></linearGradient>
+<linearGradient id="light" x2=".4" y2="1"><stop stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<g id="tower"><path d="M0 0v98m8-97v99M0 0l8 2L0 14l8 13-8 12 8 13-8 12 8 13-8 12 8 10" stroke="#324982" fill="none" stroke-width="2"/><path d="M2 1v95" stroke="#8299ce"/></g>
+<g id="beam"><path d="M0 0h253M0 8h253M0 0l12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8 12-8 12 8" stroke="#334678" stroke-width="2" fill="none"/></g>
+<g id="lamp"><path fill="url(#light)" d="M0 4l-24 77 57-4L6 4Z"/><path fill="#101b43" d="M-2-3H9v10H-2z"/><ellipse cx="3.5" cy="7" rx="5.5" ry="2.7" fill="#fff4ca"/></g>
+<g id="person"><ellipse cx="4" cy="3" rx="10" ry="3" fill="#28426e" opacity=".22"/><path d="M-2-16-3 1m6-17L5 3" stroke="#162249" stroke-width="3.4" stroke-linecap="round"/><path d="M-5-25q5-5 10 0l1 12H-5z" fill="currentColor"/><circle cy="-31" r="4" fill="#172753"/><path d="M-4-23l-3 9m11-9 3 8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></g>
+<g id="box"><path d="M0 0l16-8 13 4-16 8z" fill="#576eab"/><path d="M0 0l13 4v27L0 27Z" fill="#293d71"/><path d="M13 4l16-8v27l-16 8z" fill="#101d44"/><path d="M16 8l10-5m-10 9 10-5m-10 9 10-5m-10 9 10-5" stroke="#3a5081"/></g>
+</defs>
+<path d="M0 144 280 8l250 104v93L362 280H120L0 225Z" fill="url(#mesh)" opacity=".24"/>
+<circle cx="359" cy="106" r="92" fill="var(--sun)"/>
+<path d="M32 176 300 45l205 95M64 203l175 65 244-112M173 236V92m244 82V39" stroke="currentColor" opacity=".65" stroke-dasharray="4 4" fill="none"/>
+<path d="M104 192 320 85l166 59-222 110Z" fill="#152d69" opacity=".13"/>
+<path fill="#142554" d="M102 177l226-110 126 44v17L226 240l-124-46z"/>
+<path fill="#304883" d="M102 177l124 44v19l-124-46Z"/>
+<path fill="#92aadd" d="M102 177 328 67l126 44-228 110z"/>
+<path fill="#dbe6fc" d="M111 177 328 72l115 40-217 105z"/>
+<path fill="#26386c" d="M151 165l176-83 77 28-178 86z"/>
+<g transform="matrix(1 -.48 0 1 151 165)">
+<path fill="#111f45" d="M-9-108h180l9 4v104H0l-9-3z"/>
+<path fill="url(#screen)" d="M0-104h180V0H0z"/>
+<path d="M0-13Q67-86 113-53T180-77V0H0" fill="#638dff"/><path d="M0-8Q53-66 113-38T180-62V0H0" fill="#ff7242"/>
+<path d="M0-23Q55-83 110-59T180-90M0-29Q55-89 110-65T180-96" stroke="#b2daff" stroke-width="1.2" fill="none"/>
+<path fill="#fff" d="M54-82l39 13 8 17-29-10zm20 24 24 10-27 10 10-11zm19-23 12 8-4 9zm10 19 6-10 17 2-13 3-8 11z"/>
+</g>
+<path d="M125 183V100l-23-8v82z" fill="#ff7338"/><path d="M125 183l18-9V91l-18 9z" fill="#cf4526"/>
+<path d="M102 92l18-9 23 8-18 9Z" fill="#ffb374"/>
+<path d="M345 85V29l16 5v57z" fill="#ff7437"/><path d="M361 91l19-9V25l-19 9z" fill="#c4492e"/><path d="M345 29l19-9 16 5-19 9z" fill="#ffb87b"/>
+<use href="#tower" x="193" y="101"/><use href="#tower" x="389" y="6"/>
+<g transform="matrix(.8 -.385 0 1 193 99)"><use href="#beam"/><use href="#lamp" x="24" y="10"/><use href="#lamp" x="78" y="10"/><use href="#lamp" x="131" y="10"/><use href="#lamp" x="185" y="10"/><use href="#lamp" x="230" y="10"/></g>
+<use href="#box" x="201" y="177"/><use href="#box" x="391" y="84"/>
+<path d="M291 191l68-33 9 3v6l9 3v6l9 3v6l-68 33-27-10z" fill="#314780"/><path fill="#829bdd" d="M291 191l68-33 9 3-68 33zm9 9 68-33 9 3-68 33zm9 9 68-33 9 3-68 33z"/>
+<use href="#person" x="285" y="157" color="#fa7136"/><use href="#person" x="370" y="225" color="#315be6"/><use href="#person" x="389" y="211" color="#ff6f36"/><use href="#person" x="150" y="234" color="#2452cf"/>
+<g stroke="currentColor" stroke-width="1.3" fill="none"><path d="M72 109v79m-6-79h12m-12 79h12m169 71 211-102m-210 96v11m209-112v11"/><circle cx="433" cy="56" r="3"/><path d="M420 56h26m-13-13v26M115 53h16m-8-8v16"/></g>
+</svg>
+</section>
+<section class="shortcuts" aria-label="常用工具">
+<a href="roadshow.html"><i data-symbol="map"></i><div><b>点位与图稿</b><small>标记位置，关联物料清单</small></div><span data-symbol="arrow"></span></a>
+<a href="bleed.html"><i data-symbol="press"></i><div><b>印刷 PDF 加出血</b><small>检查分辨率，批量加裁切线</small></div><span data-symbol="arrow"></span></a>
+<a href="studio.html#A/28"><i data-symbol="cam"></i><div><b>现场验收</b><small>点位拍照，查看验收进度</small></div><span data-symbol="arrow"></span></a>
+</section>
+<section id="history">
+<div class="row"><h2>历史记录 <span id="totalHistory">0</span></h2>
+<div class="filters"><label data-symbol="search"><input type="search" id="lookup" placeholder="搜索项目或文件" aria-label="搜索项目或文件"></label>
+<select id="kindFilter" aria-label="历史类型"><option value="">全部类型</option><option value="quote">需求与报价</option><option value="map">点位与图稿</option><option value="press">印刷出血</option></select></div></div>
+<div id="recent" aria-live="polite"></div>
+<div class="row historyFoot"><small data-symbol="shield">历史含原件，仅保存在当前浏览器。清除网站数据后会丢失。</small><label class="check"><input type="checkbox" id="autoToggle" checked>自动保存到本机</label></div>
+</section>
+</div>
+<input hidden id="src" disabled type="file" multiple accept=".xlsx,.docx,.pdf,.json">
+<div id="status" role="status"></div>
+<div id="tools" hidden><button id="return">← 返回工作台</button><label for="src" class="primary" tabindex="0" role="button" data-symbol="plus">添加文件</label></div>
+<nav id="files"></nav>
+<div id="view"></div>
+<div id="jump" hidden><button id="overview">报价概览</button><button id="toRows">明细</button><button id="toEnd">核对导出 ↓</button></div>
+<footer>场记　/　蜂鸟创意　 ·　原件在本机处理，请妥善保管含内部资料的备份。</footer>
+</main>
+<script src="vendor/fflate.js"></script><script src="../vendor/xlsx.full.min.js"></script><script src="vendor/pdf-lib.min.js"></script><script src="../ledger.js"></script><script src="stledger.js"></script><script src="roadquote.js"></script><script src="core-read.js"></script><script src="concept.js"></script><script src="core-export.js"></script><script src="core.js"></script>
+</body></html>

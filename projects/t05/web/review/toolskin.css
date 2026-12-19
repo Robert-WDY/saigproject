@@ -1,0 +1,49 @@
+@media screen{
+:root{--desk-bg:#f5f6fa;--desk-panel:#fff;--desk-ink:#15213b;--desk-line:#dfe4ee;--desk-dim:#586885;--desk-accent:#314fe0;--desk-on:#fff;--desk-soft:#edf1ff}
+:root[data-theme=night]{color-scheme:dark;--desk-bg:#10141f;--desk-panel:#1a2130;--desk-ink:#f4f6ff;--desk-line:#354056;--desk-dim:#acbad0;--desk-accent:#88e7dc;--desk-on:#102e32;--desk-soft:#223941}
+body{background:var(--desk-bg);color:var(--desk-ink);font-variant-numeric:tabular-nums}
+body>header{background:var(--desk-panel);color:var(--desk-ink);border-bottom:1px solid var(--desk-line);box-shadow:none}
+header #home,header #back{color:var(--desk-accent)}header span,header .privacy,#autosave,small,figcaption,#sub{color:var(--desk-dim)}
+button,header button,header .button,.button,select,input,textarea{color:var(--desk-ink);border-color:var(--desk-line);background:var(--desk-panel);border-radius:9px}
+button:not(.pin,.spin),.button{min-height:40px}
+button.active,button.main,.button.main,button.primary,nav .active,header button.active{background:var(--desk-accent);color:var(--desk-on);border-color:var(--desk-accent)}
+button#theme{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--desk-ink);border:1px solid var(--desk-line);min-width:44px}
+button#theme span{display:none}
+#start{margin-top:5vh}#start h1{font-size:clamp(26px,3vw,39px)}
+article,dialog{color:var(--desk-ink);background:var(--desk-panel);border-color:var(--desk-line);border-radius:14px}
+[data-theme=night] :is(.card,.panel,.box,.split>article,.sheet,.tile,.room,.paper,th,td,nav,.line,.tools,.task,.step,.summary,.toolbar,.list,.stats>*,.kpi,.note,.tag,.hint){background-color:var(--desk-panel);color:var(--desk-ink);border-color:var(--desk-line)}
+[data-theme=night] :is(h1,h2,h3,h4,label,.muted,.desc,summary,p){color:var(--desk-ink)}
+[data-theme=night] .active{background-color:var(--desk-accent);color:var(--desk-on)}
+@media(max-width:760px){
+ body>header{padding:10px 12px;gap:8px;flex-wrap:wrap}
+ header a{width:auto;font-size:14px}header #home{margin-right:auto}
+ #autosave{display:block;order:5;width:100%;overflow-wrap:anywhere}
+ body>header .button{flex:auto;text-align:center;font-size:13px;padding:10px 8px}
+ #start{margin-top:20px}#start .button{display:block;text-align:center}
+ main{max-width:calc(100% - 22px)}
+ main,article,.line,article>*,.grid>*,.split>*,#content>*,#top,#view{min-width:0;overflow-wrap:anywhere}
+ button:not(.pin,.spin),.button,select,input:not([type=checkbox],[type=radio],[type=range]),textarea{min-height:44px}
+ select,input,textarea{font-size:16px;max-width:100%}
+ #tabs{gap:6px}
+ #tabs button{flex:1;padding:8px}
+ #sites{max-width:100%;flex-wrap:wrap}#sites button{font-size:13px}
+}
+}
+@media screen{
+ nav button.on{background:var(--desk-soft);color:var(--desk-accent);border-color:var(--desk-accent)}
+ nav .on i{background:var(--desk-accent);color:var(--desk-on)}
+ #back span,.meta,.eyebrow{color:var(--desk-dim)}
+ .btn,button:hover,.btn:hover{border-color:var(--desk-line);background:var(--desk-soft);color:var(--desk-accent)}
+ .btn.main,button.main:hover{background:var(--desk-accent);color:var(--desk-on)}
+ [data-theme=night] :is(.metrics,details,.issue,.importSlot,.manual,.point .photo,.off td,#printTable tr.on,#printTable .badrow,.bad,#msg){background:var(--desk-panel);border-color:var(--desk-line);color:var(--desk-ink)}
+ [data-theme=night] :is(.green,.metrics strong,.metrics b,nav button.on strong,nav button.on small,.note strong,.tag:not(.warn,.danger)){color:var(--desk-accent)}
+ [data-theme=night] :is(.red,.tag.warn,.tag.danger,.issue strong){color:#ffba88}
+ [data-theme=night] :is(nav i,nav button:not(.on) strong,.metrics small){color:var(--desk-dim)}
+ [data-theme=night] nav i{background:var(--desk-soft)}
+ [data-theme=night] nav .on i{background:var(--desk-accent);color:var(--desk-on)}
+ [data-theme=night] nav button.on{background:var(--desk-soft);color:var(--desk-accent)}
+ html[data-theme=night] nav button.on i{color:var(--desk-on)}
+ html[data-theme=night] .metrics :is(span,small,label,div){color:var(--desk-dim)}
+ html[data-theme=night] .metrics div b{color:var(--desk-accent)}
+ html[data-theme=night] .tag.warn,html[data-theme=night] .tag.danger{background:#432e22;color:#ffcea1}
+}

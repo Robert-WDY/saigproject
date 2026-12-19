@@ -289,12 +289,15 @@ def make_project(info):
     return dict(info=i, points=layout(i), prices=prices(), services=default_services(), batches=[])
 
 
-def free_point(job, kind):
+def free_point(job, kind, size=None):
     if kind not in TYPES:
         raise Reject("未知点位类型")
     seq = max((int(p["id"][1:]) for p in job["points"] if p["kind"] == kind), default=0)+1
     i = job["info"]
     p = point(kind,seq,0,0,i["title"])
+    if size is not None:
+        for k in ("w","d"):
+            p[k] = integer(size.get(k), "复制点位规格", 30, 12000)
     for y in range(i["depth"]-p["d"]-500,99,-250):
         for x in range(400,i["width"]-p["w"]-99,250):
             p.update(x=x,y=y)
