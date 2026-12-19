@@ -6,7 +6,7 @@
 
 ## 演示视频
 
-[下载完整视频 · 1080p · 4 分 12 秒 · 29.7 MB](https://raw.githubusercontent.com/Robert-WDY/saigproject/main/projects/saig24/demo/saig24.mp4) · [视频文件](demo/saig24.mp4) · [中文字幕](demo/saig24.srt)
+[下载完整视频 · 1080p · 4 分 12 秒 · 29.8 MB](https://raw.githubusercontent.com/Robert-WDY/saigproject/main/projects/saig24/demo/saig24.mp4) · [视频文件](demo/saig24.mp4) · [中文字幕](demo/saig24.srt)
 
 - 00:00　主办方创建木刻体验课，设置岗位、场地和预算。
 - 00:46　对比简版与插画版海报，编辑人员费用并核对清单记录。
