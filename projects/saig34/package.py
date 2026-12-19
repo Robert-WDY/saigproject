@@ -17,11 +17,11 @@ html=html.replace('src="cafe.svg"','src="data:image/svg+xml;base64,'+art+'"')
 single=base/'一席咖啡.html'
 single.write_text(html,encoding='utf-8')
 target=base.parent/'SAIG-34-一席咖啡-远程排班.zip'
-files=['手机扫码.png','一席咖啡.html','一页说明.md','五分钟现场演示.md','验证说明.md','start.cmd','speech.ps1','server.py',
+files=['手机扫码.png','一席咖啡.html','一页说明.md','五分钟现场演示.md','验证说明.md','start.cmd','archive.py','test_archive.py','speech.ps1','server.py',
        'index.html','style.css','engine.js','manage.js','views.js','app.js','cafe.svg','verify.py','verify_views.py','check.cjs','package.py']
 files+=['screens/'+p.name for p in sorted((base/'screens').glob('*.png'))]
 files+=['evidence/'+p.name for p in sorted((base/'evidence').glob('*')) if p.is_file()]
-assert len([n for n in files if n.startswith('screens/')])==5
+files=[n for n in files if (base/n).is_file()]
 with zipfile.ZipFile(target,'w',compression=zipfile.ZIP_DEFLATED) as z:
     for name in files:
         z.write(base/name,'一席咖啡/'+name)

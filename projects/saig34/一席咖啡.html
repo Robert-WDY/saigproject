@@ -1192,6 +1192,32 @@ function learn(){
   ${button('pass','提交答案并打卡','primary','tick')}`}
   </section></div>`
 }
+async function archiveWeek(includeCurrent){
+  const batch=includeCurrent?logs().map(r=>({
+    id:r.id, opened:r.opened, week:r.week, d:r.d, t:r.t, bot:r.bot,
+    practice:Number(r.demo), ms:r.ms, fee:r.fee
+  })):[]
+  try{
+    const response=await fetch('/api/settlements',{
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(batch)
+    })
+    if(!response.ok)throw new Error()
+    const {added,rows}=await response.json()
+    const list=rows.filter(r=>r.week===week)
+    const sum=practice=>money(list.filter(r=>r.practice===practice)
+      .reduce((v,r)=>v+r.amount_cents,0))
+    showEditor(`<div class="row between"><h2 id="editTitle">结算归档后台</h2><button data-cancel>关闭</button></div>
+    <p>本机数据库 · ${date(0)} – ${date(6)}　共 ${list.length} 笔</p>
+    <div class="passed" role="status"><h3>${includeCurrent?'核对 '+batch.length+' 笔，新增 '+added+' 笔':'已读取本周归档'}</h3>
+    <p>实计 ${sum(0)}　·　演练 ${sum(1)}</p></div>
+    ${list.map(r=>`<div class="line"><b>员工 ${pad(r.employee+1)} · ${r.practice?'演练':'实计'}</b>
+    <span>${days[r.day]} ${times[r.shift]}　${r.robot} 号机</span></div>
+    <div class="line"><span>有效工时　${duration(r.duration_ms)}<br>${r.duration_ms} 毫秒</span>
+    <strong>复核金额　${money(r.amount_cents)}</strong></div>`).join('')}
+    <p class="hint">以员工编号和上岗时间去重。只复核金额，工时来自浏览器。</p>`)
+  }catch{msg('无法归档，请检查本机服务及结算记录是否一致。')}
+}
 function clock(){
   const a=s.active, list=logs().filter(r=>r.id===u), me=a?.id===u
   function picker(){
@@ -1212,6 +1238,7 @@ function clock(){
     <section class="panel dark"><h2>${icon('clock')} ${me?(a.demo?'演练':'实计')+(a.start===null?' · 已暂停':' · 工作中'):'未开始计时'}</h2>
     <div role="timer" aria-label="有效工时" id="timer">00:00:00</div><div id="fee">预计金额　¥0.00</div></section></div>
     <section class="panel ledger"><div class="row between"><h2>${weekTitle()}结算明细</h2>${list.length?button('bill','导出个人明细','','save'):''}</div>
+    ${location.hostname==='127.0.0.1'?'<div class="row">'+button('submitWeek','归档本周全员结算','primary','save')+button('historyWeek','查看归档后台')+'</div>':''}
     <div class="row totals"><span>实计合计　<strong>${total(false)}</strong></span><span>演练合计　<strong>${total(true)}</strong></span></div>
     ${list.map(r=>`<div class="line"><span>${r.demo?'演练':'实计'}　${label(r)}</span><span>${duration(r.ms)}　<b>${money(r.fee)}</b></span></div>`).join('')||'<p>暂无结算记录。结束上岗后，在这里核对有效工时和金额。</p>'}</section>`
 }
@@ -1266,6 +1293,7 @@ function exportFile(bill){
   setTimeout(()=>URL.revokeObjectURL(link.href),10000)
 }
 function act(action){
+  if(['submitWeek','historyWeek'].includes(action))return archiveWeek(action==='submitWeek')
   const a=s.active, now=Date.now()
   let note='',focus
   if(action==='export'||action==='bill')return exportFile(action==='bill')

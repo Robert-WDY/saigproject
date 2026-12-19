@@ -7,7 +7,7 @@ import subprocess
 import qrcode
 
 base=Path(__file__).resolve().parent
-home='https://projects.wuduoyi.cn/saig34/'
+home='https://projects.wuduoyi.cn/yixi34/'
 out=base/'www'
 out.mkdir(exist_ok=True)
 def source(name):
@@ -43,7 +43,7 @@ js=js.replace("可用 start.cmd 打开 Windows 本机版。","请改用系统浏
 (out/'app.js').write_text(js,encoding='utf8')
 assert {p.name for p in out.iterdir()}=={'app.js','index.html','style.css','engine.js','manage.js','views.js','cafe.svg','qr.png'}
 if '--publish' in sys.argv:
-    subprocess.run([sys.executable,str(base.parent/'deploy/public-projects/publish.py'),'saig34',str(out),
+    subprocess.run([sys.executable,str(base.parent/'deploy/public-projects/publish.py'),'yixi34',str(out),
                     '一席咖啡 · 机器人咖啡厅远程排班',
-                    '按个人可用时段自动排班，通过全员周表和每日时间轴核对班次、冲突和空缺。虚构员工演示，记录仅保存在本机。'],check=True)
+                    '按个人可用时段自动排班，通过全员周表和每日时间轴核对班次、冲突和空缺。使用虚构员工资料，记录保存在当前浏览器。'],check=True)
 

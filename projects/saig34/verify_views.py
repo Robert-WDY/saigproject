@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 
 base=Path(__file__).resolve().parent
 evidence=base/'evidence'
+evidence.mkdir(exist_ok=True)
 url=sys.argv[1] if len(sys.argv)>1 else (base/'index.html').as_uri()
 errors=[]
 results=[]

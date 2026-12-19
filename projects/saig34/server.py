@@ -1,5 +1,7 @@
 from http.server import ThreadingHTTPServer,BaseHTTPRequestHandler
 from pathlib import Path
+import json
+from archive import archive
 import threading,subprocess,webbrowser,sys
 base=Path(__file__).parent.resolve()
 mutex=threading.Lock()
@@ -39,6 +41,19 @@ class Handler(BaseHTTPRequestHandler):
         self.reply((base/name).read_bytes(),mime)
     def do_POST(self):
         address='127.0.0.1:'+str(self.server.server_port)
+        if self.path=='/api/settlements':
+            if (self.headers.get('Host')!=address or
+                self.headers.get('Origin')!='http://'+address or
+                self.headers.get_content_type()!='application/json'):
+                return self.send_error(403)
+            try:
+                size=int(self.headers.get('Content-Length',0))
+                if not 0<size<=256000:return self.send_error(413)
+                batch=json.loads(self.rfile.read(size))
+                result=archive(batch)
+            except (ValueError,RecursionError):
+                return self.send_error(422)
+            return self.reply(json.dumps(result).encode(),'application/json')
         if self.path!='/listen' or self.headers.get('Host')!=address or self.headers.get('Origin')!='http://'+address or self.headers.get('X-Speech')!='once':
             return self.send_error(403)
         if not mutex.acquire(False):return self.send_error(409)

@@ -6,8 +6,9 @@ import sys
 
 base=Path(__file__).resolve().parent
 url=sys.argv[1]
-assert url=='https://projects.wuduoyi.cn/saig34/'
+assert url=='https://projects.wuduoyi.cn/yixi34/'
 evidence=base/'evidence'
+evidence.mkdir(exist_ok=True)
 result={'url':url}
 with sync_playwright() as pw:
     b=pw.chromium.launch()
