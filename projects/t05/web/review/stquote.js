@@ -55,7 +55,7 @@ function reconcile(w=draft,refs=books){
    if(x?.keep&&x.sub!=='')totalsValid=false
   }
   if(!x?.keep){
-   flag(id,'keep','漏项 '+id,'未列明',r.name+' × '+r.q+(unit||'')+(r.sub===null?' · 待询价':''),false,origin);continue
+   flag(id,'keep','漏项 '+id,'未列明',r.name+' · '+(r.area?r.w+' × '+r.h+' m × '+r.q+' 件 = ':'')+r.measure+(unit||'')+(r.sub===null?' · 待询价':''),false,origin);continue
   }
   const desc=v=>[v.name,v.material,v.w&&v.h?v.w+' × '+v.h+' m':'',v.q+' 件',v.unit].filter(Boolean).join(' / ');
   const mismatch=['w','h','q'].some(k=>((!refs.quote||refs.quote.cols[k]!==undefined||!x.row)&&!sameDecimal(x[k]||0,p[k]||0,k==='q'?0:3)))||
@@ -65,9 +65,9 @@ function reconcile(w=draft,refs=books){
    if(x.price||x.sub)flag(id,'unknown','价格表未定价',x.price||'空','补充价格表后复核',false,origin);
    continue
   }
-  if(!sameDecimal(x.measure,r.measure,6))flag(id,'measure',r.area?'面积算错':'数量不符',x.measure,r.measure,!mismatch,origin);
+  if(!sameDecimal(x.measure,r.measure,6))flag(id,'measure',r.area?'面积算错':'数量不符',x.measure,r.measure,!mismatch,origin+(r.area?' · '+r.w+' × '+r.h+' × '+r.q+' = '+r.measure+' ㎡':''));
   if(!sameDecimal(x.price,r.price))flag(id,'price','单价偏离价格表',x.price,dec(precise(r.price)),false,origin);
-  if(!sameDecimal(x.sub,dec(BigInt(r.sub))))flag(id,'sub','行小计算错',x.sub,dec(BigInt(r.sub)),!mismatch,origin)
+  if(!sameDecimal(x.sub,dec(BigInt(r.sub))))flag(id,'sub','行小计算错',x.sub,dec(BigInt(r.sub)),!mismatch,origin+' · '+r.measure+' × '+r.price)
  }
  for(const x of w.lines){
   if(used.has(x.id))continue;
@@ -188,9 +188,9 @@ function quotePage(){
  const partial=waiting.length||!totalsValid;
  const value=(x,k,i=-1)=>`<input id="d${i}${k}" aria-label="${E(x.id||'汇总')} ${k}" data-line="${i}" data-k="${k}" value="${E(x[k])}" maxlength="80" ${k==='cap'?'style="min-width:min(330px,75vw);text-align:left"':''}>`;
  $('#content').innerHTML=`<div class="stack">
- ${quoteImports()}
+ <section class="card" id="auditPanel"></section>${quoteImports()}
  ${attached?'':pricePanel()}
- ${stats([['核对依据 · 未税','¥'+cash(t.net)],['税额 · '+rate+'%','¥'+cash(t.vat)],[partial?'已定价部分 · 含税':'应收含税总价','¥'+cash(t.gross)],[partial?'需确认':'预算余量',partial?'暂不能定稿':'¥'+cash(fen(cfg.budget)-t.gross)]])}
+ <div hidden>${stats([['核对依据 · 未税','¥'+cash(t.net)],['税额 · '+rate+'%','¥'+cash(t.vat)],[partial?'已定价部分 · 含税':'应收含税总价','¥'+cash(t.gross)],[partial?'需确认':'预算余量',partial?'暂不能定稿':'¥'+cash(fen(cfg.budget)-t.gross)]])}</div>
  <section class="card"><div class="bar"><div><h2>报价副本　<span id="qCount"></span></h2><p>可手改表格、取消列入。蓝色可复算，橙色需人工确认，红色为漏项或阻断。</p></div>
  <div class="ops">${isA()&&!attached?`${btn("填入五处错误","trapNow","sm",'data-n="7"')+btn("填入六处错漏","trapNow","sm",'data-n="8"')}<select id="traps" aria-label="报价测试">${tests.map((t,i)=>`<option value="${i}" ${+scenario===i?'selected':''}>${t}</option>`).join('')}</select>`:(!attached?btn('填入五处错误','smallBill','sm'):'')}${btn(attached?'重读原值':'恢复正确单','normal','sm')+btn('核查错漏','runCheck','main')+btn('修复计算项','fixAll')}</div></div>
  ${table(['列入','编号 / 物料','规格 × 件数','面积 / 数量','单位','未税单价','行小计','核对来源'],all.map((r,j)=>{
@@ -217,6 +217,7 @@ function quotePage(){
  $('#sumTry').oninput=()=>{const n=scaled($('#sumTry').value);$('#sumOut').textContent=n===null?'请输入有效金额':'人民币'+upper(n)};$('#sumTry').oninput();refreshCheck()
 }
 function refreshCheck(){
+ moneyPanel();
  const {alerts:a,waiting,totalsValid}=reconcile(),auto=a.filter(x=>x.auto).length;
  $('#qCount').innerHTML=pill(a.length+' 处差异 · '+auto+' 可复算 · '+(a.length-auto)+' 待确认',a.length?'warn':'');
  for(const el of document.querySelectorAll('[data-line]'))el.classList.remove('bad','manual');
