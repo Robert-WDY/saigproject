@@ -18,7 +18,7 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 from report_gen import csv_bytes, report
-from schema import ACTIONS, CAMERAS, OPERATORS, STATES, TOPICS, Invalid, stamp
+from schema import ACTIONS, CAMERAS, CHANNELS, OPERATORS, STATES, TOPICS, Invalid, stamp
 from store import Desk
 
 ROOT = Path(__file__).resolve().parent
@@ -27,6 +27,9 @@ STATIC = {
     "": "text/html; charset=utf-8",
     "style.css": "text/css; charset=utf-8",
     "app.js": "text/javascript; charset=utf-8",
+    "source.html": "text/html; charset=utf-8",
+    "source.js": "text/javascript; charset=utf-8",
+    "channels.css": "text/css; charset=utf-8",
     "map.js": "text/javascript; charset=utf-8",
     "icons.js": "text/javascript; charset=utf-8",
     "qr.js": "text/javascript; charset=utf-8",
@@ -48,6 +51,7 @@ def local_address(ip):
 
 
 class Handler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
     server_version = "Desk/1"
     sys_version = ""
 
@@ -63,6 +67,7 @@ class Handler(BaseHTTPRequestHandler):
             {
                 "token": self.server.token,
                 "cameras": CAMERAS,
+                "channels": CHANNELS,
                 "topics": TOPICS,
                 "phone": self.server.require_code,
                 "links": [] if self.server.require_code else self.server.links,
@@ -94,6 +99,9 @@ class Handler(BaseHTTPRequestHandler):
             else json.dumps(obj, ensure_ascii=False).encode("utf8")
         )
         self.send_response(code)
+        if code >= 400:
+            self.close_connection = True
+            self.send_header("Connection", "close")
         self.send_header("Content-Type", mime)
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
@@ -151,6 +159,17 @@ class Handler(BaseHTTPRequestHandler):
             raise Invalid("连接已失效，请刷新页面", 403)
         if get and res in ASSETS:
             return self.send((WEB / res).read_bytes(), mime="image/png")
+        if get and path.startswith("/api/channel/") and not self.server.require_code:
+            channel = path.split("/")[-1]
+            if channel not in CHANNELS or channel == "desk":
+                raise Invalid("没有该演练平台", 404)
+            return self.send(
+                {
+                    "events": desk.board(channel),
+                    "special": desk.special(),
+                    "now": stamp(),
+                }
+            )
         if get and path == "/api/board":
             return self.send(
                 {"events": desk.board(), "now": stamp(), "special": desk.special()}
@@ -213,6 +232,8 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class DeskServer(ThreadingHTTPServer):
+    # 同次接入可触发多页并发拉取，给图片与回执预留等待队列。
+    request_queue_size = 64
     # Windows SO_REUSEADDR 可以允许第二个应用在同一端口监听，造成两套演练库混用。
     allow_reuse_address = sys.platform != "win32"
 

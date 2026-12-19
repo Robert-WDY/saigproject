@@ -7,6 +7,7 @@
   <title>江岸值守台 · 平安街区</title>
   <link rel="icon" type="image/svg+xml" href="logo.svg">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="channels.css">
   <script defer src="icons.js"></script>
   <script defer src="qr.js"></script>
   <script defer src="map.js"></script>
@@ -28,17 +29,21 @@
       <button class="primary" id="add" disabled><i data-icon="plus"></i>模拟推入</button>
     </div>
   </header>
+  <div id="priority" role="status" aria-live="assertive" hidden><button id="attention"></button></div>
   <div id="offline" role="alert" hidden>本机连接已断开，当前显示上次同步的记录。<button id="retry">重新连接</button></div>
   <main id="board" class="page board" data-pane="queue">
     <div class="stats" id="stats" aria-label="按状态筛选提示"></div>
     <div class="workspace">
       <section class="card queue" aria-label="提示列表">
         <div class="blocktitle"><h2>提示列表 <span id="matchCount"></span></h2>
+          <button id="platforms" class="plain" disabled>来源平台</button>
           <button id="filterToggle" class="plain" aria-expanded="false"><i data-icon="filter"></i>筛选</button>
         </div>
         <div id="filters" hidden>
           <select id="statusFilter" aria-label="复核状态"></select><select id="sourceFilter" aria-label="提示来源"></select>
           <select id="cameraFilter" aria-label="筛选点位"></select>
+          <select id="channelFilter" aria-label="来源平台"></select>
+          <select id="priorityFilter" aria-label="优先级"><option value="">全部级别</option><option value="important">仅重要</option><option value="ordinary">仅普通</option></select>
           <button class="plain" id="resetFilter">清除筛选</button>
         </div>
         <div id="condition" hidden></div>
@@ -114,6 +119,7 @@
   </nav>
   <div id="recordNav" hidden><button data-nav="ledger">处置台账</button><button data-nav="daily">值班日报</button></div>
   <dialog id="modal" aria-labelledby="modalTitle">
+    <div id="modalReminder" role="alert" hidden></div>
     <div class="blocktitle"><h2 id="modalTitle"></h2><button class="iconbtn" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
     <div id="modalBody"></div>
   </dialog>

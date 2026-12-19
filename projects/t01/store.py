@@ -9,10 +9,12 @@ from datetime import timedelta
 from pathlib import Path
 
 from schema import (
+    CHANNELS,
     NEXT,
     OPERATORS,
     TOPICS,
     Invalid,
+    clean_text,
     entry,
     now,
     picture_bytes,
@@ -40,10 +42,19 @@ def digest(*parts):
     return hashlib.sha256(encoded).hexdigest()
 
 
-def fingerprint(source, camera, at, origin, asset, picture):
-    return digest(
-        source, camera, at, origin, asset, hashlib.sha256(picture or b"").hexdigest()
+def fingerprint(source, camera, at, origin, asset, picture, channel, urgent):
+    base = (
+        source,
+        camera,
+        at,
+        origin,
+        asset,
+        hashlib.sha256(picture or b"").hexdigest(),
     )
+    # 老版演练库均为总台普通提示，保留原摘要和追加链。
+    if channel == "desk" and not urgent:
+        return digest(*base)
+    return digest(*base, channel, int(urgent))
 
 
 class Desk:
@@ -56,6 +67,15 @@ class Desk:
         self.lock = threading.RLock()
         with self.db() as conn:
             conn.executescript(SCHEMA)
+            columns = {r["name"] for r in conn.execute("PRAGMA table_info(events)")}
+            if "channel" not in columns:
+                conn.execute(
+                    "ALTER TABLE events ADD COLUMN channel TEXT NOT NULL DEFAULT 'desk'"
+                )
+            if "urgent" not in columns:
+                conn.execute(
+                    "ALTER TABLE events ADD COLUMN urgent INTEGER NOT NULL DEFAULT 0 CHECK(urgent IN (0,1))"
+                )
             for table in ("events", "journal"):
                 for op in ("UPDATE", "DELETE"):
                     conn.execute(f"""CREATE TRIGGER IF NOT EXISTS guard_{table}_{op}
@@ -91,30 +111,37 @@ class Desk:
         )
 
     @staticmethod
-    def _rows(conn, eid=None):
+    def _rows(conn, eid=None, channel=None):
         items = {}
+        clause, args = "", ()
+        if eid:
+            clause, args = " WHERE id=?", (eid,)
+        elif channel:
+            clause, args = " WHERE channel=?", (channel,)
         for row in conn.execute(
-            """SELECT id,source,camera,created,origin,asset,fingerprint
+            """SELECT id,source,camera,created,origin,asset,fingerprint,channel,urgent
                                    FROM events"""
-            + (" WHERE id=?" if eid else "")
+            + clause
             + " ORDER BY id DESC",
-            (eid,) if eid else (),
+            args,
         ):
-            items[row["id"]] = dict(row, logs=[], title=TOPICS[row["source"]][0])
+            items[row["id"]] = dict(
+                row, logs=[], urgent=bool(row["urgent"]), title=TOPICS[row["source"]][0]
+            )
         for row in conn.execute(
-            "SELECT * FROM journal"
-            + (" WHERE event=?" if eid else "")
+            "SELECT journal.* FROM journal JOIN events ON journal.event=events.id"
+            + clause
             + " ORDER BY seq",
-            (eid,) if eid else (),
+            args,
         ):
             e = items[row["event"]]
             e["logs"].append(dict(row))
             e.update(status=row["status"], revision=len(e["logs"]))
         return list(items.values())
 
-    def board(self):
+    def board(self, channel=None):
         with self.db() as conn:
-            return self._rows(conn)
+            return self._rows(conn, channel=channel)
 
     def seed(self):
         """首次空库才建立合成历史，时间按当日已经过去的长度压缩。"""
@@ -146,7 +173,16 @@ class Desk:
                 start = end - timedelta(seconds=delta * step)
                 if delta < 6:
                     start = end - timedelta(seconds=delta * min(183, step))
-                eid = self._insert(conn, topic, cam, stamp(start), "预置演练", "演练器")
+                channel = ("hotline", "patrol", "sensor")[i % 3]
+                eid = self._insert(
+                    conn,
+                    topic,
+                    cam,
+                    stamp(start),
+                    "预置演练",
+                    "演练器",
+                    channel=channel,
+                )
                 if state == "pending":
                     continue
                 at = stamp(start + timedelta(seconds=min(48, step // 3)))
@@ -198,22 +234,55 @@ class Desk:
         op = data.get("operator", "演练器")
         if op not in (*OPERATORS, "演练器"):
             raise Invalid("请使用指定席位")
+        channel, urgent = data.get("channel", "desk"), data.get("urgent", False)
+        if (
+            not isinstance(channel, str)
+            or channel not in CHANNELS
+            or type(urgent) is not bool
+        ):
+            raise Invalid("请选择已有平台和提示级别")
+        message = clean_text(data.get("message", ""))
+        if channel != "desk":
+            op = CHANNELS[channel]
         with self.db(True) as conn:
             if source == "08" and not self.special()["until"]:
                 raise Invalid("#08 提示已关闭，请先手动限时开启", 403)
             origin = "本机配图" if picture else "模拟推入"
-            eid = self._insert(conn, source, cam, stamp(), origin, op, picture)
+            eid = self._insert(
+                conn,
+                source,
+                cam,
+                stamp(),
+                origin,
+                op,
+                picture,
+                channel,
+                urgent,
+                message,
+            )
             return self._rows(conn, eid)[0]
 
-    def _insert(self, conn, source, cam, at, origin, operator, picture=None):
+    def _insert(
+        self,
+        conn,
+        source,
+        cam,
+        at,
+        origin,
+        operator,
+        picture=None,
+        channel="desk",
+        urgent=False,
+        message="",
+    ):
         asset = "upload" if picture else TOPICS[source][2]
-        fields = (source, cam, at, origin, asset, picture)
+        fields = (source, cam, at, origin, asset, picture, channel, int(urgent))
         eid = conn.execute(
-            """INSERT INTO events(source,camera,created,origin,asset,picture,fingerprint)
-                              VALUES(?,?,?,?,?,?,?)""",
+            """INSERT INTO events(source,camera,created,origin,asset,picture,channel,urgent,fingerprint)
+                              VALUES(?,?,?,?,?,?,?,?,?)""",
             (*fields, fingerprint(*fields)),
         ).lastrowid
-        note = "等待人工核对画面"
+        note = message or "等待人工核对画面"
         if source == "08":
             note += f"（{self.enabled_by} 限时开启至 {stamp(self.until)[11:]}）"
         self._append(conn, eid, at, operator, "create", "pending", note)
@@ -250,6 +319,8 @@ class Desk:
                             "origin",
                             "asset",
                             "picture",
+                            "channel",
+                            "urgent",
                         )
                     )
                 )

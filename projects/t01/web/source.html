@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模拟来源 · 江岸值守台</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="channels.css">
+<script defer src="icons.js"></script>
+<script defer src="source.js"></script>
+</head>
+<body class="sourcePage">
+<header class="srcHead"><div><span id="symbol"></span><h1 id="name">模拟来源</h1><small>本机演练</small>
+<a href="./" target="_blank" rel="noopener">打开总台 <i data-icon="arrow"></i></a></div></header>
+<main class="srcMain">
+  <section class="card compose">
+    <h2 id="composeTitle">发送提示</h2>
+    <p class="subtle" id="intro"></p>
+    <form id="sendForm">
+      <label>提示类型<select id="type" required></select></label>
+      <label>街区点位<select id="place" required></select></label>
+      <fieldset><legend>优先级</legend>
+        <label><input name="level" value="ordinary" type="radio" checked>普通</label>
+        <label><input name="level" value="urgent" type="radio" id="important">重要 · 置顶提醒</label>
+      </fieldset>
+      <label><span id="field">现场说明</span><textarea id="message" rows="4" maxlength="160" required placeholder="只填演练说明，勿写个人信息"></textarea></label>
+      <button class="primary" id="send" disabled><i data-icon="arrow"></i>发送到值守台</button>
+      <p id="feedback" role="status"></p>
+    </form>
+    <small>仅发送模拟数据，配图为合成示例。#08 仅在总台限时开启后可用。</small>
+  </section>
+  <section class="card responses">
+    <div class="responseTitle"><h2>总台回执</h2><span id="live" role="status">连接中</span></div>
+    <div id="tally"></div>
+    <p class="subtle">确认后仍待处置。登记结果或误报原因后办结，可展开查看完整记录。</p>
+    <div id="receipts" aria-live="polite"></div>
+  </section>
+</main>
+</body></html>

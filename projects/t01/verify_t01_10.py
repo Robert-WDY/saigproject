@@ -402,6 +402,59 @@ class Board(unittest.TestCase):
         with self.assertRaises(ValueError):
             server.make_server(self.folder, 0, "192.168.1.2", require_code=False)
 
+    def test_13_platform_receipts_and_priority(self):
+        body = {
+            "source": "03",
+            "camera": "P04",
+            "urgent": True,
+            "channel": "patrol",
+            "message": "步道需要核对 13812345678",
+        }
+        event = self.request("/api/events", body)
+        self.assertTrue(event["urgent"])
+        self.assertNotIn("13812345678", str(event))
+        self.assertIn("步道需要核对", event["logs"][0]["note"])
+        self.assertEqual(self.request("/api/channel/hotline")["events"], [])
+        for action, state in (
+            ("confirm", "confirmed"),
+            ("resolve", "resolved"),
+            ("reopen", "pending"),
+            ("reject", "false"),
+        ):
+            event = self.request(
+                "/api/review",
+                {
+                    "id": event["id"],
+                    "revision": event["revision"],
+                    "action": action,
+                    "operator": "值班员 B",
+                    "note": "演练回执" + action,
+                },
+            )
+            receipt = self.request("/api/channel/patrol")["events"]
+            self.assertEqual(receipt, [event])
+            self.assertEqual(event["status"], state)
+            report = self.request("/api/report")
+            self.assertEqual(report["byChannel"]["patrol"], 1)
+            self.assertEqual(bool(report["open"]), state in ("pending", "confirmed"))
+        self.boot()
+        self.assertEqual(self.request("/api/channel/patrol")["events"], [event])
+        self.assertEqual(self.request("/api/verify")["records"], 5)
+        self.assertIn(
+            "现场巡查,重要", self.request("/api/ledger.csv", raw=True).decode("utf8")
+        )
+
+    def test_14_platform_input_checks(self):
+        for patch in [
+            {"urgent": "true"},
+            {"channel": "bogus"},
+            {"message": "详情 www.test.cn"},
+            {"message": "姓名"},
+            {"message": 1},
+        ]:
+            self.request("/api/events", {"source": "01", "camera": "P01", **patch}, 400)
+        self.request("/api/channel/bogus", code=404)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

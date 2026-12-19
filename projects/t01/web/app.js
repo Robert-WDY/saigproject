@@ -12,10 +12,17 @@ const scrollArea=$('rows')
 const chosen=()=>events.find(e=>e.id===selected)
 const metrics=['all','pending','confirmed','resolved','false']
 const metricNames=['全部提示','待人工复核','已确认','已处置','误报']
-const filterValue=()=>({status:$('statusFilter').value, camera:$('cameraFilter').value, source:$('sourceFilter').value})
+const filterKeys=['status','camera','source','channel','priority']
+const filterValue=()=>Object.fromEntries(filterKeys.map(k=>[k,$(k+'Filter').value]))
+const relay=window.BroadcastChannel?new BroadcastChannel('jiang-an-changes'):null
+if(relay)relay.onmessage=()=>sync()
+const isOpen=e=>['pending','confirmed'].includes(e.status)
+const rank=e=>e.urgent&&isOpen(e)?(e.status==='pending'?2:1):0
+const nextStep={pending:'待人工复核，先核对画面与来源。',confirmed:'已确认，待处置。完成后请登记结果。',resolved:'已处置，结果已登记，已移出待交接。',false:'已标记误报，原因已留存。'}
 function filtered(){
   const f=filterValue()
-  return events.filter(e=>(!f.status||e.status===f.status)&&(!f.camera||e.camera===f.camera)&&(!f.source||e.source===f.source))
+  return events.filter(e=>(!f.status||e.status===f.status)&&(!f.camera||e.camera===f.camera)&&(!f.source||e.source===f.source)
+    &&(!f.channel||e.channel===f.channel)&&(!f.priority||e.urgent===(f.priority==='important'))).sort((a,b)=>rank(b)-rank(a))
 }
 function opts(items,first){
   return (first?`<option value="">${first}</option>`:'')+Object.entries(items).map(([k,v])=>`<option value="${esc(k)}">${esc(v)}</option>`).join('')
@@ -31,6 +38,7 @@ function tip(message){
   toastTimer=setTimeout(()=>$('toast').hidden=true,3200)
 }
 function popup(title,body,cls=''){
+  $('modalReminder').hidden=true
   $('modalTitle').textContent=title
   $('modalBody').innerHTML=body
   $('modal').className=cls
@@ -51,6 +59,7 @@ async function api(url,body,blob=false){
     const msg=await response.json().catch(()=>({}))
     throw Object.assign(Error(msg.error||'操作失败，请重试'),{code:response.status})
   }
+  if(body)relay?.postMessage('changed')
   return blob?response.blob():response.json()
 }
 function online(ok){
@@ -59,6 +68,7 @@ function online(ok){
   $('sync').classList.toggle('lost',!ok)
   $('syncText').textContent=!ok?'连接中断':cfg.phone?'局域网演练':'本机演练'
   $('add').disabled=!ok
+  $('platforms').disabled=!ok
   for(const btn of $('actions').querySelectorAll('[data-op]'))btn.disabled=!ok||btn.hasAttribute('data-locked')
 }
 function updateClock(){
@@ -95,13 +105,14 @@ async function connect(){
     }
     $('statusFilter').innerHTML=opts(cfg.states,'全部状态')
     $('cameraFilter').innerHTML=opts(cfg.cameras,'全部点位')
-    $('sourceFilter').innerHTML=opts(topicNames(),'全部来源')
+    $('sourceFilter').innerHTML=opts(topicNames(),'全部类型')
+    $('channelFilter').innerHTML=opts(cfg.channels,'全部平台')
     $('actionFilter').innerHTML=opts(cfg.actions,'全部操作')
-    $('personFilter').innerHTML=opts(Object.fromEntries([...cfg.operators,'演练器'].map(v=>[v,v])),'全部席位')
+    $('personFilter').innerHTML=opts(Object.fromEntries([...cfg.operators,'演练器',...Object.values(cfg.channels).slice(1)].map(v=>[v,v])),'全部席位')
     tokenState=''
     await sync(true)
     clearInterval(timer)
-    timer=setInterval(()=>{if(!document.hidden)sync()},3500)
+    timer=setInterval(()=>sync(),1200)
   }catch(error){
     if(error.code===401)return pinPrompt()
     online(false)
@@ -128,6 +139,7 @@ async function sync(force=false){
     if(refresh){
       tokenState=version
       events=data.events
+      reminders()
       render()
     }
   }catch(e){
@@ -139,6 +151,78 @@ async function sync(force=false){
       else tip('服务已重启，请刷新页面')
     }else if(force)tip(e.message)
   }finally{if(sequence===syncCount)pendingSync=false}
+}
+let chime, soundEnabled=false, lastPending=new Set()
+function beep(){
+  if(!soundEnabled||chime?.state!=='running')return
+  for(const [i,hz] of [659,880].entries()){
+    const tone=chime.createOscillator(), gain=chime.createGain(), start=chime.currentTime+i*.16
+    tone.frequency.value=hz
+    gain.gain.setValueAtTime(.001,start)
+    gain.gain.exponentialRampToValueAtTime(.11,start+.02)
+    gain.gain.exponentialRampToValueAtTime(.001,start+.24)
+    tone.connect(gain).connect(chime.destination);tone.start(start);tone.stop(start+.25)
+  }
+}
+function soundButton(){
+  const b=$('chime')
+  const label=()=>{b.textContent=soundEnabled?'提示音已开 · 关闭':'开启提示音并试听';b.setAttribute('aria-pressed',soundEnabled)}
+  label()
+  b.onclick=async()=>{
+    if(soundEnabled)soundEnabled=false
+    else try{
+      chime??=new AudioContext()
+      await chime.resume()
+      soundEnabled=chime.state==='running'
+      beep()
+    }catch{b.textContent='此浏览器无法播放，保留视觉提醒';return}
+    label()
+  }
+}
+const soundControl='<button type="button" class="light" id="chime"></button><p class="subtle">本页开启后，新增或重新复核的重要提示响一次。刷新后需重新开启。</p>'
+const priorityItems=()=>events.filter(e=>rank(e)).sort((a,b)=>rank(b)-rank(a))
+function reminders(){
+  const open=priorityItems(), pending=open.filter(e=>e.status==='pending')
+  const keys=pending.map(e=>e.logs.filter(r=>r.action==='create'||r.action==='reopen').at(-1).seq)
+  if(keys.some(k=>!lastPending.has(k)))beep()
+  lastPending=new Set(keys)
+  $('priority').hidden=!open.length
+  $('modalReminder').hidden=!pending.length||!$('modal').open
+  $('modalReminder').textContent=pending.length?'有 '+pending.length+' 条重要提示待复核，可关闭此窗口后查看。':''
+  document.title=(open.length?'【重要 '+open.length+'】':'')+'江岸值守台 · 平安街区'
+  $('attention').innerHTML=open.length?`${icon('bell')}<strong>重要 · ${pending.length} 待复核 / ${open.length-pending.length} 待处置</strong><span>${cfg.channels[open[0].channel]}　${cfg.cameras[open[0].camera]} · ${open[0].title}</span>查看 ${icon('next',15)}`:''
+  if($('priorityList'))drawPriorityList()
+  if($('channelList'))drawPlatforms()
+}
+function drawPriorityList(){
+  $('priorityList').innerHTML=priorityItems().map(e=>`<button class="channelRow" data-important="${e.id}"><span><strong>${serial(e.id)} · ${e.title}</strong><small>${cfg.channels[e.channel]} · ${cfg.cameras[e.camera]} · ${e.created.slice(11)}</small></span>${e.status==='pending'?'待复核':'待处置'} ${icon('next')}</button>`).join('')||'重要提示已全部处理'
+}
+$('attention').onclick=()=>{
+  const open=priorityItems()
+  if(open.length===1)return select(open[0].id,'review',true)
+  popup('重要提示', '<div id="priorityList"></div>')
+  drawPriorityList()
+  $('priorityList').onclick=ev=>{
+    const b=ev.target.closest('[data-important]')
+    if(b){closeModal();select(+b.dataset.important,'review',true)}
+  }
+}
+function drawPlatforms(){
+  $('channelList').innerHTML=Object.entries(cfg.channels).filter(([id])=>id!=='desk').map(([id,name])=>{
+    const rows=events.filter(e=>e.channel===id)
+    return `<div class="channelRow" data-kind="${id}"><b>${icon(id,22)}</b><span><strong>${name}</strong><small>${rows.length} 条 · ${rows.filter(isOpen).length} 未办结</small></span>
+      <button class="plain" data-only="${id}">筛选</button>${cfg.phone?'':`<a rel="noopener" target="_blank" href="source.html?channel=${id}">打开 ${icon('arrow',15)}</a>`}</div>`
+  }).join('')
+}
+$('platforms').onclick=()=>{
+  popup('来源平台 · 联动演练',`<p class="subtle">${cfg.phone?'请在电脑端打开模拟平台。':'打开独立模拟页发送提示，可在原页查看回执。'}总台统一复核，按编号同步处理结果。</p><div id="channelList"></div>${soundControl}`)
+  soundButton();drawPlatforms()
+  $('channelList').onclick=ev=>{
+    const b=ev.target.closest('[data-only]')
+    if(!b)return
+    clearFilters();$('channelFilter').value=b.dataset.only
+    selected=null;scrollArea.scrollTop=0;closeModal();go('board','queue')
+  }
 }
 const sprite={crowd:'nw',gather:'ne',fall:'sw',action:'se'}
 function photo(e){
@@ -197,14 +281,15 @@ function drawStats(){
 function drawQueue(rows){
   $('matchCount').textContent=rows.length
   const f=filterValue()
-  const names=[cfg.states[f.status],cfg.cameras[f.camera],topicNames()[f.source]].filter(Boolean)
+  const names=[cfg.states[f.status],cfg.cameras[f.camera],topicNames()[f.source],cfg.channels[f.channel],f.priority&&$('priorityFilter').selectedOptions[0].text].filter(Boolean)
   $('condition').hidden=!names.length
   $('condition').innerHTML=`<button class="plain" id="release">${names.join(' · ')}${icon('x',15)}</button>`
   $('release').onclick=()=>{clearFilters();render()}
   const scroll=scrollArea.scrollTop
   scrollArea.innerHTML=rows.map(e=>`<button class="item" data-eid="${e.id}" data-camera="${e.camera}" aria-pressed="${e.id===selected}">
     ${photo(e)}<span class="itembody"><span class="itemtop"><strong>${e.title}</strong><time title="${e.created.replace('T',' ')}">${e.created.slice(0,10)===serverTime.slice(0,10)?e.created.slice(11):e.created.slice(5,10)}</time></span>
-    <span class="itemlow"><span>${cfg.cameras[e.camera]}</span><span class="status ${e.status}"><b class="dot"></b>${e.status==='pending'?'待复核':cfg.states[e.status]}</span></span></span></button>`).join('')||
+    <span class="itemlow"><span>${cfg.cameras[e.camera]}</span><span class="status ${e.status}"><b class="dot"></b>${e.status==='pending'?'待复核':e.status==='confirmed'?'待处置':cfg.states[e.status]}</span></span>
+    <span class="channelTag" data-kind="${e.channel}">${e.urgent?'<em>重要</em>':''}${icon(e.channel==='desk'?'layout':e.channel,13)}${cfg.channels[e.channel]}<small>${serial(e.id)}</small></span></span></button>`).join('')||
     `<div class="empty">${icon('inbox',32)}<strong>暂无符合条件的提示</strong><span>调整筛选或推入一条演练提示</span></div>`
   scrollArea.scrollTop=scroll
 }
@@ -265,7 +350,9 @@ function drawDetail(rows){
     <div class="titleline"><h3>${e.title}</h3>${badge(e.status)}</div>
     <div class="metadata" data-place="${e.camera}"><button class="place" id="locateEvent">${icon('pin',16)}${cfg.cameras[e.camera]} · ${e.camera}</button>
     <span>${icon('pending',15)}${e.created.slice(5).replace('T',' ')}</span></div>
-    <div class="explain"><span>#${e.source}　${e.origin}</span><p>${cfg.topics[e.source][1]}</p></div>
+    <div class="explain"><span>${e.urgent?'<em>重要</em> ':''}${cfg.channels[e.channel]} · #${e.source} · ${e.origin}</span>
+    ${e.logs[0].note.startsWith('等待人工核对画面')?'':`<p class="message">${esc(e.logs[0].note)}</p>`}
+    <p>${cfg.topics[e.source][1]}</p><p class="stepHint">${nextStep[e.status]}</p></div>
     <div class="traceTitle"><h4>复核记录 <span>${e.logs.length}</span></h4>
     <button class="plain" id="whole">完整记录 ${icon('next',14)}</button></div>
     ${history(e)}`
@@ -283,7 +370,7 @@ function drawDetail(rows){
     `<button class="light" data-op="reopen">${icon('reopen')}重新复核</button><button class="light" data-op="note">${icon('note')}补充记录</button>`:
     opButton('confirm','确认提示','check')+opButton('reject','误报','false')+opButton('resolve','已处置','resolved')
 }
-function clearFilters(){for(const k of ['camera','source','status'])$(k+'Filter').value=''}
+function clearFilters(){for(const k of filterKeys)$(k+'Filter').value=''}
 function select(id,target='review',reset=false){
   if(reset||!filtered().some(e=>e.id===id))clearFilters()
   selected=id;go('board',target);reveal()
@@ -366,7 +453,7 @@ function review(e,action){
   const verb=cfg.actions[action]
   popup(verb,`<form id="reviewForm">
    <div class="reviewItem">${photo(e)}<div><strong>${e.title} · ${serial(e.id)}</strong><p>${cfg.cameras[e.camera]}　${e.created.slice(11)}</p></div></div>
-   <p class="subtle">当前席位　${operator}　·　${action==='confirm'?'确认后仍需人工登记处置':action==='reopen'?'将恢复为待人工复核，原记录保留':'只登记人工操作，不触发外部动作'}</p>
+   <p class="subtle">${operator} · ${cfg.channels[e.channel]}　${action==='confirm'?'确认表示已核实，仍待处置并保留在交接清单。':action==='resolve'?'请在完成处理后填写结果，保存后移出待交接。':action==='reopen'?'将恢复为待人工复核，原记录保留。':'只登记人工操作，不触发外部动作。'}${e.channel!=='desk'?'记录同步到来源平台。':''}</p>
    <label>${action==='reject'?'误报原因':action==='resolve'?'处置结果':'操作记录'}
     <textarea id="memo" maxlength="160" rows="3" required placeholder="选择下方常用说明或填写演练记录，请勿填写个人信息。"></textarea>
    </label>
@@ -423,10 +510,12 @@ function settings(){
       <option value="5">开启 5 分钟</option><option value="15">开启 15 分钟</option><option value="30">开启 30 分钟</option>
     </select></label>
     <p class="subtle">限时设置作用于同一服务的所有席位，到时或重启后关闭。只演练包裹通行提示，不按服装风格给人分类。</p>
-    <div class="explain"><span>演练范围</span><p>点位和时间由本机模拟。示例画面均为 AI 合成，操作仅写入本地台账。每 3.5 秒同步一次，不连接外部服务。</p></div>
+    ${soundControl}
+    <div class="explain"><span>演练范围</span><p>点位和时间由本机模拟。示例画面均为 AI 合成，操作仅写入本地台账。页面间通知并定时同步，不连接外部服务。</p></div>
     <div role="alert" id="formError" class="error"></div>
     <div class="formfoot"><button type="button" class="light cancel">取消</button><button id="saveSettings" class="primary">保存设置</button></div>
   </form>`)
+  soundButton()
   $('role').value=operator
   const initial=$('duration').value
   submitForm('setForm','saveSettings',async()=>{
@@ -475,8 +564,10 @@ async function localPhoto(file){
 function newEvent(){
   const cameraNames=Object.fromEntries(Object.entries(cfg.cameras).map(([k,v])=>[k,k+' · '+v]))
   popup('模拟推入提示',`<form id="createForm">
-    <div class="twocol"><label>来源<select id="newSource">${opts(topicNames())}</select></label>
+    <div class="twocol"><label>提示类型<select id="newSource">${opts(topicNames())}</select></label>
     <label>演练点位<select id="newPlace">${opts(cameraNames)}</select></label></div>
+    <div class="twocol"><label>模拟来源<select id="newChannel">${opts(cfg.channels)}</select></label>
+    <label>优先级<select id="newLevel"><option value="normal">普通</option><option value="urgent">重要 · 持续提醒</option></select></label></div>
     <div class="subtle" id="specialHelp">${cfg.special.until?'#08 已限时开启至 '+cfg.special.until.slice(11):'#08 默认关闭，可在“值班与演练设置”中限时开启。'}</div>
     <div class="fileline"><label class="light filepick">${icon('photo',17)}选本机图片<input id="file" type="file" accept="image/jpeg,image/png"></label>
     <button class="plain" type="button" id="clearFile" hidden>恢复合成图</button><span>可选 · JPEG / PNG</span></div>
@@ -517,7 +608,7 @@ function newEvent(){
     }finally{if(seq===next&&box.isConnected)$('push').disabled=false}
   }
   submitForm('createForm','push',async()=>{
-    const data={source:$('newSource').value,camera:$('newPlace').value,operator}
+    const data={source:$('newSource').value,camera:$('newPlace').value,operator,channel:$('newChannel').value,urgent:$('newLevel').value==='urgent'}
     if(custom){data.image=custom.split(',')[1];data.approved=$('permit').checked}
     const e=await api('/api/events',data)
     clearFilters()
@@ -544,7 +635,7 @@ function ledgerRows(){
   return events.flatMap(e=>e.logs.map(log=>({e,log})))
    .filter(({e,log})=>(!action||log.action===action)&&(!person||log.operator===person)&&
     (!search||[serial(e.id),e.title,e.camera,cfg.cameras[e.camera],log.note,cfg.actions[log.action],
-     log.operator,log.at,'#'+e.source].join(' ').toLowerCase().includes(search)))
+     log.operator,log.at,'#'+e.source,cfg.channels[e.channel],e.urgent?'重要':'普通'].join(' ').toLowerCase().includes(search)))
    .sort((a,b)=>b.log.seq-a.log.seq)
 }
 let verified=''
@@ -558,7 +649,7 @@ function renderLedger(){
     (rows.map(({e,log:r})=>`<button class="auditLine" data-record="${e.id}">
        <span class="stamp"><b>${String(r.seq).padStart(3,'0')}</b>${r.at.slice(5).replace('T',' ')}</span>
        <strong class="code">${serial(e.id)}</strong>
-       <span class="auditTopic"><strong>${e.title}</strong><small>${cfg.cameras[e.camera]} · ${e.camera}</small></span>
+       <span class="auditTopic"><strong>${e.urgent?'重要 · ':''}${e.title}</strong><small>${cfg.channels[e.channel]} · ${cfg.cameras[e.camera]} · ${e.camera}</small></span>
        <span class="by">${r.operator}</span>
        <span class="badge ${r.status}">${cfg.actions[r.action]}</span>
        <span class="auditMemo">${esc(r.note)}</span>
@@ -610,11 +701,12 @@ function reportContent(r){
   const ring=r.total?`conic-gradient(${sectors})`:'#e2ebe8'
   const high=Math.max(1,...r.hours)
   const more=r.open.map(item=>`<button class="carry" data-jump="${item.id}">
-    <span>${serial(item.id)}</span><strong>${item.title}</strong><span>${cfg.cameras[item.camera]}</span>
+    <span>${serial(item.id)}</span><strong>${item.urgent?'重要 · ':''}${item.title}</strong><span>${cfg.cameras[item.camera]}</span>
     <span>${item.created.slice(5).replace('T',' ')}</span>${badge(item.status)}${item.carried?'<small>前期</small>':'<small>本期</small>'}${icon('next',16)}
     </button>`).join('')
   return `<div class="card reportstats">${amount.map((v,i)=>`<div class="measure ${v}" data-measure="${v}">
        <span>${i===0?'本期接入':metricNames[i]}</span><strong>${i===0?r.total:r.counts[v]}</strong><small>${notes[i]}</small></div>`).join('')}</div>
+    <div class="card channelSummary">平台接入　${Object.entries(r.byChannel).map(([id,count])=>`<span>${cfg.channels[id]} <b>${count}</b></span>`).join('')}<span>其中重要 <b>${r.urgent}</b></span></div>
     <div class="charts">
       <section class="card chart"><h3>复核进度</h3>
         <div class="ringrow">
@@ -639,6 +731,8 @@ async function renderReport(){
   const run=++reportVersion
   const day=$('date').value, shift=$('shift').value
   activeReport=null
+  $('report').textContent='正在按最新记录生成日报…'
+  $('generated').textContent='正在同步…'
   for(const k of ['print','markdown','copy'])$(k).disabled=true
   try{
     if(!day)throw Error('请选择日报日期')

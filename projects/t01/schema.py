@@ -63,6 +63,12 @@ ACTIONS = {
     "reopen": "重新复核",
     "note": "补充记录",
 }
+CHANNELS = {
+    "desk": "值守台",
+    "patrol": "现场巡查",
+    "hotline": "便民热线",
+    "sensor": "街区感知",
+}
 OPERATORS = ("值班员 A", "值班员 B", "值班长")
 NEXT = {
     "pending": {"confirm": "confirmed", "reject": "false"},
@@ -184,7 +190,13 @@ def review_fields(data):
         or action == "create"
     ):
         raise Invalid("请使用指定席位和操作")
-    text = data.get("note", "")
+    text = clean_text(data.get("note", ""))
+    if not text and action != "confirm":
+        raise Invalid("请填写操作记录或选择一条常用说明")
+    return eid, rev, op, action, text or "已人工核对提示画面"
+
+
+def clean_text(text):
     if not isinstance(text, str) or len(text) > 160:
         raise Invalid("记录最多 160 字")
     text = " ".join(unicodedata.normalize("NFKC", text).split())
@@ -197,6 +209,4 @@ def review_fields(data):
         raise Invalid("请只记录演练操作，不要填写姓名、身份信息、外链或自动结论")
     text = re.sub(r"[\w.+-]+@[\w.-]+", "〔邮箱已隐藏〕", text)
     text = re.sub(r"(?<!\d)(?:\+?\d[ \-]?){7,19}[xX]?(?!\d)", "〔号码已隐藏〕", text)
-    if not text and action != "confirm":
-        raise Invalid("请填写操作记录或选择一条常用说明")
-    return eid, rev, op, action, text or "已人工核对提示画面"
+    return text

@@ -4,7 +4,7 @@ import csv
 import io
 from datetime import date, timedelta
 
-from schema import ACTIONS, CAMERAS, STATES, TOPICS, Invalid, stamp
+from schema import ACTIONS, CAMERAS, CHANNELS, STATES, TOPICS, Invalid, stamp
 
 SHIFTS = {
     "all": ("全天", 0, 24),
@@ -33,6 +33,8 @@ def report(events, day, shift="all", current=None):
     states = dict.fromkeys(STATES, 0)
     cameras = dict.fromkeys(CAMERAS, 0)
     topics = dict.fromkeys(TOPICS, 0)
+    channels = dict.fromkeys(CHANNELS, 0)
+    urgent = 0
     hours = [0] * 24
     todo, work, changes = [], 0, 0
     for e in events:
@@ -42,12 +44,15 @@ def report(events, day, shift="all", current=None):
         if not logs:
             continue
         status = logs[-1]["status"]
+        channel, important = e.get("channel", "desk"), e.get("urgent", False)
         changes += sum(1 for r in logs if r["at"] >= start and r["action"] != "create")
         entered = e["created"] >= start
         if entered:
             states[status] += 1
             cameras[e["camera"]] += 1
             topics[e["source"]] += 1
+            channels[channel] += 1
+            urgent += int(important)
             hours[int(e["created"][11:13])] += 1
         if status in ("pending", "confirmed"):
             todo.append(
@@ -55,6 +60,8 @@ def report(events, day, shift="all", current=None):
                     "id": e["id"],
                     "created": e["created"],
                     "camera": e["camera"],
+                    "channel": channel,
+                    "urgent": important,
                     "source": e["source"],
                     "title": e["title"],
                     "status": status,
@@ -80,6 +87,9 @@ def report(events, day, shift="all", current=None):
         f"本期接入 {total} 条，已复核 {reviews} 条，{ratio}。",
         "，".join(f"{v} {states[k]} 条" for k, v in STATES.items()) + "。",
         f"本期人工操作 {changes} 次，含补充记录及对往期提示的操作。",
+        "平台接入　"
+        + "，".join(f"{v} {channels[k]} 条" for k, v in CHANNELS.items())
+        + f"。其中重要提示 {urgent} 条。",
         "",
         "## 点位分布",
         "",
@@ -94,7 +104,7 @@ def report(events, day, shift="all", current=None):
     lines.extend(["", f"## 待交接 {len(todo)} 条（含前期 {work} 条）", ""])
     lines.extend(
         f"- J{t['id']:04}　{t['created'].replace('T', ' ')}　{CAMERAS[t['camera']]}　"
-        f"{t['title']}　{STATES[t['status']]}"
+        f"{CHANNELS[t['channel']]}　{'【重要】' if t['urgent'] else ''}{t['title']}　{STATES[t['status']]}"
         for t in todo
     )
     if not todo:
@@ -115,6 +125,8 @@ def report(events, day, shift="all", current=None):
         "carried": work,
         "byCamera": cameras,
         "bySource": topics,
+        "byChannel": channels,
+        "urgent": urgent,
         "hours": hours,
         "markdown": "\n".join(lines),
     }
@@ -140,6 +152,8 @@ def csv_bytes(events):
             "人工记录",
             "记录摘要 SHA256",
             "操作摘要 SHA256",
+            "来源平台",
+            "优先级",
         ]
     )
     ordered = sorted(
@@ -166,6 +180,8 @@ def csv_bytes(events):
                 note,
                 e["fingerprint"],
                 r["digest"],
+                CHANNELS[e["channel"]],
+                "重要" if e["urgent"] else "普通",
             ]
         )
     return stream.getvalue().encode("utf-8-sig")
