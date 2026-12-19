@@ -13,6 +13,10 @@
 先核对自动入账的 18 元，再用测试录音一次补记售面与进货。对照收支图、配方克重和库存，复核次日采购量。  
 [前端](static/book.js) · [后端](book.py)
 
+**[T03-19 外卖评价回复助手 · 播放演示](https://projects.wuduoyi.cn/t03-video/#19)**  
+在模拟美团提交五星漏汤投诉，查看店主提醒、修改回复并发回来源平台。再看近七天归因以及撤评同步。  
+[前端](static/reviews.js) · [后端](care.py)
+
 [顾客和店主同屏体验](https://projects.wuduoyi.cn/t03/try.html) ｜ [店主工作台](https://projects.wuduoyi.cn/t03/) ｜ [一页操作说明](https://projects.wuduoyi.cn/t03/guide.html)
 
 [双手机模拟工作台](https://projects.wuduoyi.cn/t03/try.html?view=platforms) 同时展示两部独立手机。每部手机切换小程序、美团和饿了么时使用自己的券包。小红书和大众点评展示商家图文，可以阅读、点赞、取消赞。店主能看到模拟顾客昵称和互动记录。
