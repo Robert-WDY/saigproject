@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>寻帧 · 轨迹工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#18383d;font:15px/1.55 "Microsoft YaHei",sans-serif}header{background:#10363c;color:white}main,header>div{width:min(1320px,94%);margin:auto}
+header>div,.line{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header>div{padding:14px 0}strong{font-size:24px;letter-spacing:2px}header span{margin-right:auto;color:#b0dbd7}button,input{font:inherit;color:inherit;background:white;border-radius:8px;padding:8px 15px;border:1px solid #d0dfdf}button{cursor:pointer;color:#135f5c;font-weight:600}button:hover{border-color:#149482;background:#effaf8}.main,.main:hover{background:#057b71;color:white;border-color:transparent}
+h1,h2,p{margin:0}h1{font-size:22px}h2{font-size:17px}main>.line{margin:16px 0}small,p{color:#526e75;font-size:14px}.grid{display:grid;gap:16px;grid-template-columns:310px 1fr}.box,dialog{border:1px solid #dce6e6;border-radius:14px;background:white;padding:16px;box-shadow:0 4px 12px #1232}img{display:block;width:100%;object-fit:cover;border-radius:8px}#seed img{height:160px;margin:8px 0}#seed p{font-size:13px;min-height:41px}#find{width:100%;margin-top:7px}#map svg{width:100%;display:block;background:#ecf3f2;border-radius:10px;margin:12px 0;height:238px}#cards,#wall,#pair,#stats{display:grid;gap:14px;grid-template-columns:repeat(4,1fr)}#cards article{padding:12px;min-width:0}#cards img{height:152px}#cards .photo{width:100%;padding:0;border:0;position:relative}#cards .line{margin-top:4px}#cards p{font-size:13px;margin:4px 0}#cards .toggle{font-size:13px;padding:4px 10px}em{color:#087b73;font-style:normal;font-weight:600}.off{opacity:.64;filter:grayscale(.9)}dialog{color:inherit;width:min(1060px,94vw);max-height:90vh;padding:24px}dialog::backdrop{background:#0b242dc2}#pair{grid-template-columns:1fr 1fr;margin-top:18px}#pair img{height:52vh;object-fit:contain;background:#172d30}#wall img{height:140px}#wall button{padding:8px}#wall small{display:block;font-size:12px;text-align:left}#filters,#stats,#features,#history{margin:16px 0}#stats div,#features,#test{background:#edf6f5;border-radius:10px;padding:16px}#history button{width:100%;margin-top:5px;text-align:left;overflow-wrap:anywhere}#handover input{flex:1;min-width:180px}footer{font-size:13px;text-align:center;margin:18px;color:#48626a}#msg{color:#087b73}#pair h2{margin:8px 0}
+@media(max-width:920px){.grid{grid-template-columns:1fr}#cards,#wall,#stats{grid-template-columns:1fr 1fr}#map svg{height:auto}#seed img{height:200px;object-fit:contain;background:#123}#pair{grid-template-columns:1fr}#pair img{height:30vh}#cards img,#wall img{height:116px}header span{font-size:13px}.box,dialog{padding:10px}}
+</style>
+<header><div><strong>◎ 寻帧</strong><span>平安街区　/　轨迹工作台</span><button id="ops">检索后台</button></div></header>
+<main><div class="line"><h1>跨机位外观检索</h1><small>AI 合成街景　·　同日 ±30 分钟　·　仅供人工复核</small></div>
+<div class="grid"><section class="box" id="seed"><div class="line"><b id="meta"></b><button id="pick">选择起始图</button></div><img id="image" alt="起始图"><p id="caption"></p><button class="main" id="find">查找相似画面 →</button></section>
+<section class="box" id="map"><div class="line"><h2>街区平面图</h2><em id="order"></em></div>
+<svg viewBox="0 0 800 230" aria-label="四机位时间顺序示意图">
+<defs><pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#d6e5e4"/></pattern></defs>
+<rect width="800" height="230" fill="url(#grid)"/><path d="M0 200Q370 250 810 128V240H0" fill="#b1dce9"/>
+<g stroke="white" stroke-width="18" fill="none"><path d="M0 140 L260 140 L420 36 L800 36M92 0V220M260 0V230M0 68H800M550 0V160M710 0V180"/></g>
+<path d="M380 99H525V160L374 184Z M572 91H674V136L572 164Z" fill="#c3dfc9"/>
+<g fill="#c7d7d8"><path d="M12 10H66V50H12ZM121 12H222V41H121ZM124 86H234V120H124ZM12 162H66V188H12ZM136 162H232V191H136ZM277 10H345V44H277Z"/></g>
+<text x="434" y="143" fill="#548268">公 园</text><text x="575" y="213" fill="#35758d">沿 河 水 域</text><g id="path"></g></svg>
+<p>虚线按时间连接保留机位，未拍到的路段走向未知。只比外观，不作身份判断。</p></section></div>
+<div class="line"><h2>候选时间线　<em id="count"></em></h2><small>点图片并排核对　·　排除仅影响本次复核</small></div>
+<div id="cards"></div><div class="box line" id="handover"><b>交接说明</b><input maxlength="200" id="note" placeholder="写下可见依据与待核实之处，请勿填写个人信息"><button id="save">保存复核</button><button class="main" id="export">导出图片与清单 ↓</button></div>
+<p id="msg" role="status"></p><footer>图像属性已人工校对，机位和时间为模拟数据。记录只存在当前浏览器，导出在服务内存中打包。</footer></main>
+<dialog id="gallery"><div class="line"><h2>选择起始画面</h2><button>关闭 ✕</button></div><div id="filters" class="line"></div><div id="wall"></div></dialog>
+<dialog id="detail"><div class="line"><h2>并排核对　/　请只比较可见物件</h2><button>关闭 ✕</button></div><div id="pair"></div></dialog>
+<dialog id="monitor"><div class="line"><h2>检索后台　/　索引与人工复核</h2><button>返回工作台 ✕</button></div><div id="stats"></div><h2>起始图 · 外观字段</h2><div id="features"></div>
+<h2>复核记录　<small>仅当前浏览器 · 点击重新打开</small></h2><div id="history"></div>
+<div id="test"><h2>开发自测　/　合成图片交叉检索</h2><p>7 组 × 4 机位，共 28 张起始图。每张核对其他 3 个机位。按时间排序，验证起始图前后的候选。</p><b>配对找回 84 / 84</b>　同一组图片重复参与，非独立盲测，不代表新场景准确率。</div></dialog>
+<script src="trace.js"></script></html>
