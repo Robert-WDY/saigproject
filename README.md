@@ -1,17 +1,52 @@
-# 巴公房子中英文住客助手
+# SAIG 作品集
 
-[访问公开网页](https://robert-wdy.github.io/saigproject/) · [住客须知](https://robert-wdy.github.io/saigproject/guide.html)
+这里按赛题收录 28 道题的实现，覆盖 02、06 和 09–34。想体验一个完整流程，可以先试陶仙居。想找某一道题的原始实现，可以直接查下方目录。
 
-SAIG 第 32 单参赛演示，非酒店官方服务。面向武汉巴公房子住客，提供中英文问答、逐条来源、酒店电话和扫码拨号。客房服务、当日安排及预订须联系酒店。
+[陶仙居双手机演示](https://projects.wuduoyi.cn/t03/try.html) · [陶仙居店主工作台](https://projects.wuduoyi.cn/t03/) · [巴公房子中英文住客助手](https://robert-wdy.github.io/saigproject/) · [版本记录](CHANGELOG.md) · [维护说明](CONTRIBUTING.md)
 
-## 结构
+## 整合版
 
-- GitHub Pages 从 main 的 docs 目录发布。所有静态资源都用相对路径。
-- knowledge.py 收录中英文答案、出处与匹配模式。更新资料后运行 `python prepare.py` 同步 docs/facts.js。
-- docs/route.js 处理语言、上轮话题与断网匹配。常规提问可发送至服务端 worker/index.js，调用 SAIG 网关的 qwen3.8-flash 选择话题。只有已登记的回答和出处可以展示。需要在托管环境设置密钥 SAIG_API_KEY，禁止写入仓库或前端。
-- 证件和个人信息请勿输入。常见号码格式在页面拦截，含数字、证件关键词的提问仅在浏览器处理。当前标签页使用 sessionStorage 保存最近 50 条普通提问与话题编号，点清空对话删除。回顾指令只查本页，不发送给模型。普通问题可能由托管服务和比赛网关处理。
-- 公开资料整理于 2026-12-18，详见页面回答下的原始链接。住宿建议另标为自拟。插图由代码绘制。
+| 题号 | 项目 | 可以体验的流程 |
+| --- | --- | --- |
+| 10 | [T01 江岸值守台](projects/t01/) | 建立演练，记录现场情况，生成值守报告 |
+| 11–16 | [T02 豚豚互助](projects/t02/) | 提出需求、授权、匹配、履约，查看互助记录 |
+| 17–21 | [T03 陶仙居](projects/t03/) | 从扫码点餐到后厨出餐、记账备料、评价回复、推广和熟客回访 |
+| 26–29 | [T05 场记](projects/t05/) | 导入清单，按现场点位制作报价、设计稿与验收记录 |
 
-## 本地验证
+## 单题与独立版本
 
-运行 `python -m http.server 8000 --bind 127.0.0.1 --directory docs` 后访问 http://127.0.0.1:8000/ 。模型接口仅允许公开页面的浏览器来源，本地使用资料匹配。用 Node.js 22 或更新版本运行 `node test.mjs` 验证 81 个普通问法的本地匹配、语言及来源结构。隐私拦截在输入端单独验证。
+| 题号 | 作品 | 相关版本 |
+| --- | --- | --- |
+| 02、06 | [见微 · 离线图像复核](projects/saig0206/) | 现场图像与时序演练 |
+| 09 | [寻帧 · 口述找图与轨迹](projects/saig09/) | |
+| 11–13 | [豚豚带饭](projects/saig11/) · [授权与隐私](projects/saig12/) · [托管账房](projects/SAIG1218/13/) | T02 |
+| 14–16 | [互助任务](projects/saig14/) · [需求匹配](projects/saig15/) · [豚豚日记](projects/saig16/) | T02 |
+| 17–19 | [扫码点单](projects/saig17-live/) · [语音账本](projects/saig18/) · [外卖评价](projects/saig19/) | T03 |
+| 20–21 | [海报工作室](projects/saig20/) · [熟客复购](projects/saig21/) | T03 |
+| 22 | [沿街散步 · 老街文创](projects/saig22/) | [开发版](projects/saig22-dev/) · [演示版](projects/saig22-live/) |
+| 23–25 | [听见江岸](projects/saig23/) · [沿江会客厅](projects/saig24/) · [墨检 · 标识自查](projects/SAIG1218/25/作品/) | |
+| 26–27 | [场地提案](projects/saig26/) · [核价台](projects/saig27/) | [场地演示版](projects/saig26-live/) · T05 |
+| 28–29 | [蜂鸟搭建](projects/SAIG1218/28/作品/) · [江岸印务](projects/SAIG1218/29/saig29/) | T05 |
+| 30–31 | [巷口开张](projects/saig30/) · [问策](projects/saig31/) | |
+| 32 | [巴公房子 · 独立版](projects/saig32/) | [原站说明](BAGONG.md) · [Pages 前端](docs/) · [Worker](worker/) |
+| 33–34 | [Mark印 · 十年后的信](projects/saig33/) · [一席咖啡 · 无障碍排班](projects/saig34/) | |
+
+[分题档案](projects/SAIG1218/) 保留 12–34 题的早期交付结构。[网页适配](projects/deploy/public-projects/) 保存独立的前端版本。[对话内核](projects/saig_core/) 由多个项目共用。克隆时请保留同级目录，以便各模块互相引用。
+
+## 本机试用陶仙居
+
+在仓库根目录使用 Python 3.11 或更高版本，建议先建立虚拟环境。
+
+```sh
+python -m pip install -r projects/t03/requirements.txt -r projects/saig_core/requirements.txt
+cd projects/t03
+python launch.py local
+```
+
+浏览器打开后，进入「体验各端」，用两个模拟顾客分别点餐。店主发出通知后，顾客在「我的」里直接读消息。结束时在同一目录运行 `python launch.py stop`。
+
+公开演示请使用虚构数据。支付和第三方平台为模拟环境。公开源码可以使用站内通知，私人 QQ 转发需另行配置。联网推理需要相应模型服务和环境变量，详见[陶仙居说明](projects/t03/README.md)。
+
+## 收录范围
+
+本仓库按源码管理，保留必要的示例数据与页面素材。各项目原说明中提到的便携运行时、完整评测图库、离线模型、实测录屏、交付压缩包和私人部署配置需另备。历史版本的启动脚本可能依赖交付包目录。根目录的 `docs/` 继续服务于第 32 题，其他项目在 `projects/` 下独立维护。
