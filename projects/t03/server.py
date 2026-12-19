@@ -263,7 +263,7 @@ def alert_frame(app, room):
         # Only newly issued notices with unchanged consent are eligible. Never replay old inboxes.
         notices = db.rows(
             c,
-            """SELECT m.id,m.content,m.created FROM messages m
+            """SELECT m.id,m.content,m.created,m.manual_test FROM messages m
             JOIN guests g ON g.shop=m.shop AND g.id=m.guest
             WHERE m.shop=? AND m.relay_ver>=0 AND g.cver=m.relay_ver
             AND (g.consent<>'' OR g.auto_notice=1)
@@ -489,6 +489,13 @@ async def operation(req):
             s = identity(c, req)
             data = intelligence.context(s, task, p)
         result = await req.app["model"].run(task, data)
+        if task == "gift_review":
+            review = dict(text=result["text"], model=result["model"], elapsed=result["elapsed"],
+                          preview=data["preview"], approved=result.get("approved") is True)
+            if review["approved"]:
+                with transaction(req.app["file"], True) as c:
+                    review["approval"] = care.record_review(identity(c, req), p, data)
+            return as_json(review)
         if task == "geo":
             result["kind"] = "post" if data.get("copyOnly") else "poster"
             if data.get("copyOnly") and p.get("preferred") is not None:

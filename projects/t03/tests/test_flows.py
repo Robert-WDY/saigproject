@@ -129,6 +129,54 @@ class ShopTest(unittest.TestCase):
         self.forward(oid)
         self.assertEqual(self.state(self.a)["user"]["stamps"], 1)
 
+    def approved_schedule(self, spec):
+        with db.transaction(self.path, True) as c:
+            owner = db.Store(c, self.room, *self.o, self.at)
+            snap = care.review_snapshot(owner, spec)
+            key = care.record_review(owner, spec, snap)
+        return dict(spec, confirmed=True, approval=key)
+
+    def test_schedule_approval(self):
+        import intelligence
+        spec = dict(name="街坊券", style="满减券", face=300, minimum=1500, period=7,
+                    absent=8, days=3, next_day=self.at[:10], note="明早来过早吧")
+        with self.assertRaises(db.Problem):
+            self.call(self.o, "schedule", spec)
+        with self.assertRaises(db.Problem):
+            self.approved_schedule(dict(spec, name="微信加我"))
+        with self.assertRaises(db.Problem):
+            self.approved_schedule(dict(spec, note="面"*121))
+        with self.assertRaises(db.Problem):
+            intelligence.validate("gift_review", dict(text="ok",approved="true"), {})
+        with db.transaction(self.path) as c:
+            with self.assertRaises(db.Problem):
+                care.review_snapshot(db.Store(c, self.room, *self.a), spec)
+        checked = self.approved_schedule(spec)
+        for change in [dict(confirmed=False), dict(face=400), dict(name="免单券"),
+                       dict(absent=2), dict(period=0), dict(days=2), dict(minimum=1200),
+                       dict(next_day=db.date(1,self.at)), dict(note="送你两碗面")]:
+            with self.assertRaises(db.Problem):
+                self.call(self.o, "schedule", dict(checked, **change))
+        self.call(self.o, "schedule", checked)
+        with self.assertRaises(db.Problem):
+            self.call(self.o, "schedule", checked)
+        plan = self.state(self.o)["schedules"][0]
+        with self.assertRaises(db.Problem):
+            self.call(self.o, "schedule", dict(checked, id=plan["id"], ver=plan["ver"]))
+        with db.transaction(self.path, True) as c:
+            owner = db.Store(c, self.room, *self.o, self.at)
+            owner.save("schedules",plan["id"], note="意外改动")
+            self.assertEqual(care.run_schedule(owner, owner.row("schedules",plan["id"])),0)
+            self.assertFalse(owner.row("schedules",plan["id"])["active"])
+            owner.save("schedules",plan["id"],active=1,approved_at=None)
+        db.setup(self.path)
+        self.assertFalse(self.state(self.o)["schedules"][0]["active"])
+        expired = self.approved_schedule(spec)
+        with db.transaction(self.path, True) as c:
+            c.execute("UPDATE schedule_reviews SET expires=0")
+        with self.assertRaises(db.Problem):
+            self.call(self.o, "schedule", expired)
+
     def test_scheduled_visit_gifts_and_optout(self):
         for u in (self.a, self.b):
             self.forward(self.call(u, "place", self.cart(u))["id"])
@@ -148,7 +196,7 @@ class ShopTest(unittest.TestCase):
             absent=2,
             note="最近降温，来吃碗热面呀",
         )
-        sid = self.call(self.o, "schedule", spec)["id"]
+        sid = self.call(self.o, "schedule", self.approved_schedule(spec))["id"]
 
         def dispatch(n):
             with db.transaction(self.path, True) as c:
@@ -157,6 +205,8 @@ class ShopTest(unittest.TestCase):
 
         self.assertEqual([dispatch(n) for n in (1, 2, 2, 5, 8)], [0, 1, 0, 0, 1])
         self.assertEqual(len(self.state(self.a)["messages"]), 2)
+        for msg, day in zip(self.state(self.a)["messages"], [8, 2]):
+            self.assertEqual(msg["content"], care.gift_message(spec, db.date(day, self.at)))
         self.assertFalse(self.state(self.b)["messages"])
         self.assertEqual(self.state(self.a)["tickets"][0]["face"], 300)
         plan = self.state(self.o)["schedules"][0]

@@ -69,6 +69,7 @@ with nullcontext(a.url) if a.url else service() as base, sync_playwright() as pw
         click(g, "auto-notice", "off")
         expect(g.locator("[data-do=auto-notice]")).to_have_text("重新开启")
         go(o, "members")
+        click(o, "member-section", "plans")
         click(o, "plan-gift")
         o.locator("#giftKind").select_option("满减券")
         fill(
@@ -81,6 +82,8 @@ with nullcontext(a.url) if a.url else service() as base, sync_playwright() as pw
             giftNote="来尝尝刚出锅的热干面吧",
         )
         click(o, "save-plan")
+        expect(o.locator("#giftPreview")).to_contain_text("熟客早点券", timeout=48000)
+        click(o, "approve-plan")
         closed(o)
         card = o.locator(".inset").filter(has_text="熟客早点券").first
         expect(card).to_contain_text("发出", timeout=26000)

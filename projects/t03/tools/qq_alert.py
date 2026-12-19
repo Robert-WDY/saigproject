@@ -65,13 +65,13 @@ async def send_notices(room, notices, db):
         if key in db:
             delivered.append(ident)
         else:
-            batches.setdefault((row["created"], row["content"]), []).append(ident)
-    for (_, body), ids in batches.items():
+            batches.setdefault((row["created"], row["content"], ident if row.get("manual_test") == 1 else None), []).append(ident)
+    for (_, body, test_id), ids in batches.items():
         now = time.time()
         # Keep the review alert budget independent.
-        if sum(k.startswith("sms:") and t[0] > now - 3600 and len(t) > 1 for k, t in db.items()) >= 20:
-            break
-        group = f" · 共 {len(ids)} 人" if len(ids) > 1 else ""
+        if not test_id and sum(k.startswith("sms:") and t[0] > now - 3600 and len(t) > 1 for k, t in db.items()) >= 20:
+            continue
+        group = " · 食客021" if test_id else (f" · 共 {len(ids)} 人" if len(ids) > 1 else "")
         result = await asyncio.to_thread(bot, "【陶仙居 · 模拟短信" + group + "】" + body)
         for i, n in enumerate(ids):
             db[f"sms:{room}:{n}"] = [now, 0] if not i else [now]

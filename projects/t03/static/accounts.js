@@ -102,7 +102,7 @@ function notifications(u, list) {
     : button(label, 'auto-notice', active ? 'off' : 'on', 'soft compact');
   return `<section id="guestNews" class="panel stack">
  ${titleRow('通知', toggle)}
- <small>${active ? '已开启 · 每天最多一条到店提醒' : '未订阅 · 开启后可收到到店提醒'}${A.data.info.noticeRelay ? '。大肥鱼会将同一条通知发到演示 QQ，模拟短信。' : ''}</small>
+ <small>${active ? '已开启 · 普通顾客每天一条，食客021 可重复测试' : '未订阅 · 开启后可收到到店提醒'}${A.data.info.noticeRelay ? '。大肥鱼会将同一条通知发到演示 QQ，模拟短信。' : ''}</small>
  ${list.length ? letter(list[0]) : '<small>暂无通知</small>'}
  ${list.length > 1 ? button('查看全部通知（' + list.length + '）', 'open-inbox', '', 'flat compact') : ''}
  </section>`;
@@ -197,7 +197,7 @@ function selected() {
 function person(u) {
   const consent = u.consent ? '通知已开启' : u.auto_notice === -1 ? '已退订' : '免打扰';
   return `<label class="member-row"><input class="pick-member" data-person="${u.id}" type="checkbox" aria-label="选择${e(u.name)}" ${u.block ? 'disabled' : chosen.has(u.id) ? 'checked' : ''}>
-    <div class="grow"><div class="source"><strong>${e(u.name)}</strong>${u.sample ? chip('示例') : ''}${u.suggest ? chip('适合回访', 'good') : ''}</div>
+    <div class="grow"><div class="source"><strong>${e(u.name)}</strong>${u.testPhone ? chip('手机 1 · 可重复测试', 'good') : ''}${u.sample ? chip('示例') : ''}${u.suggest ? chip('适合回访', 'good') : ''}</div>
       <small>${u.last ? (u.absent ? u.absent + ' 天没来' : '今天来过') + ' · ' + u.last : '尚未消费'} · 近 30 天 ${u.visits} 天到店${u.expiry ? ' · 券至 ' + u.expiry : ''}</small>
     </div><div class="right"><span>${e(consent)}</span><small>${e(u.block || '可提醒')}</small></div></label>`;
 }
@@ -257,7 +257,7 @@ function customerList(people) {
     <div class="tools"><b>街坊会员</b><div class="actions member-actions">${button('查集章', 'stamp-lookup', '', 'flat compact') + button('设置福利', 'benefit', '', 'soft compact') + button('定时送券', 'plan-gift', '', 'soft compact')}</div></div>
     ${tabs({ all: '全部 ' + people.length, lapsed: '久未到店', suggest: '建议回访 ' + people.filter((u) => u.suggest).length, allowed: '可提醒 ' + usable, blocked: '免打扰 ' + (people.length - usable) }, memberView, 'member-tab', 'scroll')}
     ${memberView === 'suggest' ? hint(A.data.rules.inactive + ' 天未到店或券将到期，排除当天已来、正在等餐或有待处理反馈的人。') : ''}
-    <div class="tools"><label class="search">${ico('search', 17)}<input id="memberSearch" maxlength="35" aria-label="查找会员" placeholder="搜昵称或编号" value="${e(memberQuery)}"></label><small>每天最多提醒一次 · 换筛选会清空勾选</small></div>
+    <div class="tools"><label class="search">${ico('search', 17)}<input id="memberSearch" maxlength="35" aria-label="查找会员" placeholder="搜昵称或编号" value="${e(memberQuery)}"></label><small>普通顾客每天一次 · 手机 1 食客021 可重复测试</small></div>
     <div class="member-bulk">${button(count && count === usable ? '取消全选' : '全选所有可提醒顾客 · ' + usable, 'choose-all', '', 'flat green-text compact', 'check-check', !usable, 'id="pickAll"')}${button('预览提醒 (' + count + ')', 'preview-msg', '', 'primary compact', 'send', !count, 'id="previewBtn"')}</div>
     <div id="peopleList">${listMembers()}</div>
   </section>`;
@@ -440,14 +440,15 @@ on('auto-notice', async (id) => {
   toast(id === 'on' ? '已开启通知' : '已取消，再集章也不会自动开启');
 });
 function scheduleList() {
-  return `<section class="panel stack">${titleRow('定时送券', button('新建计划', 'plan-gift', '', 'green', 'calendar'), '集章后加入站内通知，退订后停止。北京时间到指定日期发券，选今天会立即安排。')}
+  return `<section class="panel stack">${titleRow('定时送券', button('新建计划', 'plan-gift', '', 'green', 'calendar'), '审核通过后由店主确认。按北京时间发券，退订后不再发送。')}
  ${A.data.schedules
    .map(
      (
        p,
-     ) => `<div class="inset stack"><div class="row"><b>${e(p.name)}</b>${chip(p.active ? '下次 ' + p.next_day : '已停止')}</div><div>${p.style} · 满 ${yuan(p.minimum)} 减 ${yuan(p.face)} · ${p.days} 天有效</div>
+     ) => `<div class="inset stack"><div class="row"><b>${e(p.name)}</b>${chip(p.active ? '下次 ' + p.next_day : !p.approved_at ? '待审核 · 已暂停' : '已停止')}</div><div>${p.style} · 满 ${yuan(p.minimum)} 减 ${yuan(p.face)} · ${p.days} 天有效</div>
  <small>${p.absent} 天没来 · ${p.period ? '每 ' + p.period + ' 天' : '仅一次'}${p.last_run ? ' · ' + stamp(p.last_run) + ' 发出 ' + p.sent + ' 张' : ''}</small>
- <div class="actions">${button(p.active ? '编辑' : '修改并启用', 'plan-gift', p.id, 'soft compact')}${p.active ? button('暂停', 'pause-gift', p.id, 'flat danger compact') : ''}</div></div>`,
+ ${p.note ? `<p>${e(p.note)}</p>` : ''}${p.approved_at ? `<small>店主确认于 ${stamp(p.approved_at)}</small>` : ''}
+ <div class="actions">${button(p.active ? '编辑' : '编辑并审核', 'plan-gift', p.id, 'soft compact')}${p.active ? button('暂停', 'pause-gift', p.id, 'flat danger compact') : ''}</div></div>`,
    )
    .join('')}</section>`;
 }
@@ -471,41 +472,113 @@ on('plan-gift', (id) => {
   };
   sheet(
     '定时送券',
-    `<div class="stack">${field('券名', 'giftName', p.name, 'text', 'maxlength="28"')}
+    `<div id="giftEditor" class="stack">
+ ${old?.active ? hint('修改确认前，原计划仍会执行。如需立即停止，请先暂停原计划。', 'warm') : ''}
+ ${field('券名', 'giftName', p.name, 'text', 'maxlength="28"')}
  <div class="fields">${field('下次发券日期', 'giftWhen', p.next_day >= day() ? p.next_day : day(), 'date', 'min="' + day() + '"') + numField('间隔天数 · 0 仅一次', 'giftPeriod', p.period)}</div>
  <div class="fields">${numField('至少几天没来', 'giftAbsent', p.absent) + numField('有效天数', 'giftDays', p.days)}</div>
  <div class="fields">${select('赠券类型', 'giftKind', { 现金券: '现金券', 满减券: '满减券' }, p.style) + cashField('券额（元）', 'giftCost', amount(p.face))}</div>
  <div id="giftGate">${cashField('满多少可用（元）', 'giftMin', amount(p.minimum))}</div>
  ${area('给熟客的一句话（可选） · 自动附上券额和有效期', 'giftNote', p.note, 120)}
+ <div class="actions">${button('帮我写一句', 'draft-gift', '', 'soft compact')}</div>
+ <div id="giftStatus" aria-live="polite"></div>
  <small>间隔 0–365 天，未到店与有效期 1–365 天，最大券额 100 元。现金券消费满券额可用。已有回访券、今天已提醒、等餐中或投诉未处理的顾客会跳过。</small>
- <div id="giftScope" class="inset"></div></div>`,
-    button('保存并启用', 'save-plan', '', 'primary'),
+ <div id="giftScope" class="inset"></div></div>
+ <div id="giftReview" aria-live="polite"></div>`,
+    button('审核并预览', 'save-plan', '', 'primary'),
   );
+  const editor = $('giftEditor'), review = $('giftReview'), status = $('giftStatus');
+  const footer = editor.closest('dialog').querySelector('footer');
+  const note = $('giftNote');
+  let revision = 0;
   const refresh = () => {
+    revision++;
+    status.textContent = '';
     $('giftGate').hidden = val('giftKind') === '现金券';
-    const n = A.data.people.filter((x) => !x.block && x.absent >= +val('giftAbsent')).length;
-    $('giftScope').textContent = '按今天的到店情况初筛 ' + n + ' 人，发送前会再次核对订阅和领券情况。';
+    $('giftScope').textContent = '只发给已订阅且符合条件的顾客。每次发送前重新核对。';
   };
-  $('giftKind').onchange = $('giftAbsent').oninput = refresh;
+  editor.addEventListener('input', refresh);
+  editor.addEventListener('change', refresh);
   refresh();
+  const reset = () => {
+    editor.style.display = '';
+    review.replaceChildren();
+    footer.innerHTML = button('审核并预览', 'save-plan', '', 'primary');
+    note.focus();
+  };
+  on('draft-gift', async () => {
+    const before = revision;
+    const r = await infer('recall', { count: 1 }, status);
+    if (!note.isConnected || before !== revision || editor.style.display === 'none') return;
+    const use = () => {
+      note.value = r.text;
+      refresh();
+      note.focus();
+    };
+    if (!val('giftNote')) use();
+    else {
+      status.innerHTML = `<p>${e(r.text)}</p>` + button('使用这句', 'use-gift-copy', '', 'soft compact');
+      on('use-gift-copy', use);
+    }
+  });
   on('save-plan', async () => {
-    await A.op('schedule', {
+    const before = ++revision;
+    const spec = {
       id: old?.id,
       ver: old?.ver,
       name: val('giftName'),
       style: val('giftKind'),
-      minimum: cents(val('giftMin')),
+      minimum: val('giftKind') === '现金券' ? cents(val('giftCost')) : cents(val('giftMin')),
       face: cents(val('giftCost')),
       days: int(val('giftDays')),
       period: int(val('giftPeriod')),
       absent: int(val('giftAbsent')),
       next_day: val('giftWhen'),
       note: val('giftNote'),
+    };
+    status.scrollIntoView({ block: 'nearest' });
+    const r = await infer('gift_review', spec, status);
+    if (!editor.isConnected) return;
+    if (before !== revision) {
+      status.textContent = '内容有变化，请重新审核。';
+      return;
+    }
+    if (!r.approved || !r.approval) {
+      status.innerHTML = hint('审核未通过。' + r.text, 'warm');
+      status.scrollIntoView({block: 'center'});
+      return;
+    }
+    editor.style.display = 'none';
+    review.innerHTML = `<div class="stack">
+      <h3>顾客收到的完整消息</h3>
+      <article class="inbox-letter"><p id="giftPreview">${e(r.preview)}</p></article>
+      <small>${A.data.info.noticeRelay ? '站内通知同步到已绑定的演示 QQ。' : '发送至顾客的站内通知。'}有效期按每次实际发券日期顺延，其他文字保持不变。</small>
+      <div class="inset stack"><b>${e(spec.name)} · ${e(spec.style)}</b>
+      <span>已订阅且至少 ${spec.absent} 天没来的顾客</span>
+      <span>${spec.next_day === day() ? '今天确认后即安排发放' : e(spec.next_day) + ' 开始'} · ${spec.period ? '每 ' + spec.period + ' 天一次' : '仅一次'} · 有效 ${spec.days} 天</span></div>
+      ${hint('审核通过。' + r.text, '', 'check')}
+      <small>请在 15 分钟内确认。返回修改后需重新审核。</small>
+    </div>`;
+    footer.innerHTML = button('返回修改', 'edit-gift', '', 'soft') +
+      button('确认并启用', 'approve-plan', '', 'primary');
+    review.closest('.sheet-main').scrollTop = 0;
+    on('edit-gift', reset);
+    on('approve-plan', async () => {
+      if (!review.isConnected || !review.childElementCount || before !== revision)
+        throw Error('请重新审核计划');
+      const back = footer.querySelector('[data-do="edit-gift"]');
+      back.disabled = true;
+      try {
+        await A.op('schedule', { ...spec, approval: r.approval, confirmed: true });
+      } finally {
+        back.disabled = false;
+      }
+      if (!review.isConnected) return;
+      close();
+      segment = 'plans';
+      pageNumber = 0;
+      A.render();
+      toast('已确认，到期按预览内容发放');
     });
-    close();
-    segment = 'plans';
-    pageNumber = 0;
-    A.render();
-    toast('已安排 · 到日期后自动入券包');
   });
 });

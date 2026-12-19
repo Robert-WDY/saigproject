@@ -6,7 +6,7 @@ import re
 import unicodedata
 import hashlib
 
-from db import date, endmonth, get, number, require, rows, string, unchanged
+from db import dump, money, uid, date, endmonth, get, number, require, rows, string, unchanged
 
 
 TYPES = ("bad", "mid", "good")
@@ -261,7 +261,7 @@ def membership(s, p):
     return {}
 
 
-def members(s, days=30):
+def members(s, days=30, *, manual=True):
     start = date(1 - days, s.day)
     people = rows(
         s.c,
@@ -289,9 +289,13 @@ def members(s, days=30):
         u["absent"] = (
             (dt.date.fromisoformat(s.day) - dt.date.fromisoformat(u["last"])).days if u["last"] else None
         )
+        # The first real guest in a seeded 20-person shop is phone 1.
+        u["testPhone"] = bool(manual and not u["sample"] and u["name"] == "食客021" and
+            get(s.c, "SELECT MIN(id) AS first_id FROM guests WHERE shop=? AND sample=0", s.id)["first_id"] == u["id"])
         u["block"] = (
             "未授权"
             if not u["consent"]
+            else "" if u["testPhone"]
             else "有问题待处理"
             if u["unhappy"] or u["help"]
             else "正在等餐"
@@ -371,6 +375,7 @@ def remind(s, p):
             guest=u["id"],
             method=u["consent"],
             relay_ver=u["cver"],
+            manual_test=(1 if len(targets) == 1 else 2) if u["testPhone"] else 0,
             content=text,
             coupon=int(bool(p.get("coupon"))),
             created=s.at,
@@ -381,14 +386,11 @@ def remind(s, p):
     return {"count": len(sent)}
 
 
-def schedule(s, p):
+def plan_fields(s, p):
     s.require_role("owner")
     old = s.row("schedules", p["id"]) if p.get("id") else None
     if old:
         unchanged(old, p)
-        if p.get("action") == "pause":
-            s.save("schedules", old["id"], active=0, ver=old["ver"] + 1)
-            return {}
     else:
         require(
             get(s.c, "SELECT COUNT(*) n FROM schedules WHERE shop=?", s.id)["n"] < 30,
@@ -413,26 +415,76 @@ def schedule(s, p):
         minimum=minimum,
         period=number(p.get("period"), "间隔天数", 0, 365),
         absent=number(p.get("absent"), "未到店天数", 1, 365),
-        note=response_check(p.get("note")) if p.get("note") else "",
+        note=string(p.get("note", ""), "回访文案", 120, True),
         days=number(p.get("days"), "有效期", 1, 365),
         next_day=when,
         active=1,
     )
-    require(not PRIVATE.search(fields["name"]), "请勿使用联系方式")
+    require("\n" not in fields["name"], "券名请写在一行内")
+    response_check("券名为" + fields["name"])
+    if fields["note"]:
+        response_check(fields["note"])
+    return fields
+
+
+def gift_message(plan, sent_day):
+    expires = date(plan["days"] - 1, sent_day)
+    detail = (f"{plan['name']} 已入券包，满 {money(plan['minimum'])} 减 {money(plan['face'])}，"
+              f"有效至 {expires}。")
+    return (plan["note"] + " " + detail).strip()
+
+
+def review_snapshot(s, p):
+    fields = plan_fields(s, p)
+    return dict(id=p.get("id"), ver=p.get("ver"), terms=fields,
+                preview=gift_message(fields, fields["next_day"]))
+
+
+def record_review(s, p, snapshot):
+    require(review_snapshot(s, p) == snapshot, "计划有变化，请重新审核", 409)
+    key = uid()
+    s.c.execute("DELETE FROM schedule_reviews WHERE expires<=unixepoch()")
+    s.c.execute("INSERT INTO schedule_reviews VALUES(?,?,?,unixepoch()+900)",
+                (key, s.id, dump(snapshot)))
+    return key
+
+
+def schedule(s, p):
+    s.require_role("owner")
+    old = s.row("schedules", p["id"]) if p.get("id") else None
+    if old and p.get("action") == "pause":
+        unchanged(old, p)
+        s.save("schedules", old["id"], active=0, ver=old["ver"] + 1)
+        return {}
+    snapshot = review_snapshot(s, p)
+    require(p.get("confirmed") is True and isinstance(p.get("approval"), str),
+            "请先审核并确认顾客收到的完整消息", 409)
+    used = s.c.execute("""DELETE FROM schedule_reviews WHERE token=? AND shop=?
+                          AND expires>unixepoch() AND snapshot=?""",
+                       (p["approval"], s.id, dump(snapshot)))
+    require(used.rowcount == 1, "审核已失效或内容有变化，请重新审核", 409)
+    fields = snapshot["terms"]
+    fields = dict(fields, approved_at=s.at, approved_terms=dump(fields))
     if old:
         sid = old["id"]
         s.save("schedules", sid, ver=old["ver"] + 1, **fields)
     else:
         sid = s.insert("schedules", **fields)
-    s.trail("自动回访", fields["name"] + " · " + when)
+    s.trail("自动回访", fields["name"] + " · 店主确认 · " + fields["next_day"])
     return {"id": sid}
 
 
 def run_schedule(s, plan):
     if not plan["active"] or plan["next_day"] > s.day:
         return 0
+    terms = {k: plan[k] for k in ("name", "style", "face", "minimum", "period", "absent",
+                                   "note", "days", "next_day", "active")}
+    if not plan["approved_at"] or plan["approved_terms"] != dump(terms):
+        s.save("schedules", plan["id"], active=0, approved_at=None, ver=plan["ver"] + 1)
+        s.trail("自动回访", "计划与确认内容不一致，已暂停")
+        return 0
     count = 0
-    for u in members(s):
+    for u in members(s, manual=False):
         if u["block"] or (u["absent"] or 0) < plan["absent"]:
             continue
         if get(
@@ -458,15 +510,12 @@ def run_schedule(s, plan):
             channel="web",
             source="定时回访",
         )
-        from db import money
-
-        detail = f"{plan['name']} 已入券包，满 {money(plan['minimum'])} 减 {money(plan['face'])}，有效至 {expires}。"
         s.insert(
             "messages",
             guest=u["id"],
             method=u["consent"],
             relay_ver=u["cver"],
-            content=plan["note"] + " " + detail,
+            content=gift_message(plan, s.day),
             coupon=1,
             created=s.at,
             day=s.day,
@@ -480,6 +529,7 @@ def run_schedule(s, plan):
         "schedules",
         plan["id"],
         next_day=due.isoformat(),
+        approved_terms=dump(dict(terms, next_day=due.isoformat())),
         active=int(bool(interval)),
         last_run=s.at,
         sent=count,

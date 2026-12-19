@@ -53,6 +53,28 @@ class ShopUX(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(r.status, code, (await r.text())[:145])
         return await r.json() if r.status == 200 else None
 
+    async def test_gift_review_requires_model_and_explicit_confirmation(self):
+        from unittest.mock import AsyncMock, patch
+        spec = dict(name="早安券", style="现金券", face=300, minimum=300, period=0,
+                    absent=10, days=3, next_day=db.date(1), note="早上来吃面呀")
+        review = dict(spec, task="gift_review")
+        with patch.object(intelligence.Model, "run", new_callable=AsyncMock) as model:
+            model.side_effect = db.Problem("模型不可用", 503)
+            await self.action("model", review, 503)
+            await self.action("schedule", dict(spec, confirmed=True, approval="fake"), 409)
+            model.side_effect = None
+            model.return_value = dict(approved=False, text="检查券名", model="test", elapsed=5)
+            denied = await self.action("model", review)
+            self.assertNotIn("approval", denied)
+            self.assertEqual(self.state()["schedules"], [])
+            model.return_value = dict(approved=True, text="金额相符", model="test", elapsed=5)
+            ok = await self.action("model", review)
+            self.assertIn("早安券", ok["preview"])
+            self.assertEqual(self.state()["schedules"], [])
+            await self.action("schedule", dict(spec, approval=ok["approval"]), 409)
+            await self.action("schedule", dict(spec, approval=ok["approval"], confirmed=True))
+            self.assertTrue(self.state()["schedules"][0]["approved_at"])
+
     async def test_menu_image_scope(self):
         raw = (ROOT / "static/dishes/02.webp").read_bytes()
         img = "data:image/webp;base64," + base64.b64encode(raw).decode()

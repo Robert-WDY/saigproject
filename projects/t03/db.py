@@ -186,6 +186,8 @@ def setup(file):
             id INTEGER PRIMARY KEY, shop TEXT, name TEXT, next_day TEXT, period INTEGER, absent INTEGER,
             style TEXT, face INTEGER, minimum INTEGER, days INTEGER, note TEXT,
             active INTEGER DEFAULT 1, ver INTEGER DEFAULT 1, last_run TEXT, sent INTEGER DEFAULT 0);
+          CREATE TABLE IF NOT EXISTS schedule_reviews(
+            token TEXT PRIMARY KEY, shop TEXT NOT NULL, snapshot TEXT NOT NULL, expires INTEGER NOT NULL);
           CREATE INDEX IF NOT EXISTS schedules_due ON schedules(active,next_day);
           CREATE TABLE IF NOT EXISTS campaigns(
             id INTEGER PRIMARY KEY, shop TEXT NOT NULL, created TEXT, brief TEXT, plan TEXT, art TEXT, painted TEXT);
@@ -224,6 +226,7 @@ def setup(file):
             "tickets": {"bundle": "TEXT DEFAULT '[]'"},
             "deals": {"bundle": "TEXT DEFAULT '[]'", "limit_mode": "TEXT NOT NULL DEFAULT 'total'"},
             "materials": {"life": "INTEGER DEFAULT 0", "counted": "TEXT"},
+            "schedules": {"approved_at": "TEXT", "approved_terms": "TEXT"},
             "messages": {"coupon": "INTEGER DEFAULT 0", "relay_ver": "INTEGER DEFAULT -1"},
             "menu": {
                 "featured": "INTEGER DEFAULT 0",
@@ -249,6 +252,25 @@ def setup(file):
                     if key == "auto_notice":
                         c.execute("""UPDATE guests SET auto_notice=1 WHERE sample=0 AND cver=0 AND
                           (stamps>0 OR EXISTS (SELECT 1 FROM tickets WHERE guest=guests.id AND source='集章奖励' AND refunded IS NULL))""")
+        # Existing installations have a table-level unique constraint, so rebuild atomically.
+        if "manual_test" not in {r[1] for r in c.execute("PRAGMA table_info(messages)")}:
+            with c:
+                if not c.in_transaction:
+                    c.execute("BEGIN IMMEDIATE")
+                if "manual_test" not in {r[1] for r in c.execute("PRAGMA table_info(messages)")}:
+                    c.execute("""CREATE TABLE messages_v2(
+                        id INTEGER PRIMARY KEY, shop TEXT, guest INTEGER, method TEXT, content TEXT,
+                        created TEXT, day TEXT, coupon INTEGER DEFAULT 0, relay_ver INTEGER DEFAULT -1,
+                        manual_test INTEGER NOT NULL DEFAULT 0)""")
+                    c.execute("""INSERT INTO messages_v2 SELECT id,shop,guest,method,content,created,day,
+                                 coupon,relay_ver,0 FROM messages""")
+                    c.execute("DROP TABLE messages")
+                    c.execute("ALTER TABLE messages_v2 RENAME TO messages")
+                    c.execute("CREATE INDEX chat_shop ON messages(shop,guest,day)")
+                    c.execute("CREATE UNIQUE INDEX daily_notice ON messages(shop,guest,day) WHERE manual_test=0")
+        # Never run legacy plans without a confirmed preview. Preserve drafts and issued tickets.
+        c.execute("""UPDATE schedules SET active=0, ver=ver+1
+                     WHERE active=1 AND (approved_at IS NULL OR approved_terms IS NULL)""")
         # Preserve shops created by the early three-role build.
         if "cashier" not in [r[1] for r in c.execute("PRAGMA table_info(shops)")]:
             c.execute("ALTER TABLE shops ADD COLUMN cashier TEXT")

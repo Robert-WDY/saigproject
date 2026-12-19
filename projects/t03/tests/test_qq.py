@@ -9,6 +9,32 @@ import server, db, seed
 
 
 class NotificationTest(unittest.IsolatedAsyncioTestCase):
+    async def test_repeat_021_only(self):
+        import care
+        with tempfile.TemporaryDirectory() as folder:
+            f = Path(folder) / "shop.db"
+            db.setup(f)
+            with db.transaction(f, True) as c:
+                info = seed.create(c, True)
+                room = info["shop"]
+                owner = db.Store(c, room, "owner", info["token"])
+                targets = []
+                for n in ("食客021", "食客022"):
+                    g = db.Store(c, room, "guest", seed.guest(c, room, {})["token"])
+                    self.assertEqual(g.user["name"], n)
+                    g.save("guests", g.user["id"], joined=g.at, consent="站内信", cver=2)
+                    targets.append(dict(id=g.user["id"], cver=2, method="站内信"))
+                care.remind(owner, dict(confirmed=True, targets=targets, text="明天照常过早。"))
+                for _ in range(2):
+                    care.remind(owner, dict(confirmed=True, targets=targets[:1], text="明天照常过早。"))
+                flags = {u["name"]:u["block"] for u in care.members(owner)}
+                self.assertEqual(flags["食客021"], "")
+                self.assertEqual(flags["食客022"], "今天已提醒")
+                self.assertTrue(next(u["block"] for u in care.members(owner, manual=False) if u["name"]=="食客021"))
+            db.setup(f)
+            with db.transaction(f, True) as c:
+                self.assertEqual(c.execute("SELECT COUNT(*) FROM messages WHERE guest=?", (targets[0]["id"],)).fetchone()[0], 3)
+
     async def test_unified_notice_queued_once_and_acknowledged(self):
         import care
         from unittest.mock import patch
@@ -40,7 +66,7 @@ class NotificationTest(unittest.IsolatedAsyncioTestCase):
                 await ws.send_json(dict(shop=room, role="alerts", token=key))
                 rows = (await ws.receive_json(timeout=2))["notices"]
                 self.assertEqual(len(rows), 2)
-                self.assertEqual(set(rows[0]), {"id", "content", "created"})
+                self.assertEqual(set(rows[0]), {"id", "content", "created", "manual_test"})
                 with (
                     patch.object(qq_alert, "SENT", f.parent / "receipt.json"),
                     patch.object(qq_alert, "bot", return_value="accepted") as bot,
