@@ -170,7 +170,7 @@ const joint=(()=>{
  function mount(page){
   if(isSite()||isPress())return;
   const anchor=$('#content .pagehead');
-  if(page==='home')anchor?.insertAdjacentHTML('afterend','<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 18px;margin:12px 0;background:#edf5ef;border-radius:12px"><b>双场地联验 · 本地处理</b><a style="color:#126552" href="review/studio.html#A/26">A 科技沙龙 ↗</a><a style="color:#126552" href="review/studio.html#B/26">B 老街咖啡馆 ↗</a><a style="color:#126552" href="review/studio.html#A/27">三表核价</a><a style="color:#126552" href="review/studio.html#A/29">Python 印前</a><a style="color:#126552" href="review/studio.html#A/28">四项验收</a></div>');
+  if(page==='home')anchor?.insertAdjacentHTML('afterend','<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px;padding:14px 18px;margin:12px 0;background:#edf5ef;border-radius:12px"><b>双场地联验 · 本地处理</b><a style="color:#126552" href="review/core.html">需求与报价复核 ↗</a><a style="color:#126552" href="review/studio.html#A/26">A 科技沙龙 ↗</a><a style="color:#126552" href="review/studio.html#B/26">B 老街咖啡馆 ↗</a><a style="color:#126552" href="review/studio.html#A/27">三表核价</a><a style="color:#126552" href="review/studio.html#A/29">Python 印前</a><a style="color:#126552" href="review/studio.html#A/28">四项验收</a></div>');
   if(page==='home'||page==='cost'&&joint.mode==='cost'){
    anchor?.insertAdjacentHTML('afterend',steps(page==='cost'?'check':'')+(page==='cost'?modes():''))
   }
@@ -198,6 +198,7 @@ const joint=(()=>{
   $('#content').innerHTML=top+`<section id="joint">
     <div class="jBar"><label>验收输入 <select id="jCase" aria-label="选择验收输入">${variants.map(({label},i)=>`<option value="${i}">${String(i).padStart(2,'0')}　${esc(label)}</option>`).join('')}</select></label>
     <label class="btn small jChoose">导入项目回签单<input type="file" id="jImport" accept=".csv,.xlsx,.xls" hidden></label>
+    ${variants.map((v,i)=>v.label.startsWith('混合')?btn('填入'+v.label.split('·')[0].slice(0,4),'jFast','','small','data-i="'+i+'"'):'').join('')}
     ${btn('恢复项目基准','jReset','','small')+btn('撤销','jUndo','undo','small')}
     <small id="jSource"></small></div>
     <div class="jSummary" id="jSummary"></div>
@@ -295,6 +296,7 @@ const joint=(()=>{
  Object.assign(actions,{
   jPack:pack,jRun:()=>{summary();toast('已对照本项目重新检测')},
   jUndo:()=>{const old=undo.pop();if(old){work=old.work;lastChange=old.lastChange;dirty=true;redraw()}},
+  jFast:d=>{const v=variants[+d.i];loadDraft(clone(v.draft),v.label)},
   jReset:()=>loadDraft(clone(model),variants[0].label),
   jColumns:()=>{showAll=!showAll;grid()},
   jRemove:d=>{remember();work.rows.splice(+d.i,1);dirty=true;redraw()},

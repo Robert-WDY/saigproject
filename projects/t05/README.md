@@ -5,6 +5,7 @@
 轻量工作台可直接打开各题网址，或在项目根目录执行 python -m http.server 8055 --bind 127.0.0.1 --directory web 后访问 http://127.0.0.1:8055/review/studio.html 。依赖资源随网页提供，原稿和报价在浏览器内处理。完整项目服务请安装 requirements.txt 后执行 python server.py，两条运行路径独立保存。
 
 - [T05-26 活动布置方案智能体](docs/26.md) · [使用](https://projects.wuduoyi.cn/t05/review/studio.html#A/26) · [视频](https://projects.wuduoyi.cn/t05-media/26.mp4)
+- [T05-27 物料清单和报价自动核算](docs/27.md) · [使用](https://projects.wuduoyi.cn/t05/review/studio.html#A/27) · [视频](https://projects.wuduoyi.cn/t05-media/27.mp4)
 
 ## 完整项目服务
 

@@ -173,7 +173,7 @@ function bindRates(){
 function quoteImports(){
  const attached=Object.keys(books).length;
  return `<section class="card"><div class="bar"><div><h2>三表核查　${pill('离线核算 · 不上传原件')}</h2><p>可一次选三份文件或一个多表工作簿。支持 CSV、XLSX 和 XLS，按编号匹配，报价用未税单价。</p></div>
- <div class="ops"><label class="btn main">选择三表<input type="file" hidden multiple id="allBooks" accept=".csv,.xls,.xlsx"></label>${btn('下载三表模板','newBook','sm')+btn('错漏输入包','trapsZip','sm')+(attached?btn('移除导入','clearBooks','sm','data-kind="all"'):'')}</div></div>
+ <div class="ops">${location.protocol==='file:'?'':'<a class="btn" href="core.html">单份原表复核 ↗</a>'}<label class="btn main">选择三表<input type="file" hidden multiple id="allBooks" accept=".csv,.xls,.xlsx"></label>${btn('下载三表模板','newBook','sm')+btn('错漏输入包','trapsZip','sm')+(attached?btn('移除导入','clearBooks','sm','data-kind="all"'):'')}</div></div>
  <div class="files op">${Object.entries(QUOTE_LABELS).map(([k,t])=>{
   const b=books[k];return `<div class="importSlot"><div class="pair"><label class="btn sm">${b?'换':'导入'}${t}<input type="file" hidden data-book="${k}" id="import${k[0].toUpperCase()+k.slice(1)}" accept=".csv,.xls,.xlsx"></label>${b?btn('移除','clearBooks','sm','data-kind="'+k+'"'):pill('来自 #26')}</div>
   <small>${b?E(b.source)+' · '+b.items.length+' 行':k==='quote'?'本项目报价副本':k==='price'?'本项目单价与税率':'本项目点位与规格'}</small></div>`
@@ -192,7 +192,7 @@ function quotePage(){
  ${attached?'':pricePanel()}
  ${stats([['核对依据 · 未税','¥'+cash(t.net)],['税额 · '+rate+'%','¥'+cash(t.vat)],[partial?'已定价部分 · 含税':'应收含税总价','¥'+cash(t.gross)],[partial?'需确认':'预算余量',partial?'暂不能定稿':'¥'+cash(fen(cfg.budget)-t.gross)]])}
  <section class="card"><div class="bar"><div><h2>报价副本　<span id="qCount"></span></h2><p>可手改表格、取消列入。蓝色可复算，橙色需人工确认，红色为漏项或阻断。</p></div>
- <div class="ops">${isA()&&!attached?`<select id="traps" aria-label="报价测试">${tests.map((t,i)=>`<option value="${i}" ${+scenario===i?'selected':''}>${t}</option>`).join('')}</select>`:''}${btn(attached?'重读原值':'恢复正确单','normal','sm')+btn('核查错漏','runCheck','main')+btn('修复计算项','fixAll')}</div></div>
+ <div class="ops">${isA()&&!attached?`${btn("填入五处错误","trapNow","sm",'data-n="7"')+btn("填入六处错漏","trapNow","sm",'data-n="8"')}<select id="traps" aria-label="报价测试">${tests.map((t,i)=>`<option value="${i}" ${+scenario===i?'selected':''}>${t}</option>`).join('')}</select>`:(!attached?btn('填入五处错误','smallBill','sm'):'')}${btn(attached?'重读原值':'恢复正确单','normal','sm')+btn('核查错漏','runCheck','main')+btn('修复计算项','fixAll')}</div></div>
  ${table(['列入','编号 / 物料','规格 × 件数','面积 / 数量','单位','未税单价','行小计','核对来源'],all.map((r,j)=>{
   const x=mapped.get(r.id),i=x?draft.lines.indexOf(x):-1,z=x||r;
   const label=E(r.id)+'　'+E(z.name)+'<small>'+E(z.material)+'</small>';
