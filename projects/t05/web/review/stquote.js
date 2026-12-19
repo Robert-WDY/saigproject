@@ -300,7 +300,7 @@ Object.assign(handlers,{
  baseCsv:()=>save(site+'-项目报价.csv',fileTable(baseline())),draftCsv:()=>save('报价副本.csv',fileTable(draft)),priceCsv:()=>save('项目价表.csv',priceCSV()),pointCsv:()=>save('点位清单.csv',pointCSV()),
  traceCsv:()=>save('核查记录.csv',csv(traceData())),
  newBook:()=>save('三表模板.xlsx',sheetFile({'报价单':fileTable(baseline()),'价格表':priceCSV(),'点位清单':pointCSV()})),
- revisedBook:()=>save((issues().length||reconcile().waiting.length?'内部待核':'核对后')+'-报价.xlsx',sheetFile({'报价单':fileTable(draft),'核查记录':traceData()})),
+ revisedBook:()=>save((issues().length||reconcile().waiting.length?'内部待核':'核对后')+'-报价.xlsx',sheetFile({'报价单':fileTable(draft),'核查记录':traceData(),'计价依据':mathGrid()})),
  patchBook:()=>save('原版式修订.xlsx',correctedXlsx()),
  toProject:()=>{
   const map=mapById(books.price.items);
