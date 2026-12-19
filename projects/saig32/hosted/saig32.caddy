@@ -1,0 +1,9 @@
+handle /saig32/api/route {
+    request_body {
+        max_size 3KB
+    }
+    rewrite * /api/route
+    reverse_proxy 127.0.0.1:19332 {
+        header_up X-Real-IP {remote_host}
+    }
+}

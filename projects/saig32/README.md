@@ -1,3 +1,9 @@
+## 第 32 题 · 巴公房子中英文住客助手
+
+[观看 4 分 28 秒实机演示](https://projects.wuduoyi.cn/saig32-video/) · [在线体验](https://projects.wuduoyi.cn/saig32/) · [下载 MP4](https://projects.wuduoyi.cn/saig32-video/demo.mp4)
+
+[服务器版源码](hosted/) 包含中英文问答、会话回看、图文溯源和前台拨号。网页入口在 hosted/www/index.html，后端入口在 hosted/server.mjs，模型凭据由服务器单独提供。播放页模板 video-page.html 与成片、封面分开保存。下方为原有本地版说明。
+
 # 巴公房子中英文住客助手
 
 SAIG-029 · 订单 32 · 武汉汉口。比赛演示版，非酒店官方服务。

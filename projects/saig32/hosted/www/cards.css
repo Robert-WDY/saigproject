@@ -1,0 +1,18 @@
+.reply .fact-title{font:600 19px/1.4 system-ui;color:#783024;margin:22px 0 8px}
+.reply .fact-title:first-child{margin-top:6px}
+.reply p.lead{font-size:17px;line-height:1.7;margin:8px 0}
+.reply p.detail{margin:6px 0;color:#544940;font-size:15px;line-height:1.7}
+.reply strong{color:#8b3727}
+.reply .sources{margin:12px 0 18px}
+.visual{width:min(100%,430px);margin:15px 0 10px}
+.visual img{display:block;border-radius:12px;width:100%;height:auto}
+.visual figcaption{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#746153;padding-top:5px}
+.visual button{padding:4px 0 4px 12px;color:#883829;font-weight:600}
+@media(max-width:600px){.reply .source{font-size:13px}.reply p.detail{font-size:15px}}
+.photos{display:flex;gap:12px;max-width:570px;margin:14px 0}
+.photos figure{margin:0;flex:1;min-width:0;max-width:380px}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#eee6dc}
+.photos[data-gallery=exterior] img{aspect-ratio:3/4}
+.photos[data-gallery=street] figure,.photos[data-gallery=river] figure{max-width:180px}
+.photos figcaption{font-size:13px;line-height:1.6;padding-top:6px}
+.photos figcaption a{display:block;color:#903c29;text-decoration:underline}
