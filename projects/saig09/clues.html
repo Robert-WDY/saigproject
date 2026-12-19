@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寻帧 · 口述找图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#163139;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;--teal:#006e63;--line:#d8e4e3}
+header{background:#112e36;color:white}.row,nav,.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav,main{width:min(1330px,94%);margin:auto}nav{min-height:68px}nav strong{font-size:23px;letter-spacing:3px}nav small{color:#8fe2d3}a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}.space{flex:1}
+button,select,input{font:inherit;color:inherit;cursor:pointer;border:1px solid #ccdcd9;border-radius:9px;background:white;padding:9px 14px;min-width:0}input{cursor:text}button:hover{border-color:var(--teal);background:#eef9f7}.main{background:var(--teal);color:white;border-color:var(--teal);font-weight:600}.main:hover{background:#005a50}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #51c9b1}h1,h2,h3,p{margin:0}h1{font-size:28px}h2{font-size:20px}small,.note{color:#52696f;font-size:13px}.top{margin:22px 0 16px}.panel,.tile,dialog{background:white;border:1px solid var(--line);border-radius:15px}.panel{padding:20px}.tools{margin-bottom:16px;font-size:14px}.tools label{display:flex;align-items:center;gap:7px}.tools input,.tools select{padding:6px 8px}.bar{display:flex;gap:10px}.bar input{flex:1;background:#f8fbfb;font-size:17px;padding:13px}.bar button{padding:12px 24px}
+#history{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}.bubble{font-size:14px;overflow-wrap:anywhere;background:#e5f4f1;border-radius:8px;padding:6px 12px}.bubble b{margin-right:9px;color:var(--teal)}.links button,.sub{color:var(--teal);padding:5px 10px;font-size:13px;border-color:#d6e4e3;border-radius:22px}.links{gap:8px;margin-top:11px}.sub{border-color:transparent}.pat{display:flex;gap:6px;flex-wrap:wrap}.pat span{background:#e8f3f0;color:#176557;padding:4px 9px;border-radius:6px;font-size:13px}.result{margin:21px 0 12px}.result b{color:var(--teal)}#reason{margin-bottom:12px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.tile{overflow:hidden;display:flex;flex-direction:column;min-width:0}.photo{padding:0;position:relative;width:100%;border:0;border-radius:0;display:block;background:#18333a}.photo img{width:100%;aspect-ratio:1;display:block;object-fit:contain}.photo span{position:absolute;left:10px;top:10px;background:#142d35df;color:white;font-size:13px;padding:4px 8px;border-radius:7px}.cardbody{padding:13px;display:flex;flex-direction:column;flex:1;gap:8px}.cardbody .row{gap:6px}.stamp{font:bold 21px monospace}.tag{font-size:13px;color:#395960}.soft{font-size:13px;color:#90550a}.trace{font-size:14px;margin-top:auto;width:100%;background:#edf8f5;color:#00695e;border-color:#c7e5dc;font-weight:600;padding:9px 3px}#pages{justify-content:center;margin:18px 0}footer{font-size:13px;color:#586b70;padding:15px 0 28px;border-top:1px solid #dbe4e5}.error{color:#904c14;white-space:pre-line}.empty{grid-column:1/-1;padding:36px;background:#fff;border:1px dashed #bdceca;text-align:center;border-radius:12px}
+dialog{width:min(1020px,96vw);max-height:93vh;padding:22px;color:inherit}dialog::backdrop{background:#0e272fbb}dialog h2{font-size:22px}dialog .note{margin:10px 0}#map{width:100%;background:#ecf2ed;display:block;border-radius:12px;margin:14px 0}#line{grid-template-columns:repeat(4,minmax(0,1fr))}#line .tile.selected{border:2px solid #008675}#line .cardbody{padding:10px}#big{width:min(610px,96vw)}#zoom{max-height:62vh;display:block;object-fit:contain;width:100%;background:#132f37;margin:12px 0}#message:not(:empty){margin-top:11px}.quiet{font-size:13px;color:#62757b}#about{width:min(650px,96vw)}#about p{margin:12px 0}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tools{gap:9px}}
+@media(max-width:680px){nav{min-height:56px;font-size:13px;gap:9px}nav small,.wide{display:none}nav strong{font-size:19px}.top{margin:15px 0}.top h1{font-size:22px}h2{font-size:17px}.grid,#line{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.panel,dialog{padding:12px}.tools{font-size:13px;gap:7px}.tools label{gap:4px}.tools input,.tools select{padding:6px 3px}.tools input{max-width:104px}.tools .space{display:none}.bar input{font-size:15px;padding:10px 8px}.bar button{padding:8px 12px}.links{gap:5px}.links button{padding:4px 8px}.cardbody{padding:9px;gap:6px}.stamp{font-size:17px}.cardbody small,.tag,.soft{font-size:12px}.result{gap:6px}.result .note{order:5;width:100%}.result button{padding:6px 9px;font-size:13px}.row{gap:7px}.photo span{top:6px;left:6px;font-size:11px}#map{min-height:92px}.top select{padding:6px}dialog h2{font-size:18px}.bubble{font-size:13px}}
+html{-webkit-font-smoothing:antialiased}body{background:#f6f8f9;font-variant-numeric:tabular-nums}header{background:white;color:#14383a;border-bottom:1px solid #e4e9ec}nav strong{display:flex;align-items:center;gap:10px}nav strong:before{content:'';width:26px;height:26px;background:radial-gradient(circle,#00796b 23%,white 26% 40%,#00796b 43%);border-radius:8px}nav small{color:var(--teal)}nav a{font-size:14px}nav,main{max-width:1230px}h1{text-align:center;font-size:30px;letter-spacing:1px;margin:36px 0 20px;text-wrap:balance}.panel{background:none;border:none;max-width:920px;margin:auto;padding:0}.bar{background:white;align-items:center;padding:7px;gap:6px;border:1px solid #d4e0df;box-shadow:0 4px 14px #1631390a,0 1px 3px #1631390a;border-radius:18px}.bar:focus-within{border-color:#25857c;box-shadow:0 0 0 3px #00867312}.bar input{background:none;border:0;outline:none!important;padding:12px}.bar svg{margin-left:10px;color:#517472}.bar button{border-radius:12px}.bar #advanced{color:#436264;border:none;padding:12px;font-size:14px}.bar #advanced[aria-expanded=true]{color:var(--teal);background:#ebf6f3}.tools{margin:10px 0 0;background:#fff;padding:16px;border-radius:14px;border:1px solid var(--line);gap:15px}.tools select,.tools input{min-height:39px}#history:empty,#reason:empty,[hidden]{display:none!important}.links{margin:10px 4px 0}.links button,.sub{border:0;background:transparent;min-height:38px;color:#416567}.links button:hover,.sub:hover{color:#006e63;background:#e6efec}.links #suggestions{gap:0}.links #example{color:var(--teal)}.result{margin:28px 0 16px}.result select,.result button{font-size:14px;padding:8px 12px}.result b{font-size:15px;margin-left:5px;font-weight:500}.grid{gap:18px}.tile{border:none;box-shadow:0 1px 3px #152c3614,0 3px 16px #152c3606}.photo{background:#e9eeef}.photo img{aspect-ratio:1.29;object-fit:cover;outline:1px solid #0001;outline-offset:-1px}#line .photo img{object-fit:contain}.photo span{font-size:12px;background:#14282dbe;top:9px;left:9px;padding:3px 7px}.cardbody{gap:7px;padding:12px}.stamp{font:600 14px system-ui}.caption{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty}.trace{background:none;border:0;padding:7px 0;text-align:left}.credit{font-size:13px;color:var(--teal);word-break:break-word}#about a,.credit a{text-decoration:underline}button{transition:background-color .14s,border-color .14s,scale .12s}button:active:not(:disabled){scale:.96}button.photo:active{scale:1}#pages{gap:15px}#message{font-size:14px}
+@media(max-width:760px){h1{font-size:24px;margin:24px 0 16px}.bar svg,nav span{display:none}.bar input{padding:10px 5px}.bar #advanced,.bar button{font-size:14px;padding:10px 7px;min-height:44px}.bar{gap:2px;padding:5px}.tools{padding:10px;gap:10px}.links{gap:3px;margin:4px 0}.links button,.sub{min-height:40px;padding:5px 8px}.links .space{display:none}.result{margin-top:15px;gap:6px}.result select,.result button{font-size:13px;padding:7px}.grid{gap:10px}.cardbody{padding:9px}.caption,.tag{font-size:13px}.trace{min-height:40px}.stamp{font-size:13px}.result .note:empty{display:none}.result h2{font-size:16px}nav strong{letter-spacing:1px}nav a{font-size:13px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){scale:1}}
+</style>
+<header><nav><strong>寻帧</strong><span>口述找图</span><div class="space"></div><small>●　本机离线</small><button class="sub" id="how">样本说明</button><a href="/">综合图库与导入 ↗</a></nav></header>
+<main>
+<h1>描述你想找的画面</h1>
+<section class="panel">
+<div id="history"></div>
+<form class="bar" id="form">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+<input aria-label="口述线索" type="search" id="q" placeholder="搜全库，例如「骑蓝色电动车，车筐里有白袋子」" maxlength="180" required>
+<button type="button" id="advanced" aria-expanded="false" aria-controls="filters">高级搜索 ⌄</button><button class="main" id="submit">搜索</button></form>
+<div id="filters" class="tools" hidden>
+<label>图库<select aria-label="图片库" id="library"><option value="demo">全部图库</option><option value="sequence">四机位序列</option><option value="road">模拟道路</option><option value="general">综合样图</option><option value="coco">COCO 实景</option><option value="live">现场库</option></select></label>
+<label>机位<select id="camera"><option value="">不限</option><option>A</option><option>B</option><option>C</option><option>D</option></select></label>
+<label>开始<input type="time" id="start" aria-label="开始"></label><label>结束<input type="time" id="end" aria-label="结束"></label>
+<button id="clearTime" class="sub">不限时间</button>
+<label><span id="timeLabel">模拟接报</span><input type="time" id="now" value="15:00"></label>
+<label>前后容差<select id="radius"><option value="5">5 分钟</option><option value="10" selected>10 分钟</option><option value="15">15 分钟</option><option value="30">30 分钟</option><option value="60">60 分钟</option></select></label>
+<small>不填时段就搜全天。说「半小时前」时，按接报时间回推。</small></div>
+<div class="row links"><small id="hint">试试</small><div class="row" id="suggestions"></div><div class="space"></div><button id="example">接报示例 ↗</button><button id="fresh" hidden>重新搜索</button><button id="narrow" hidden>在结果中找</button><button id="undo" hidden>撤销上一轮</button><button id="reset" hidden>重置</button></div>
+<div id="message" class="error" role="status"></div></section>
+<div class="row result"><h2><span id="heading">全部图片</span> <b id="count"></b></h2><div id="range" class="note" role="status"></div><div class="space"></div>
+<select id="category" aria-label="图片类别"><option value="">全部类别</option></select><button id="save">导出本页 ↓</button></div>
+<div class="pat" id="reason"></div>
+<div class="grid" id="grid"></div><div id="pages" class="row"></div>
+<footer>演示时间与机位均为模拟值。配送筛选依据可见配送箱。结果仅供人工复核，不识别身份。点击图片可查看原图和来源。</footer>
+</main>
+<dialog id="timeline"><div class="row"><h2>#07　跨机位候选轨迹</h2><div class="space"></div><button class="close">返回筛选</button></div>
+<div class="note">以选中图为起点，重查前后 30 分钟各机位。每处最多列一张外观相似图。连线仅表示时间先后，不证明是同一人或实际行走路线。</div>
+<div id="map"></div><div id="line" class="grid"></div>
+<div class="row" style="margin-top:13px"><div id="check" class="note"></div><div class="space"></div><button id="saveTrace" class="main">导出候选序列</button></div></dialog>
+<dialog id="big"><div class="row"><h2 id="photoTitle"></h2><div class="space"></div><button class="close">关闭</button></div><img id="zoom" alt="待人工复核画面"><p class="note" id="desc"></p><div class="credit" id="credit"></div><div class="row"><button class="main" id="go">#07 查看轨迹</button><button id="one">导出此图</button></div></dialog>
+<dialog id="about"><div class="row"><h2>这组图能测什么</h2><div class="space"></div><button class="close">关闭</button></div>
+<p>28 张四机位 AI 合成图覆盖 4 组电动车、拉箱步行、骑自行车和推婴儿车。观察颜色、袋子、头盔和配送箱的不同组合。样图属性经过目视校对，排序不读取轨迹答案。</p>
+<p>独立样本来自 <a href="https://huggingface.co/datasets/isp-uv-es/IPL-CARLA-dataset" target="_blank" rel="noreferrer">IPL-CARLA</a>（<a href="/license" target="_blank">Apache 2.0</a>）和 COCO 2017 验证集（Flickr 原图，CC BY 2.0）。点击实景图片可查看作者和许可。其余为 AI 合成图。独立样本不串轨迹，图片描述由模型辅助生成，可能有误。</p>
+<p>搜索独立主题会替换旧主题。例如先搜「茶壶」再搜「人」，只显示人物为主体的图片。「在结果中找」保留已有候选并追加条件。「重新搜索」清除旧描述。</p><p>先重置，输入「骑电动车」，再补「排除外卖员」「只看有白袋子的」「车身是蓝色」。如颜色说错，下一轮说「车身是红色」即可改条件。时间容差用于「半小时前」或「三点左右」等近似描述。</p>
+<p>现场图片在综合图库导入。可见物品由本机模型提取，遇到陌生描述可切回综合图库用语义检索。仅用允许的公开数据、合成图或有同意的自拍，禁止真实监控画面。</p></dialog>
+<script>
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search)
+const example='半小时前一个穿深色衣服、骑蓝电动车、车筐放白袋子的人'
+let live=params.get('live')==='1',turns=[],results=[],page=0,serial=0,track=[],active
+const element=(tag,text,cls='')=>{let n=document.createElement(tag);n.textContent=text;n.className=cls;return n}
+const button=(text,act,cls='')=>{let n=element('button',text,cls);n.onclick=act;return n}
+async function post(path,data){
+ const r=await fetch('/'+path,{method:'POST',headers:{'X-Session':'__TOKEN__','Content-Type':'application/json'},body:JSON.stringify({live,clues:true,source:$('library').value,...data})})
+ if(!r.ok)throw Error((await r.json()).error||'请刷新页面')
+ return path==='export'?r.blob():r.json()
+}
+function warn(e){$('message').textContent=e.message}
+async function save(items){
+ try{const data=await post('export',{ids:items.map(i=>i.id)})
+ const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download='寻帧-待复核画面.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}catch(e){alert(e.message)}
+}
+function big(r,isLine){
+ active=r;$('photoTitle').textContent=r.camera+' 机位　'+r.time
+ $('zoom').src='/img/'+r.id;$('desc').textContent=[r.source,r.caption,...r.details,...r.why].join('　')
+ $('credit').replaceChildren()
+ if(r.credit){
+  const a=element('a',r.credit.title+' · '+r.credit.author),l=element('a','CC BY 2.0')
+  a.href=r.credit.url;l.href=r.credit.license
+  for(const el of [a,l]){el.target='_blank';el.rel='noreferrer'}
+  $('credit').append(a,'　',l,'　原图未修改')
+ }
+ $('go').hidden=isLine||r.independent;$('big').showModal()
+}
+function tile(r,i,isLine=false){
+ const el=element('article','','tile'+(r.anchor?' selected':''))
+ const photo=button('',()=>big(r,isLine),'photo')
+ const img=new Image();img.src='/thumb/'+r.id;img.alt=r.caption+' 点击放大'
+ photo.append(img,element('span',r.anchor?'选中画面':isLine?'候选 '+(i+1):r.category))
+ const body=element('div','','cardbody'),row=element('div','','row')
+ row.append(element('b',r.camera+' · '+r.time,'stamp'),element('div','','space'),element('span',r.source.split(' · ')[0],'tag'))
+ body.append(row)
+ body.append(element('div',turns.length&&r.details.length?r.details.join(' · '):r.caption,'caption'))
+ if(r.soft?.length)body.append(element('div',r.soft.join('，'),'soft'))
+ else if(r.why.length)body.append(element('small',r.why.join(' · ')))
+ if(!isLine&&!r.independent)body.append(button('#07 查看轨迹 →',()=>trace(r.id),'trace'))
+ if(r.alternatives)body.append(element('small','另有 '+r.alternatives+' 个相似画面，请复核'))
+ el.append(photo,body);return el
+}
+function draw(){
+ $('grid').replaceChildren(...results.slice(page*10,page*10+10).map((r,i)=>tile(r,i)))
+ $('save').disabled=!results.length
+ if(!results.length)$('grid').append(element('div',live?'没有候选。检查现场库是否已导入，或撤销上一轮。':'没有满足条件的画面。可撤销上一轮、扩大时间容差或重置筛选。','empty'))
+ $('pages').replaceChildren()
+ if(results.length>10){
+ const back=button('上一页',()=>{page--;draw()}),next=button('下一页',()=>{page++;draw()})
+ back.disabled=!page;next.disabled=page*10+10>=results.length
+ $('pages').append(back,element('small',(page+1)+' / '+Math.ceil(results.length/10)),next)
+ }
+}
+function map(r){
+ const pts={A:[87,102],B:[265,102],C:[464,54],D:[687,54]}
+ const coords=r.items.map(x=>pts[x.camera].join(',')).join(' ')
+ $('map').innerHTML='<svg viewBox="0 0 780 162" style="display:block;width:100%" role="img" aria-label="四机位示意平面图"><path d="M646 0Q676 55 616 162H780V0" fill="#c4e3ef"/><g fill="#d4e2d7"><rect x="15" y="14" width="190" height="60" rx="7"/><rect x="307" y="98" width="155" height="46" rx="6"/><rect x="490" y="94" width="107" height="50" rx="6"/></g><path d="M0 102H265L464 54H780 M265 0V162 M464 0V162" fill="none" stroke="white" stroke-width="20"/><polyline stroke="#04756b" stroke-width="4" stroke-dasharray="9 5" fill="none" points="'+coords+'"/>'+Object.entries(pts).map(([k,[x,y]])=>{
+ const i=r.items.findIndex(a=>a.camera===k)
+ return '<circle cx="'+x+'" cy="'+y+'" r="16" fill="'+(i<0?'#a7b3b0':r.items[i].anchor?'#ad581d':'#006e63')+'"/><text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-size="17" fill="white">'+(i<0?'–':i+1)+'</text><text x="'+x+'" y="'+(y+39)+'" text-anchor="middle" font-size="17" fill="#193f43">'+k+' '+r.places[k]+'</text>'
+ }).join('')+'<text x="18" y="25" font-size="13" fill="#52696f">模拟街区 · 非实际地图</text></svg>'
+}
+async function trace(id){
+ try{const r=await post('trajectory',{anchor:id});track=r.items;map(r)
+ $('line').replaceChildren(...track.map((h,i)=>tile(h,i,true)))
+ $('check').textContent=track.length===1?'暂未找到足够相似的其他机位画面。':track.map(h=>h.camera+' '+h.time).join(' → ')
+ $('timeline').showModal()
+ }catch(e){warn(e)}
+}
+async function run(){
+ const id=++serial
+ $('message').textContent='';$('undo').disabled=!turns.length
+ $('history').replaceChildren(...turns.map((s,i)=>element('div',(i+1)+'　'+s,'bubble')))
+ $('fresh').hidden=$('narrow').hidden=!turns.length
+ const query={category:$('category').value,turns:[...turns],radius:Number($('radius').value)}
+ for(const key of ['now','camera','start','end'])query[key]=$(key).value
+ try{const r=await post('clues',{query});if(serial!==id)return
+ turns=r.turns
+ $('history').replaceChildren(...turns.map((s,i)=>element('div',(i+1)+'　'+s,'bubble')))
+ results=r.hits;page=0;draw()
+ $('count').textContent=results.length+' 张'
+ const timed=r.lo!=='00:00'||r.hi!=='23:59',lib=$('library')
+ const limited=timed||r.camera||lib.value!=='demo'
+ $('range').textContent=[lib.value!=='demo'?lib.selectedOptions[0].textContent:'',timed?r.lo+' – '+r.hi:'',r.camera?r.camera+' 机位':''].filter(Boolean).join('　')
+ $('heading').textContent=turns.length?'候选画面':limited||query.category?'图片':'全部图片'
+ $('advanced').textContent='高级搜索'+(limited?' •':'')+($('filters').hidden?' ⌄':' ⌃')
+ $('undo').hidden=!turns.length;$('reset').hidden=!(turns.length||limited||query.category)
+ $('example').hidden=!!turns.length||limited||!!query.category
+ $('hint').textContent=turns.length?'继续筛选':'试试'
+ $('q').placeholder=turns.length?'输入新主题，或补充线索继续筛选':'搜全库，例如「骑蓝色电动车，车筐里有白袋子」'
+ $('reason').replaceChildren(...r.labels.map(t=>element('span',t)))
+ if(turns.length)$('reason').append(element('small',r.mode+' · '+r.ms+' ms'))
+ $('suggestions').replaceChildren(...r.suggestions.map(s=>button(s,()=>more(s))))
+ if(!r.suggestions.length)$('hint').textContent=''
+ }catch(e){if(serial===id){results=[];page=0;draw();$('count').textContent='';$('range').textContent='';$('reason').replaceChildren();warn(e)}}
+}
+function more(s){if(!s)return;if(turns.length>=20){warn(Error('已达 20 轮，请重置后重试'));return}turns.push(s);$('q').value='';return run()}
+$('advanced').onclick=()=>{
+ const open=$('filters').hidden;$('filters').hidden=!open
+ $('advanced').setAttribute('aria-expanded',String(open))
+ $('advanced').textContent=$('advanced').textContent.slice(0,-1)+(open?'⌃':'⌄')
+}
+$('clearTime').onclick=()=>{$('start').value=$('end').value='';if(turns.length)more('不限时间');else run()}
+for(const name of ['街景','动作','物品','商品','道路','交通','动物','餐饮','家居','数码','日用'])$('category').add(new Option(name,name))
+$('category').onchange=run
+function clearFields(){$('category').value='';for(const k of ['q','camera','start','end'])$(k).value='';$('radius').value='10';turns=[]}
+function setSource(name=live?'live':'demo'){
+ $('library').value=name;$('timeLabel').textContent=live?'参考时间':'模拟接报'
+ $('now').value=live?new Date().toTimeString().slice(0,5):'15:00'
+}
+$('form').onsubmit=e=>{e.preventDefault();more($('q').value.trim())}
+$('fresh').onclick=()=>{const q=$('q').value.trim();turns=[];if(q)more(q);else{run();$('q').focus()}}
+$('narrow').onclick=()=>{const q=$('q').value.trim();if(!q){$('q').focus();warn(Error('先输入要追加的线索，再点「在结果中找」'));return}more('在结果中找'+q)}
+$('library').onchange=()=>{live=$('library').value==='live';clearFields();setSource($('library').value);run()}
+for(const k of ['now','radius','camera','start','end'])$(k).onchange=run
+$('example').onclick=()=>{clearFields();live=false;setSource();more(example)}
+$('reset').onclick=()=>{clearFields();live=false;setSource();run()}
+$('undo').onclick=()=>{turns.pop();run()}
+$('save').onclick=()=>save(results.slice(page*10,page*10+10))
+$('go').onclick=()=>{$('big').close();trace(active.id)}
+$('saveTrace').onclick=()=>save(track)
+$('one').onclick=()=>save([active])
+$('how').onclick=()=>$('about').showModal()
+for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close()
+if(!live&&!params.has('anchor')&&params.get('q')?.trim())turns=[params.get('q').trim().slice(0,180)]
+setSource();run().then(()=>{if(params.has('anchor'))trace(params.get('anchor'))})
+</script></html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>小岸 · Agent Core</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f5;color:#172c29;font:15px/1.65 "Microsoft Yahei",system-ui,sans-serif;--main:#006552;--mute:#596d67;--line:#dce3df}
+button,textarea,select{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--line);border-radius:9px;background:white;padding:7px 12px}button:hover{border-color:var(--main)}button:disabled{opacity:.55;cursor:default}
+header,.brand,.row,footer,.opts{display:flex;align-items:center;gap:10px}header{justify-content:space-between;padding:16px 4vw;border-bottom:1px solid var(--line);background:white}
+.brand{font-weight:bold;font-size:18px}.logo{display:grid;place-items:center;border-radius:11px;background:var(--main);width:36px;height:36px;color:#fff}
+small,.mute,.meta{color:var(--mute);font-size:13px}#status:before{content:"";display:inline-block;background:#30a383;border-radius:50%;height:7px;width:7px;margin-right:6px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:22px;max-width:1100px;margin:24px auto;padding:0 20px}
+section,aside{border:1px solid var(--line);border-radius:18px;background:white;overflow:hidden}section{display:flex;flex-direction:column;height:calc(100dvh - 122px);min-height:480px}
+aside{align-self:start;padding:20px}h1,h2,p{margin:0 0 10px}h1{font-size:26px;line-height:1.35;letter-spacing:-.5px}h2{font-size:16px}
+.opts{padding:12px 18px;border-bottom:1px solid var(--line);justify-content:space-between}.opts button,.opts select{font-size:14px}
+#feed{overflow-y:auto;flex:1;padding:22px;overscroll-behavior:contain}#welcome{margin:6vh auto 20px;max-width:520px}#welcome small{display:block;color:var(--main);font-weight:bold;margin-bottom:10px}
+#samples{display:grid;gap:9px;margin-top:18px}#samples button{text-align:left;font-size:14px;display:flex;justify-content:space-between;padding:12px 16px}#samples button:after{content:"↗";color:var(--main)}
+.bubble{width:fit-content;max-width:96%;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:8px}
+.mine{background:#e2f3eb;border-radius:15px 15px 4px 15px;padding:10px 15px;margin:0 0 16px auto}
+.reply{margin-bottom:24px}.meta{font-size:12px;margin-top:5px}details{margin:5px 0;border-left:2px solid #a6cdbf;padding:3px 10px;font-size:13px;color:#425e55}
+summary,a{color:var(--main);cursor:pointer}details p{margin:8px 0;overflow-wrap:anywhere}.composer{border-top:1px solid var(--line);padding:13px 18px 15px}footer{border-radius:14px;border:1px solid #b8ccc3;padding:9px;background:#fcfdfc}
+textarea{resize:none;flex:1;border:0;background:none;padding:5px;min-width:0;outline:none;font-size:16px}footer:focus-within{outline:2px solid #77b6a6}#send{background:var(--main);color:white;border:none;font-weight:bold;min-width:68px}#foot{font-size:12px;display:block;margin-top:7px}
+#facts{margin:10px 0 18px;overflow-wrap:anywhere}#facts p{padding:8px 12px;background:#eff5f2;border-radius:10px}aside button{width:100%;font-size:13px}hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+@media(max-width:740px){main{display:flex;flex-direction:column;gap:10px;margin:10px auto;padding:0 9px}header{padding:10px 14px}.brand{font-size:16px}.brand small{display:none}#status{font-size:12px}.opts{padding:10px;gap:5px}.opts button,.opts select{padding:7px;font-size:13px;max-width:43%}section{height:calc(100dvh - 90px);min-height:420px}#feed{padding:16px}#welcome{margin:15px 0}aside{width:100%}h1{font-size:23px}.composer{padding:10px 12px}}
+</style>
+<header><div class="brand"><span class="logo">岸</span>小岸 <small>Agent Core</small></div><span class="mute" id="status">连接中</span></header>
+<main><section>
+<div class="opts"><select id="scene" aria-label="场景"></select><select id="mode" aria-label="回答模式"><option value="auto">自动选择</option><option value="local">仅本地</option><option value="model">模型优先</option></select><button id="fresh">新对话</button></div>
+<div id="feed" aria-live="polite"></div>
+<form class="composer"><footer><textarea id="input" rows="2" aria-label="输入问题" maxlength="800" placeholder="输入问题，或说「记住我的预算是 20 元」"></textarea><button id="send">发送</button></footer><small id="foot"></small></form>
+</section>
+<aside><h2>当前会话记忆</h2><div id="facts" class="mute"></div><button id="clear">清空本场景对话和记忆</button><hr>
+<h2>怎样核对回答？</h2><p class="mute">点开回答下的来源，可以看资料片段、原文入口或你说过的话。资料来自参赛作品快照，营业与酒店政策请向商家确认。</p>
+<p class="mute">每个场景单独保存，原话留在本机直到清空。可问「第 1 轮我说了什么」。新对话会保留旧记录。请勿输入隐私或密钥。</p></aside></main>
+<script>
+const $=s=>document.querySelector(s),scene=$('#scene'),mode=$('#mode'),feed=$('#feed'),input=$('#input');
+const labels={chat:'自由对话 · 未查外部资料',local:'资料直答',model:'模型回答',offline:'本地检索',unavailable:'连接失败',memory:'对话记忆',greeting:'本机回复',unverified:'未核实'};
+let busy=false,model,token;
+function add(parent,tag,text='',cls=''){const el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el}
+function lock(b){busy=b;for(const el of document.querySelectorAll('button,select'))el.disabled=b}
+function tail(){feed.scrollTop=feed.scrollHeight}
+function mem(data){let root=$('#facts');root.replaceChildren();for(const [name,f] of Object.entries(data))add(root,'p',name+' · '+f.value+'（第 '+f.turn+' 轮）');if(!root.children.length)root.textContent='尚未记录。可以告诉我称呼、偏好或预算。'}
+function retry(div,q){
+ const btn=add(div,'button','重新发送');btn.type='button';
+ btn.onclick=()=>{if(busy)return;const draft=input.value;input.value=q;send();input.value=draft}
+}
+function render(div,r){
+ div.replaceChildren();add(div,'div',r.answer,'bubble');
+ for(const d of r.sources){let view=add(div,'details');add(view,'summary','['+d.id+'] '+d.title);add(view,'p',d.text);if(d.en)add(view,'p',d.en);if(d.url&&d.url.startsWith('https://')){let a=add(view,'a','打开原文 ↗');a.href=d.url;a.target='_blank';a.rel='noreferrer noopener'}}
+ add(div,'div',(labels[r.route]||r.route)+' · 首段 '+r.first_ms+' ms'+(r.tools.length?' · '+r.tools.join(' / '):''),'meta')
+ if(r.route==='unavailable')retry(div,r.q)
+}
+async function api(path,opts={}){let r=await fetch('api/'+path,{...opts,headers:{'Content-Type':'application/json','X-Session':token||''}});if(!r.ok)throw Error('服务暂时不可用');return r.json()}
+function info(){
+ const local=mode.value==='local'||!model;
+ $('#status').textContent=local?'仅本地资料':model;
+ input.placeholder=scene.value==='chat'?'聊点什么？按 Enter 发送，Shift + Enter 换行':'输入问题，或说「记住我的预算是 20 元」';
+ $('#foot').textContent=local?'当前不会调用模型。':'使用模型时，问题、近期对话和相关资料会发送到比赛网关。'
+}
+function welcome(){
+ if(scene.value==='chat'){
+  const box=add(feed,'div');box.id='welcome';add(box,'small','自由对话');
+  add(box,'h1','你好，我是小岸。');
+  add(box,'p','可以直接接着聊，或者让我帮你想点子、改文字。想核对店铺和酒店资料，可在上方切换场景。','mute');
+  const samples=add(box,'div');samples.id='samples';
+  for(const q of ['你有什么功能？','今天忙了一整天，想随便聊聊。','帮我写一句邀请朋友周末去江边散步的消息。']){
+   const btn=add(samples,'button',q);btn.onclick=()=>{input.value=q;send()}
+  }return
+ }
+ if(scene.value==='consult'){
+  let box=add(feed,'div');box.id='welcome';add(box,'small','31　/　企业访谈示例');add(box,'h1','你最想先解决哪件事？');
+  add(box,'p','可用虚构企业体验连续追问。这里只做访谈，不生成完整报告。','mute');
+  let samples=add(box,'div');samples.id='samples';
+  for(let q of ['我们做零售，每天要反复回答退换货问题。','我们是零件厂，核对到货单总是出错。','设计公司新人多，带教占了很多时间。']){
+   let b=add(samples,'button',q);b.onclick=()=>{input.value=q;send()}
+  }return
+ }
+ const key=scene.value,isStreet=key==='street',hotel=key==='hotel';let box=add(feed,'div');box.id='welcome';add(box,'small',isStreet?'23　/　历史建筑':hotel?'32　/　住客服务':'30　/　示例店铺');
+ add(box,'h1',isStreet?'从一栋老建筑聊起':hotel?'住在巴公房子，想问什么？':'欢迎来'+scene.selectedOptions[0].textContent);
+ add(box,'p',isStreet?'先问建成年代，再追问「谁建的」「它在哪里」。':hotel?'试试连续问「早餐几点」「那周末呢」「用英文再说一遍」。':'告诉我预算，再问「第二个多少钱」。','mute');
+ let samples=add(box,'div');samples.id='samples';
+ for(const q of isStreet?['巴公房子是哪年建成的？','平和打包厂有什么故事？','武汉剧院在哪里？']:hotel?['早餐几点开始？','几点能入住？','可以寄存行李吗？']:['店里卖什么？','预算 20 元，能买什么？','周六几点营业？']){
+ let btn=add(samples,'button',q);btn.onclick=()=>{input.value=q;send()}}
+}
+async function load(fresh=false){
+ lock(true);try{const key='core.session.'+scene.value;token=!fresh&&sessionStorage.getItem(key)|| (await api('session',{method:'POST'})).session;sessionStorage.setItem(key,token);sessionStorage.setItem('core.scene',scene.value);
+ let state=await api(scene.value+'/history');feed.replaceChildren();input.value='';mem(state.facts);
+ if(!state.turns.length)welcome();for(let row of state.turns){add(feed,'div',row.q,'bubble mine');render(add(feed,'div','','reply'),row)}tail()
+ }finally{lock(false)}
+}
+async function send(){
+ let q=input.value.trim();if(busy||!q)return;input.value='';lock(true);$('#welcome')?.remove();add(feed,'div',q,'bubble mine');let div=add(feed,'div','','reply'),msg=add(div,'div',scene.value==='chat'?'正在回复…':'正在查资料…','bubble');tail();
+ try{
+ let res=await fetch('api/'+scene.value+'/stream',{method:'POST',headers:{'Content-Type':'application/json','X-Session':token},body:JSON.stringify({question:q,mode:mode.value})});
+ if(!res.ok)throw Error('服务未响应');let reader=res.body.pipeThrough(new TextDecoderStream()).getReader(),buf='',txt='',finished=false;
+ while(true){let chunk=await reader.read();if(chunk.done)break;buf+=chunk.value;let blocks=buf.split('\n\n');buf=blocks.pop();
+ for(let block of blocks){let [kind,data]=block.split('\n');kind=kind.slice(7);let r=JSON.parse(data.slice(6));
+ if(kind==='retrieval')msg.textContent='已找到 '+r.count+' 条候选资料，正在核对…';
+ if(kind==='tool')msg.textContent='正在补查资料…';
+ if(kind==='delta'){txt+=r.text;msg.textContent=txt}
+ if(kind==='done'){render(div,r);mem(r.facts);finished=true}
+ if(kind==='error')throw Error(r.message);tail()}}
+ if(!finished)throw Error('连接中断，请刷新后确认本轮是否保存。')
+ }catch(e){div.textContent=e.message;if(!input.value)input.value=q;tail()}finally{lock(false);input.focus()}
+}
+$('form').onsubmit=e=>{e.preventDefault();send()};input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send()}};
+mode.onchange=info;scene.onchange=()=>{info();load()};$('#fresh').onclick=()=>load(true);
+$('#clear').onclick=async()=>{if(!confirm('清空当前场景的这次会话和记忆？'))return;lock(true);try{await api(scene.value+'/history',{method:'DELETE'});await load()}finally{lock(false)}};
+(async()=>{lock(true);const config=await api('scenes');model=config.model;for(let [id,name] of Object.entries(config.scenes))scene.add(new Option(name,id));let old=sessionStorage.getItem('core.scene');scene.value=Object.hasOwn(config.scenes,old)?old:(config.scenes.chat?'chat':'street');info();await load()})().catch(()=>$('#status').textContent='无法连接本机服务')
+</script></html>

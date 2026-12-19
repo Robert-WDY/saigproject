@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>见微 · 离线图像复核台</title><link rel="stylesheet" href="style.css">
+<header><div class="wrap flex">
+<div class="brand"><svg viewBox="0 0 40 40" width="34" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 15V5h10m12 0h10v10M4 25v10h10m12 0h10V25"/><circle cx="20" cy="20" r="7"/><path d="M0 20h40" stroke-width="1"/></svg>见微 <small>离线图像复核台</small></div>
+<nav><button id="traffic">02　车流与穿行</button><button id="prop">06　刀具外观</button></nav>
+<span class="online">●　仅本机运行</span>
+</div></header>
+<main class="wrap">
+<section class="flex title"><div><h1 id="heading"></h1><p id="help"></p></div>
+<div class="buttons"><button id="challenge">街区对照</button><button id="library">公开图库</button><button id="demo">重载样例</button><button id="upload" class="primary">＋　导入图片</button>
+<input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" hidden></div></section>
+<div class="buttons setup"><label><input type="checkbox" id="linkedImport"> 下次导入为同机位连续图片</label><label>间隔（秒） <input id="interval" type="number" value="0.5" min=".01" step=".1"></label><small>按文件名排序。不同场景请保持独立。</small><span class="links"><a href="时序演练.html" target="_blank" rel="noopener">时序演练 ↗</a>　<a href="公开图实测.html" target="_blank" rel="noopener">实测与错例 ↗</a></span></div><div class="layout">
+<div class="left">
+<section class="panel">
+<div class="bar flex"><strong id="source"></strong><div class="buttons">
+<button id="show">隐藏标注</button><button id="snap">保存标注图</button></div></div>
+<div id="stage"><canvas id="scene" aria-label="图片与检测标注"></canvas><div id="loading" role="status"></div></div>
+<div class="flex strip"><div id="thumbs"></div><small id="size"></small></div>
+</section>
+<section id="control" class="panel tools">
+<div class="buttons"><b>区域</b><button id="ban">绘制禁行区</button><button id="walk">绘制步行区</button><button id="stall">绘制餐饮区</button><button id="undo">撤销点</button><button id="save">保存区域</button><button id="clear">清除</button></div>
+<p id="tips"></p>
+<div class="road">
+<div class="buttons ground"><button id="ground">四点标定</button>
+<label>宽 m <input id="gw" type="number" min="0.1" step="0.1" value="4"></label>
+<label>纵深 m <input id="gd" type="number" min="0.1" step="0.1" value="8"></label>
+<button id="unmap">取消标定</button><small id="mapping"></small></div>
+<p>依次点同一地面矩形的远左、远右、近右、近左，填写实测宽和纵深后保存。标定范围外不估速。</p>
+</div>
+<details id="cal"><summary>同机位连续图片与场景设置</summary><div class="buttons"><label><input type="checkbox" id="sequence"> 同机位序列</label>
+<label>间隔（秒）<input id="dt" type="number" min=".01" step=".1"></label>
+<label class="road">未标定时画宽（米）<input id="metres" type="number" min=".1" step=".1"></label>
+<label class="road">阈值（km/h）<input id="limit" type="number" value="15" min="1"></label>
+<label class="road">最近距离（米）<input id="distance" type="number" min=".1" step=".1" value="3"></label>
+<label class="road">拍摄日期 <input type="date" id="date"></label><label class="road">首图时间 <input type="time" id="start"></label>
+<label class="road">放宽时段 <input id="windows" placeholder="06:00-08:00,18:00-19:00" size="26"></label></div>
+<p class="road">按文件名排序。填目标深度的画幅宽度，近似同平面。4 米内至少 2 名行人、距离和速度同时触发才提示快速混行。时段仅放宽常规驶入，≤ 6 km/h 降级留档。不推断居民身份。</p>
+<p id="poseTips">固定机位、相同尺寸、间隔不超过 1 秒。比较相邻图腕肘方向和人群位置；抖动、遮挡会造成误差，不判断情绪。餐饮区内普通候选降级，明显动态仍提示。</p></details>
+<details id="rank"><summary>入口与高峰时段 · 仅计人工保留的快速混行</summary><div class="buttons"><label>入口名称 <input id="gate" maxlength="20" placeholder="例如 江边东口"></label><select id="incident" aria-label="选择混行事件"></select><button id="record">登记事件</button><button id="remove">撤销登记</button><button id="ledger">导出汇总</button></div><p id="ranking"></p><div id="peaks"></div><p>按批次内车辆轨迹去重。日期和时刻来自场景设置，未填写时单列。高频入口需结合实际人流与无障碍通行需求现场踏勘。</p></details></section>
+</div>
+<div class="right">
+<section class="panel info">
+<div class="flex"><h2>本图分析</h2><small id="elapsed"></small></div>
+<div id="stats"></div><div id="signals"></div>
+<div id="tracks"></div>
+<div id="focus" hidden><div class="flex"><b>局部放大</b><small>点击查看大图</small></div><button id="zoom"><canvas id="crop"></canvas></button></div>
+<div id="wrists" hidden><p>手部原图 · 点选放大，未出框也可复查</p><div id="patches"></div></div><details id="targets"><summary id="targetTitle"></summary><div id="rows"></div></details>
+</section>
+<section class="panel info"><div class="flex"><h2>人工复核</h2><small id="state"></small></div>
+<textarea id="note" maxlength="200" placeholder="补充判断依据（选填，请勿记录个人信息）"></textarea>
+<div class="buttons review"><button id="keep" class="primary">保留提示</button><button id="dismiss">排除</button><button id="later">待核实</button></div>
+<button class="wide" id="export">导出本批复核记录 ↓</button></section>
+</div></div>
+<footer>仅限 AI 生成、获授权的公开图片或经同意的自拍，禁用真实监控图。图片不上传云端。模型提示须人工复核，不作身份识别、自动定性或处置。</footer>
+</main>
+<dialog id="detail"><div class="flex"><b>局部细节</b><button id="close">关闭 ✕</button></div><img id="big" alt="局部放大图"></dialog>
+<dialog id="gallery"><div class="flex"><h2>公开图库</h2><button id="leave">关闭 ✕</button></div>
+<div class="buttons"><select id="category" aria-label="按场景筛选"></select><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+<p>点击图片单张复测。类别来自数据集，可能有漏标或错标。更换前请导出复核记录。</p><div id="wall"></div></dialog>
+<div id="msg" role="status" hidden></div>
+<script src="rules.js"></script><script src="app.js"></script></html>

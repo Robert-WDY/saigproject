@@ -1,0 +1,12 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>寻帧 · 口述找图</title>
+<style>@page{size:A4;margin:15mm 16mm}body{font:14px/1.6 system-ui,"Microsoft YaHei",sans-serif;color:#18383d;margin:auto;max-width:760px;print-color-adjust:exact}header{border-bottom:2px solid #007164}small{color:#037368;font-weight:bold;letter-spacing:.08em}h1{font-size:28px;margin:6px 0 12px}h2{font-size:18px;margin:17px 0 4px}p{margin:5px 0}section{background:#eaf5f2;padding:12px 15px;margin:14px 0}b{color:#00685d}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 10px;border-bottom:1px solid #dae4e2}th{background:#ebf2f1}footer{margin-top:16px;background:#fff3e1;padding:11px 15px}li{margin:5px 0}ol{padding-left:22px}</style>
+<header><small>T01　/　09 口述检索　＋　07 候选轨迹　　仅供导师席复核</small><h1>寻帧　从一句描述找到四个机位的画面</h1></header>
+<section>“半小时前一个穿深色衣服、骑蓝电动车、车筐放白袋子的人。”<br>模拟接报时间 <b>15:00</b>，自动筛选 <b>14:20 至 14:40</b>。深蓝与黑、米白与浅灰按近色保留。</section>
+<h2>演示步骤</h2><ol><li>完整解压后双击「启动口述找图.cmd」。页面默认加载上面的口述，显示 8 张候选。</li><li>点「排除外卖员」。按可见配送箱排除后剩 4 张。点任意一张的「#07 查看轨迹」。</li><li>核对小区门口 14:25、斑马线 14:28、公园围栏 14:31、沿河步道 14:35。导出图片和清单。关闭弹窗后可继续追问或撤销。</li><li>重置后逐轮输入「骑电动车」「排除外卖员」「只看带白袋子的」「车身是蓝色」，观察候选从 16 张缩减到 12、8、4 张。再试「车身是红色」纠正口述。</li><li>切换到综合图库导入合规图片，同一批设定相同时间和机位。进现场库检索，结束后清空。导出的 ZIP 由操作人保管。</li></ol>
+<h2>样本与本机自测</h2><table><tr><th>检查</th><th>实测</th><th>计算口径</th></tr>
+<tr><td>宽容召回</td><td>16 / 16</td><td>前五张中有一张属于指定模拟组</td></tr>
+<tr><td>跨机位回看</td><td>84 / 84</td><td>28 张分别作起点，只计另外三个机位</td></tr>
+<tr><td>负例</td><td>3 / 3</td><td>测紫色车、黄袋、凌晨三点骑车，均为空</td></tr></table>
+<p>共 68 张。AI 生成的四机位 7 组 28 张、独立综合图 32 张，另选 IPL-CARLA 原图 8 张（Apache 2.0）。四机位图重新导入约 73 秒，口述筛选耗时低于 0.1 秒，不含导入、页面加载及综合语义检索。校对组和重新识别组均为同图开发回归，未测导师陌生图。</p>
+<h2>模型与环境</h2><p>本机 Qwen3-VL-2B-Instruct（Apache 2.0）提取特征，按外观、物品、时间和机位筛选。实测 Windows 64 位、32 GB 内存、RTX 4080 Laptop 12 GB，建议预留 10 GB 解压空间。内含运行环境和权重。图像遮挡、近似服装和暗光会产生错漏。</p>
+<footer>禁止真实监控。图像只在本机处理，不识别人脸或身份，不判定职业。地图为模拟点位，连线只表示时间先后。结果仅作人工复核提示，不作自动处置。演示图不上大屏、不发媒体。</footer></html>
