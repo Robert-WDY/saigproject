@@ -6,6 +6,7 @@
 
 - [T05-26 活动布置方案智能体](docs/26.md) · [使用](https://projects.wuduoyi.cn/t05/review/studio.html#A/26) · [视频](https://projects.wuduoyi.cn/t05-media/26.mp4)
 - [T05-27 物料清单和报价自动核算](docs/27.md) · [使用](https://projects.wuduoyi.cn/t05/review/studio.html#A/27) · [视频](https://projects.wuduoyi.cn/t05-media/27.mp4)
+- [T05-28 施工进度和现场验收打卡](docs/28.md) · [使用](https://projects.wuduoyi.cn/t05/review/studio.html#A/28) · [视频](https://projects.wuduoyi.cn/t05-media/28.mp4)
 
 ## 完整项目服务
 
