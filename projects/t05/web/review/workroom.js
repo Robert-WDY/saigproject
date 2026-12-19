@@ -24,7 +24,7 @@ handlers.auditJump=d=>{
 };
 function addFieldFilters(){
  const wrap=$('.files:has(.point)');if(!wrap)return;
- const filters=['全部','异常','缺项','已完成'],filter=files.filter||'全部';
+ const filters=['全部','异常','待复核','缺项','已完成'],filter=files.filter||'全部';
  wrap.insertAdjacentHTML('beforebegin','<div class="ops filterRow">'+filters.map(f=>btn(f,'setFilter',f===filter?'active':'','data-filter="'+f+'"')).join('')+'</div>');
  let some=false;
  for(const {r,state} of progressAB().list){

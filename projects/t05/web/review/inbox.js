@@ -1,6 +1,6 @@
 'use strict';
 const dropKey=taskMobile&&location.hash.split('~')[3];
-const syncKey=()=>storeKey(site)+'.inbox';
+const syncKey=()=>storeKey(site)+'.inbox'+fieldSuffix();
 const currentBox=()=>JSON.parse(localStorage.getItem(syncKey())||'null');
 async function inboxRequest(action,token,info={}){
  const response=await fetch('../site-sync/'+action,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','X-Requested-With':'Changji',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(info),signal:AbortSignal.timeout(15000)});
@@ -25,7 +25,7 @@ handlers.showInbox=()=>{
  const box=currentBox();
  if(!box||box.signature!==taskSignature())throw Error('定稿已变，请先结束同步');
  const link=location.href.split('#')[0]+box.fragment+'~~'+box.drop;
- popup('施工队手机入口',`<div class="taskQR"><img alt="内部任务码" src="${qrImage(link)}"><div><h2>${E(cfg.title)}</h2><p>扫码选点位，拍照后提交。负责人在当前浏览器接收，手机只能提交，看不到其他人的照片。</p><p>任务最长 8 小时，服务重启后失效。请勿公开转发。</p><a class="btn main" id="openCrewTask" target="_blank" rel="noopener noreferrer" href="${E(link)}">打开手机页 ↗</a> ${btn('复制链接','qrCopy')}</div></div>`)
+ popup('施工队手机入口',`<div class="taskQR"><img alt="内部任务码" src="${qrImage(link)}"><div><h2>${E(singleName()||cfg.title)}</h2><p>扫码选点位，拍照后提交。负责人在当前浏览器接收，手机只能提交，看不到其他人的照片。</p><p>任务最长 8 小时，服务重启后失效。请勿公开转发。</p><a class="btn main" id="openCrewTask" target="_blank" rel="noopener noreferrer" href="${E(link)}">打开手机页 ↗</a> ${btn('复制链接','qrCopy')}</div></div>`)
 };
 handlers.closeInbox=async()=>{
  const k=syncKey(),box=currentBox();
@@ -43,7 +43,7 @@ async function receiveInbox(){
   if(!reply.items.length||!valid())return;
   const updates={};
   for(const item of reply.items){
-   const r=pointList().find(x=>x.id===item.spot);if(!r)return;
+   const r=pointList().find(x=>x.id===item.spot);if(!r)continue;
    const result=await analyse(r,item.url,false);
    if(!valid())return;
    updates[r.id]={...result,stamp:new Date(item.at*1000).toLocaleString('zh-CN',{hour12:false})}

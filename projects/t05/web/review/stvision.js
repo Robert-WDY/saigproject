@@ -108,6 +108,12 @@ function compareAB(r,a,b){
 }
 async function analyse(r,url,sim=false){
  const ref=await renderRef(r),a=await features(ref),b=await features(url);
+ if(fieldRef(r)){
+  const key=refKey(r),status=$('#inboxStatus');
+  if(status)status.textContent='正在本机比对全景和局部结构…';
+  const result=await inspectScene(ref,url,a,b,r);
+  return {...result,ref,url,sim,stamp:new Date().toLocaleString('zh-CN',{hour12:false}),key}
+ }
  const result=compareAB(r,a,b);
  if(!uploadRefs[r.id]&&catalog().filter(m=>m.p===r.id).some(m=>!checkArt(m).ok)){
   result.ok=false;result.reason='关联印件尚未通过检查，请复核定稿。'
@@ -118,4 +124,57 @@ function verdictRows(x){
  if(!x)return '';
  if(!x.parts)return '<small>旧版记录，请重拍以获得四项比对。</small>';
  return '<div class="verdict">'+x.parts.map((v,i)=>'<div class="'+(v.kind==='fail'?'fail':v.kind==='pass'?'pass':'review')+'"><b>'+cameraLabels[i]+'</b><span>'+({pass:'相近',fail:'异常',review:'待核'})[v.kind]+'</span><span>'+E(v.text)+'</span></div>').join('')+'</div>'
+}
+
+let visionWorker,visionSeq=0;
+const visionJobs=new Map();
+async function sceneMatch(ref,url){
+ async function input(src){
+  const ctx=canvasAB(224,224);ctx.imageSmoothingQuality='high';
+  ctx.drawImage(await bitmap(src),0,0,224,224);
+  return ctx.getImageData(0,0,224,224).data
+ }
+ const left=await input(ref),right=url?await input(url):null;
+ if(!visionWorker){
+  visionWorker=new Worker('field-match.js');
+  visionWorker.onerror=()=>{for(const job of visionJobs.values())job({error:'视觉模块未载入'});visionWorker=null};
+  visionWorker.onmessage=({data})=>visionJobs.get(data.id)?.(data)
+ }
+ return new Promise((resolve,reject)=>{
+  const id=++visionSeq,timer=setTimeout(()=>visionJobs.get(id)?.({error:'比对超时'}),90000);
+  visionJobs.set(id,({result,error})=>{clearTimeout(timer);visionJobs.delete(id);if(error)reject(Error(error));else resolve(result)});
+  visionWorker.postMessage({id,ref:left,shot:right})
+ })
+}
+
+// Require edges across the frame. A sharply focused foreground alone is insufficient.
+async function sceneDetail(url){
+ const ctx=canvasAB(480,320);ctx.imageSmoothingQuality='high';
+ ctx.drawImage(await bitmap(url),0,0,480,320);
+ const d=ctx.getImageData(0,0,480,320).data,g=new Float32Array(480*320),cells=new Uint16Array(16);
+ for(let i=0;i<g.length;i++)g[i]=.299*d[i*4]+.587*d[i*4+1]+.114*d[i*4+2];
+ let total=0;
+ for(let y=1;y<319;y++)for(let x=1;x<479;x++){
+  const i=y*480+x,edge=Math.abs(g[i]*4-g[i-1]-g[i+1]-g[i-480]-g[i+480]);
+  if(edge>25){total++;cells[Math.floor(y/80)*4+Math.floor(x/120)]++}
+ }
+ return total/g.length>.05&&cells.filter(x=>x>288).length>=8
+}
+async function inspectScene(ref,url,a,b,r){
+ const detail=await sceneDetail(url);
+ let m;
+ try{m=await sceneMatch(ref,url)}catch(err){console.warn(err.message)}
+ const near=detail&&m&&m.global>.54&&m.a>.55&&m.b>.49&&m.top>.76&&m.strong>=30&&m.low/m.strong>.3&&m.rms<3.8;
+ const mismatch=detail&&m&&m.global<.41&&m.a<.48&&m.b<.49&&(m.top<.705||(m.top<.73&&m.strong<18&&m.global<.38));
+ const evidence=near?'近':mismatch?'异':'核';
+ const reason=near?'主体相近 · 请核对清单后签收':mismatch?'差异明显 · 请核实点位或搭建进度':!m?'比对未就绪 · 请人工对照或联网重试':!detail?'细节不足 · 请对焦展位主体，补拍清晰全景':'证据不足 · 请核对点位，退后补拍正面全景和底部';
+ const details=m?'整体余弦 '+m.global.toFixed(2)+' · 局部匹配 '+m.strong+' 处':'模型未加载，未作自动判断';
+ const same=detail&&a.primary===b.primary&&a.primary!=='中性'&&a.color>.12&&b.color>.12;
+ const parts=[
+  {kind:near?'pass':mismatch?'fail':'review',text:details},
+  {kind:same&&!mismatch?'pass':'review',text:(same?'主要色系均为'+a.primary:'参考偏'+a.primary+'，现场偏'+b.primary)+' · 灯光与背景会影响取色'},
+  {kind:'review',text:(r.special?'按清单逐件核对':'应有 '+r.q+' 件，请逐件复点')+'，全景无法可靠计数'},
+  {kind:'review',text:'补拍底座、背面与连接处，现场核实固定件'}
+ ];
+ return {ok:false,evidence,reason,parts,metrics:m}
 }

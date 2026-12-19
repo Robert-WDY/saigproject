@@ -69,7 +69,7 @@ function rows(){
  })
 }
 function calc(list=rows(),rate=cfg.tax){return billTotals(list,rate)}
-const spec=r=>r.w?r.w+' × '+r.h+' m':'按批';
+const spec=r=>r.special?'展位全景':r.w?r.w+' × '+r.h+' m':'按批';
 function itemTable(){
  return table(['编号','点位与物料','位置','净尺寸','件数','印刷关联'],rows().map(r=>[r.id,r.name+'<small>'+r.material+'</small>',r.where,spec(r),r.q,r.art]))
 }
