@@ -625,7 +625,7 @@ def advance(s, why):
         o,
         why + f" 第 {len(o['rounds'])} 轮，只问 {len(choices)} 只顺路豚豚。",
         "talk",
-        min(45, o["limit"] - now()),
+        min(112, o["limit"] - now()),
     )
 
 
@@ -2458,7 +2458,7 @@ class Meals:
                 tasks = {pool.submit(self.negotiate, s, a): a for a in batch}
                 try:
                     for task in as_completed(
-                        tasks, timeout=max(1, min(35, o["due"] - now() - 2))
+                        tasks, timeout=max(1, min(108, o["due"] - now() - 2))
                     ):
                         a = tasks[task]
                         try:

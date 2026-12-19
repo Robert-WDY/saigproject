@@ -58,7 +58,7 @@ function courtView() {
   const mine = O.courtReady?.[S.role] > S.now,
     other = O.courtReady?.[H ? "owner" : "helper"] > S.now;
   return (
-    `<p>双方分别把链接与授权码交给同一位信任的裁决人，15 分钟内有效。裁决人只能查看本单脱敏摘要，一次性分配冻结余额。未裁决前不自动放款。</p><small>对方${other ? "已授权" : "待授权"}。${mine ? "再次生成会替换本方的旧凭据。" : ""}单机演示可切换身份，裁决链接请另开窗口。</small><p>若一方失联，本单已经进入人工队列。演示方可在服务器本机按单号签发值班凭据。没有自动值守，等待期间不放款。</p><small>争议单号　${e(O.id)}</small>` +
+    `<p>双方分别把链接与授权码交给同一位信任的裁决人，15 分钟内有效。裁决人只能查看本单脱敏摘要，一次性分配冻结余额。未裁决前不自动放款。</p><small>对方${other ? "已授权" : "待授权"}。${mine ? "再次生成会替换本方的旧凭据。" : ""}本机可切换身份，裁决链接请另开窗口。</small><p>若一方失联，本单已经进入人工队列。管理方可在服务器本机按单号签发值班凭据。没有自动值守，等待期间不放款。</p><small>争议单号　${e(O.id)}</small>` +
     row(primary("court", H ? "授权并生成裁决码" : "授权并生成裁决链接") + roleTools())
   );
 }
@@ -448,9 +448,9 @@ function rolePanel() {
   if (P === "compare") return card(compareOffers());
   if (!S.other || !Q || P === "no")
     return card(
-      `<div class="peerIntro"><img src="fin.svg" alt=""><h3>${P === "talk" ? "各自在核对条件" : "我也能帮个忙"}</h3></div><p>${P === "talk" ? "同学的豚豚会核对时间、跑腿费和能否供应，条件合适才请本人决定。" : "正好路过食堂或驿站？填好路线看模拟求助。不用群聊或邀请链接，能接再答应。"}</p>` +
+      `<div class="peerIntro"><img src="${window.topic ? '../mark.svg' : 'fin.svg'}" alt=""><h3>${P === "talk" ? "各自在核对条件" : "我也能帮个忙"}</h3></div><p>${P === "talk" ? "同学的豚豚会核对时间、跑腿费和能否供应，条件合适才请本人决定。" : "正好路过食堂或驿站？填好路线看模拟求助。不用群聊或邀请链接，能接再答应。"}</p>` +
         (!P && !S.direct ? row(primary("routeForm", "我能顺路帮忙") + btn("pool", "邀请同学报路线")) : "") +
-        `<small>独立演示可切换双方身份。邀请接单人加入后，只能各自操作。</small>`,
+        `<small>本机可切换双方身份。邀请接单人加入后，只能各自操作。</small>`,
     );
   const allowed = !O.linked;
   const status =
@@ -462,8 +462,8 @@ function rolePanel() {
           ? "本次结束"
           : "履约进度同步中";
   return card(
-    `<div class="peerIntro"><img src="fin.svg" alt=""><div><h3>${e(S.other.name)}的豚豚</h3><small>${status}</small></div></div><p><b>${e(O.item || Q.item)}</b> · ${Q.fee} 分跑腿费<br>${e(T.mode)} · ${O.cost ? "小票 " + money(O.cost) : "预计 " + Q.eta + " 分钟"}</p>` +
-      (allowed ? "<small>独立演示，切换身份后由你扮演接单人。</small>" : "") +
+    `<div class="peerIntro"><img src="${window.topic ? '../mark.svg' : 'fin.svg'}" alt=""><div><h3>${e(S.other.name)}的豚豚</h3><small>${status}</small></div></div><p><b>${e(O.item || Q.item)}</b> · ${Q.fee} 分跑腿费<br>${e(T.mode)} · ${O.cost ? "小票 " + money(O.cost) : "预计 " + Q.eta + " 分钟"}</p>` +
+      (allowed ? "<small>本机，切换身份后由你扮演接单人。</small>" : "") +
       roleTools(true) +
       `<small>这里只展示对方允许共享的提议。</small>` +
       (P === "offer" && O.options?.length > 1 ? compareOffers() : ""),
@@ -542,7 +542,7 @@ function compareOffers() {
     <small>${e(x.item)} · 跑腿 ${x.fee} 分 · 预计共 ${x.cost + x.fee} 分${x.live ? " · 参与者发布" : ""}</small></div>`;
     })
     .join("");
-  return `<h3>可行报价 · ${choices.length} 份</h3><small>同学发布的路线优先，${O.priceFirst ? "再选总估价低的，同价时选更快的" : "再选更快的，同速时选总估价低的"}。${only ? "只通知你指定的一人。" : "切换只改变当前展示和演示身份，实际参与者仍可先接单。"}</small>${list}`;
+  return `<h3>可行报价 · ${choices.length} 份</h3><small>同学发布的路线优先，${O.priceFirst ? "再选总估价低的，同价时选更快的" : "再选更快的，同速时选总估价低的"}。${only ? "只通知你指定的一人。" : "切换只改变当前展示和所选身份，实际参与者仍可先接单。"}</small>${list}`;
 }
 document.addEventListener("change", (event) => {
   const target = event.target;

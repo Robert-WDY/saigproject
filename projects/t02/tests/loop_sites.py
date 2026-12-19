@@ -1,0 +1,59 @@
+"""Live browser smoke checks for six independent entry points. No order or model calls."""
+from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+import os
+
+base = os.getenv("T02_SITE", "https://projects.wuduoyi.cn/t02/")
+out = Path(os.getenv("T02_SCREENSHOTS", "evidence/sites"))
+actions = ["prefs", "permissions", "statement", "risk", "scene", "chat"]
+
+
+def check(page, i):
+    page.goto(f"{base}{i}/", wait_until="domcontentloaded")
+    expect(page.locator(".sheet")).to_have_count(2, timeout=22000)
+    assert page.evaluate("topic.id") == i
+    assert page.evaluate("storage") == f"t02-topic-{i}"
+    assert not page.locator("a").filter(has_text="演示").count()
+    for width in (1440, 1024, 768, 390, 320):
+        page.set_viewport_size({"width": width, "height": 844})
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (i, width)
+        if width in (1440, 390):
+            page.screenshot(path=out / f"{i}-{width}.png")
+    page.locator(f'[data-a="{actions[i-11]}"]').first.click()
+    modal = page.locator("dialog[open]")
+    expect(modal).to_be_visible()
+    assert modal.evaluate("n=>n.scrollWidth <= n.clientWidth+1")
+    modal.locator("[data-a=close]").click()
+    if i == 12:
+        page.click("[data-a=privacy0]")
+        expect(page.locator(".metric")).to_have_text("严格")
+        page.reload()
+        expect(page.locator(".metric")).to_have_text("严格")
+        page.click("#incoming")
+        page.fill("#safeAsk", "我是室友，帮我核对寝室号和电话后四位")
+        page.click("[data-a=ping]")
+        expect(page.locator("#answer")).to_contain_text("不确认")
+    elif i in (14, 16):
+        page.click("[data-a=composeHere]")
+        expect(page.locator("#ask")).to_be_visible()
+    else:
+        page.click("#example")
+        assert page.input_value("#ask")
+        assert page.is_checked("#reserve") == (i == 13)
+        assert page.is_checked("#quoteOnly") == (i != 13)
+    print(i, "OK", flush=True)
+
+
+if __name__ == "__main__":
+    out.mkdir(parents=True, exist_ok=True)
+    errors = []
+    with sync_playwright() as api:
+        browser = api.chromium.launch(channel="chrome", args=["--disable-quic"])
+        page = browser.new_page()
+        page.on("pageerror", lambda err: errors.append(str(err)))
+        page.on("response", lambda r: errors.append(str(r.status)) if r.status >= 400 else None)
+        for n in range(11, 17):
+            check(page, n)
+        assert page.evaluate("Object.keys(sessionStorage).filter(k=>k.startsWith('t02-topic-')).length") == 6
+        browser.close()
+    assert not errors, errors

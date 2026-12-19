@@ -138,9 +138,11 @@ class Gateway(Base):
                             302, b"", headers={"Location": "/t02/meal.html"}
                         )
                     local = path[len("/t02/") :] or "index.html"
+                    if re.fullmatch(r"1[1-6]/", local):
+                        local += "index.html"
                     require(
                         re.fullmatch(
-                            r"[a-zA-Z0-9_-]+\.(html|js|json|css|svg|png|webp|ico)",
+                            r"(?:1[1-6]/)?[a-zA-Z0-9_-]+\.(html|js|json|css|svg|png|webp|ico)",
                             local,
                         )
                         and (WEB / local).is_file(),
@@ -218,10 +220,12 @@ class Gateway(Base):
                 self.desk.limits.take((ip, "meals"), 480)
                 try:
                     out = self.server.meals.call(token, body, ip)
+                    topic = self.headers.get("X-T02-Topic", "")
+                    entry = f"/{topic}/" if re.fullmatch("1[1-6]", topic) else "/meal.html"
                     if out.get("poolKey"):
-                        out["qr"] = qr_image(root + "/meal.html#pool=" + out["poolKey"])
+                        out["qr"] = qr_image(root + entry + "#pool=" + out["poolKey"])
                     if out.get("ticket"):
-                        out["qr"] = qr_image(root + "/meal.html#guest=" + out["ticket"])
+                        out["qr"] = qr_image(root + entry + "#guest=" + out["ticket"])
                 except (KeyError, ValueError, TypeError):
                     raise Refusal("字段不完整或格式不对。", 422)
             elif path == "/t02/api/create":

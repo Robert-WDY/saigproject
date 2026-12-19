@@ -52,6 +52,11 @@ def test():
                 assert page.url == url + ("/meal.html" if model else "/")
             with fetch(url + "/?classic", timeout=5) as page:
                 assert page.url.endswith("/?classic")
+            for topic in range(11, 17):
+                with fetch(f"{url}/{topic}/", timeout=5) as page:
+                    assert f'data-topic="{topic}"' in page.read().decode()
+                with fetch(f"{url}/{topic}/site.js", timeout=5) as site:
+                    assert f'"id": {topic}' in site.read().decode()
             with fetch(url + "/explain.html", timeout=5) as page:
                 assert "实际" in page.read().decode("utf8")
             with fetch(url + "/.well-known/agent-card.json", timeout=5) as res:

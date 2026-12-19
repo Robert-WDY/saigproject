@@ -1930,4 +1930,4 @@ modal.addEventListener("close", () => {
 document.addEventListener("visibilitychange", poll);
 setInterval(poll, 1850);
 setInterval(updateClock, 700);
-if(location.protocol==="file:"||(location.hostname==="projects.wuduoyi.cn"&&!location.hash&&!new URLSearchParams(location.search).has("classic")))location.replace("meal.html");else boot();
+if(location.protocol==="file:"||(location.hostname==="projects.wuduoyi.cn"&&!location.hash&&!new URLSearchParams(location.search).has("classic")))location.replace(location.protocol==="file:"?"meal.html":"11/");else boot();

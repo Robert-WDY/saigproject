@@ -18,7 +18,7 @@ const sideCard = (cls, x) => `<div class="card ${cls}">${x}</div>`;
 const card = (x) => `<div class="card">${x}</div>`,
   row = (x) => `<div class="row">${x}</div>`,
   line = (a, b) => `<div class="line">${a}${b}</div>`;
-const storage = isShowing ? "t02-food-stage-v1" : "t02-food-v2",
+const storage = window.topic ? "t02-topic-" + window.topic.id : isShowing ? "t02-food-stage-v1" : "t02-food-v2",
   val = (id) => $(id).value.trim(),
   num = (id) => Number(val(id)),
   active = (p) => p && !["no", "paid", "void"].includes(p);
@@ -100,12 +100,12 @@ function tip(msg) {
   timer = setTimeout(() => (n.hidden = true), 4600);
 }
 async function api(op, b = {}, t = token) {
-  const r = await fetch("api/meal", {
+  const r = await fetch(window.topic ? "/t02/api/meal" : "api/meal", {
     method: "POST",
-    headers: { "Content-Type": "application/json", ...(t ? { Authorization: "Bearer " + t } : {}) },
+    headers: { "Content-Type": "application/json", ...(window.topic ? {"X-T02-Topic": String(window.topic.id)} : {}), ...(t ? { Authorization: "Bearer " + t } : {}) },
     body: JSON.stringify({ op, rev: S?.rev, ...b }),
   }).catch((err)=>{
-    if(!isShowing) throw err;
+    if(!isShowing && !window.topic) throw err;
     throw Error("连接中断，请核对最新状态，暂勿重复操作。");
   });
   const v = await r.json().catch(() => ({ error: "暂时连不上服务。" }));
@@ -128,6 +128,7 @@ function stop(text) {
   modal.close();
   $("content").innerHTML = card(`<h2>${e(text)}</h2>` + btn("fresh", "开启独立体验"));
   if (isShowing) showOffline();
+  if (window.topic) topicOffline();
   $("aside").innerHTML = "";
   $("identity").textContent = "已退出";
   S = null;
@@ -220,7 +221,7 @@ function clock() {
 }
 function compose() {
   const q = O.question;
-  return `<div class="card flush"><div class="hero"><img src="fin.svg" alt=""><small>小禾的豚豚　/　${roleStyles[M.tone]}型</small><h1>${M.tone == "活泼" ? "午饭想吃点啥？" : M.tone == "直爽" ? "吃什么？我来问。" : "今天想吃什么？"}</h1><p>带饭、取快递都可以。<br>先问顺路的人，确认后才锁积分。</p></div><div class="pad">
+  return `<div class="card flush"><div class="hero"><img src="${window.topic ? '../mark.svg' : 'fin.svg'}" alt=""><small>小禾的豚豚　/　${roleStyles[M.tone]}型</small><h1>${M.tone == "活泼" ? "午饭想吃点啥？" : M.tone == "直爽" ? "吃什么？我来问。" : "今天想吃什么？"}</h1><p>带饭、取快递都可以。<br>先问顺路的人，确认后才锁积分。</p></div><div class="pad">
  ${P === "no" ? `<div class="note">${e(O.log.at(-1).text)}</div>` : ""}
  ${S.direct ? '<div class="tint">你已加入同学的路线。只询问这位接单人，请写明送到' + e(S.routeSite || M.building + "栋楼下") + "。</div>" : ""}
  <textarea id="ask" rows="3" maxlength="140" placeholder="${q ? "补充刚才的需求" : "比如：帮我带碗牛肉面，别放香菜，卖完换番茄鸡蛋面。"}" aria-label="一句话带饭或取件">${e(pending || (q ? "" : O.ask || ""))}</textarea>
@@ -527,7 +528,7 @@ function transaction() {
       timer,
     ) +
       (O.solo
-        ? '<div class="tint">接单体验 · 虚构求助，双角色演示。' +
+        ? '<div class="tint">接单体验 · 虚构求助，双角色。' +
           (P === "talk"
             ? "正在对照你的顺路条件，谈好后自动切到接单人。"
             : H
@@ -537,7 +538,7 @@ function transaction() {
         : "") +
       (!H && O.solo && P === "agreed" ? row(primary("actAsPeer", "回到接单人 · 开始履约")) : "") +
       (!H && P === "offer" && !O.linked
-        ? `<div class="quickRole">${primary("actAsPeer", "扮演" + S.other.name + " · 查看提议")}<small>单机演示 · 切换身份不会接单</small></div>`
+        ? `<div class="quickRole">${primary("actAsPeer", "扮演" + S.other.name + " · 查看提议")}<small>本机 · 切换身份不会接单</small></div>`
         : "") +
       (!H && ["near", "delivered"].includes(P)
         ? `<div class="arrival" role="status">站内消息 · ${P === "near" ? "快到了，请留意约定地点" : T.mode === "当面交" ? "对方报告已当面交接，请核实" : "已送达，请查看放置参照和照片"}</div>`
@@ -652,7 +653,7 @@ function journal() {
   const pickup = isParcel();
   const asked = O.asked?.length || 0,
     turns = negotiations();
-  let body = `<header class="entryHead"><img src="fin.svg" alt=""><div><b>${roleStyles[tone]} · ${tone}型</b>${word(voice("先歇一歇。刚才没让你挨个开口，我把经过都记在这里了。", pickup ? "取件小队碰头！来，翻翻这趟跑腿的现场记录。" : "午饭小队出勤簿！来，我给你讲讲这一单。", `询问 ${asked} 位。还价 ${turns} 次。${phase[P] || "暂无结果"}。`))}</div></header>`;
+  let body = `<header class="entryHead"><img src="${window.topic ? '../mark.svg' : 'fin.svg'}" alt=""><div><b>${roleStyles[tone]} · ${tone}型</b>${word(voice("先歇一歇。刚才没让你挨个开口，我把经过都记在这里了。", pickup ? "取件小队碰头！来，翻翻这趟跑腿的现场记录。" : "午饭小队出勤簿！来，我给你讲讲这一单。", `询问 ${asked} 位。还价 ${turns} 次。${phase[P] || "暂无结果"}。`))}</div></header>`;
   const subject = T
     ? pickup
       ? `去${T.shop}取${T.dish}，无需垫付。`
@@ -853,7 +854,7 @@ function routeForm(join = false) {
         ? primary("publish", "发布到顺路池")
         : (!P && !S?.poolCount
             ? row(primary("board", "看看谁需要帮忙")) +
-              "<small>仅限独立演示。带饭和取件都能谈，不会自动接单。</small>"
+              "<small>仅限本机。带饭和取件都能谈，不会自动接单。</small>"
             : "") +
           row(btn("ride", "生成一对一邀请")) +
           `<details class="item"><summary>已有顺路池链接？加入多人匹配</summary>${input("roomUrl", "粘贴求助人的完整链接（必填）", "")}${btn("publish", "加入已有顺路池")}</details>`),
@@ -876,6 +877,7 @@ function rideDetails() {
 }
 function render() {
   if (S.waiting) {
+    if (window.topic) topicOffline();
     layOutRoom();
     $("identity").textContent = "接单人 · " + (S.profile?.name || "橘子");
     const a = S.ride;
@@ -955,6 +957,7 @@ function render() {
     );
   layOutRoom();
   if (isShowing) drawStage();
+  if (window.topic) renderTopic();
   clock();
 }
 
@@ -971,7 +974,7 @@ function preferences() {
   pop(
     "口味与授权",
     opt("privacy", "隐私预设", presets, M.privacy) +
-      `<small>匹配时严格只露公共区，其余只露片区。严格不出楼层。常规签约后给楼层，熟人只找模拟好友。快到时才给公共取餐点。永不索取手机号。</small><div class="two">${opt("shop", "常去食堂", places, M.shop)}${input("avoid", "默认口味与忌口", M.avoid)}${list.map(([k, v]) => input(k, v, M[k] ?? S.limits[k], "number")).join("")}${opt("point", "公共取餐点", points, M.point)}${opt("mode", "交接方式", modes, M.mode)}${opt("tone", "对内性格", tones, M.tone)}</div><label><input id="fast" type="checkbox" ${M.fast ? "checked" : ""}> 快演模式 · 留证后 2 分钟放款（平时 20 分钟）</label><label><input type="checkbox" id="forget"> 清除记住的菜品（${e(M.dish || "暂无")}）</label>` +
+      `<small>匹配时严格只露公共区，其余只露片区。严格不出楼层。常规签约后给楼层，熟人只找模拟好友。快到时才给公共取餐点。永不索取手机号。</small><div class="two">${opt("shop", "常去食堂", places, M.shop)}${input("avoid", "默认口味与忌口", M.avoid)}${list.map(([k, v]) => input(k, v, M[k] ?? S.limits[k], "number")).join("")}${opt("point", "公共取餐点", points, M.point)}${opt("mode", "交接方式", modes, M.mode)}${opt("tone", "对内性格", tones, M.tone)}</div><label><input id="fast" type="checkbox" ${M.fast ? "checked" : ""}> 快速结算 · 留证后 2 分钟放款（平时 20 分钟）</label><label><input type="checkbox" id="forget"> 清除记住的菜品（${e(M.dish || "暂无")}）</label>` +
       (active(P) ? "本单协商中，结束后才能改偏好。" : primary("settings", "保存偏好")),
   );
 }
@@ -1006,7 +1009,7 @@ function evidence(bill, backup = false) {
       : T.mode === "当面交"
         ? ""
         : opt("spot", "放在哪里？只给求助人看原交接点内的参照", ["请选择", ...orderedSpots()], "请选择")) +
-      `<p class="note">只用模拟图片。可选演示凭证，或上传不含姓名、脸、电话、位置和支付码的虚构图片。对方可见，不交给模型。</p><input id="image" type="file" accept="image/jpeg,image/png"><p>${btn("sample", bill ? "生成模拟小票" : "生成模拟送达照片示意")}</p><img id="preview" alt=""><p>${primary(bill ? "buy" : "drop", bill ? "确认已买到并退差" : "提交送达证明")}</p><small>${bill ? "金额由接单人抄录，未核验商户。" : "提交后开始 " + (O.payout || 1200) / 60 + " 分钟无异议放款倒计时。"}</small>`,
+      `<p class="note">只用模拟图片。可选模拟凭证，或上传不含姓名、脸、电话、位置和支付码的虚构图片。对方可见，不交给模型。</p><input id="image" type="file" accept="image/jpeg,image/png"><p>${btn("sample", bill ? "生成模拟小票" : "生成模拟送达照片示意")}</p><img id="preview" alt=""><p>${primary(bill ? "buy" : "drop", bill ? "确认已买到并退差" : "提交送达证明")}</p><small>${bill ? "金额由接单人抄录，未核验商户。" : "提交后开始 " + (O.payout || 1200) / 60 + " 分钟无异议放款倒计时。"}</small>`,
   );
   if ($("spot"))
     $("spot").onchange = () => {
@@ -1216,7 +1219,7 @@ async function action(a) {
   }
   if (a == "fresh") {
     sessionStorage.removeItem(storage);
-    location.replace("meal.html?" + (isShowing ? "show=1&" : "") + "new=" + Date.now());
+    location.replace((window.topic ? location.pathname : "meal.html") + "?" + (isShowing ? "show=1&" : "") + "new=" + Date.now());
     return;
   }
   if (seat) return courtAction(a);
@@ -1496,7 +1499,7 @@ async function action(a) {
   modal.close();
   tab = "home";
   sync(data);
-  if (isShowing && ["pickOne","yes","near","talk","redo","star"].some(prefix=>a.startsWith(prefix))) window.scrollTo(0,0);
+  if ((isShowing || window.topic) && ["pickOne","yes","near","talk","redo","star"].some(prefix=>a.startsWith(prefix))) window.scrollTo(0,0);
   if (a == "ride" || a == "volunteer") window.scrollTo(0, 0);
   if (a === "volunteer") activeSearch = null;
   if (a == "court") return courtPass(data);
@@ -1529,7 +1532,14 @@ document.addEventListener("click", async (ev) => {
   locked = true;
   n.disabled = true;
   const old = n.textContent;
-  if (isShowing && a === "switch") n.textContent = "正在切换…";
+  let waiting;
+  if (window.topic && ["talk","redo"].includes(a)) {
+    const started = Date.now();
+    waiting = setInterval(() => {
+      if (n.isConnected) n.textContent = "正在核对需求 · " + Math.floor((Date.now()-started)/1000) + " 秒";
+    }, 1000);
+  }
+  if ((isShowing || window.topic) && a === "switch") n.textContent = "正在切换…";
   if (["talk", "redo"].includes(a)) {
     n.textContent = "豚豚在整理…";
     $("feedback").textContent = "";
@@ -1540,6 +1550,7 @@ document.addEventListener("click", async (ev) => {
     if (a === "sendChat" && $("reply")) $("reply").textContent = "暂未回复。" + ex.message;
     else tip(ex.message);
   } finally {
+    clearInterval(waiting);
     n.disabled = false;
     n.textContent = old;
     locked = false;
