@@ -22,7 +22,7 @@ function siteRows(){
  <span class="thumb">${t.photo?`<img alt="${p.id} 现场照片" loading="lazy" src="${crewQuery(p.id,t.photo)}">`:icon("camera",19)}</span><div><b>${p.id} · ${esc(p.name)}</b><small>${esc(p.team)}</small></div></div></td>
  <td><div class="shortText">${p.art?esc(p.art.text)+" "+(p.art.arrow?arrows[p.art.arrow]:""):esc(p.expected||p.note||"核实位置与件数")}</div><small>${spec(p)}</small></td>
  <td>${esc(t.worker||"—")}<small>${minute(t.when)}</small></td><td>${badge(t.status)}</td><td><div class="shortText">${esc(tip)}</div></td>
- <td>${btn(t.status==="absent"?"查看":"复核","review","","text small",`data-code="${p.id}"`)}</td></tr>`}).join("")}</tbody></table></div>`
+ <td>${fieldUploadButton(p,t)}${btn(t.status==="absent"?"查看":"复核","review","","text small",`data-code="${p.id}"`)}</td></tr>`}).join("")}</tbody></table></div>`
 }
 function statusMarkup(){
  const j=liveJob(),counts=countTasks(j.points,S.tasks),n=j.points.length;
@@ -44,7 +44,7 @@ function fieldPage(){
  $("#content").innerHTML=head("现场验收",`<span>${esc(i.venue||"场地未定")}</span><span>${esc(i.day)} ${esc(i.time)}</span><span>${esc(i.title)}</span>`,buttons,v?pill("执行版 V"+v,"approved"):pill("预览","review"))+
  (!v?`<div class="mb">${box("确认方案后可发放本项目入口。师傅拍照只代表已提交，负责人复核后才计入完成。")}</div>`:
  inReview()?`<div class="mb rowbetween wrap">${box("现场按 V"+v+" 施工。未确认的草稿不会改变打卡任务。","warn")}${btn("核对改版","publish","history")}</div>`:"")+
- `<div class="rowbetween wrap handoverBox"><div class="grow"><h3>现场交底</h3>${handoverInfo(S.handover)||"<small>填写进撤场时间、卸货口和负责人。仅施工端和内部进度 PDF 可见。</small>"}</div>
+ `<div class="card pad mb rowbetween wrap"><div><b>照片核验</b><p>仅限项目内部验收使用 · 先比对主物、主色、数量与配件。${v?"提交到执行版后由负责人签收。":"草稿可本地试传，确认开工后可正式提交。"}</p></div><div class="actions">${btn("上传现场照片","fieldPhoto","upload","primary")+btn("一键试验错版","fieldTrial","","small")}</div></div><div class="rowbetween wrap handoverBox"><div class="grow"><h3>现场交底</h3>${handoverInfo(S.handover)||"<small>填写进撤场时间、卸货口和负责人。仅施工端和内部进度 PDF 可见。</small>"}</div>
  ${btn(S.handover?.updated?"更新交底":"安排进撤场","coordinate","calendar","small")}</div>
  <div id="batchReceipts">${receiptSummary()}</div><section class="card pad" id="statusBlock">${statusMarkup()}</section>
  <section class="card listCard"><div class="cardhead"><div class="row wrap"><h2>施工点位</h2>
@@ -84,7 +84,7 @@ async function pollField(){
 }
 async function reviewDialog(code){
  const j=liveJob(),p=j.points.find(p=>p.id===code);
- if(!S.version)return publish();
+ if(!S.version)return openFieldPhoto(code);
  reviewCode=code;
  const hist=await request(url("history",{code}));
  const t=S.tasks[code]||{seq:0,status:"absent"};
@@ -101,14 +101,16 @@ async function reviewDialog(code){
  <div class="compare">
  <div><h3>${p.ref?"现场参考":ref?"印刷画面":"点位位置"}</h3><div class="picture">${ref?`<img src="${url('ref',{code,v:S.version})}" alt="点位参考图">`:p.location?`<div class="empty">${esc(p.location)}<br>未附参考图，请按文字要求复核。</div>`:drawMap(j,{active:code,uid:"single"})}</div></div>
  <div><h3>现场照片  <small>${esc(t.worker||"")} ${minute(t.when)}</small></h3><div class="picture">${t.photo?`<a target="_blank" rel="noopener" href="${crewQuery(code,t.photo)}"><img src="${crewQuery(code,t.photo)}" alt="本次打卡照片"></a>`:`<div class="empty">${icon("camera",29)}${t.status==="issue"?"师傅已报告受阻":"等待师傅打卡"}</div>`}</div></div></div>
+ ${t.photo?`<div id="reviewVision" class="diagnostic">正在比对现场照片…</div>`:""}
  ${t.note?`<p><b>现场说明　</b>${esc(t.note)}</p>`:""}
  ${t.hints?box(t.hints.join("。"),t.status==="suspect"?"warn":"hint"):""}
- ${t.ocr?`<small>本机识字结果　${esc(t.ocr)}</small>`:""}
+ ${t.ocr?`<small>本机识字片段（可能漏字，请对照原图）　${esc(t.ocr)}</small>`:""}
  ${t.decision?`<b>最近复核　${esc(t.decision)}</b>`:""}
  ${["review","suspect","issue","approved"].includes(t.status)?`<form id="reviewForm" class="formgrid">
  ${field("复核人","by",localStorage.getItem("cj-supervisor")||"",'required maxlength="22"')}
  ${field("处理意见","reason","","maxlength=160 placeholder='退回或人工放行疑似不符时必填'")}</form>`:""}
- ${list?`<details><summary>全部打卡与复核记录（${hist.length}）</summary>${list}</details>`:""}</div>`,actionsHtml,"big")
+ ${list?`<details><summary>全部打卡与复核记录（${hist.length}）</summary>${list}</details>`:""}</div>`,actionsHtml,"big");
+ if(t.photo)reviewVision(p,t,ref)
 }
 async function share(){
  const details=await request(url("interfaces"));

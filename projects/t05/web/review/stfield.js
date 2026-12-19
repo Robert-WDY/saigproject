@@ -8,7 +8,7 @@ handlers.bundle=()=>{
  exportReady();
  const t=calc(),title=cfg.title+' · 活动布置提案',tag='场地 '+site+'　/　V'+cfg.rev+'　·　方案初稿';
  const html=documentPage(title,`<article><span>01　/　${tag}</span><h1>${E(title)}</h1><p>${cfg.people} 人　·　${cfg.length} × ${cfg.width} m　·　净高 ${cfg.ceiling} m　·　含税预算上限 ¥${show(cfg.budget)}</p>
- <img src="${sceneURL()}"><h2>设计方向</h2><p>${E(cfg.theme)}</p><p>场景图仅供风格参考，数量与规格以本版清单为准。${isA()?'来宾在厅外签到，经南门入场，沿中轴就座。两侧设展板，北墙设置主视觉。':'入口以门型展架引导，摊位沿两侧展开，北墙设置拍照区。柱位为暂定值。'}</p>
+ <img src="${sceneURL()}"><h2>设计方向</h2><p>${cfg.audience?E("主要来宾 · "+cfg.audience)+"　":""}${E(cfg.theme)}</p><p>场景图仅供风格参考，数量与规格以本版清单为准。${isA()?'来宾在厅外签到，经南门入场，沿中轴就座。两侧设展板，北墙设置主视觉。':'入口以门型展架引导，摊位沿两侧展开，北墙设置拍照区。柱位为暂定值。'}</p>
  <h2>含税估算　¥${cash(t.gross)}</h2><p>${geometry().map(E).join(' ')}</p></article>
  <article><span>02　/　${tag}</span><h1>点位与动线</h1>${plan()}<p>以米为单位。现场请复核净空、柱位、消防通道、电源位置和进场条件。此图仅用于沟通布置意向。</p></article>
  <article><span>03　/　${tag}</span><h1>物料与费用明细</h1>${table(['点位','物料与工艺','规格 × 件数','计价量','未税单价','小计 / 元'],rows().map(r=>[r.id,r.name+'<br><small>'+r.material+'</small>',spec(r)+' × '+r.q, r.measure+' '+r.unit,show(r.price),cash(r.sub)]))}
@@ -61,7 +61,7 @@ function progressAB(){
 let pendingShot=null;
 const ownerCopy='仅限项目内部验收使用';
 function captureAB(r,x,phone){
- return `<label class="btn main shoot">${phone?r.id+'　'+r.name:r.id+'　'+(x?'重拍':'拍照打卡')}<input hidden type="file" accept="image/*" capture="environment" data-pid="${r.id}"></label>`
+ return `<label class="btn main shoot">${phone?r.id+'　'+r.name:r.id+'　'+(x?'重拍':'拍照打卡')}<input hidden type="file" accept="image/*" capture="environment" data-pid="${r.id}"></label><label class="btn sm albumPick">从相册或文件上传<input hidden type="file" accept="image/*" data-album="${r.id}"></label>`
 }
 function fieldPage(){
  $('#toast').hidden=true;
@@ -72,25 +72,25 @@ function fieldPage(){
  ${captureAB(r,x,false)}
  <div class="photos"><div><small>${uploadRefs[r.id]?'上传的定稿':'按印件排布'}</small><img id="ref${r.id}" class="photo" alt="${r.id}"></div><div><small>${x?(x.sim?'模拟 · ':'')+E(x.stamp):'尚未提交'}</small>${x?'<button data-do="zoomAB" data-id="'+r.id+'"><img class="photo" src="'+x.url+'"></button>':'<div class="photo"></div>'}</div></div>
  <p class="reason" style="color:${state==='异常'?'#ad3420':'inherit'}">${E(why)}</p>${x&&!stale?verdictRows(x):''}
- <div class="ops"><label class="btn sm">换参考图<input hidden data-ref="${r.id}" type="file" accept="image/png,image/jpeg"></label>${uploadRefs[r.id]?btn('恢复参考','refDefault','sm','data-id="'+r.id+'"'):''}
+ <div class="ops"><label class="btn sm">换参考图<input hidden data-ref="${r.id}" type="file" accept="image/*"></label>${uploadRefs[r.id]?btn('恢复参考','refDefault','sm','data-id="'+r.id+'"'):''}
  ${x&&!stale?btn(state==='异常'?'负责人确认完成':'退回整改','approveAB','sm','data-id="'+r.id+'"'):''}${x?btn('删除','erasePhoto','sm','data-id="'+r.id+'"'):''}</div></section>`).join('');
  const nav=`<section class="card"><div class="bar"><div><h2>施工打卡　·　${ownerCopy}</h2><p>选点位 → 拍全景 → 提交。照片仅存于本机，无公开相册。打卡记录可导出交接。</p></div>
  <div class="ops">${btn('生成手机任务码','createTask','main')+btn('本机拍照页','crewAB')+btn('导出进度页','reportAB')+btn('清空本场照片','clearField','sm')}</div></div>
  <small>对照主物、主色、数量与可见配件。参考图最多排 12 件，光线和遮挡可能误报。完成表示正面初筛或人工确认，文字、尺寸、结构及隐蔽配件须实查。临时换图只在本页生效。</small>
- <div class="ops op">${isA()?btn('载入四张模拟图','simAB','sm')+btn('下载参考与模拟图','fieldZip','sm'):''}${btn('导出手机记录','handOver','sm')}<label class="btn sm">接收手机记录<input type="file" hidden id="mergeField" accept=".json"></label><small>模拟图仅供联验，不能作为现场凭证。</small></div></section>`;
+ <div class="ops op">${btn('一键试验比对','tryField','sm',isA()?'data-mode="red" data-code="P02"':'data-mode="blank" data-code="P01"')}${isA()?btn('载入四张模拟图','simAB','sm')+btn('下载参考与模拟图','fieldZip','sm'):''}${btn('导出手机记录','handOver','sm')}<label class="btn sm">接收手机记录<input type="file" hidden id="mergeField" accept=".json"></label><small>模拟图仅供联验，不能作为现场凭证。</small></div></section>`;
  $('#content').innerHTML=crewOnly?`<div class="stack mobileCrew"><h2>${E(cfg.title)}</h2><p>${ownerCopy}　·　仅存本机</p><h3>点选点位拍照，拍全物料和底座</h3>${list.map(({r,x,state})=>'<section class="card">'+captureAB(r,x,true)+'<small>'+r.where+'　'+r.q+' 件　'+state+(x?'　'+E(x.stamp):'')+'</small></section>').join('')}<div class="ops">${btn('导出手机记录','handOver')+btn('看四项比对','managerAB')}</div></div>`:`<div class="stack">${stats(summary)}${nav}<div class="files">${cards}</div></div>`;
  if(!crewOnly)for(const {r} of list){const el=$('#ref'+r.id);renderRef(r).then(url=>el.src=url).catch(()=>el.alt='参考图加载失败')}
- for(const el of document.querySelectorAll('[data-pid],[data-ref]'))el.onchange=async()=>{
+ for(const el of document.querySelectorAll('[data-pid],[data-album],[data-ref]'))el.onchange=async()=>{
   if(!el.files.length)return;
   const before=site;
   try{
-   const r=pointList().find(r=>r.id===(el.dataset.pid||el.dataset.ref)),url=await cameraThumbnail(el.files[0]);
+   const r=pointList().find(r=>r.id===(el.dataset.pid||el.dataset.album||el.dataset.ref)),url=await cameraThumbnail(el.files[0]);
    if(before!==site||step!==28)return;
 
    if(el.dataset.ref){uploadRefs[r.id]=url;fieldPage();return}
    pendingShot={r,url};
    popup(r.id+' · '+r.name,'<img style="width:100%;max-height:48vh;object-fit:contain" src="'+url+'"><p>'+ownerCopy+'。提交后会替换此点位上次记录。</p>'+btn('提交打卡','submitAB','main shoot'))
-  }catch(e){toast('请使用 JPG、PNG，或切换手机相机为兼容格式 · '+e.message)}finally{el.value=''}
+  }catch(e){toast('请使用 JPG、PNG、WebP，或切换手机相机为兼容格式 · '+e.message)}finally{el.value=''}
  };
  if($('#mergeField'))$('#mergeField').onchange=async e=>{
   try{await mergePhotoFile(e.target.files[0])}catch(err){warn(err.message);toast(err.message)}finally{e.target.value=''}

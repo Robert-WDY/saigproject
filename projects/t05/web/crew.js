@@ -31,7 +31,7 @@ function cards(){
   ${p.note?`<p class="face">${esc(p.note)}</p>`:""}
   ${t.status==="redo"?box("整改要求　"+t.decision,"warn"):""}</button>
   <div class="taskActions"><button class="details" data-action="details" data-code="${p.id}">定位与参考${icon("right",15)}</button>
-  ${ready?btn(retry?"重新拍照":t.status==="redo"?"整改后拍照":"拍照打卡","shoot","camera",retry?"":"primary",`data-code="${p.id}"`):pill("已完成","approved")}</div></article>`
+  ${ready?btn("选照片","choose","","small",`data-code="${p.id}"`)+btn(retry?"重新拍照":t.status==="redo"?"整改后拍照":"拍照打卡","shoot","camera",retry?"":"primary",`data-code="${p.id}"`):pill("已完成","approved")}</div></article>`
  }).join("")
 }
 function mainCrew(){
@@ -41,11 +41,11 @@ function mainCrew(){
  $("#crew").innerHTML=`<div class="crewTitle"><div class="rowbetween"><h1>${esc(i.title)}</h1>${pill("V"+C.version,"peach")}</div>
  <p>${icon("pin",15)} ${esc(i.venue)}　${esc(i.day)} ${esc(i.time)}</p></div>
  <div class="crewStatus"><div class="rowbetween"><b>${esc(team||"全部班组")} · 待处理 ${open}</b><span>验收 ${count.approved} / ${pts.length}</span></div>
- <div><i style="width:${pts.length?100*count.approved/pts.length:0}%"></i></div><small id="conn">已连接现场工作台 · 拍照后自动提交</small></div>
+ <div><i style="width:${pts.length?100*count.approved/pts.length:0}%"></i></div><small id="conn">已连接现场工作台 · 拍照预览后点提交</small></div>
  ${C.historical?box("历史资料复核，不能用作现场验收。","warn"):""}${C.handover?.updated?`<section class="handoverBox"><h3>现场交底</h3>${handoverInfo(C.handover)}</section>`:""}
  <div class="row gap6 crewSearch"><input id="keyword" type="search" aria-label="查找编号" placeholder="搜索点位，例如 B03" value="${esc(keyword)}">${C.info.mode==="site"?"":btn("总图","map","plan")}</div>
  <div class="segment crewTabs">${[["open","待处理"],["redo","返工 "+count.redo],["sent","已提交"],["all","全部"]].map(([v,k])=>`<button class="${mode===v?"on":""}" data-action="tab" data-id="${v}">${k}</button>`).join("")}</div>
- <section class="stack" id="cards">${cards()}</section><p class="crewTip">现场照片只用于本项目。提交后由负责人核对，验收通过才计入完成。</p>`;
+ <section class="stack" id="cards">${cards()}</section><p class="crewTip">仅限项目内部验收使用。提交后由负责人核对，验收通过才计入完成。</p>`;
  $("#keyword").oninput=e=>{keyword=e.target.value.trim();$("#cards").innerHTML=cards()}
 }
 async function details(d){
@@ -101,7 +101,7 @@ async function sendPunch(file,issue=false,retry=false){
  waiting=true;retryFile=file;
  clearTimeout(toastTimer);$("#toast").className="";$("#toast").textContent="";
  const meta={...taking},key=ackKey();
- modal(meta.code+" · 正在提交",`<p>正在保存到负责人电脑，结束前请保持连接。</p>`);
+ modal(meta.code+" · 正在提交",`<p>正在提交到项目工作区，结束前请保持连接。</p>`);
  try{
   $("#modal .mhead button").disabled=true;
   let next;
@@ -134,12 +134,12 @@ async function loadCrew(quiet=false){
   const changed=!C||instruction||JSON.stringify(C.tasks)!==JSON.stringify(next.tasks);
   C=next;
   actor=sessionStorage.getItem(workerKey())||"";
+  if(!actor){actor="临时-"+crypto.getRandomValues(new Uint32Array(1))[0].toString(36).toUpperCase();sessionStorage.setItem(workerKey(),actor)}
   team=sessionStorage.getItem(workerKey()+"-team")||"";
   if(!quiet||changed)mainCrew();
   if(instruction)toast("施工交底已更新，请查看任务单顶部。");
-  if($("#conn"))$("#conn").textContent="已连接现场工作台 · 拍照后自动提交";
-  if(!quiet&&!actor)personForm();
-  else if(actor&&sessionStorage.getItem(ackKey()))await restoreAck()
+  if($("#conn"))$("#conn").textContent="已连接现场工作台 · 拍照预览后点提交";
+  if(actor&&sessionStorage.getItem(ackKey()))await restoreAck()
  }catch(e){
   if(quiet&&![403,409].includes(e.status)){if($("#conn"))$("#conn").textContent="连接中断，请检查网络。若项目已换版，请重新扫码。";return}
   closeModal();$("#crew").innerHTML=`<div class="card empty">${icon("lock",25)}<h2>暂时无法打卡</h2><p>${esc(e.message)}</p>${[403,409].includes(e.status)?'<b>请向负责人索取最新二维码。</b>':btn("重新连接","reloadCrew","refresh")}</div>`;
@@ -158,6 +158,24 @@ Object.assign(actions,{
  retry:()=>sendPunch(retryFile,!retryFile,true),
  reloadCrew:()=>{if(C&&taking&&sessionStorage.getItem(ackKey())&&!confirm("返回会清除本页待重传的内容。仍要返回核对记录吗？"))return;retryFile=null;taking=null;closeModal();loadCrew()}
 });
-for(const id of ["#capture","#choose"])$(id).onchange=e=>{if(e.target.files[0])sendPunch(e.target.files[0])};
+let chosenFile=null,chosenUrl="";
+function clearPreview(){
+ if(chosenUrl)URL.revokeObjectURL(chosenUrl);
+ chosenUrl="";chosenFile=null
+}
+for(const id of ["#capture","#choose"])$(id).onchange=async e=>{
+ const file=e.target.files[0];if(!file||!taking)return;
+ clearPreview();const pending=taking;
+ try{
+  if(!file.size||file.size>50*1024*1024)throw Error("请选择 50 MB 内的照片");
+  const preview=new Image();chosenUrl=URL.createObjectURL(file);preview.src=chosenUrl;await preview.decode();
+  if(taking!==pending||preview.src!==chosenUrl)return;
+  chosenFile=file;
+  modal(pending.code+" · "+C.points.find(p=>p.id===pending.code).name,`<img class="chosenPreview" src="${chosenUrl}" alt="待提交照片"><p>仅限项目内部验收使用。确认拍全画面、配件与底座，避开无关人员和证件。</p>`,
+   btn("重选","choose","","small",'data-code="'+pending.code+'"')+btn("提交打卡","sendPhoto","check","primary"))
+ }catch(err){clearPreview();fail(Error("照片无法预览，请使用 50 MB 内的 JPG、PNG 或 WebP。"))}
+};
+actions.sendPhoto=()=>{if(!chosenFile)return;const f=chosenFile;clearPreview();return sendPunch(f)};
+$("#modal").addEventListener("close",()=>{if(!$("#modal").open)clearPreview()});
 $("#modal").addEventListener("cancel",e=>{if(waiting||taking&&C&&sessionStorage.getItem(ackKey()))e.preventDefault()});
 loadCrew();setInterval(()=>{if(C)loadCrew(true)},5000);

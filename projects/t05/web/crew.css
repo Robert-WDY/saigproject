@@ -11,7 +11,7 @@ main{padding:21px 0 30px}h1{font-size:25px}
 #cards{gap:12px}.task{padding:15px 16px}.taskInfo{width:100%;text-align:left}.code{font-size:17px;color:var(--accent)}
 .taskInfo h3{font-size:16px}.taskInfo p.face{font-size:14px;color:var(--ink);margin-top:6px}.taskInfo .notice{margin-top:10px}
 .taskActions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;margin-top:10px}
-.taskActions .btn{min-width:121px}.details{font-size:13px;min-height:44px;color:var(--muted)}
+.chosenPreview{display:block;width:100%;max-height:48dvh;object-fit:contain;margin-bottom:12px}.taskActions{gap:5px;flex-wrap:wrap}.taskActions .btn{min-width:70px;min-height:44px;padding:8px 11px}.details{font-size:13px;min-height:44px;color:var(--muted)}
 .crewTip{font-size:12px;color:var(--muted);margin:20px 0}
 #crewRef,.locate{background:#f5f5ef;border-radius:10px;overflow:hidden}
 #crewRef img{max-height:310px;margin:auto}#modal .mfoot{gap:6px}.mfoot .btn{padding:0 11px}

@@ -87,7 +87,7 @@ function compareAB(r,a,b){
  else if((a.primary===b.primary&&b.color>.03)||shapeClose)add('pass','接近参考的'+a.toneName);
  else add('review','光照或背景干扰，请核对实物');
  if(absent)add('fail','未能看到，要求 '+r.q+' 件');
- else if(known&&count>0&&count!==r.q&&panel)add('fail','仅见 '+count+'/'+r.q+' 个独立区域，请复拍全景');
+ else if(known&&count>0&&count!==r.q&&panel)add('fail',(count<r.q?'仅见 ':'检出多余区域 ')+count+'/'+r.q+' 个独立区域，请复拍全景');
  else if((known&&count===r.q&&strong)||(shapeClose&&r.q===1))add('pass','约 '+r.q+'/'+r.q+' 个主体区域');
  else add('review','目标 '+r.q+' 件，无法可靠分离');
  if(panel){

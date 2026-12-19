@@ -28,7 +28,7 @@ function qrImage(url){
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(code.isDark(i,j))p.fillRect((j+4)*s,(i+4)*s,s,s);
  return p.canvas.toDataURL('image/png')
 }
-async function openCode(){
+async function openCode(onlyLink=false){
  if(layoutAB().blocked.length)throw Error('点位有冲突，请先在布置页处理。');
  if(files.inputs||files.rates)throw Error('有未保存改动，请先保存或检查参数。');
  const s=site,signature=taskSignature(),current=activeTask();
@@ -39,11 +39,12 @@ async function openCode(){
   params.push([Math.round(r.w*1000),Math.round(r.h*1000),r.q,paletteAB.indexOf(a.primary),Math.round(a.color*1000),
    a.solid.length,a.withWhite.length,+base.every(t=>t.feet),+(a.toneName==='红金')])
  }
- if(step!==28||site!==s||signature!==taskSignature())throw Error('项目已更新，请重新生成');
+ if(step!==(onlyLink===true?26:28)||site!==s||signature!==taskSignature())throw Error('项目已更新，请重新生成');
  const fragment='#'+site+'/28/phone~'+btoa(JSON.stringify(params)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
  const url='https://projects.wuduoyi.cn/t05/review/studio.html'+fragment;
  const png=qrImage(url);
  localStorage.setItem(assignmentKey(),JSON.stringify({signature,code}));
+ if(onlyLink===true)return url;
  popup('手机任务码　/　'+code.slice(-6).toUpperCase(),`<div class="taskQR"><img id="assignmentQR" alt="当前点位任务码" src="${png}"><div><h3>${E(cfg.title)} · ${pointList().length} 个点位</h3>
  <p>仅限项目内部验收使用。扫码打开免登录点位页。手机端可见编号、尺寸、数量，按颜色和区域特征初筛。码内不含报价、原稿、项目名称或照片。</p>
  <p>手机打卡后点“导出手机记录”，用内部渠道交回。在此设备点“接收手机记录”，用当前定稿重新比对。换图或调整点位后须重新出码。</p>
@@ -62,21 +63,25 @@ let activeCrewPhoto;
 function taskPage(){
  document.body.classList.add('crew');
  if(taskMobile.invalid){$('#content').innerHTML='<p>任务码信息不完整，请重新扫描。</p>';return}
- const shots=crewData(),list=assignmentRows();
+ const shots=crewData(),list=assignmentRows(),focus=location.hash.split('~')[2];
+ list.sort((a,b)=>Number(b.id===focus)-Number(a.id===focus));
  $('#content').innerHTML=`<div class="stack mobileCrew"><h2>任务 ${taskMobile.code.slice(-6).toUpperCase()}　·　场地 ${site}</h2>
  <p>仅限项目内部验收使用 · 拍全画面和底托。手机只做初筛，须导出后交负责人接收。</p>
  ${list.map(r=>{const x=shots[r.id];return '<section class="card">'+captureAB(r,x,true)+'<small>'+spec(r)+' × '+r.q+'　'+(x?E(x.stamp):'未提交')+'</small>'+(x?'<p>'+E(x.reason)+'</p>':'')+'</section>'}).join('')}
  <div class="ops">${btn('导出手机记录','qrDeliver','main')+btn('清空手机记录','qrClear')}</div></div>`;
- for(const el of document.querySelectorAll('[data-pid]'))el.onchange=async()=>{
+ for(const el of document.querySelectorAll('[data-pid],[data-album]'))el.onchange=async()=>{
   if(!el.files.length)return;
   try{
-   const r=list.find(p=>p.id===el.dataset.pid),url=await cameraThumbnail(el.files[0]);
+   const r=list.find(p=>p.id===(el.dataset.pid||el.dataset.album)),url=await cameraThumbnail(el.files[0]);
    activeCrewPhoto={r,url};popup(r.id+' · '+r.name,'<img style="width:100%;max-height:45vh;object-fit:contain" src="'+url+'"><p>仅限项目内部验收使用。重拍将替换本机原记录。</p>'+btn('提交打卡','qrSubmit','main shoot'))
   }catch(e){toast(e.message)}finally{el.value=''}
  }
 }
 async function cameraThumbnail(file){
- const img=await bitmap(await imageURL(file)),k=Math.min(1,960/Math.max(img.width,img.height));
+ if(!file.size||file.size>50*1024*1024)throw Error('请选择 50 MB 内的照片。');
+ const raw=URL.createObjectURL(file);let img;
+ try{img=await bitmap(raw)}catch{throw Error('无法解码，建议换用 JPG、PNG 或 WebP。')}finally{URL.revokeObjectURL(raw)}
+ const k=Math.min(1,960/Math.max(img.width,img.height));
  const p=canvasAB(Math.max(1,Math.round(img.width*k)),Math.max(1,Math.round(img.height*k)));
  p.drawImage(img,0,0,p.canvas.width,p.canvas.height);
  return p.canvas.toDataURL('image/jpeg',.86)
