@@ -1,6 +1,6 @@
 # T06-31　问策 · 企业 AI 转型快速诊断
 
-[在线诊断](https://projects.wuduoyi.cn/saig31/) · [复核后台](https://projects.wuduoyi.cn/saig31/audit.html) · [演示视频](https://raw.githubusercontent.com/Robert-WDY/saigproject/main/projects/saig31/demo/saig31.mp4) · [使用说明](https://projects.wuduoyi.cn/saig31/help.html)
+[在线诊断](https://projects.wuduoyi.cn/saig31/) · [复核后台](https://projects.wuduoyi.cn/saig31/audit.html) · [演示视频 · 4 分 32 秒](https://projects.wuduoyi.cn/saig31/demo.mp4) · [讲解稿](demo/分章讲解稿.txt) · [13 张前后台截图](demo/screens/) · [字幕](demo/saig31.srt) · [使用说明](https://projects.wuduoyi.cn/saig31/help.html)
 
 两个仓库同时把最后一件货卖掉，买一套新系统能解决吗？先请店员用表格副本重演同一笔撞单。要是接单时看不到另一边刚做的预留，日报再准也挡不住超卖。问策先帮企业确定该验证哪一步，再讨论定制。
 
@@ -36,4 +36,6 @@ python3 server.py
 
 ## 技术与引用
 
-通义千问用于对话、规划、筛选、撰写及核稿。项目使用 AI 辅助编程和测试。报告通过原文编号回填链接及摘录，SHA-256 用于比对文本变化。费率引用[《2026 年中国软件行业基准数据》表 4.7 及表注](https://www.csbmk.com/uploads/soft/261030/2026年中国软件行业基准数据.pdf#page=13)。视频使用 Playwright 录制浏览器交互，用 FFmpeg 剪辑。仅发布成片和字幕，不提交录音、密钥、实际客户数据或本地数据库。
+通义千问用于对话、规划、筛选、撰写及核稿。项目使用 AI 辅助编程和测试。报告通过原文编号回填链接及摘录，SHA-256 用于比对文本变化。费率引用[《2026 年中国软件行业基准数据》表 4.7 及表注](https://www.csbmk.com/uploads/soft/261030/2026年中国软件行业基准数据.pdf#page=13)。视频使用 Playwright 录制浏览器交互，用 FFmpeg 剪辑。演示素材仅包含成片、字幕、讲解稿和虚构业务截图，不提交录音、密钥、实际客户数据或本地数据库。
+
+演示成片共 28,239,937 字节，SHA-256 为 `a98db6b0e633dd2ccd256e97d5479aa3a10261988cf47ea20dfd5b762593374d`。
