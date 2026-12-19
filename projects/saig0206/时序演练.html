@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>见微 · 时序规则演练</title>
+<style>
+*{box-sizing:border-box}body{margin:30px auto;padding:0 4%;max-width:1080px;background:#f3f6f6;color:#18353a;font:15px/1.6 system-ui}
+h1{font-size:26px}h2{font-size:18px}p{margin:6px 0;color:#526a70}section{padding:18px;background:white;margin:15px 0;border-radius:16px;border:1px solid #dde5e6}
+svg{width:100%;max-height:260px;background:#16343b;border-radius:12px}button{border-radius:8px;background:white;border:1px solid #aac7c4;cursor:pointer;font:inherit;padding:6px 12px;margin:3px}button.on{background:#087467;color:white}b{display:block;background:#eaf6f2;padding:9px;border-radius:8px}b.red{background:#ffe9e5;color:#972d1b}
+aside{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}input[type=range]{flex:1;min-width:130px;accent-color:#087467}small,a{color:#086a60}text{font:14px system-ui;fill:#fff}
+</style>
+<small>见微　/　SAIG 02 + 06　　<a href="公开图实测.html">打开实测报告</a></small>
+<h1>同机位序列 · 规则演练</h1>
+<p>拖动时间轴，观察同一个目标从出现到离开。这是手工设定的坐标，调用复核台同一份 rules.js，不运行图像识别，也不登记入口事件。</p>
+<section><h2>02　同一辆车，何时提醒</h2><div id="r"></div>
+<aside>帧 <output id="rn"></output><input id="rs" type="range" min="0" max="5" value="2"><label><input type="checkbox" id="relax">放宽时段</label></aside>
+<svg id="road" viewBox="0 0 820 245"></svg><b id="roadmsg"></b><p id="detail"></p></section>
+<section><h2>06　持物线索与动作分开看</h2><div id="k"></div>
+<aside>帧 <output id="kn"></output><input id="ks" type="range" min="0" max="3" value="2"><label><input type="checkbox" id="stall">位于餐饮区</label></aside>
+<svg id="arms" viewBox="0 0 820 245"></svg><b id="armmsg"></b><p id="other"></p></section>
+<p>每帧相隔 0.25 秒。人车位置与人体关节只是规则输入。人群外移不说明惊恐，外观相似不代表物品性质。请结合原图人工判断。</p>
+<script src="rules.js"></script>
+<script src="simulation.js"></script></html>

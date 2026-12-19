@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b514a">
+  <title>江岸值守台 · 平安街区</title>
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="icons.js"></script>
+  <script defer src="qr.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><img src="logo.svg" alt="" width="36" height="36"><h1>江岸值守台</h1></div>
+    <nav class="nav" aria-label="主要功能">
+      <button data-nav="board" aria-current="page"><i data-icon="layout"></i>值班看板</button>
+      <button data-nav="ledger"><i data-icon="book"></i>处置台账</button>
+      <button data-nav="daily"><i data-icon="report"></i>值班日报</button>
+    </nav>
+    <div class="tools">
+      <div class="sync" id="sync"><b></b><span id="syncText">连接中</span></div>
+      <time id="clock"></time>
+      <button class="iconbtn" id="pairDesk" title="手机布局预览" aria-label="手机布局预览" hidden><i data-icon="phone"></i></button>
+      <button class="plain persona" id="settings" aria-label="值班与设置" title="值班与设置"><i data-icon="settings"></i><span id="actorName">值班员 A</span></button>
+      <button class="primary" id="add" disabled><i data-icon="plus"></i>模拟推入</button>
+    </div>
+  </header>
+  <div id="offline" role="alert" hidden>本机连接已断开，当前显示上次同步的记录。<button id="retry">重新连接</button></div>
+  <main id="board" class="page board" data-pane="queue">
+    <div class="stats" id="stats" aria-label="按状态筛选提示"></div>
+    <div class="workspace">
+      <section class="card queue" aria-label="提示列表">
+        <div class="blocktitle"><h2>提示列表 <span id="matchCount"></span></h2>
+          <button id="filterToggle" class="plain" aria-expanded="false"><i data-icon="filter"></i>筛选</button>
+        </div>
+        <div id="filters" hidden>
+          <select id="statusFilter" aria-label="复核状态"></select><select id="sourceFilter" aria-label="提示来源"></select>
+          <select id="cameraFilter" aria-label="筛选点位"></select>
+          <button class="plain" id="resetFilter">清除筛选</button>
+        </div>
+        <div id="condition" hidden></div>
+        <div id="rows" class="scroll" role="group" aria-label="提示队列"></div>
+      </section>
+      <section class="card mapcard" aria-label="点位地图">
+        <div class="blocktitle">
+          <h2>街区地图</h2><span class="mapnote">8 个点位 · 示意图</span>
+          <button class="iconbtn" id="expandMap" title="放大地图" aria-label="放大地图"><i data-icon="expand"></i></button>
+        </div>
+        <div id="map" role="group" aria-label="江岸街区模拟点位地图">
+          <div id="mapScroll"><div id="atlas"><div id="geography"></div><div id="pins"></div></div></div>
+          <div class="north" aria-hidden="true">N<svg viewBox="0 0 20 24"><path d="M10 0 1 23l9-5 9 5Z" fill="#244843"/><path d="M10 0v18l9 5Z" fill="#94a8a3"/></svg></div>
+          <div class="mapctrl">
+            <button class="iconbtn" id="zoomin" title="放大一级" aria-label="放大一级"><i data-icon="plus"></i></button>
+            <button class="iconbtn" id="zoomout" title="缩小一级" aria-label="缩小一级"><i data-icon="minus"></i></button>
+            <button class="iconbtn" id="center" title="还原地图" aria-label="还原地图"><i data-icon="locate"></i></button>
+          </div>
+          <div class="key"><span><b class="dot pending"></b>待复核</span><span><b class="dot confirmed"></b>已确认</span><span><b class="dot resolved"></b>已办结</span></div>
+        </div>
+        <div class="site" id="site"></div>
+      </section>
+      <section class="card detail" aria-label="人工复核">
+        <div class="blocktitle"><h2>人工复核</h2><span class="eventno" id="eventNo"></span>
+          <button class="iconbtn" id="prev" aria-label="上一条" title="上一条"><i data-icon="prev"></i></button>
+          <button class="iconbtn" id="next" aria-label="下一条" title="下一条"><i data-icon="next"></i></button>
+        </div>
+        <div class="scroll detailmain" id="detail"></div>
+        <div class="actions" id="actions"></div>
+      </section>
+    </div>
+  </main>
+  <main id="ledger" class="page extra" hidden>
+    <div class="viewtitle">
+      <div><h2>处置台账</h2><p id="ledgerInfo"></p></div>
+      <div class="tools"><button class="light" id="verify"><i data-icon="shield"></i>校验记录</button>
+      <button class="primary" id="csv"><i data-icon="download"></i>导出全部 CSV</button></div>
+    </div>
+    <section class="card ledgerbody">
+      <div class="ledgerfilters">
+        <label class="search"><i data-icon="search"></i><input type="search" id="look" placeholder="搜索编号、点位或操作记录" aria-label="搜索台账"></label>
+        <select id="actionFilter" aria-label="筛选操作"></select>
+        <select id="personFilter" aria-label="筛选操作席位"></select>
+        <button id="clearLedger" class="plain">清除筛选</button>
+        <span id="ledgerCount"></span>
+      </div>
+      <div id="integrity" class="integrity" role="status" hidden></div>
+      <div class="scroll ledgergrid" id="ledgerRows"></div>
+    </section>
+  </main>
+  <main id="daily" class="page extra" hidden>
+    <div class="viewtitle">
+      <div><h2>值班日报</h2><p id="generated"></p></div>
+      <div class="tools">
+        <input type="date" id="date" min="2000-01-01" max="2100-12-31" aria-label="日报日期">
+        <select id="shift" aria-label="选择班次">
+          <option value="all">全天</option><option value="night">夜班 00–08 时</option>
+          <option value="day">白班 08–16 时</option><option value="evening">晚班 16–24 时</option>
+        </select>
+        <button class="light" id="copy"><i data-icon="copy"></i>复制</button>
+        <button class="light" id="markdown"><i data-icon="download"></i>下载 MD</button>
+        <button class="primary" id="print"><i data-icon="print"></i>打印 / PDF</button>
+      </div>
+    </div>
+    <div id="report"></div>
+  </main>
+  <footer class="foot"><span><i data-icon="shield"></i>仅供人工复核 · 无身份识别 · 不自动处置</span><span>平安街区　／　模拟数据与演练图片</span></footer>
+  <nav id="mobile" aria-label="手机导航">
+    <button data-pane="queue" aria-current="page"><i data-icon="list"></i>提示</button>
+    <button data-pane="map"><i data-icon="map"></i>地图</button>
+    <button data-pane="review"><i data-icon="scan"></i>复核</button>
+    <button data-pane="records"><i data-icon="book"></i>记录</button>
+  </nav>
+  <div id="recordNav" hidden><button data-nav="ledger">处置台账</button><button data-nav="daily">值班日报</button></div>
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="blocktitle"><h2 id="modalTitle"></h2><button class="iconbtn" id="close" aria-label="关闭"><i data-icon="x"></i></button></div>
+    <div id="modalBody"></div>
+  </dialog>
+  <div class="toast" role="status" id="toast" hidden></div>
+  <noscript>请启用浏览器 JavaScript 后打开本机看板。</noscript>
+</body>
+</html>
+

@@ -1,0 +1,418 @@
+[
+  {
+    "path": "carla/rgb_19972.png",
+    "sha256": "6f06b6433074a953efa66ddc670fdbf2f341d086a2953b37d922833055e1c465",
+    "time": "07:14",
+    "camera": "D",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "大雾中高速公路，前方有深色汽车"
+  },
+  {
+    "path": "carla/rgb_6553.png",
+    "sha256": "f01e48ac10a023741502b38bd972b62ee182e44e06015b1591106caec69426da",
+    "time": "08:16",
+    "camera": "B",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "大雾中能见度低的空旷路口，斑马线和树木"
+  },
+  {
+    "path": "carla/rgb_3127.png",
+    "sha256": "c71578da01645254af0ae5a262e180035a3b8af33ec3912ca9ef82b3aad9ec21",
+    "time": "11:24",
+    "camera": "A",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "白天路口，棕榈树，黄色汽车和红色车辆"
+  },
+  {
+    "path": "sequence/17.png",
+    "sha256": "7bbeae0f77d0def9e4b56f0fd2ffee8fde7d554c8abaf47de07423e1d476b65a",
+    "camera": "A",
+    "time": "14:16",
+    "caption": "红色连帽夹克，背黑色双肩包，拉黄色行李箱步行",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/25.png",
+    "sha256": "ab4d1a792e40d13eda7348ccd55833ed4dbdb2807b051b816fd96845cf94e2bf",
+    "camera": "A",
+    "time": "14:18",
+    "caption": "穿深绿色外套步行，推浅灰色婴儿车",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/05.png",
+    "sha256": "002447af8086507b7a3140c54440213261341b97568f7b178e5c0941fa16130b",
+    "camera": "A",
+    "time": "14:21",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "蓝",
+      "bag": "白",
+      "helmet": "黄",
+      "box": "黄",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黄色头盔，骑蓝色电动车，前车筐有白色袋子，车尾有黄色配送箱"
+  },
+  {
+    "path": "sequence/18.png",
+    "sha256": "0f185c664840034290640ccc8be3970390452f8c71ee827a8bcd5f69e1761b7d",
+    "camera": "B",
+    "time": "14:22",
+    "caption": "红色连帽夹克，背黑色双肩包，拉黄色行李箱步行",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/13.png",
+    "sha256": "a14dbb3786fb7a523d43578f04c9622327aae8ea598b4a39efdf7c077d991e04",
+    "camera": "A",
+    "time": "14:24",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "红",
+      "bag": "白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黑色头盔，骑红色电动车，前车筐有白色袋子"
+  },
+  {
+    "path": "sequence/01.png",
+    "sha256": "c2f43a4e985369a33070bd2ba6624cde0d6a3e40726ff27d92c5411ac6599638",
+    "camera": "A",
+    "time": "14:25",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深蓝",
+      "bike": "蓝",
+      "bag": "米白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "深蓝色连帽夹克，戴黑色头盔，骑蓝色电动车，前车筐有米白色袋子"
+  },
+  {
+    "path": "sequence/06.png",
+    "sha256": "6c5c575a9c0deb2279058d0057303c2fbe8a0e8fed83b7b50b65a5b35fda3891",
+    "camera": "B",
+    "time": "14:25",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "蓝",
+      "bag": "白",
+      "helmet": "黄",
+      "box": "黄",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黄色头盔，骑蓝色电动车，前车筐有白色袋子，车尾有黄色配送箱"
+  },
+  {
+    "path": "sequence/21.png",
+    "sha256": "5eacfde68edc6d9dc8b5538f062b4d3407c073ccc647b8a19d1a0b230f633182",
+    "camera": "A",
+    "time": "14:25",
+    "caption": "白色连帽卫衣，黑色背包，骑黄色自行车，前面有车筐",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/26.png",
+    "sha256": "26bd6eb52e6cc89eea067f1f7842cda93dcc507c5d88bdb714d92e37bd9d614a",
+    "camera": "B",
+    "time": "14:26",
+    "caption": "穿深绿色外套步行，推浅灰色婴儿车",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/14.png",
+    "sha256": "d7a0263480785a2187ec4e71f0602333f204aaa46ad248c3b4d441ff8888a73e",
+    "camera": "B",
+    "time": "14:27",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "红",
+      "bag": "白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黑色头盔，骑红色电动车，前车筐有白色袋子"
+  },
+  {
+    "path": "carla/rgb_16341.png",
+    "sha256": "725b55e2c435ce241829ac602e48dc15f6e56d195be08dace8018d7f3aa47ecd",
+    "time": "14:27",
+    "camera": "A",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "白天城市路口，黑色和银灰色汽车并排，红色建筑"
+  },
+  {
+    "path": "sequence/02.png",
+    "sha256": "f5b359bf823abe85c9e768205eb07fa9af0084043410851647d615971defeeed",
+    "camera": "B",
+    "time": "14:28",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深蓝",
+      "bike": "蓝",
+      "bag": "米白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "深蓝色连帽夹克，戴黑色头盔，骑蓝色电动车，前车筐有米白色袋子"
+  },
+  {
+    "path": "sequence/19.png",
+    "sha256": "b43cb9297e5be1dca22b26bb489f4c26538680ff4fba04d39ee0877d6e7ff763",
+    "camera": "C",
+    "time": "14:28",
+    "caption": "红色连帽夹克，背黑色双肩包，拉黄色行李箱步行",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/07.png",
+    "sha256": "d55d165b61fcd53625a33aae23e58bd2f107eeca4d612c5cf1c84cccc2dcf37b",
+    "camera": "C",
+    "time": "14:29",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "蓝",
+      "bag": "白",
+      "helmet": "黄",
+      "box": "黄",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黄色头盔，骑蓝色电动车，前车筐有白色袋子，车尾有黄色配送箱"
+  },
+  {
+    "path": "sequence/09.png",
+    "sha256": "c2e857d1f2a213eab24ffe776af21b74f20d19fa36c712cddf5b49f45b8dae81",
+    "camera": "A",
+    "time": "14:29",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深灰",
+      "bike": "蓝",
+      "bag": "红",
+      "helmet": "白",
+      "box": "无",
+      "style": "长款大衣"
+    },
+    "caption": "深灰色长款大衣，戴白色头盔，骑蓝色电动车，前车筐有红色袋子"
+  },
+  {
+    "path": "sequence/22.png",
+    "sha256": "71866cb28a4c2b4ef8bd6ee97feae5ff3499d23133b1a1099919d26007abcb8f",
+    "camera": "B",
+    "time": "14:29",
+    "caption": "白色连帽卫衣，黑色背包，骑黄色自行车，前面有车筐",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/15.png",
+    "sha256": "67edd2e68e5d8489818a245b4d5d1aebfe65d7520c688609d3eb5150dead9fa2",
+    "camera": "C",
+    "time": "14:30",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "红",
+      "bag": "白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黑色头盔，骑红色电动车，前车筐有白色袋子"
+  },
+  {
+    "path": "sequence/03.png",
+    "sha256": "3f20b7ecd58abac6beceac7ffeb14ac7e296f23302ee63af6452596dfece2027",
+    "camera": "C",
+    "time": "14:31",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深蓝",
+      "bike": "蓝",
+      "bag": "米白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "深蓝色连帽夹克，戴黑色头盔，骑蓝色电动车，前车筐有米白色袋子"
+  },
+  {
+    "path": "sequence/10.png",
+    "sha256": "2487f08e7dfd7cafb67282e33a074be6b62ef046f841e49e02678bb689105967",
+    "camera": "B",
+    "time": "14:32",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深灰",
+      "bike": "蓝",
+      "bag": "红",
+      "helmet": "白",
+      "box": "无",
+      "style": "长款大衣"
+    },
+    "caption": "深灰色长款大衣，戴白色头盔，骑蓝色电动车，前车筐有红色袋子"
+  },
+  {
+    "path": "sequence/27.png",
+    "sha256": "e480ac4deced7a6c6364c50dc5ce377c18ff760dff34065268bd83833d84915c",
+    "camera": "C",
+    "time": "14:32",
+    "caption": "穿深绿色外套步行，推浅灰色婴儿车",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/08.png",
+    "sha256": "7a8cd9955f4e88bed95dc1b524a4e20f9be34aeb287470cea59e5112de860c09",
+    "camera": "D",
+    "time": "14:33",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "蓝",
+      "bag": "白",
+      "helmet": "黄",
+      "box": "黄",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黄色头盔，骑蓝色电动车，前车筐有白色袋子，车尾有黄色配送箱"
+  },
+  {
+    "path": "carla/rgb_10221.png",
+    "sha256": "ebaaab034ccd4e8c6c03249059d44639631ab5b0f0d63e0b22539483d08c7d63",
+    "time": "14:33",
+    "camera": "C",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "雨后湿滑道路，前方有骑行者，旁边有蓝色汽车"
+  },
+  {
+    "path": "sequence/23.png",
+    "sha256": "dc8e1fed153b7aeadf332733cd84923334f5feb7c4065873ecce009b1937fe97",
+    "camera": "C",
+    "time": "14:33",
+    "caption": "白色连帽卫衣，黑色背包，骑黄色自行车，前面有车筐",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/16.png",
+    "sha256": "5f2dff7a764f1fefa26189587643c6a4679c8b576de644c0dad8694524a1f18d",
+    "camera": "D",
+    "time": "14:34",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "黑",
+      "bike": "红",
+      "bag": "白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "黑色连帽夹克，戴黑色头盔，骑红色电动车，前车筐有白色袋子"
+  },
+  {
+    "path": "sequence/04.png",
+    "sha256": "7b2d4302131d1881963e920d7f80a0f3559f1e15ec7bd2629b041b19a4436fc9",
+    "camera": "D",
+    "time": "14:35",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深蓝",
+      "bike": "蓝",
+      "bag": "米白",
+      "helmet": "黑",
+      "box": "无",
+      "style": "连帽夹克"
+    },
+    "caption": "深蓝色连帽夹克，戴黑色头盔，骑蓝色电动车，前车筐有米白色袋子"
+  },
+  {
+    "path": "sequence/11.png",
+    "sha256": "2d370189f47f9287057d1e1016a5a0e93547dcb34ebc94e36a5143ff5aad1a6d",
+    "camera": "C",
+    "time": "14:36",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深灰",
+      "bike": "蓝",
+      "bag": "红",
+      "helmet": "白",
+      "box": "无",
+      "style": "长款大衣"
+    },
+    "caption": "深灰色长款大衣，戴白色头盔，骑蓝色电动车，前车筐有红色袋子"
+  },
+  {
+    "path": "sequence/20.png",
+    "sha256": "4a0bc06c12c099cc70b8a7e8f79338c543daa80742dba59226e5df0ae1b301a0",
+    "camera": "D",
+    "time": "14:36",
+    "caption": "红色连帽夹克，背黑色双肩包，拉黄色行李箱步行",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/24.png",
+    "sha256": "e7ab14ee8e095905ad0c179e8443b4855a1c8ea2256fddedf469339b0dd44c07",
+    "camera": "D",
+    "time": "14:37",
+    "caption": "白色连帽卫衣，黑色背包，骑黄色自行车，前面有车筐",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "sequence/12.png",
+    "sha256": "ee412639ad3fb7dcbcaed21e269748acffd6d6e6912a441971a8ace3555da396",
+    "camera": "D",
+    "time": "14:39",
+    "source": "AI 合成 · 校对标注",
+    "tags": {
+      "coat": "深灰",
+      "bike": "蓝",
+      "bag": "红",
+      "helmet": "白",
+      "box": "无",
+      "style": "长款大衣"
+    },
+    "caption": "深灰色长款大衣，戴白色头盔，骑蓝色电动车，前车筐有红色袋子"
+  },
+  {
+    "path": "sequence/28.png",
+    "sha256": "3f4dd2dcb8d4063b7d804d6457da2e8e883651aa9ad0a13c8910c567f4a863bf",
+    "camera": "D",
+    "time": "14:40",
+    "caption": "穿深绿色外套步行，推浅灰色婴儿车",
+    "source": "AI 合成 · 校对标注"
+  },
+  {
+    "path": "carla/rgb_4311.png",
+    "sha256": "b8219c3f08b2d47fe509f11fe529ef3d2bec7ad076176006c03ed6d6d4b04b73",
+    "time": "17:52",
+    "camera": "D",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "黄昏路口，绿灯，棕榈树和黄色汽车"
+  },
+  {
+    "path": "carla/rgb_1540.png",
+    "sha256": "366a1f5bd5c03b71a5fb7f88189ae0b83d6f7cf8b649bb8c8c77e190e8385020",
+    "time": "20:36",
+    "camera": "B",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "夜间路口，雨后路面反光，斑马线和路灯，路边有汽车"
+  },
+  {
+    "path": "carla/rgb_2355.png",
+    "sha256": "491bad6099a581ad5b261b87d01bae028868ad0bf25a7ae97e156c6e8e853d11",
+    "time": "21:08",
+    "camera": "C",
+    "source": "IPL-CARLA · 道路对照",
+    "caption": "夜间黑暗路口，远处有骑车人，路边停有汽车"
+  }
+]

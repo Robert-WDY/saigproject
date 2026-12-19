@@ -1,0 +1,2208 @@
+[
+  {
+    "path": "coco/105014.jpg",
+    "caption": "木质餐盒盛放着色彩鲜艳的三明治、蔬菜和米饭，橙色叉子置于其旁。",
+    "category": "餐饮",
+    "sha256": "f35e364bb8237ad5609f4e3a11220996b8417bd5241216aae82510f8ea368c14",
+    "camera": "A",
+    "time": "12:01",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "便当",
+      "蔬菜米饭"
+    ],
+    "credit": {
+      "author": "gamene",
+      "title": "lentil rice bento",
+      "url": "https://www.flickr.com/photos/gamene/6933079123/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/110972.jpg",
+    "caption": "黑熊在林间草地上低头觅食。",
+    "category": "动物",
+    "sha256": "ec73a8372fe4579490693690ff4b56510af5ce4ce830642eb05c01f2baa58f91",
+    "camera": "B",
+    "time": "14:08",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "黑熊",
+      "在森林行走"
+    ],
+    "credit": {
+      "author": "George Pankewytch",
+      "title": "IMG_4576_1f",
+      "url": "https://www.flickr.com/photos/gwp57/8046866985/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/113051.jpg",
+    "caption": "暗色小船停靠在石桥下，水面波光粼粼。",
+    "category": "交通",
+    "sha256": "08e92ec10d2b3b5e1308e6853d50846fb11f718b57d1c4e32e302f8be7aac6a6",
+    "camera": "C",
+    "time": "16:15",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "小船",
+      "停靠在桥下"
+    ],
+    "credit": {
+      "author": "Charles Hutchins",
+      "title": "Parked Boat",
+      "url": "https://www.flickr.com/photos/celesteh/5946397184/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/113403.jpg",
+    "caption": "三只泰迪熊在床铺上，白色、棕色、深棕色，依偎着。",
+    "category": "日用",
+    "sha256": "ff974f9495b64648225c9c6fc2d13e642fec69033aa46a524596cb77c5a02224",
+    "camera": "D",
+    "time": "18:22",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "床上的毛绒玩具",
+      "泰迪熊"
+    ],
+    "credit": {
+      "author": "dbgg1979",
+      "title": "who said 3's a crowd?",
+      "url": "https://www.flickr.com/photos/dbgg1979/3713015524/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/12062.jpg",
+    "caption": "白色绵羊和羊羔在围栏内。",
+    "category": "动物",
+    "sha256": "319d58f0fa008d076b766671a5b607f94614f6005f773adced54a57567aa28fb",
+    "camera": "A",
+    "time": "20:29",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "绵羊",
+      "羊羔"
+    ],
+    "credit": {
+      "author": "-JvL-",
+      "title": "Mommy?",
+      "url": "https://www.flickr.com/photos/-jvl-/9086068242/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/127494.jpg",
+    "caption": "炒青菜配肉块，白盘盛放，汤汁微润。",
+    "category": "餐饮",
+    "sha256": "65d47087b3c665d64aad0120658b00ac08dc9875597a5f8d801da4f70933f7fd",
+    "camera": "B",
+    "time": "22:36",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "炒青菜"
+    ],
+    "credit": {
+      "author": "Krista",
+      "title": "sriphraphai chinese broccoli with crispy pork",
+      "url": "https://www.flickr.com/photos/scaredykat/4066113855/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/132329.jpg",
+    "caption": "冰箱内放着三瓶透明瓶装水和一个深色瓶子。",
+    "category": "家居",
+    "sha256": "78a2bdb448e5729fe89f9a4c768bdf6164ccb992e52aa7469d3c4c82a8707e49",
+    "camera": "C",
+    "time": "07:13",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "冰箱",
+      "水瓶"
+    ],
+    "credit": {
+      "author": "Eric Chan",
+      "title": "stocking up on water for my next hike",
+      "url": "https://www.flickr.com/photos/maveric2003/4142321546/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/147745.jpg",
+    "caption": "两辆白色卡车停在泥泞道路上，天空阴沉。",
+    "category": "交通",
+    "sha256": "2297abddf7dbbcbf4be69b6e950b7bb3ff5cdc31834820c427a1599ed656ef16",
+    "camera": "D",
+    "time": "09:20",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "白色卡车",
+      "货车"
+    ],
+    "credit": {
+      "author": "Kevin",
+      "title": "Skip Hire Edinburgh Truck Front",
+      "url": "https://www.flickr.com/photos/skiphireedinburgh/7160109697/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/15272.jpg",
+    "caption": "红灯亮起，樱花树下，道路设施清晰可见。",
+    "category": "交通",
+    "sha256": "d4a09d9517fea54811b7fabb1274117a107c4cb8fdccfbcae4ced6dd82034ce5",
+    "camera": "A",
+    "time": "11:27",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "花树",
+      "红灯",
+      "信号灯"
+    ],
+    "credit": {
+      "author": "Yoshikazu TAKADA",
+      "title": "Sakura and Traffic Light",
+      "url": "https://www.flickr.com/photos/yoshikazut/8584364941/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/153217.jpg",
+    "caption": "一辆摩托车停在草地旁。",
+    "category": "交通",
+    "sha256": "fdc6c58a35f90ea7cd0c2f14e329466e7892aa51bca56c25312650640cabf9f1",
+    "camera": "B",
+    "time": "13:34",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "摩托车"
+    ],
+    "credit": {
+      "author": "Michael Neel",
+      "title": "P1000059",
+      "url": "https://www.flickr.com/photos/scoregasm/36546844/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/154000.jpg",
+    "caption": "白色卡车载蓝色垃圾箱在工地，天空阴沉。",
+    "category": "交通",
+    "sha256": "4224e841b58048d5568088cd5e7a67b6882a4f8fd3dda928ac7ea97a864bfe76",
+    "camera": "C",
+    "time": "15:41",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "垃圾车",
+      "白色卡车"
+    ],
+    "credit": {
+      "author": "Kevin",
+      "title": "Skip Hire Edinburgh Skip Truck",
+      "url": "https://www.flickr.com/photos/skiphireedinburgh/7345318588/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/154213.jpg",
+    "caption": "圆形金属烤盘内装着未烤的面饼，旁边放着剪刀，置于木质桌面上。",
+    "category": "日用",
+    "sha256": "fbb77a1faee6f5aebb6c88c226bdfd4a48764149532381120cd62b9e9771c083",
+    "camera": "D",
+    "time": "17:48",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "烤盘",
+      "模具"
+    ],
+    "credit": {
+      "author": "Lenore Edman",
+      "title": "Trim edges",
+      "url": "https://www.flickr.com/photos/lenore-m/291975294/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/15746.jpg",
+    "caption": "红色消防栓立于绿草间，背景有房屋与树木，天气晴朗。",
+    "category": "交通",
+    "sha256": "ba79e69d4272bc31ea4fb9f3731e020a9c8acf1fbf3b6ffb78528d70e2e183f7",
+    "camera": "A",
+    "time": "19:55",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "红色消防栓"
+    ],
+    "credit": {
+      "author": "piddix",
+      "title": "Robot Fire Hydrant",
+      "url": "https://www.flickr.com/photos/7577384@N04/3517907686/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/166642.jpg",
+    "caption": "大象在岩石间行走，背景有木桥和绿树。",
+    "category": "动物",
+    "sha256": "7505cf2fe933b1652e652b8c7fb5600a9fef255b7ef06f0ad7e41e3465287738",
+    "camera": "B",
+    "time": "22:02",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "大象"
+    ],
+    "credit": {
+      "author": "Jeremy Thompson",
+      "title": "Busch Gardens Tampa",
+      "url": "https://www.flickr.com/photos/rollercoasterphilosophy/6977687239/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/167353.jpg",
+    "caption": "木制时钟，圆形表盘。",
+    "category": "家居",
+    "sha256": "8e6737773e7548e3fc299c7dc5e255b5997c0b05e08423f016b277719e8232a0",
+    "camera": "C",
+    "time": "06:39",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "木钟",
+      "时钟"
+    ],
+    "credit": {
+      "author": "Elliott Brown",
+      "title": "Tintinhull House - inside - clock",
+      "url": "https://www.flickr.com/photos/ell-r-brown/7178592902/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/17182.jpg",
+    "caption": "木制讲台，深蓝书本，黑板，苹果，木椅，教室，晴天，无车，无路，无设施。",
+    "category": "家居",
+    "sha256": "0ec7cbf35b5ff0352f9da0653eda2aaf5b578e7f2b5c8480c5b6c19fd2435141",
+    "camera": "D",
+    "time": "08:46",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "教室",
+      "黑板",
+      "课桌"
+    ],
+    "credit": {
+      "author": "Corey Leopold",
+      "title": "Frontier Classroom",
+      "url": "https://www.flickr.com/photos/cleopold73/2906486794/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/186282.jpg",
+    "caption": "电脑桌，白色，桌面有键盘、鼠标、显示器、音箱，背景蓝墙。",
+    "category": "数码",
+    "sha256": "73c0456e323cfed4d729360302c86b5a4cefca1257e2ae9e30a04deda0b35e14",
+    "camera": "A",
+    "time": "10:53",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "台式电脑",
+      "显示器",
+      "音箱"
+    ],
+    "credit": {
+      "author": "DeclanTM",
+      "title": "New iMac",
+      "url": "https://www.flickr.com/photos/declanjewell/5812924771/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/189078.jpg",
+    "caption": "白色盘子上摆放着香蕉、苹果、橙子和红椒，阳光明媚，无雨。",
+    "category": "餐饮",
+    "sha256": "be35d8cf9253deefe62871e6abb91f26f345787ed4dfb54de6b3aed7deade662",
+    "camera": "B",
+    "time": "13:00",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "水果",
+      "苹果",
+      "香蕉"
+    ],
+    "credit": {
+      "author": "Krista",
+      "title": "putahracsa fruit plate",
+      "url": "https://www.flickr.com/photos/scaredykat/4430551771/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/192191.jpg",
+    "caption": "烤箱里烤着披萨，上面放着一盒披萨。",
+    "category": "家居",
+    "sha256": "f83a0d30504559d85c366bbedccac4b432c73f7bf159a61f075e5e4b938e9a72",
+    "camera": "C",
+    "time": "15:07",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "厨房",
+      "炉灶",
+      "烤箱"
+    ],
+    "credit": {
+      "author": "Zepfanman.com",
+      "title": "The Official Pizza of Halloween",
+      "url": "https://www.flickr.com/photos/zepfanman/8154240196/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/194746.jpg",
+    "caption": "烤箱里食物滴落在底层。",
+    "category": "家居",
+    "sha256": "08e39064a965e47d55df33298f53892e1f7dd4f1c1a4715dd73c0d471a8f70b5",
+    "camera": "D",
+    "time": "17:14",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "烤箱"
+    ],
+    "credit": {
+      "author": "Nicole",
+      "title": "I'm cooking impaired",
+      "url": "https://www.flickr.com/photos/inmysparetime/174081185/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/196759.jpg",
+    "caption": "白色货车停在停车场，车身上有薯片广告，天空晴朗。",
+    "category": "交通",
+    "sha256": "91e7ce017c2bb00c5fb22919f12749823d371b1c4664cdaccc0a2854bc992710",
+    "camera": "A",
+    "time": "19:21",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "白色面包车"
+    ],
+    "credit": {
+      "author": "Rusty Clark ~ 100K Photos",
+      "title": "Lays Potato Chip Truck",
+      "url": "https://www.flickr.com/photos/rusty_clark/9356649003/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/198641.jpg",
+    "caption": "黑猫趴在白色笔记本电脑上，旁边是显示器和摄像头。",
+    "category": "数码",
+    "sha256": "b8bdd114e61026dc29f487c9ff4ef4286fb3e961b1661651c472c680eb04c372",
+    "camera": "B",
+    "time": "21:28",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "黑猫",
+      "笔记本电脑"
+    ],
+    "credit": {
+      "author": "Ben Loomis",
+      "title": "Computer Access Denial Cat",
+      "url": "https://www.flickr.com/photos/czarcats/4346863707/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/206218.jpg",
+    "caption": "黑色越野车，停在室内，车顶放着笔记本电脑。",
+    "category": "数码",
+    "sha256": "74426999cd1b58aac06353d2afac10c9e6a8c3bbfeb05abfd3386801c47c035d",
+    "camera": "C",
+    "time": "06:05",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "电脑",
+      "办公桌"
+    ],
+    "credit": {
+      "author": "Mechatronics Guy",
+      "title": "Science Tripod, V01.",
+      "url": "https://www.flickr.com/photos/38462165@N05/7161410855/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/223789.jpg",
+    "caption": "白色洗手池，红色花瓣散落，玻璃置物架上摆放着香薰蜡烛和护肤品，背景是米色瓷砖墙。",
+    "category": "家居",
+    "sha256": "41841d3779a3caafc02c4e815904313d71a2864be1b54513a58be4a146bdf7aa",
+    "camera": "D",
+    "time": "08:12",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "洗手池",
+      "水龙头"
+    ],
+    "credit": {
+      "author": "Hotel Kursaal &amp; Ausonia",
+      "title": "Hotel Kursaal & Ausonia Rooms",
+      "url": "https://www.flickr.com/photos/hotel_kursaal_ausonia/3921778723/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/232348.jpg",
+    "caption": "银色烤面包机在瓷砖台面上，插着电源线。",
+    "category": "家居",
+    "sha256": "2c8120553032e12232a900a098b4d42b57c02818eba56b36485ef541bb750a72",
+    "camera": "A",
+    "time": "10:19",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "烤面包机",
+      "吐司机"
+    ],
+    "credit": {
+      "author": "Michael (a.k.a. moik) McCullough",
+      "title": "Toaster",
+      "url": "https://www.flickr.com/photos/ex_magician/5926562644/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/234779.jpg",
+    "caption": "两个夹肉汉堡放在白色盘子里。",
+    "category": "餐饮",
+    "sha256": "e970cc6cf1f21dbcda6dc8475bf06375e91948f7de358c25dcfd58025e102ba9",
+    "camera": "B",
+    "time": "12:26",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "汉堡"
+    ],
+    "credit": {
+      "author": "Whitney",
+      "title": "Sloppy Joes",
+      "url": "https://www.flickr.com/photos/whitneyinchicago/4440872984/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/236784.jpg",
+    "caption": "两只狗在沙发上休息，黑色和棕白相间，室内光线柔和。",
+    "category": "动物",
+    "sha256": "cdd94432188f912462ec36a51f6e17efe537e472ef427654d37f26cf76bea4e7",
+    "camera": "C",
+    "time": "14:33",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "沙发上睡觉的狗"
+    ],
+    "credit": {
+      "author": "Steven Saus",
+      "title": "Image011",
+      "url": "https://www.flickr.com/photos/uriel1998/2222474135/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/238866.jpg",
+    "caption": "糖霜甜甜圈整齐排列在烤架上，黑白照片呈现。",
+    "category": "餐饮",
+    "sha256": "b5c7319f674a5eb9dd9f7374fd5142053ee13c81b036352e067bf53245f5a75f",
+    "camera": "D",
+    "time": "16:40",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "甜甜圈"
+    ],
+    "credit": {
+      "author": "Steve Snodgrass",
+      "title": "Glazed Donuts at Mr. Donuts & Kolaches",
+      "url": "https://www.flickr.com/photos/stevensnodgrass/6610035555/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/244411.jpg",
+    "caption": "两头黑牛在绿草地上吃草，远处有道路和树木，天空晴朗。",
+    "category": "动物",
+    "sha256": "c44b35401825f62c63dc9c9503f0c0b77d94ed1f25b44439236d4b81b604bccd",
+    "camera": "B",
+    "time": "20:54",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "草地上的牛"
+    ],
+    "credit": {
+      "author": "Simmy&#x27;s Photography",
+      "title": "Two Aberdeen Angus Cows",
+      "url": "https://www.flickr.com/photos/simmysphotos/7442803416/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/248314.jpg",
+    "caption": "办公桌上有电脑、餐盒、鼠标和计算器，阳光明媚，桌旁有办公椅。",
+    "category": "数码",
+    "sha256": "b6b1cf5511ed5a690b596376813360b46b180c3fa8c3c3ef9cead9b5647f87e1",
+    "camera": "C",
+    "time": "05:31",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "笔记本电脑",
+      "办公桌"
+    ],
+    "credit": {
+      "author": "Taiyo FUJII",
+      "title": "satellite office",
+      "url": "https://www.flickr.com/photos/t_trace/428244913/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/248631.jpg",
+    "caption": "银色笔记本电脑，红色鼠标，桌面，连接线，室内。",
+    "category": "数码",
+    "sha256": "45ea37728704ce7d5a62ff39c68ab4a1d149cdd743414c0a5455524ea337150a",
+    "camera": "D",
+    "time": "07:38",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "笔记本电脑",
+      "鼠标"
+    ],
+    "credit": {
+      "author": "Abdulla Al Muhairi",
+      "title": "تشغيل أخير",
+      "url": "https://www.flickr.com/photos/serdal/6856333555/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/252332.jpg",
+    "caption": "红色八角形停车标志，停在绿树丛中，天气晴朗，无其他交通设施。",
+    "category": "交通",
+    "sha256": "f2545620c6878bd0faf03dff4f32409a174c1f52bae525170f014abbaae4294b",
+    "camera": "A",
+    "time": "09:45",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "红色停车标志",
+      "停止标志"
+    ],
+    "credit": {
+      "author": "Elliott Brown",
+      "title": "Gordes - Stop sign",
+      "url": "https://www.flickr.com/photos/ell-r-brown/5836914735/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/272364.jpg",
+    "caption": "三只长颈鹿在树下吃着食物，天气晴朗，有铁网篮子，背景有树木和围栏。",
+    "category": "动物",
+    "sha256": "a412c21283703aa8822175e319638957a0fbb1e0c909d302a5c27a6188b94989",
+    "camera": "B",
+    "time": "11:52",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "长颈鹿"
+    ],
+    "credit": {
+      "author": "temaki",
+      "title": "キリン（giraffe）",
+      "url": "https://www.flickr.com/photos/_temaki_/3262516437/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/27932.jpg",
+    "caption": "深蓝色棒球帽与手套置于沙地上，倚靠在黑色立柱旁。",
+    "category": "日用",
+    "sha256": "9ab6d8c5a124427d77add9827dc6ad58ce94efb003c34e5e20699acd82f43731",
+    "camera": "C",
+    "time": "13:59",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "棒球帽",
+      "棒球"
+    ],
+    "credit": {
+      "author": "Ron Cantrell",
+      "title": "Beit Shemesh Hat and Mitt",
+      "url": "https://www.flickr.com/photos/roncantrell/837387952/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/288882.jpg",
+    "caption": "两只长颈鹿在动物园里，一只低头，一只抬头，背景是蓝天和树木。",
+    "category": "动物",
+    "sha256": "f26b300b60b63e438dd0b7d4448165cf8fc510071810ee062739adf5e509e610",
+    "camera": "D",
+    "time": "16:06",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "长颈鹿"
+    ],
+    "credit": {
+      "author": "Eleanor",
+      "title": "Giraffes Necking",
+      "url": "https://www.flickr.com/photos/daughterdragon/8246389680/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/290833.jpg",
+    "caption": "斑马和小斑马在草地上吃草，天气晴朗，有铁丝网围栏。",
+    "category": "动物",
+    "sha256": "79ad81b31814f88c4431f96f18fbbbb0a4a95ed00075161745eac0498c519f09",
+    "camera": "A",
+    "time": "18:13",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "吃草的斑马"
+    ],
+    "credit": {
+      "author": "popofatticus",
+      "title": "zebras, big and small",
+      "url": "https://www.flickr.com/photos/barretthall/169854910/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/313130.jpg",
+    "caption": "银色冰箱立于木质柜旁，微波炉与纸巾盒整齐摆放。",
+    "category": "家居",
+    "sha256": "3572b83c43004ac3616ffc05705971f62da2a35c4031efaae6ffe52d9bafa109",
+    "camera": "B",
+    "time": "20:20",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "冰箱",
+      "微波炉"
+    ],
+    "credit": {
+      "author": "Andrew Michael Nathan",
+      "title": "Medical Fridge Closed",
+      "url": "https://www.flickr.com/photos/digitaldrew/4930439332/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/322829.jpg",
+    "caption": "白色铁艺长椅静置在绿草坪上，背景是茂密的绿篱。",
+    "category": "家居",
+    "sha256": "2794b1a61bda419edf111b0b4a4114b96d22b923bbdff49286a37c8bb04bb34f",
+    "camera": "C",
+    "time": "22:27",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "白色长椅"
+    ],
+    "credit": {
+      "author": "Dave Catchpole",
+      "title": "Anglesey Abbey, Lode 17-08-10",
+      "url": "https://www.flickr.com/photos/yaketyyakyak/4923653485/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/343076.jpg",
+    "caption": "一只虎斑猫趴在笔记本电脑上，眼神警觉。",
+    "category": "动物",
+    "sha256": "b3b75e4a3ad7dd8b211680c4bcf1288f7d3bea2aa360358752b3d1640015e8b0",
+    "camera": "A",
+    "time": "09:11",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "虎斑猫",
+      "笔记本电脑"
+    ],
+    "credit": {
+      "author": "Zepfanman.com",
+      "title": "Warm laptop hangin",
+      "url": "https://www.flickr.com/photos/zepfanman/3940136096/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/343934.jpg",
+    "caption": "蓝色摩托车停在涂鸦墙前，地面有破损。",
+    "category": "交通",
+    "sha256": "98a658b99162f68d6c427253b4564914dc1e62e458ff4dae03cd7d29d1e9d245",
+    "camera": "B",
+    "time": "11:18",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "蓝色摩托车",
+      "涂鸦"
+    ],
+    "credit": {
+      "author": "Newtown grafitti",
+      "title": "MOTORCYCLE PARKING...",
+      "url": "https://www.flickr.com/photos/newtown_grafitti/10051858643/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/345469.jpg",
+    "caption": "店内货架上摆放着不同口味的甜甜圈。",
+    "category": "餐饮",
+    "sha256": "d75629108a0e46d3b1826862b5bae9a1b75ccc4c635411ec12167390c6f83f72",
+    "camera": "C",
+    "time": "13:25",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "甜甜圈",
+      "糕点"
+    ],
+    "credit": {
+      "author": "Qfamily",
+      "title": "New Donuts",
+      "url": "https://www.flickr.com/photos/dasqfamily/727119465/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/347930.jpg",
+    "caption": "棕狗坐沙发，背景有彩色抱枕。",
+    "category": "动物",
+    "sha256": "fff3dce10857486d2b36df904bc01807096373513a4a0508d84dda293fa979fe",
+    "camera": "D",
+    "time": "15:32",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "沙发上的小狗"
+    ],
+    "credit": {
+      "author": "Charles Willgren",
+      "title": "Couch Buffy",
+      "url": "https://www.flickr.com/photos/charkes/4377071026/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/352900.jpg",
+    "caption": "白色盘中盛着黄色面条与绿色西兰花，搭配着奶油酱汁。",
+    "category": "餐饮",
+    "sha256": "9a1477fd6e460794bff330599c0417377e8622f01ef006c9c0b2bd01883a2a05",
+    "camera": "A",
+    "time": "17:39",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "意面",
+      "面条"
+    ],
+    "credit": {
+      "author": "Rex Roof",
+      "title": "Garlic Pasta & Broccoli",
+      "url": "https://www.flickr.com/photos/rexroof/3315841832/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/360393.jpg",
+    "caption": "披萨在烤盘上，红色番茄和奶酪，正在准备中。",
+    "category": "餐饮",
+    "sha256": "00723fd47795b91bf6fc2fbdc35982cddf3b7150eee9366ce944527181ed74ee",
+    "camera": "B",
+    "time": "19:46",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "披萨",
+      "比萨"
+    ],
+    "credit": {
+      "author": "Des",
+      "title": "IMG_7479",
+      "url": "https://www.flickr.com/photos/film_fatale/6533098435/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/389933.jpg",
+    "caption": "棕黄色狗趴在沙发上，眼神专注。",
+    "category": "动物",
+    "sha256": "27ccfbb2aec33b2e4ff4e03168119ddcbd3aadb021516bb7316d1c9468cca30e",
+    "camera": "C",
+    "time": "21:53",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "狗狗"
+    ],
+    "credit": {
+      "author": "Charles Willgren",
+      "title": "Couch Buffy",
+      "url": "https://www.flickr.com/photos/charkes/4376326145/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/392818.jpg",
+    "caption": "一只穿花衣的小狗嘴里叼着绿色网球。",
+    "category": "动物",
+    "sha256": "8918cd7c88cfe2bf32a8417abf5ad4a0402d677573c149fb29de7a6b9b6490f5",
+    "camera": "D",
+    "time": "06:30",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "小狗",
+      "网球"
+    ],
+    "credit": {
+      "author": "Jelene Morris",
+      "title": "First boat ride",
+      "url": "https://www.flickr.com/photos/jelene/3572256424/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/402992.jpg",
+    "caption": "一群棕色牛在草地上休息。",
+    "category": "动物",
+    "sha256": "b9cc1890060b933404595e43d5f8001fa2e3bfb4da2903f363d384c6a92c1bba",
+    "camera": "A",
+    "time": "08:37",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "牛群"
+    ],
+    "credit": {
+      "author": "Reading Tom",
+      "title": "Cows",
+      "url": "https://www.flickr.com/photos/16801915@N06/5922506927/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/407524.jpg",
+    "caption": "白色盘中盛放着奶油意面，点缀着绿色西兰花和粉色肉块。",
+    "category": "餐饮",
+    "sha256": "9224c110ba73a25ff895f7e67347be76abd7df7acc588c91539c4a452d6f1788",
+    "camera": "B",
+    "time": "10:44",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "西兰花"
+    ],
+    "credit": {
+      "author": "WordRidden",
+      "title": "Creamy pasta",
+      "url": "https://www.flickr.com/photos/wordridden/1537200374/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/409630.jpg",
+    "caption": "白色键盘和银色鼠标摆放在桌面上。",
+    "category": "数码",
+    "sha256": "520fc714c72300233fbeef5ef510d533db8fcdcb4c092c51e4464a399c168520",
+    "camera": "C",
+    "time": "12:51",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "白色键盘",
+      "鼠标"
+    ],
+    "credit": {
+      "author": "Damien Pollet",
+      "title": "flat and small",
+      "url": "https://www.flickr.com/photos/damienpollet/4303330016/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/426166.jpg",
+    "caption": "青色自行车停在红墙建筑前，路边有路灯和绿门。",
+    "category": "交通",
+    "sha256": "898e8d59cef547eb784066bd529f6a2f22c05ee0beddba310b7cd7c7531f7e6b",
+    "camera": "D",
+    "time": "14:58",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "自行车",
+      "绿色门"
+    ],
+    "credit": {
+      "author": "Talbot Troy",
+      "title": "Blue Bike",
+      "url": "https://www.flickr.com/photos/rustydarbonne/2319776213/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/42889.jpg",
+    "caption": "戴眼镜的泰迪熊坐在红色桌前，旁边有麦克风和键盘。",
+    "category": "日用",
+    "sha256": "8a5181cdf9425417913d378a6f64833e606586202e9297ad308c4c95fc38e025",
+    "camera": "A",
+    "time": "17:05",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "毛绒玩具",
+      "泰迪熊"
+    ],
+    "credit": {
+      "author": "BLOG EFL",
+      "title": "Podcast Bear",
+      "url": "https://www.flickr.com/photos/grahamstanley/67531548/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/434297.jpg",
+    "caption": "盘中鸡肉配蔬菜，白盘盛放，阳光明媚。",
+    "category": "餐饮",
+    "sha256": "1d8845dab875af4f2893ebfa3e89c7346c77274efdfe3c7d71c7ae06ccd0ae30",
+    "camera": "B",
+    "time": "19:12",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "蔬菜",
+      "餐盘"
+    ],
+    "credit": {
+      "author": "Yortw",
+      "title": "Homemade Chicken Sandwich",
+      "url": "https://www.flickr.com/photos/yortw/5194394266/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/440507.jpg",
+    "caption": "蓝色行李箱系紫色带，置于木质地板上，旁边放着鞋子。",
+    "category": "日用",
+    "sha256": "a92c7e1e6b6da7c415792275882c60ee02fe291458f27539b49250b987880eef",
+    "camera": "C",
+    "time": "21:19",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "蓝色行李箱"
+    ],
+    "credit": {
+      "author": "Hajime NAKANO",
+      "title": "Suitcase",
+      "url": "https://www.flickr.com/photos/jetalone/81948760/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/446522.jpg",
+    "caption": "黑狗卧在花布扶手椅上，室内静谧。",
+    "category": "动物",
+    "sha256": "5be429c41a46270ced8ea13212b6f02302e00158d9a1040ea336ec5630237ed3",
+    "camera": "A",
+    "time": "08:03",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "黑狗",
+      "扶手椅"
+    ],
+    "credit": {
+      "author": "Emma Jane",
+      "title": "Will on his chair in the kitchen",
+      "url": "https://www.flickr.com/photos/emmajane/414738646/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/447522.jpg",
+    "caption": "绿色盘子盛着炒菜，白米饭，蔬菜颜色多样。",
+    "category": "餐饮",
+    "sha256": "a2fd5c746e964d161f95b260799ebe7a723b319e22072b32fce8d47029f1a977",
+    "camera": "B",
+    "time": "10:10",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "米饭"
+    ],
+    "credit": {
+      "author": "ocbgraue",
+      "title": "Broccoli, onion, tomato, rice 2/5",
+      "url": "https://www.flickr.com/photos/graue/6847896207/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/453040.jpg",
+    "caption": "白色三层蛋糕，装饰鲜花，户外婚礼场景，阳光明媚。",
+    "category": "餐饮",
+    "sha256": "a2487091b242be566698a97acb505a94282fad01ba9a8ef40ce420386b5294ee",
+    "camera": "C",
+    "time": "12:17",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "蛋糕",
+      "鲜花"
+    ],
+    "credit": {
+      "author": "David Jones",
+      "title": "Chelsea's cake",
+      "url": "https://www.flickr.com/photos/jonesdlwa/8834178988/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/463037.jpg",
+    "caption": "银色老式飞机停在草地上，天空多云。",
+    "category": "交通",
+    "sha256": "7223596aa1f6d0e1cf2c2634a23671809975105dd03e59390474946b4f1eb914",
+    "camera": "D",
+    "time": "14:24",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "飞机"
+    ],
+    "credit": {
+      "author": "Jessica Paterson",
+      "title": "Sir James Young Simpson",
+      "url": "https://www.flickr.com/photos/modernrelics/5601865726/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/475678.jpg",
+    "caption": "多款行李箱堆叠，色彩各异，系着标签，静置在室内。",
+    "category": "日用",
+    "sha256": "90536452d9eab598526aca535f1e7894e1668b05ea51c32738b37d2c260f3753",
+    "camera": "A",
+    "time": "16:31",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "彩色行李箱"
+    ],
+    "credit": {
+      "author": "Britta Frahm",
+      "title": "japanese luggage",
+      "url": "https://www.flickr.com/photos/20918261@N00/3337847570/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/490413.jpg",
+    "caption": "美国航空客机在机场跑道上滑行，天空晴朗，铁丝网围栏清晰可见。",
+    "category": "交通",
+    "sha256": "84c861cb5cda260415fdb0d8bd8798802c692316f2773f3b5e78a3392adad079",
+    "camera": "B",
+    "time": "18:38",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "客机",
+      "飞机"
+    ],
+    "credit": {
+      "author": "Piper",
+      "title": "ERJ-135",
+      "url": "https://www.flickr.com/photos/unfinishedportrait/7228076248/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/495448.jpg",
+    "caption": "三层白色蛋糕，粉色花朵装饰，置于玻璃蛋糕架上。",
+    "category": "餐饮",
+    "sha256": "048eaf322b75935f7441845d441567d55ebcedea1a1c9f3cbe628b35bb01120d",
+    "camera": "C",
+    "time": "20:45",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "蛋糕"
+    ],
+    "credit": {
+      "author": "geraldines cakes",
+      "title": "cake 1",
+      "url": "https://www.flickr.com/photos/geraldinescakes/9678307057/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/496722.jpg",
+    "caption": "红色邮筒立于路边，道路两旁有房屋，天空阴沉，车辆行驶。",
+    "category": "交通",
+    "sha256": "6abe364ecc4b12851db8a2ebf9beb5c680b872fc40018aa424b00cba8f305a78",
+    "camera": "D",
+    "time": "22:52",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "红色邮筒"
+    ],
+    "credit": {
+      "author": "Post Box",
+      "title": "DH1 13 - ERII lampbox, Durham",
+      "url": "https://www.flickr.com/photos/postbox_lover/3172117736/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/498919.jpg",
+    "caption": "橙色水果堆叠，绿梨与橙子，市场摊位，晴天，无交通工具，道路设施清晰。",
+    "category": "餐饮",
+    "sha256": "207e1007cad81d6fdb5e4061c0a652c351b217c23570dbe0bac920929841d537",
+    "camera": "A",
+    "time": "07:29",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "水果",
+      "橙子",
+      "香蕉"
+    ],
+    "credit": {
+      "author": "Dottie Day",
+      "title": "Fruit in the market",
+      "url": "https://www.flickr.com/photos/dottieday/508669075/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/514376.jpg",
+    "caption": "城市街道，电车行驶，绿树成荫，晴天。",
+    "category": "交通",
+    "sha256": "951d0f6e435a5cafbdc7fa40f8e5f42467c0ecb2259576c7ffc2eb784e3193a7",
+    "camera": "C",
+    "time": "11:43",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "有轨电车",
+      "火车"
+    ],
+    "credit": {
+      "author": "Yuri Levchenko",
+      "title": "Street tram",
+      "url": "https://www.flickr.com/photos/i8ipod/8750726399/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/522940.jpg",
+    "caption": "红色八角形停车标志，涂鸦“STOP”和“BELIEVING”，背景山林，天气阴沉，道路旁有铁丝网围栏。",
+    "category": "交通",
+    "sha256": "aa5f5a572998b2b8e100c7da7b8846df5e1d7b264212216792cf3cb30e28fd41",
+    "camera": "D",
+    "time": "13:50",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "停车标志"
+    ],
+    "credit": {
+      "author": "Gloria Cabada-Leman",
+      "title": "Stop sign outside Bozeman MT",
+      "url": "https://www.flickr.com/photos/67238971@N04/8560913618/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/524108.jpg",
+    "caption": "银色摩托车整齐排列在户外，阳光明媚。",
+    "category": "交通",
+    "sha256": "34cefc4522682be5b9b481e2f4b76b46219f48885438db8019ec126cecfaf6c5",
+    "camera": "A",
+    "time": "15:57",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "摩托车"
+    ],
+    "credit": {
+      "author": "Dave_S.",
+      "title": "BSA Gold Star",
+      "url": "https://www.flickr.com/photos/david_e_smith/7574728256/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/53994.jpg",
+    "caption": "红色停车计时器立于路边，周围绿植环绕，天气晴朗。",
+    "category": "交通",
+    "sha256": "0f1eb7ded7f9443a89430ccdf4375f58ec10185f76afef4f4ff23f15c856780e",
+    "camera": "B",
+    "time": "18:04",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "停车计时器"
+    ],
+    "credit": {
+      "author": "vxla",
+      "title": "HPIM6932",
+      "url": "https://www.flickr.com/photos/vxla/2851509696/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/540928.jpg",
+    "caption": "黑猫在木制摇椅下行走，阳光明媚，地面有木质地板。",
+    "category": "动物",
+    "sha256": "7ae22ea3eb26ad5e692bc358d9906c49c3b9135993a99c9d489893567b1c8fcc",
+    "camera": "C",
+    "time": "20:11",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "黑猫"
+    ],
+    "credit": {
+      "author": "Vincent van der Heijden",
+      "title": "eames and my kitty",
+      "url": "https://www.flickr.com/photos/flo_and_me/3373335806/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/542625.jpg",
+    "caption": "一只乌鸦停在路边停车计时器上，背景是城市街道，有车辆和绿树。",
+    "category": "动物",
+    "sha256": "96bcf0e82d56c029bbb5f440727dbd0daf156a14327a5a83d6fd68ba67f62712",
+    "camera": "D",
+    "time": "22:18",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "鸟",
+      "停车计时器"
+    ],
+    "credit": {
+      "author": "Paul Sableman",
+      "title": "Bird On Parking Meter",
+      "url": "https://www.flickr.com/photos/pasa/9089660689/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/546829.jpg",
+    "caption": "白色小狗坐在木椅上，周围是绿植和小路，天气晴朗。",
+    "category": "动物",
+    "sha256": "777a4b64d474ba0dc0b2f7094dae7b894aa50a5f701e7fda781b45094d27c28f",
+    "camera": "A",
+    "time": "06:55",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "白狗",
+      "长椅"
+    ],
+    "credit": {
+      "author": "John Kim",
+      "title": "Taking a Break",
+      "url": "https://www.flickr.com/photos/jaykay-zephyr/3602461508/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/552902.jpg",
+    "caption": "斑马在草地上吃草，背景是树林，天气晴朗。",
+    "category": "动物",
+    "sha256": "ecae0002c2e7c82e63a47c377d92d05a9d340dbe283e2c4a0fdfe21627e77885",
+    "camera": "B",
+    "time": "09:02",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "斑马",
+      "吃草"
+    ],
+    "credit": {
+      "author": "Brad Greenlee",
+      "title": "Zebra",
+      "url": "https://www.flickr.com/photos/bgreenlee/8603855827/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/553664.jpg",
+    "caption": "红色笔记本电脑，桌面整洁，书架背景，阳光明媚。",
+    "category": "数码",
+    "sha256": "69d32a91d82468a3c3140cc844586f1fe790d780afa7b44fc2391f2082de7f18",
+    "camera": "C",
+    "time": "11:09",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "红色笔记本电脑"
+    ],
+    "credit": {
+      "author": "Incase",
+      "title": "Learn_Anywhere.",
+      "url": "https://www.flickr.com/photos/goincase/8359838012/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/56288.jpg",
+    "caption": "三明治在白色盘子上，配以酸黄瓜和小黄椒，背景为电脑和键盘。",
+    "category": "餐饮",
+    "sha256": "6f98dd8e6b6c0d301919aa847ddfc0b9356914219349ea67942b1afbebbd68f9",
+    "camera": "D",
+    "time": "13:16",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "三明治"
+    ],
+    "credit": {
+      "author": "Incase",
+      "title": "Massive Sammich",
+      "url": "https://www.flickr.com/photos/goincase/376779110/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/56545.jpg",
+    "caption": "灰鸟栖于树梢，仰头望天，绿意盎然。",
+    "category": "动物",
+    "sha256": "852f95c0f7d5d72ec994fcead05a2a5501e7459966a360d92c26a5827584c744",
+    "camera": "A",
+    "time": "15:23",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "树枝上的鸟"
+    ],
+    "credit": {
+      "author": "Princess Ruto",
+      "title": "Rainforest bird",
+      "url": "https://www.flickr.com/photos/36302473@N03/9470927378/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/566758.jpg",
+    "caption": "黄色校车停在路边，阳光明媚，道路整洁。",
+    "category": "交通",
+    "sha256": "c2548168a658da18c7f19980f8ca53d2564b6378e33d010f3697b808b09e96e3",
+    "camera": "B",
+    "time": "17:30",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "黄色校车",
+      "公交车"
+    ],
+    "credit": {
+      "author": "Paul Sableman",
+      "title": "Gomez Bus Line",
+      "url": "https://www.flickr.com/photos/pasa/8369612010/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/569917.jpg",
+    "caption": "粉色瓷砖墙，白色洗手台，金属置物架，镜子，水龙头，牙刷，皂块。",
+    "category": "家居",
+    "sha256": "a3115bd6b2d9e14b9805482da784c35eeca0a2dd628ac18c59b1a69a21d40277",
+    "camera": "C",
+    "time": "19:37",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "洗手池"
+    ],
+    "credit": {
+      "author": "lily_nymph",
+      "title": "pink, green and white",
+      "url": "https://www.flickr.com/photos/19038086@N00/5210018208/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/57232.jpg",
+    "caption": "木质棒球棒堆叠成椅，米白包装盒，背景有地球仪。",
+    "category": "家居",
+    "sha256": "d2608c361bce2a50706e7b840819dbc3c01147bacfe35752c4ff59ebb467ce93",
+    "camera": "D",
+    "time": "21:44",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "木椅"
+    ],
+    "credit": {
+      "author": "donhall16",
+      "title": "A chair made from baseball bats #bizarrestuff",
+      "url": "https://www.flickr.com/photos/donhall16/8693708685/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/577584.jpg",
+    "caption": "米色橱柜内嵌微波炉，白色汤碗置于抽屉上。",
+    "category": "家居",
+    "sha256": "9e47eaaf563d2ae9bfebcea80f2616ceb7eaf6c99a0390f0274cfb0068686d77",
+    "camera": "A",
+    "time": "06:21",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "微波炉",
+      "汤碗"
+    ],
+    "credit": {
+      "author": "Chalon Handmade",
+      "title": "Microwave Shelf",
+      "url": "https://www.flickr.com/photos/chalonuk/6206725101/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/578922.jpg",
+    "caption": "红色花束在橙色墙壁前的镜子中反射。",
+    "category": "家居",
+    "sha256": "e8bdc69a8a58ae37aa4289191102f54585bc9dcf96202e061ff574c607c21b6b",
+    "camera": "B",
+    "time": "08:28",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "红色鲜花",
+      "花瓶"
+    ],
+    "credit": {
+      "author": "sburke2478",
+      "title": "Orange Who?",
+      "url": "https://www.flickr.com/photos/14863785@N03/3072908271/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/58111.jpg",
+    "caption": "橘白相间猫咪趴在白色桌面上，眼神慵懒。",
+    "category": "动物",
+    "sha256": "2c476318934bf7b8e6ddbb0bcb119b8ce5ed9409e3444a6b8f8b4622e59fa1fe",
+    "camera": "C",
+    "time": "10:35",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "橘猫"
+    ],
+    "credit": {
+      "author": "AKX_",
+      "title": "On ur desk 2",
+      "url": "https://www.flickr.com/photos/81564552@N00/1432440864/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/6012.jpg",
+    "caption": "香蕉簇拥着红黄果实，背景为蓝绿色花纹布料。",
+    "category": "餐饮",
+    "sha256": "7cd0d627b15c09f373aa613d013fb2d8ae6bd20bcce0d98aa31b963e6bcca495",
+    "camera": "D",
+    "time": "12:42",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "水果",
+      "香蕉"
+    ],
+    "credit": {
+      "author": "Erich Ferdinand",
+      "title": "Fruit Logo",
+      "url": "https://www.flickr.com/photos/erix/4281955635/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/64499.jpg",
+    "caption": "斑马在墙角吃草，阳光明媚，地面有砖块和绿植。",
+    "category": "动物",
+    "sha256": "59e1d75bb19d61b4e6935e1701ca3a4e3abfa4cca546f81a2ca965992f4c9535",
+    "camera": "A",
+    "time": "14:49",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "斑马"
+    ],
+    "credit": {
+      "author": "Yortw",
+      "title": "BZ - Zebras",
+      "url": "https://www.flickr.com/photos/yortw/5083031191/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/66635.jpg",
+    "caption": "白色电脑、键盘、鼠标，桌面整洁，室内光线明亮。",
+    "category": "数码",
+    "sha256": "0969fb5fb163065ac5f0a8ee922db3339a3e099086a40f6d4da4b3254fc1a422",
+    "camera": "B",
+    "time": "16:56",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "台式电脑",
+      "键盘"
+    ],
+    "credit": {
+      "author": "Ian Dick",
+      "title": "Wireless keyboard and mouse",
+      "url": "https://www.flickr.com/photos/ian_d/256415658/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/68765.jpg",
+    "caption": "白色键盘，黑色鼠标，桌面，有线连接，室内场景。",
+    "category": "数码",
+    "sha256": "0c7e7e080936a8120fccf67e21f6142ed8a452e1e9411454b0900923dac247f0",
+    "camera": "C",
+    "time": "19:03",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "键盘",
+      "鼠标"
+    ],
+    "credit": {
+      "author": "DeclanTM",
+      "title": "Keyboard & Mouse",
+      "url": "https://www.flickr.com/photos/declanjewell/1501351467/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/73118.jpg",
+    "caption": "两只米色泰迪熊依偎着，背景是暖色调的木质墙面。",
+    "category": "日用",
+    "sha256": "b99729b8c45705912e2dbf30cdbc201dd599ff75d00b7ef54078b546195dff31",
+    "camera": "D",
+    "time": "21:10",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "泰迪熊",
+      "玩具"
+    ],
+    "credit": {
+      "author": "Raul Ramirez",
+      "title": "Teddy bears...",
+      "url": "https://www.flickr.com/photos/vuarnet/8017027419/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/79408.jpg",
+    "caption": "红色停车标志，树枝横穿，黑白背景，无车辆，无道路。",
+    "category": "交通",
+    "sha256": "a14024d3cd0bc265333e329fd2e71adc3177e727c34293293aebf560135e67ce",
+    "camera": "B",
+    "time": "07:54",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "停车标志"
+    ],
+    "credit": {
+      "author": "Claudio Marinangeli",
+      "title": "OKIMG_5873",
+      "url": "https://www.flickr.com/photos/taymtaym/9734800916/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/79651.jpg",
+    "caption": "三瓶龙舌兰啤酒和两个黄香蕉，木桌上的静物。",
+    "category": "餐饮",
+    "sha256": "05107da6f72e8e495bbfaa0e8d638433cb5fd9c35d43bf193ff2b12db0c684bb",
+    "camera": "C",
+    "time": "10:01",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "饮料瓶",
+      "香蕉"
+    ],
+    "credit": {
+      "author": "morebyless",
+      "title": "Dragon Stout & Guinness",
+      "url": "https://www.flickr.com/photos/morebyless/9659844494/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/7991.jpg",
+    "caption": "盘中放着橙红色的豆子，旁边有蓝柄餐具。",
+    "category": "餐饮",
+    "sha256": "63c6fae2e3defd4bc1c6f346806aef03eb11ccbd7c6bda3e479d1fbafd486db1",
+    "camera": "D",
+    "time": "12:08",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "豆子"
+    ],
+    "credit": {
+      "author": "Sarah Stewart",
+      "title": "Dwarf carrots",
+      "url": "https://www.flickr.com/photos/sarahmstewart/5355551637/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/8762.jpg",
+    "caption": "黄昏时分，绿灯亮起，道路设施清晰可见。",
+    "category": "交通",
+    "sha256": "8b8aa2412ac3502dbb4b8a7d7987359d4049cf70e7177748e907e3ddfa3211ce",
+    "camera": "A",
+    "time": "14:15",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "信号灯",
+      "傍晚"
+    ],
+    "credit": {
+      "author": "Patrick Finnegan",
+      "title": "Stoplight on AZ-90, Sierra Vista on the horizon",
+      "url": "https://www.flickr.com/photos/vax-o-matic/4466652187/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/91654.jpg",
+    "caption": "橙色碗中盛着汤面，汤面上漂浮着葱花和肉片，筷子在碗中。",
+    "category": "餐饮",
+    "sha256": "da28681c7ffbb7b414f60c4f9116a2aa70c6ae23d1b66e9b96319c7b7cbd8d21",
+    "camera": "B",
+    "time": "16:22",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "汤面",
+      "面条"
+    ],
+    "credit": {
+      "author": "Yun Huang Yong",
+      "title": "Lum Cheong Mai Fun",
+      "url": "https://www.flickr.com/photos/goosmurf/8594175012/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "coco/94336.jpg",
+    "caption": "一只猫坐在洗手池里，毛色为灰白相间，背景是浴室环境。",
+    "category": "动物",
+    "sha256": "147bfe5b064eea4fb43be7189fe9c3f9b4ef770ca20f698668f66834eed454db",
+    "camera": "C",
+    "time": "18:29",
+    "source": "COCO · 公开实景",
+    "terms": [
+      "猫咪",
+      "洗手池"
+    ],
+    "credit": {
+      "author": "Jason Rojas",
+      "title": "Sink Cat",
+      "url": "https://www.flickr.com/photos/nothingbeatsaduck/2412271569/",
+      "license": "https://creativecommons.org/licenses/by/2.0/"
+    }
+  },
+  {
+    "path": "carla/rgb_4.png",
+    "caption": "夜色中城市道路，双黄线分隔，车辆静止，路灯与建筑亮起。",
+    "category": "道路",
+    "sha256": "5daa0bfaa759a5208a2986647eadbe844e37f239c67dec5a4321090e2685fe79",
+    "camera": "D",
+    "time": "20:36",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间"
+    ]
+  },
+  {
+    "path": "carla/rgb_170.png",
+    "caption": "雾中城市街道，湿滑路面，双黄线，路灯与旗帜，车辆未见。",
+    "category": "道路",
+    "sha256": "4d9eaa10b4c500d33d0753dc0324c8e8da50f580dd6634f607c7d363aa2a45bd",
+    "camera": "A",
+    "time": "22:43",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "雾天",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_673.png",
+    "caption": "夜色中城市街道，棕榈树下，车辆行驶，路灯与建筑灯光交相辉映。",
+    "category": "道路",
+    "sha256": "6d96049e77b6aa9729fbc65600282f3c14fc8a8f0745c4ce322246c2d4d84ce8",
+    "camera": "B",
+    "time": "07:20",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_1176.png",
+    "caption": "城市街道，红砖建筑，阳光明媚，道路两旁有广告牌和路灯，车辆行驶。",
+    "category": "道路",
+    "sha256": "6be2190544cc74118bdf79ff56f79ce83a9cd8f6e17ff440af3446d8df357c8a",
+    "camera": "D",
+    "time": "11:34",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_2182.png",
+    "caption": "雨夜城市街道，湿滑路面，一辆黑色轿车行驶，双黄线清晰可见。",
+    "category": "道路",
+    "sha256": "19b29fd1fe58e506b55b12407042df492b639c5f59f5f0548d0586ba986c90a4",
+    "camera": "B",
+    "time": "15:48",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "雨天",
+      "雨夜",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_2685.png",
+    "caption": "夜色中，城市道路两旁高楼林立，路灯与车灯交相辉映，一辆汽车在道路上行驶。",
+    "category": "道路",
+    "sha256": "a74b9ba0987290bd264c24ee2d32485af90a32abeef74d4494f2e838daeae92b",
+    "camera": "C",
+    "time": "17:55",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间"
+    ]
+  },
+  {
+    "path": "carla/rgb_3188.png",
+    "caption": "城市街道，晴天，道路两旁建筑林立，车辆行驶，道路设施清晰。",
+    "category": "道路",
+    "sha256": "8e72e172a3c5511b67a4f4bad992a80f93db5cfad7891caf1bb3c844a34fbd4f",
+    "camera": "D",
+    "time": "20:02",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_4194.png",
+    "caption": "雨雾中，湿滑街道上，车辆行驶，路标与旗帜在雾中若隐若现。",
+    "category": "道路",
+    "sha256": "0f2db95b3e6e3f0ccf0d7485420b2ea56784fd1c272ed12fcd46cebc98458b57",
+    "camera": "B",
+    "time": "06:46",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "雨天",
+      "雾天",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_4697.png",
+    "caption": "夜色中城市道路，双黄线分隔，一人骑车前行，路灯与建筑灯光交相辉映。",
+    "category": "道路",
+    "sha256": "d1c39bb07404c87f9e26735e2c7438d0ac3d410c8f4b15929f0fff2223888af2",
+    "camera": "C",
+    "time": "08:53",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间"
+    ]
+  },
+  {
+    "path": "carla/rgb_5157.png",
+    "caption": "城市街道，绿树成荫，阳光明媚，道路整洁，车辆行驶，交通标志清晰。",
+    "category": "道路",
+    "sha256": "1ff642706a3bbb93bceb2abfe0d7ce68b995b5def14cce9c14d471c3c79efc04",
+    "camera": "D",
+    "time": "11:00",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_5200.png",
+    "caption": "城市街道，晴天，道路两旁建筑，有天桥，车辆行驶，道路标线清晰。",
+    "category": "道路",
+    "sha256": "c325fbccb3cd542f93685d438ffde7275f09bc2fdfae87264150c82af79b5861",
+    "camera": "A",
+    "time": "13:07",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_5703.png",
+    "caption": "城市道路，晴天，橙色汽车行驶，道路标线清晰，两侧有高楼与桥梁。",
+    "category": "道路",
+    "sha256": "81a3dad988acceae928aef2742d6ce7f7f660590bbb8a19abfa83d97716cab83",
+    "camera": "B",
+    "time": "15:14",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_6709.png",
+    "caption": "雨夜城市街道，湿滑路面反射灯光，双黄线分隔车道，路灯与交通信号灯亮起。",
+    "category": "道路",
+    "sha256": "38187b1e9627e4c04fb187f012bf77131ac02f80e6d48dac83f0cabf52f90f8d",
+    "camera": "D",
+    "time": "19:28",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "雨天",
+      "雨夜",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_7183.png",
+    "caption": "雨天湿滑的都市道路，空无一人，路灯与高楼林立。",
+    "category": "道路",
+    "sha256": "07e5a82686da201a6cd505f92c98f7389ca49d987d59540f5cc4910841022fb8",
+    "camera": "A",
+    "time": "21:35",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "雨天"
+    ]
+  },
+  {
+    "path": "carla/rgb_7212.png",
+    "caption": "晴天城市道路，绿树成荫，两辆绿色垃圾车停靠，路面标线清晰。",
+    "category": "道路",
+    "sha256": "8fe2ef75c7e9b45ba97de6fa09c8eff3af52368c6c04c5c83c946668df65a7d0",
+    "camera": "B",
+    "time": "06:12",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_8218.png",
+    "caption": "雾中城市街道，路面湿滑，两旁高楼林立，无车辆，无行人，道路标线清晰。",
+    "category": "道路",
+    "sha256": "204941df546a8210a62725a6d3663143487bd1d4d899ff8e4a7657ae5f7ec666",
+    "camera": "D",
+    "time": "10:26",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "雾天",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_8721.png",
+    "caption": "黄昏时分，红砖建筑群旁的街道，路灯与树影，路面整洁，无车辆。",
+    "category": "道路",
+    "sha256": "f820d9c0af61072ab961de95c24a7f513654273a506be88645c7b87744058f8d",
+    "camera": "A",
+    "time": "12:33",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_8903.png",
+    "caption": "夜晚街道，红砖建筑，路灯亮着，道路空旷，无车辆，有黄色标线。",
+    "category": "道路",
+    "sha256": "74cd30001fb55f8ec880319255c8e3e3f18ee2aee23125f17dcfad80781d2275",
+    "camera": "B",
+    "time": "14:40",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_9224.png",
+    "caption": "晴天街道，道路两旁建筑，有车辆行驶，路边有垃圾桶和路灯。",
+    "category": "道路",
+    "sha256": "5280e59718ef0d94167de9a04086a0365f8d50eb784ea0d00cb3012b0c2e576f",
+    "camera": "C",
+    "time": "16:47",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_9727.png",
+    "caption": "夜色中，一人骑着自行车，沿街道前行。路灯照亮路面，两侧建筑与围栏清晰可见。",
+    "category": "道路",
+    "sha256": "0ef268bf954134db7ebf2a9d228e3bbbd9f52d33279de37ef3cd3092bc15f893",
+    "camera": "D",
+    "time": "18:54",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道",
+      "骑自行车",
+      "夜间骑行"
+    ]
+  },
+  {
+    "path": "carla/rgb_10230.png",
+    "caption": "黄色出租车在湿滑街道上行驶，骑车人正在骑行，天空晴朗。",
+    "category": "道路",
+    "sha256": "988d54bee189fee27f4049deee5ed12027c0eabaa9e4572fc67dee7c668d54ec",
+    "camera": "A",
+    "time": "21:01",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道",
+      "骑自行车",
+      "黄色出租车",
+      "雨后"
+    ]
+  },
+  {
+    "path": "carla/rgb_10733.png",
+    "caption": "夜色中，一条空旷街道，一辆黑色汽车行驶在黄色标线的道路上，路边有公交站台和路灯。",
+    "category": "道路",
+    "sha256": "080f32e52c4476f598a10d9d76355f7703d83014babda531c139d51df8e66c56",
+    "camera": "B",
+    "time": "05:38",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_11236.png",
+    "caption": "道路两旁绿树成荫，建筑错落有致，天空晴朗，路面整洁，黄色标线清晰，路边设有长椅和指示牌。",
+    "category": "道路",
+    "sha256": "7aef7c7be9b5db7d57e31cf32498b8481c6d85ee76e4ac0884e096c03719f838",
+    "camera": "C",
+    "time": "07:45",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_11395.png",
+    "caption": "道路图，天气晴朗，路面湿润，有黄色标线，路边有路灯和树木。",
+    "category": "道路",
+    "sha256": "180b75e5118485bdea95a8d891715ffb33806d4d9599360b835a17051f8262e6",
+    "camera": "D",
+    "time": "09:52",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_12242.png",
+    "caption": "晴天街道，道路两旁建筑，路灯与护栏，无车辆。",
+    "category": "道路",
+    "sha256": "3677d82620265f0ba9edca6244e5327b3b1e48d59ee06fbb3e26af31db53b208",
+    "camera": "B",
+    "time": "14:06",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_12745.png",
+    "caption": "夜色中，两排红砖建筑沿街而立，路灯照亮街道，黄色标线清晰，空无一人，静谧无声。",
+    "category": "道路",
+    "sha256": "9d8d640b27d5404ebb4522f35d079032cdd315b6ca8e37e5b981bf488087b9b9",
+    "camera": "D",
+    "time": "18:20",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_13248.png",
+    "caption": "夜色中，黑色轿车在城市街道上行驶，道路标线清晰，路灯照亮路面。",
+    "category": "道路",
+    "sha256": "752a9709a7bfa42c67b442d05d7780d734e11d6d3a2498a733cd0ff35920cb02",
+    "camera": "A",
+    "time": "20:27",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_13321.png",
+    "caption": "夜色中，红色SUV与黑色轿车停在街道上，路灯照亮路面，道路设施清晰可见。",
+    "category": "道路",
+    "sha256": "682910c8831295d4eb57f3fd3d51548e40aa2b939e3809fd4d359f2040562aaf",
+    "camera": "B",
+    "time": "22:34",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_13751.png",
+    "caption": "红色小车在城市街道上行驶，阳光明媚，道路两旁有建筑和路灯。",
+    "category": "道路",
+    "sha256": "e023d88bea01d7f5e49831b6fd376afbf1e1becd860916520d50c329c59d1a4a",
+    "camera": "C",
+    "time": "07:11",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_14120.png",
+    "caption": "夜色中，湿漉漉的街道被路灯照亮，一辆车在远处行驶，路旁有树木和建筑。",
+    "category": "道路",
+    "sha256": "5d835a8f2350211f20ca929b5dd93f70f88dfb229c4d3052dfe2fa98258b562d",
+    "camera": "D",
+    "time": "09:18",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_14254.png",
+    "caption": "夜间街道，汽车行驶，道路标线清晰，两侧建筑林立。",
+    "category": "道路",
+    "sha256": "34cb77df3c39c3e97a8313d16e71ee3efd2c03e48f7f3196b0b0fd83a97e43d8",
+    "camera": "A",
+    "time": "11:25",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_14757.png",
+    "caption": "雨中街道，深色轿车行驶，路面湿滑，可见黄色标线。",
+    "category": "道路",
+    "sha256": "d5305d4ee17f10e278ad3ec053f985aba3d53ae0f122a79bbd2a197f50789b60",
+    "camera": "B",
+    "time": "13:32",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "雨天",
+      "街道"
+    ]
+  },
+  {
+    "path": "carla/rgb_15260.png",
+    "caption": "隧道内湿滑，灯光昏黄，路面有水渍，道路标线清晰。",
+    "category": "道路",
+    "sha256": "585a5f3ac9e4e2606e156e25b4447720e6e17c1a63d029cfc375dd84f0b04cde",
+    "camera": "C",
+    "time": "15:39",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_15763.png",
+    "caption": "地下隧道，深灰路面，灯光昏黄，道路弯曲，柱子支撑，无车辆。",
+    "category": "道路",
+    "sha256": "2cb4cffbeeccf2356f642867e61128a758f1692931f8121cfb000243f0a040ef",
+    "camera": "D",
+    "time": "17:46",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_16266.png",
+    "caption": "夜间空旷道路，路灯照明，无车辆，路面标线清晰。",
+    "category": "道路",
+    "sha256": "ecd45d8ad5b26f5863b77c2fc22cf54263cf9d44132984192a25915ee58c3e23",
+    "camera": "B",
+    "time": "22:00",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间"
+    ]
+  },
+  {
+    "path": "carla/rgb_16769.png",
+    "caption": "夜色中，湿滑道路两旁建筑，路灯下，一辆摩托车驶过。",
+    "category": "道路",
+    "sha256": "c4a6a390e83e8d794f3a2a91e42d41da1ca9a0cbe2d0bc101d25f21acefa0231",
+    "camera": "C",
+    "time": "06:37",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间"
+    ]
+  },
+  {
+    "path": "carla/rgb_17272.png",
+    "caption": "天气阴沉，道路两旁有树木和护栏，一辆汽车在道路上行驶。",
+    "category": "道路",
+    "sha256": "10798ce7ff5d57b6d0bd409e387cdd63968f270eb7e98084a655992f8a674e6d",
+    "camera": "D",
+    "time": "08:44",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_17775.png",
+    "caption": "夜间山路，路面有黄色虚线，路边有路灯和灌木。",
+    "category": "道路",
+    "sha256": "6596b59cc914d1b075c1a3c8e244e223cbd524bd107775c3d020749ba24f0b71",
+    "camera": "A",
+    "time": "10:51",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间"
+    ]
+  },
+  {
+    "path": "carla/rgb_18278.png",
+    "caption": "晴天公路，车辆行驶，道路标线清晰，两侧山石与树木。",
+    "category": "道路",
+    "sha256": "03d900ebab9e53d1938a18200c9a9b75ad610bb0505d9890fb285c1f9f28adf9",
+    "camera": "C",
+    "time": "15:05",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_18433.png",
+    "caption": "晴天公路，蓝车行驶，道路两旁绿树成荫，护栏清晰。",
+    "category": "道路",
+    "sha256": "1006a982a8309b4e8f33a263c0eac979298a2bee75b3a26901ef00310a09c57a",
+    "camera": "D",
+    "time": "17:12",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  },
+  {
+    "path": "carla/rgb_19284.png",
+    "caption": "夜间公路，车灯照亮路面，车辆行驶在有标线的道路上。",
+    "category": "道路",
+    "sha256": "c953f782570380d84c755abd82e46f67255b494007c04aa4b5d583f224b563ad",
+    "camera": "B",
+    "time": "21:26",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": [
+      "夜晚",
+      "夜间"
+    ]
+  },
+  {
+    "path": "carla/rgb_19787.png",
+    "caption": "晴天公路，黑色越野车行驶，道路两侧有护栏和树木。",
+    "category": "道路",
+    "sha256": "9e7ae0efbfe0762f1913671e27e5d5c13cbeb08da4ecbe8f3cfe70333b4afdd5",
+    "camera": "C",
+    "time": "06:03",
+    "source": "IPL-CARLA · 道路对照",
+    "terms": []
+  }
+]

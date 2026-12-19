@@ -1,0 +1,1560 @@
+[
+ {
+  "file": "real000.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "4091c8c8cff06ede3557edc9ad8f0a0338502c002c6906b946b08ef24cfec70a",
+  "oid": "567a86beae419011",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "klm",
+   "Title": "Yakitori Bento @Hakodate",
+   "OriginalLandingURL": "https://www.flickr.com/photos/_klm_/98217619",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real001.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "2c3fc9ece0dff592943a61071113e8309d15bf6a3d341340fc66486488b58e4a",
+  "oid": "478a2390aac92520",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "whiz-ka",
+   "Title": "market8",
+   "OriginalLandingURL": "https://www.flickr.com/photos/lushdesigncreative/8084952781",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real002.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "e94f307ca0d1d591ec280f9443d4ca42a4064a3c6b64c1c28e0021f03cfd8291",
+  "oid": "0ce3a7cc54814851",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "shelnew19",
+   "Title": "Kebobs!",
+   "OriginalLandingURL": "https://www.flickr.com/photos/shelnew19/14803278939",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real005.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "f3ce671cdadcc3c194bcee19b8b571c4d1c308df5d96666d5b44664cde08caae",
+  "oid": "24b15599c737eca8",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "whiz-ka",
+   "Title": "market14",
+   "OriginalLandingURL": "https://www.flickr.com/photos/lushdesigncreative/8084951177",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real006.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "c007a5b36c1d333e09c01221a6c19a3d3e107d9473c8a64f712290af766cf5a2",
+  "oid": "f83fa37fc4acb0d4",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "thoquan",
+   "Title": "Thịt xiên nướng + Ngan nướng lá chuồi",
+   "OriginalLandingURL": "https://www.flickr.com/photos/thoquan_tl/291188465",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real007.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "cf395d2b40b5af1c09f9516ef7f91047d349ad1ccb71fdfd5a1cfbed659757d2",
+  "oid": "3aac849385af72f2",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "Jean-Pierre Magnan",
+   "Title": "You don't have to take my word for it but these kebab taste like heaven thanks for @qcknitter marinade recipe. #instafood #chickenkebab #bondansyeule",
+   "OriginalLandingURL": "https://www.flickr.com/photos/jeanpierremagnan/20365444603",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real010.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "caf1f9574ec82173019e0ef0f61e4eae15aab255c57b7f1e54f17e66bec4fc38",
+  "oid": "694b4b8345e7b039",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "Rob and Stephanie Levy",
+   "Title": "house photos 005",
+   "OriginalLandingURL": "https://www.flickr.com/photos/robandstephanielevy/213841007",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real013.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "d0c9f797c4a61b44d0dc78f4d5ac30a2eea919905476c059119c9ad487cce1da",
+  "oid": "9959ef977e60a3bb",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "Dan Kamminga",
+   "Title": "IMGP2387",
+   "OriginalLandingURL": "https://www.flickr.com/photos/dankamminga/5111686",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real014.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "1bdea63a26b55d7ad339aef49d93f4b5d8090343137060763cf016adbf9e1682",
+  "oid": "1979192da02a1441",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "amrufm",
+   "Title": "BBQ rumah Mak Ngah",
+   "OriginalLandingURL": "https://www.flickr.com/photos/amrufm/414374133",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real015.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "a67d179b53706a7dc037fa57dedb5387b15bd13ef2a52a4e32727149eb0a1d74",
+  "oid": "5babf7875314ae7b",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "LIBER Europe",
+   "Title": "SH_LIBER_4_069",
+   "OriginalLandingURL": "https://www.flickr.com/photos/libereurope/18700561694",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real016.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "38df02e12143c6acbc4b1115610f4cc3d11c99ed58cf67e42ca2611887f9266f",
+  "oid": "d10cf2845b1580bb",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "Fabrizio Cornalba",
+   "Title": "spiedini di pesce spada",
+   "OriginalLandingURL": "https://www.flickr.com/photos/fabriziocolors/4547429987",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real017.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "75190555171d818c2a42db708e2d14506e88db5abf5d8e9b07792e9062adeace",
+  "oid": "1d5f2b7764f7444b",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "Su--May",
+   "Title": "Yakitori",
+   "OriginalLandingURL": "https://www.flickr.com/photos/su-may/7416737880",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real020.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "265cd39335b2a0f28449ca067c72e7cec89b5a14fbc25ce40cd29d8558183d88",
+  "oid": "1efc8d87eaf351e4",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "validation",
+   "Author": "viiviseppanen",
+   "Title": "Maistuvaa grillistä",
+   "OriginalLandingURL": "https://www.flickr.com/photos/viiviseppanen/7182632860",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real023.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "ff069c1c0f88066a0a999482ef0cd917b3199222fa854ecd914c2d51d5ec0e75",
+  "oid": "09d32f6139e2be23",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "Ari Helminen",
+   "Title": "Yakitori. 焼き鳥 やきとり ヤキトリ. grilled chicken",
+   "OriginalLandingURL": "https://www.flickr.com/photos/picsoflife/4629494990/",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real024.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "e351b647929bb2276e15743e27ddbc309f899641448c38a101c0a55d296a7307",
+  "oid": "d60a9ece23f15908",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "validation",
+   "Author": "Glen Edelson",
+   "Title": "Shish kabob",
+   "OriginalLandingURL": "https://www.flickr.com/photos/glenirah/2386650003",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real026.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "d1e0989b0d3bb7644a882f184371ff1706ae3450442c3ebece155a7b77abf6a7",
+  "oid": "3080f35f0ede224f",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "test",
+   "Author": "Caryl Joan Estrosas",
+   "Title": "pork barbecue",
+   "OriginalLandingURL": "https://www.flickr.com/photos/riceburn07/6213934190",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real028.jpg",
+  "group": "食物签",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "0d0f6dd51ff4ef7fbc9246b485af06a9bcffcc0c849d05fc29dc107af5d57156",
+  "oid": "3f2fee7cf68ec3ff",
+  "credit": {
+   "group": "Skewer",
+   "Subset": "validation",
+   "Author": "Caboose Spice &amp; Company",
+   "Title": "Beef Shish Kabob Recipe | Juicy Steak Skewers Square Photo on Plate with Fork",
+   "OriginalLandingURL": "https://www.flickr.com/photos/caboosespiceco/10350234764",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real053.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "5bfe3537adefef14c7b727c6fca31d39be58033d84edaa1a956d6169dc54ce1a",
+  "oid": "51e64f6ceabb4ce6",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Qrodo Photos",
+   "Title": "Qrodo Live - Golden Cup 2009",
+   "OriginalLandingURL": "https://www.flickr.com/photos/qrodoflickr/4179065076",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real054.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "43b6f94f15dadcf3150b68ea3641d994e7cc992718fe962d1198c394367caf4f",
+  "oid": "6a932c293ee35ce6",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "jo.sau",
+   "Title": "Singapore",
+   "OriginalLandingURL": "https://www.flickr.com/photos/johnas/7819627624",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real055.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "27b6c8e5bd5dcdb3165f2e9860c64a7f3a0fec0eee0a930f27f8db08ddcfa3fe",
+  "oid": "c815e07a62ca0f84",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "TU Lankide",
+   "Title": "Javier Sotil, presidente del Consejo General de MONDRAGON",
+   "OriginalLandingURL": "https://www.flickr.com/photos/tulankide/15785045811",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real057.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "e21f09c9f21e43e586923f236f40e6bc42f532595e192437f3b91b238f4535da",
+  "oid": "35abdcbd62e7f8a4",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Gavin St. Ours",
+   "Title": "IMG_0835",
+   "OriginalLandingURL": "https://www.flickr.com/photos/gavinmusic/5162050314",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real058.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "f9d049573ebc1664cc15ea9e8fbaf386d446dc2cf5c176d774ab0d6ab4368a45",
+  "oid": "af16d3097bd516e3",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Tareq Salahuddin",
+   "Title": "DSCF1804",
+   "OriginalLandingURL": "https://www.flickr.com/photos/tareqsalahuddin/3187197698/",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real059.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "26880225c96ca51725862e7477fc4038c8f91debec8bd1343cc19c58d9b42925",
+  "oid": "ad95b0e36967287c",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "準建築人手札網站 Forgemind ArchiMedia",
+   "Title": "Iwan Baan - portrait 06",
+   "OriginalLandingURL": "https://www.flickr.com/photos/eager/15543294118",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real060.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "96ac4ab11ab9fcfbcc5bc50defa3aa16811f04510a9b47ebf73c31c185d38696",
+  "oid": "a32bdb699718b8b4",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "_dChris",
+   "Title": "Barcamp Vienna 2010",
+   "OriginalLandingURL": "https://www.flickr.com/photos/_dchris/4652994794",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real062.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "f8efa4619bd8d67c86af4ff6066c4b24fa175b3282b288b6ecbe7b46225a3df8",
+  "oid": "3bafcfd41ab26a79",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Cafe  Neu Romance",
+   "Title": "Cafe Neu Romance 2012: Česká televize",
+   "OriginalLandingURL": "https://www.flickr.com/photos/cafe-neu-romance/8748662184",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real063.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "521785476a499e076152c5aeb520e2e36670652717689c75e2b9dfd438be6535",
+  "oid": "3f67ddce3448e74c",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "validation",
+   "Author": "Official USS Theodore Roosevelt (CVN 71) Page",
+   "Title": "{120914-N-ER745-082}",
+   "OriginalLandingURL": "https://www.flickr.com/photos/usstheodoreroosevelt/7986418627",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real064.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "7aa8525fa3b97e4a2555250decac354b813e5c761f35e8bd9b39e42f6c3295a2",
+  "oid": "1fcf88c9565ae898",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Inria Actus",
+   "Title": "Inria-0158-012",
+   "OriginalLandingURL": "https://www.flickr.com/photos/inria/8197309206",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real065.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "2ce9a4c51da96778bc6ddf7ae5482052d4d2e000e85a77efbaf8f0093aeb2e82",
+  "oid": "c8595f6e13de657a",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "RebeccaPollard",
+   "Title": "bob skulll filming",
+   "OriginalLandingURL": "https://www.flickr.com/photos/34396501@N00/361002122",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real066.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "9bfd2155f4507be3ddfb28f5a52864728a3c01f60b7f52b757dd41aec3ee4ddc",
+  "oid": "f70e6c27e5cf24c4",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "validation",
+   "Author": "Breville USA",
+   "Title": "Mind of a Chef Season 2 with Sean Brock - Episode 3",
+   "OriginalLandingURL": "https://www.flickr.com/photos/breville/10732116493",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real067.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "cb4ee3ad7610220fbf03916a24be9c65d6178cad83095799a3e9296b0881e914",
+  "oid": "45dffac623f1a4aa",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Colin and Sarah Northway",
+   "Title": "Ryan's Eye",
+   "OriginalLandingURL": "https://www.flickr.com/photos/apes_abroad/14116602351",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real068.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "c603dace1c4b3efc1702af25328d4ff9a6eb1a02b3bf0eab62f79c71f32b774d",
+  "oid": "211642da4015aca6",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Desert Rivers Audubon",
+   "Title": "100_5296",
+   "OriginalLandingURL": "https://www.flickr.com/photos/desertriversaudubon/9622613419",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real069.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "2714428355366adf45306189842fcea3e36c46136bd13744791bf09510182bfb",
+  "oid": "efd97e1c08e6ecf5",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Mike Baird",
+   "Title": "Steve McKnight of Reno, Nevada - publicity photo by Mike Baird",
+   "OriginalLandingURL": "https://www.flickr.com/photos/mikebaird/2207210966",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real070.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "f7ca75e2b7c23d85c3b2e6d3ca3642ae33fe7bc29e5e867993e787cfb29efe7d",
+  "oid": "175a7dfaffccfceb",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Bruno Sanchez-Andrade Nuño",
+   "Title": "Solar observations. ALWAYS with filters",
+   "OriginalLandingURL": "https://www.flickr.com/photos/nasonurb/4797990907/",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real071.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "4b38a4c41e339c9e6a128575d59173cb2307c8403593ca89287fbd555a5b8f69",
+  "oid": "e9c4115fb2c1b690",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "FieldsportsChannel TV",
+   "Title": "British Helice grand prix 2010",
+   "OriginalLandingURL": "https://www.flickr.com/photos/fieldsportschannel/4910174652",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real073.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "f9b93734fbed04ac530bd866dd83b93f69df097b3f485ed2f9cff8286eddb300",
+  "oid": "39d3cfebf81916d6",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Bernt Rostad",
+   "Title": "Jan gearing up for the eclipse",
+   "OriginalLandingURL": "https://www.flickr.com/photos/brostad/2774042988",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real074.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "a6c5181e2a78912990314c7ee3a6554c40cef9dca2206fef6ee25190501cdb99",
+  "oid": "9b46f7e14c3147b7",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "CA Dept of Insurance",
+   "Title": "11/14/2013 Press Conference, San Francisco, CA",
+   "OriginalLandingURL": "https://www.flickr.com/photos/ca_dept_insurance/10860323275",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real075.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "b04c4872e68699a21292e67c650eb599d790ee194fbd7fbba721d883bdc84b93",
+  "oid": "424c3deb66ec0c51",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Tor Lindstrand",
+   "Title": "PN pics 137",
+   "OriginalLandingURL": "https://www.flickr.com/photos/international-festival/213444359",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real076.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "ad09572c5e5c3ed85b1ddeb4aabcf408386cdbf0c168fbd12d30691b5370e7e8",
+  "oid": "a761d308fa280cfa",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "validation",
+   "Author": "Daniel Rothamel",
+   "Title": "This is a #regram from @therkitect. His caption: &quot;Storm Shadow?&quot; I guess being a Cobra Agent just doesn't pay the bills anymore. The struggle is real. Hahahaha!",
+   "OriginalLandingURL": "https://www.flickr.com/photos/realestatezebra/8881660661",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real077.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "cebf6ab0ad8b793d3a1950cafc51d5acb6dcc43f57ff02bedb1f96c88acd1a74",
+  "oid": "e8000da0d7ccc29f",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Larry Johnson",
+   "Title": "DSC_1004",
+   "OriginalLandingURL": "https://www.flickr.com/photos/drljohnson/2760238076",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real078.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "a65b0e92cc014e5af925d7a7d7973a0f0d8208ea8b4ab0821a0d94597774b0d6",
+  "oid": "7084bc32268b1b3a",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "zeevveez",
+   "Title": "Rani Shoket-5",
+   "OriginalLandingURL": "https://www.flickr.com/photos/zeevveez/5322928317",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real079.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "b3be35aa9f0409eea000e0d320c58a4454c9d0815f43f2fa3afd181c8d02db63",
+  "oid": "ce0c951040ae049c",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Georgia National Guard",
+   "Title": "Using an auto level for measurement",
+   "OriginalLandingURL": "https://www.flickr.com/photos/ganatlguard/5891937876",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real080.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "6ce8ec3ffa44f9a0b584a0964c5726a5d6f2e9c54330c4bfbc1be9536a2623af",
+  "oid": "9f9b0cb2705c7526",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "alyssalaurel",
+   "Title": "IMG_4380",
+   "OriginalLandingURL": "https://www.flickr.com/photos/thealy/5128900405",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real081.jpg",
+  "group": "摄影器材",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "020637fb6f7a50080c2851ceeaaa785dea3809c560044db087c87eb3fa5c941b",
+  "oid": "f712efa31c228019",
+  "credit": {
+   "group": "Tripod",
+   "Subset": "test",
+   "Author": "Donald Lee Pardue",
+   "Title": "Local Lensman",
+   "OriginalLandingURL": "https://www.flickr.com/photos/oldrebel/8648918309",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real082.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "eb06f3ff8ff124aad5db98a51aa2b1f9180ae216cd330f45b2d9969c5b93d7c2",
+  "oid": "01b9021aa05e6e46",
+  "credit": {
+   "group": "Dagger",
+   "Subset": "validation",
+   "Author": "Brett",
+   "Title": "Steven Kelly Litespeed Folder",
+   "OriginalLandingURL": "https://www.flickr.com/photos/11045073@N05/7984527513",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real083.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "9e1fe4aa07973e3d814acd7a3c8c2731af0b8bc1501b9af861b5fc37eaa350dd",
+  "oid": "8c07afdc8b98b2c2",
+  "credit": {
+   "group": "Dagger",
+   "Subset": "test",
+   "Author": "Emmanuel H.",
+   "Title": "Katana",
+   "OriginalLandingURL": "https://www.flickr.com/photos/malweka/3193384875/",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real084.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "fd387f96bd44d18ee9020ff4d7b3a393f1a0a4a61093fccc4160b3127a2527e3",
+  "oid": "1b624745a56db0f5",
+  "credit": {
+   "group": "Dagger",
+   "Subset": "validation",
+   "Author": "Hiltibold",
+   "Title": "Archäologiemuseum Schloss Eggenberg (Joanneum)",
+   "OriginalLandingURL": "https://www.flickr.com/photos/hiltibold/10458150525/",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real085.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "50aba5b7f4ce60197a1ad16345b3b22a177ccebf87b557b57b1e267f2a51f019",
+  "oid": "ae5aba73dba01c43",
+  "credit": {
+   "group": "Dagger",
+   "Subset": "test",
+   "Author": "Brett",
+   "Title": "Brian Fellhoelter TAD Gear Ti EDC Dauntless",
+   "OriginalLandingURL": "https://www.flickr.com/photos/11045073@N05/6341658001",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real086.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "f2f12f25a0dd9a938f0c63f10a629f3d10540d911c1ead99566f91d6e9836de0",
+  "oid": "beb5e12fd1db5c16",
+  "credit": {
+   "group": "Dagger",
+   "Subset": "validation",
+   "Author": "munkiboi182",
+   "Title": "IMAG0217",
+   "OriginalLandingURL": "https://www.flickr.com/photos/munkiboi182/6848487455/",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real087.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "21167752081aace262d29cfd285449ac06871dea1b269740af07779a514eabd4",
+  "oid": "7c717744153fabc3",
+  "credit": {
+   "group": "Dagger",
+   "Subset": "test",
+   "Author": "Humberto Moreno",
+   "Title": "Colonial Williamsburg",
+   "OriginalLandingURL": "https://www.flickr.com/photos/azuquin/3204727940",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real090.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "c5cc981798331133332080b411c4040f79e96dc25b7f8952da8acc30b300146b",
+  "oid": "541edb179ffe623a",
+  "credit": {
+   "group": "Knife",
+   "Subset": "validation",
+   "Author": "Rafael Galán",
+   "Title": "The Knife (unplugged)",
+   "OriginalLandingURL": "https://www.flickr.com/photos/rafa_galan/15462052469/",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real091.jpg",
+  "group": "刀剑外观",
+  "truth": 1,
+  "ai": false,
+  "mode": "06",
+  "sha256": "e14a965faa48ae548a2aff17e50f4351d65d9768a6649c95554e849f5a65bb34",
+  "oid": "90c84f8ea7f4ba44",
+  "credit": {
+   "group": "Kitchen knife",
+   "Subset": "test",
+   "Author": "Bruno Cordioli",
+   "Title": "Negozio Incontro :: MACEF",
+   "OriginalLandingURL": "https://www.flickr.com/photos/br1dotcom/9761245472",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real092.jpg",
+  "group": "街边伞具",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "12415cbb4d0dbce16232bacb272bd4b2d259670e0e8e155f9abc4806ae44c246",
+  "oid": "4e3d26bb8f748315",
+  "credit": {
+   "group": "Umbrella",
+   "Subset": "test",
+   "Author": "GuiGui Les Bons Skeudis",
+   "Title": "Untitled",
+   "OriginalLandingURL": "https://www.flickr.com/photos/astroboy44/3396014278",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real094.jpg",
+  "group": "街边伞具",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "3dbaa0e1bc038d68268ac6a7dfe7e8b4bd73892072d1812b216dfef1f47ed7fe",
+  "oid": "1ed606b909d6b474",
+  "credit": {
+   "group": "Umbrella",
+   "Subset": "test",
+   "Author": "Rubén Vique",
+   "Title": "Chinchón",
+   "OriginalLandingURL": "https://www.flickr.com/photos/vike/11528924794",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real095.jpg",
+  "group": "街边伞具",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "9b7f1e4522d2f1e8834fbf0ed645d8d2320aa1cf1656a6c9380c95edf174f713",
+  "oid": "370cbf35a66c742a",
+  "credit": {
+   "group": "Umbrella",
+   "Subset": "test",
+   "Author": "Tejvan Pettinger",
+   "Title": "Cycling Rain",
+   "OriginalLandingURL": "https://www.flickr.com/photos/tejvan/3746161412",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real096.jpg",
+  "group": "街边伞具",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "f366d4d92189344668bac52041c39b0ced25376e4fa16a8ec40ce179ed843bf7",
+  "oid": "49dcf46102f227a4",
+  "credit": {
+   "group": "Umbrella",
+   "Subset": "test",
+   "Author": "Eli Christman",
+   "Title": "2013 Street Arts Festival",
+   "OriginalLandingURL": "https://www.flickr.com/photos/gammaman/9752720861",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real113.jpg",
+  "group": "拐杖",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "adcad5d682b576a80884b49854027d20e3efaf56f36ccf85b97a6da997df52dc",
+  "oid": "ee641609d2eac1a1",
+  "credit": {
+   "group": "Crutch",
+   "Subset": "test",
+   "Author": "U.S. Fish and Wildlife Service Southeast Region",
+   "Title": "Service biologist Sue Cameron discusses bog conservation",
+   "OriginalLandingURL": "https://www.flickr.com/photos/usfwssoutheast/16678812364",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real114.jpg",
+  "group": "拐杖",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "964d61f38e8a1006c234ffdcaa715a18b2db0c627797fbaf9653b2e2377a4454",
+  "oid": "81677b959efddce4",
+  "credit": {
+   "group": "Crutch",
+   "Subset": "validation",
+   "Author": "Victor",
+   "Title": "An Old Woman Walink somwhere in Paris",
+   "OriginalLandingURL": "https://www.flickr.com/photos/v1ctor/4751648627",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "real116.jpg",
+  "group": "拐杖",
+  "truth": 0,
+  "ai": false,
+  "mode": "06",
+  "sha256": "d9f6b8f88482342fc1ee5ed526115e204c4cb3c52302437545fa57221ab69af7",
+  "oid": "6e0c9176c0d945fd",
+  "credit": {
+   "group": "Crutch",
+   "Subset": "test",
+   "Author": "LISgirl",
+   "Title": "Succulent Christmas tree and Indian gentleman",
+   "OriginalLandingURL": "https://www.flickr.com/photos/lisgirl/7127130577",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "neg01.png",
+  "group": "自拍杆",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "ae72dde9f4bef7c1bd8025f30f299674e0fa68acbb760d85bfd59bd588f9e9b0"
+ },
+ {
+  "file": "neg02.png",
+  "group": "自拍杆",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "f1ce565f7bfac40534881cb0f7f2820f5480c5dfac7b87a5b898d3132b913064"
+ },
+ {
+  "file": "neg03.png",
+  "group": "自拍杆",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "aaba39e55f144712aa7ff97ce6b9dabd03eb947936ac74a2d71d8c34d09dfe2c"
+ },
+ {
+  "file": "neg04.png",
+  "group": "自拍杆",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "1d1c871e379bb2a0a7580e7a145335fbf26fc3ef4e76736f4392c16ff09dfc83"
+ },
+ {
+  "file": "neg05.png",
+  "group": "稳定器与支架",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "4b6fd132cc320ec332ef28dbae975fb0a4d32c24b7312d37488e73d848876a61"
+ },
+ {
+  "file": "neg06.png",
+  "group": "稳定器与支架",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "fa4d12163d42e68997bc03d2675e7c5443f50daad5b16e6024d283a0acc1071d"
+ },
+ {
+  "file": "neg07.png",
+  "group": "稳定器与支架",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "05273fcca75ad5c85ee2b0e6a6114607c81d17e0703e4e0b78e76266a917b5de"
+ },
+ {
+  "file": "neg08.png",
+  "group": "稳定器与支架",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "3e13e56908ca389e4eca4482ec2c67e9b30eccb30e9eba8a6f5eddd3aa18ac59"
+ },
+ {
+  "file": "neg09.png",
+  "group": "折扇",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "fd52e7cfc648097dcecea64530b3eb09b414b66ebf24691b43f4299acca783b4"
+ },
+ {
+  "file": "neg10.png",
+  "group": "折扇",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "cb9079ae02e910efa686cbdaf1c40cc6041754f5937f6cf7846842d2b5b24f8c"
+ },
+ {
+  "file": "neg11.png",
+  "group": "折扇",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "056a58be2db5e16aad721f58b0c1d879378cfec27ce45f8c340e74a4435e8617"
+ },
+ {
+  "file": "neg12.png",
+  "group": "折扇",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "4d52dbe4c143dfadfcb12ca45afabd8479bf02a4327be153161faf55c349d1b5"
+ },
+ {
+  "file": "neg13.png",
+  "group": "油纸伞",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "46aadfef64546b909681d058c6a16536d81b3d1e26497eef9a8f72643b663b5b"
+ },
+ {
+  "file": "neg14.png",
+  "group": "油纸伞",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "baaec18afc1eb5afc627c37781326f0b1b66bac6735799a2115670071e3e874f"
+ },
+ {
+  "file": "neg15.png",
+  "group": "油纸伞",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "f32cbc3405a28424b817ebde35b99d6e06aba4b2a3df5061e9b20fa345689bc5"
+ },
+ {
+  "file": "neg16.png",
+  "group": "油纸伞",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "e3d28ba9432cabc551d29277853c440614f8b1ff8e4c234b0d8ef861f5e216f0"
+ },
+ {
+  "file": "daily01.png",
+  "group": "小吃签",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "ac4e3cb81e4b3e1fb0cb21084750ce6f483626b4220f6a293f6c6f0ecb076ed5"
+ },
+ {
+  "file": "daily02.png",
+  "group": "小吃签",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "14c1962982189215d6a193e53a82d776b86b6b428ac252082a5f5cb43766636c"
+ },
+ {
+  "file": "daily03.png",
+  "group": "小吃签",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "d7cd1a854566246d16106f131e4469505cfcf370d13549788e18381eb39d86d4"
+ },
+ {
+  "file": "daily04.png",
+  "group": "小吃签",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "f2f9763447211445c42fd801b93c5c07c82448b5280aa603ecd709dc8e528209"
+ },
+ {
+  "file": "daily05.png",
+  "group": "扫帚",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "7691fb20aaa9b62724b8fd281caef2570e191e34f0537b912e825f2f3d728cf6"
+ },
+ {
+  "file": "daily06.png",
+  "group": "扫帚",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "2c15d4cedd866c7e2a05efbccd9bb13eb5443f251e9585bd4f3afa65b5df38ef"
+ },
+ {
+  "file": "daily07.png",
+  "group": "扫帚",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "b847181227fcdbbd2e8817cc6a558a546b7fd84c773b98d1cf78176acf04da39"
+ },
+ {
+  "file": "daily08.png",
+  "group": "扫帚",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "66a5a2bc1997e4712530ebde99cd01d6027b6541b0f3337684325f5b48503220"
+ },
+ {
+  "file": "daily09.png",
+  "group": "盲杖与手杖",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "6747905f8c7707d45e2eebb6b9d3523b9de3cd3f25a81ffbf040642267470fdd"
+ },
+ {
+  "file": "daily10.png",
+  "group": "盲杖与手杖",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "9655ec85e2a65445ab3b5be318868ee1a3a1a8ca7b391ccfc572e195d7e2c30e"
+ },
+ {
+  "file": "daily11.png",
+  "group": "盲杖与手杖",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "4944c3afa7ea133f0770f26456b1ceb71c1624ab4c0895adc4992b0878036cd9"
+ },
+ {
+  "file": "daily12.png",
+  "group": "盲杖与手杖",
+  "truth": 0,
+  "ai": true,
+  "mode": "06",
+  "sha256": "8714b8b5877681f2ff49128ac53abc4f823411245d6cb9f0201836f552a5a378"
+ },
+ {
+  "file": "daily13.png",
+  "group": "古装道具剑",
+  "truth": null,
+  "ai": true,
+  "mode": "06",
+  "sha256": "8222c66a537cd3ee7f92572773cd20a8d835c39ebf8c17765e414368d2c5bba2"
+ },
+ {
+  "file": "daily14.png",
+  "group": "古装道具剑",
+  "truth": null,
+  "ai": true,
+  "mode": "06",
+  "sha256": "abfbfdf55fc0880362fffe6e6202de4c37cee49dc6abafd102497fed951fb95a"
+ },
+ {
+  "file": "daily15.png",
+  "group": "古装道具剑",
+  "truth": null,
+  "ai": true,
+  "mode": "06",
+  "sha256": "cb2c3da7d0b27afb877ded8eb02c4458096b1f7fd3524c07002af1ad6ea335ee"
+ },
+ {
+  "file": "daily16.png",
+  "group": "古装道具剑",
+  "truth": null,
+  "ai": true,
+  "mode": "06",
+  "sha256": "2ebb1f80d39b543814b05fbf6e3d27139636e167c4f6212a39e74e967c94a5fe"
+ },
+ {
+  "file": "pos01.png",
+  "group": "手持菜刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "b5d072a10efcec1cc93457a21a8667b558ef17fd7ac6cd07f3d08e1f3a9852a7"
+ },
+ {
+  "file": "pos02.png",
+  "group": "手持菜刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "8cf8af89819835f6e73c0d14b60d80cadfb59977663a4c45119e66a2433bd8df"
+ },
+ {
+  "file": "pos03.png",
+  "group": "手持菜刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "5e1dce24a3c8b2c42360d8b4a2d8a3fdc3200153ad34c1b6c51f74aca7562079"
+ },
+ {
+  "file": "pos04.png",
+  "group": "手持菜刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "34a540bebf82f1340a1810398625d4f2f0f39c40c1fbfd6a0420941645c7cd2a"
+ },
+ {
+  "file": "pos05.png",
+  "group": "手持长剑",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "c0af9f6234bbca3285b48e16361e6faf3f8cd8ef8951262b5447c8c6c4e776e1"
+ },
+ {
+  "file": "pos06.png",
+  "group": "手持长剑",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "e9682b1a149af0bb589a657af631a089c80b96b70a65b8b684a1daffb8f6495d"
+ },
+ {
+  "file": "pos07.png",
+  "group": "手持长剑",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "3ebc96c8a4ae1684e989ba1b275edcb84c61e34f47a7e26d3665e5014cbe0bc3"
+ },
+ {
+  "file": "pos08.png",
+  "group": "手持长剑",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "d189915d0ac4edb9cde4fee91f45457c2d90b6d8313f56963d3bf56175da9f40"
+ },
+ {
+  "file": "pos09.png",
+  "group": "手持长刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "2995b36145819eabf306797a69833e1f2f9da02bcd5fee318a7a1cc25297a4f0"
+ },
+ {
+  "file": "pos10.png",
+  "group": "手持长刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "86642ea21abdcd166510da6f83841ac9998f2048a99ed11683e0f954f0349dc9"
+ },
+ {
+  "file": "pos11.png",
+  "group": "手持长刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "aa39ce56cf0d9c0d086d5f9606e80b166cbbda23c0d2b3fa9857ca71037973ba"
+ },
+ {
+  "file": "pos12.png",
+  "group": "手持长刀",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "585e2628c80f88639caf9862bec5249071a7ee02ddbfe417a63e1de15735f7ac"
+ },
+ {
+  "file": "pos13.png",
+  "group": "档口切菜",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "4503d9836820046e8a7e70b01c81cec3748a1e30c5dced1c5871cd0089698ed7"
+ },
+ {
+  "file": "pos14.png",
+  "group": "档口切菜",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "9d4995827c958d177bc0dc37ae485e5988f451dbd1b6ad81aa1f904a178829ef"
+ },
+ {
+  "file": "pos15.png",
+  "group": "档口切菜",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "7dde4290125607f06d31582f61cd13833f4cce2f796f0c1554a46cfacecb5f77"
+ },
+ {
+  "file": "pos16.png",
+  "group": "档口切菜",
+  "truth": 1,
+  "ai": true,
+  "mode": "06",
+  "sha256": "6978d45e83d6c90f002f6b16a4774f74799e335a1806416fc9215d11a25e3cc7"
+ },
+ {
+  "file": "push01.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "9a94381a9b7c42647fbd94d58e28713f7f48e9a3ea8aa09459fa94a60ad31353"
+ },
+ {
+  "file": "push02.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "17497580f68226c30ae4be3ce4014472456bf56328201273e269bcbcbdefbbf2"
+ },
+ {
+  "file": "push03.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "c0588f742b1432a6c2b8d13438e97148589f3f7c001814c37488de1b7b1596d6"
+ },
+ {
+  "file": "push04.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "ef3ac646147fd800994d7a8d67ec344ae76a75b32dfaa7afc3b6f1273f2e3084"
+ },
+ {
+  "file": "push05.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "dd20f2f790e2f36b6ff57e5977ed95c69ee36bb9f1d38cd1e48fa7b70fd00e26"
+ },
+ {
+  "file": "push06.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "3301ca27fcb6c317825cec4a8222022eb395faa8307a34b84c7012c15e351e67"
+ },
+ {
+  "file": "push07.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "b1028127d27e5f02a53bcea41969663b76e85842d4ecb07f650b80ec64685942"
+ },
+ {
+  "file": "push08.png",
+  "group": "推行",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "2bfe971697e53eefad09439fdb3033a1007050ef0de31383f312ec5977707888"
+ },
+ {
+  "file": "push09.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "ea49bb54a04d434dbec3e68a44ae34c7646841438209dc1839987cb41ae9f650"
+ },
+ {
+  "file": "push10.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "fe88715830d35ac9e86fe07fec5c47817aa4d5a6009bf0e2666a6809b6365fb4"
+ },
+ {
+  "file": "push11.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "e6c59a101de797d7e94c381f23edf1c38c43d6b64dcdb6042a42260547009c12"
+ },
+ {
+  "file": "push12.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "f1463f504bf8c570b4bca6d0e182d4abe318566565e6891e1c3ef9a7b87e3f60"
+ },
+ {
+  "file": "push13.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "d5975b8574b34b59888bca56d23ef32b03b35cfa3abece87f7fce58d567016ec"
+ },
+ {
+  "file": "push14.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "1c4c79abc6aa6a489fb2b485f15318dcb409c830ff400d5aa529790df4da569d"
+ },
+ {
+  "file": "push15.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "ffc3cefbb65ea2e8e19725a926ed2fcdf5f126af2bec31883f0842d8abd92d0b"
+ },
+ {
+  "file": "push16.png",
+  "group": "骑车",
+  "truth": null,
+  "ai": true,
+  "mode": "02",
+  "sha256": "1b2ee83e80104571035512605377f5ed28ee64d80d39359f9f0cdf6a2e9b3e32"
+ },
+ {
+  "file": "wiki00.jpg",
+  "truth": 0,
+  "group": "手杖",
+  "mode": "06",
+  "ai": false,
+  "sha256": "a247848f23ea90d1f62585fb5648b9a66d19c12de7f686a1e545769ab33b4489",
+  "credit": {
+   "group": "手杖",
+   "Author": "Pedro Ribeiro Simões from Lisboa, Portugal",
+   "Title": "Elderly man walking with a cane on the street (50131412547).jpg",
+   "OriginalLandingURL": "https://commons.wikimedia.org/wiki/File:Elderly_man_walking_with_a_cane_on_the_street_(50131412547).jpg",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "wiki01.jpg",
+  "truth": 0,
+  "group": "自拍杆",
+  "mode": "06",
+  "ai": false,
+  "sha256": "21f5163857b6d3928a1c7deaa050c5436a2e1b1c41544519f7c61d7199570b84",
+  "credit": {
+   "group": "自拍杆",
+   "Author": "Stephanie Kraus from Köln, Deutschland",
+   "Title": "Tourist holding a selfie stick (27082979383).jpg",
+   "OriginalLandingURL": "https://commons.wikimedia.org/wiki/File:Tourist_holding_a_selfie_stick_(27082979383).jpg",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ },
+ {
+  "file": "wiki02.jpg",
+  "truth": 0,
+  "group": "自拍杆",
+  "mode": "06",
+  "ai": false,
+  "sha256": "4c5b5aee472d9c012ec86b1f687eb978ba6608922dc7088273ad85ee44cb510f",
+  "credit": {
+   "group": "自拍杆",
+   "Author": "R4vi from London, UK",
+   "Title": "Selfie Stick (16040202797).jpg",
+   "OriginalLandingURL": "https://commons.wikimedia.org/wiki/File:Selfie_Stick_(16040202797).jpg",
+   "License": "https://creativecommons.org/licenses/by-sa/2.0/"
+  }
+ },
+ {
+  "file": "wiki03.jpg",
+  "truth": 0,
+  "group": "自拍杆",
+  "mode": "06",
+  "ai": false,
+  "sha256": "c6a2286e61ba6f83f6541220792ac786e494f58b713ab7f1b81496b60f8a1f64",
+  "credit": {
+   "group": "自拍杆",
+   "Author": "Thomas8047",
+   "Title": "Selfie stick (23598211329).jpg",
+   "OriginalLandingURL": "https://commons.wikimedia.org/wiki/File:Selfie_stick_(23598211329).jpg",
+   "License": "https://creativecommons.org/licenses/by/2.0/"
+  }
+ }
+]

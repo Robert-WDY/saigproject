@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>寻帧 · 第 09 题使用说明</title>
+<style>
+@page{size:A4;margin:15mm 16mm}*{box-sizing:border-box}body{max-width:780px;margin:25px auto;padding:0 16px;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:#142e35}h1,h2,p{margin:0 0 8px}h1{font-size:29px}h2{font-size:18px;margin-top:16px}header{border-bottom:3px solid #086859;margin-bottom:14px}small{color:#116558;font-weight:700;letter-spacing:1px}section{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}article{flex:1;min-width:145px;background:#edf6f4;padding:12px}b{color:#006957}strong{display:block;color:#006957;font-size:26px}ol{padding-left:20px;margin:6px 0}li{margin:4px 0}footer{margin-top:16px;padding:11px 14px;background:#fff6e7}a{color:inherit}code{overflow-wrap:anywhere}@media print{body{font-size:10.5pt;margin:0;padding:0;print-color-adjust:exact}h1{font-size:22pt}h2{font-size:13pt}article{min-width:120px}}
+</style>
+<header><small>SAIG　/　T01　/　09　　仅供导师席复核</small><h1>寻帧　用一句话查抓拍图片</h1></header>
+<p>按商品、物品、动作和街景浏览，也可直接描述你要的画面。时间和机位可选。最多返回 5 张候选，点击放大，可导出 PNG 和复核清单。</p>
+<section><article><strong>20 / 20</strong>跨类别描述首图命中</article><article><strong>6 / 6</strong>同一物品的两张图均进前五</article><article><strong>10 / 10</strong>街景网页测试前五命中</article></section>
+<h2>五分钟演示</h2>
+<ol><li>解压后双击 <b>启动寻帧.cmd</b>，保留终端。先在「全部」搜「蓝色耳机」，核对单品和佩戴画面。</li>
+<li>试「正在往杯子里倒水」，再搜「能烧开水的电器」。核对使用动作和商品外观的差异。</li>
+<li>检索「下午 3 点后穿红外套、背黑色双肩包的人」。选 A 机位和 15:10 至 15:30，核对 15:17 的候选，点击「导出候选图片」。</li>
+<li>点击「导入图片」，只选合规静态图。同批共用时间和机位，分批可设不同值。导入后在独立的现场库检索，复核后清空。</li>
+<li>关闭终端退出。已导出文件由操作者保管。找不到时请先重置类别，尝试补充可见的动作或外观。</li></ol>
+<h2>运行与模型</h2>
+<p>实测 Windows 64 位、32 GB 内存、RTX 4080 Laptop 12 GB、Chrome。建议同等配置、兼容 CUDA 13 的驱动及 10 GB 解压空间。自带 Python、PyTorch 和权重，离线可用。CPU 路径未测速。</p>
+<p>本机 <a href="https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct">Qwen3-VL-2B-Instruct</a>（Apache 2.0）负责画面描述、分类及需求理解。复用 Multi-RAG 词项检索、筛选、排名融合和去重。时间与机位由用户录入，同一天内包含起止分钟。</p>
+<h2>自测边界</h2>
+<p>32 张 AI 生成图，4 个模拟机位。20 条单目标描述和 6 组名称测试使用同一图库，题目参与调试。另用 Chrome 测试 10 条街景描述，重新导入 6 张改名样图耗时 87.4 秒。尚未验收导师陌生图片。</p>
+<p>并发测试中，完整语义查询最长 35.23 秒，未稳定满足 30 秒。页面等待 12 秒后先试快速匹配，仍会更新语义结果。抽象用途、遮挡和类别误判可能导致错漏。详见 mixed_report.json 和 proof/browser.json。</p>
+<footer>仅限许可公开数据、AI 生成图或经同意的自拍。禁止使用真实监控。全程只在本机处理，不做人脸识别、身份比对或自动处置。结果仅供人工复核。演示图片不上大屏、不发媒体。</footer></html>

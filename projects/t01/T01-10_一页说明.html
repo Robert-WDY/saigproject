@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>江岸值守台 · T01 第 10 题一页说明</title>
+<style>
+@page{size:A4 portrait;margin:13mm 14mm}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:182mm;color:#193832;background:#fff;font:10.3pt/1.65 "Microsoft YaHei","PingFang SC",sans-serif;
+font-variant-numeric:tabular-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,footer,.row,.topline{display:flex;align-items:center;justify-content:space-between}
+header{font-size:10pt;padding:0 0 3mm;color:#0a6a58;letter-spacing:.05em;border-bottom:2px solid #0a6a58;font-weight:bold}
+header span,.topline span{color:#58716b;font-size:9pt;font-weight:400}
+header img{height:7mm;width:7mm;vertical-align:middle;margin-right:2mm}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:25pt;line-height:1.18;letter-spacing:.025em}
+.topline{margin:5mm 0 2mm}
+.topline strong{font-size:13pt;font-weight:600;color:#37544d}
+.intro{color:#38544e;margin-bottom:4mm}
+.row{gap:5mm;align-items:stretch;margin-bottom:5mm}
+figure{width:61%;display:flex;align-items:center}
+figure img{display:block;width:100%;border-radius:2mm;border:1px solid #dce5e1}
+aside{flex:1;padding:3.6mm;background:#eef7f3;border-radius:2mm}
+h3{font-size:11pt;color:#076352;margin-bottom:1.1mm}aside p{font-size:9.5pt;line-height:1.65}
+.file{white-space:nowrap;font-weight:600;color:#12584d}
+aside p+h3{margin-top:3.4mm}
+h2{font-size:13pt;padding:0 0 1.4mm;border-bottom:1px solid #ccdcd7}
+table{border-spacing:0;width:100%;font-size:10pt;line-height:1.6;margin-bottom:4.3mm}
+td,th{padding:2.35mm 0;vertical-align:top;border-bottom:1px solid #e0eae6;text-align:left}
+th{color:#126454;width:32mm;font-size:10.1pt}
+td strong{font-weight:600}
+.end{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.end p{color:#39514c;font-size:9.5pt;line-height:1.65}
+footer{color:#657974;font-size:8.7pt;margin-top:5mm;border-top:1px solid #cadbd5;padding-top:3mm}
+@media screen{body{padding:16px;max-width:830px}}
+@media screen and (max-width:620px){.row,.topline{display:grid;gap:12px}.end{grid-template-columns:1fr}figure{width:100%}header span{display:none}footer{gap:12px;flex-wrap:wrap}th{width:82px}}
+</style>
+</head><body>
+<header><div><img src="web/logo.svg" alt="">平安街区　/　T01 · 10</div><span>导师席演练材料　　2026.12.19</span></header>
+<div class="topline"><h1>江岸值守台</h1><strong>统一预警看板与人工复核闭环</strong></div>
+<p class="intro">值班员可以在同一屏核对点位、提示和图片。每次人工操作都有记录，换班时可直接查看未完成事项。</p>
+<div class="row">
+<figure><img src="截图/01_desktop_command_board.png" alt="提示列表、示意地图和人工复核画面联动"></figure>
+<aside><h3>本机启动</h3>
+<p>完整解压至可写目录。双击<span class="file">「新建演练.cmd」</span>并保留启动窗口。沿用常规库请选<span class="file">「启动看板.cmd」</span>。</p>
+<h3>现场换一条提示</h3>
+<p>点「模拟推入」，任选来源与点位。可换用合规静态图。新提示一律从待人工复核开始。</p>
+</aside></div>
+<h2>五分钟现场操作</h2>
+<table>
+<tr><th>定位与换图</th><td>点地图上的「街心广场」，列表定位到围聚提示。放大画面核对演出场景，再点另一条列表记录，查看地图和右侧图片一起切换。</td></tr>
+<tr><th>复核与处置</th><td>选一条待复核提示，点「确认提示」并填说明，再点「已处置」登记结果。另选一条标为「误报」。点「完整记录」查看时间、席位和每次操作。</td></tr>
+<tr><th>查账与交接</th><td>在「处置台账」按编号检索、校验记录并导出 CSV。打开「值班日报」切换班次，检查状态分布和待交接清单，可复制、下载或打印。</td></tr>
+<tr><th>手机联动</th><td>用「手机联动.cmd」启动，在同一可信局域网扫码并输入电脑上的连接码。也可点电脑右上角手机图标，预览四个手机页签。</td></tr>
+</table>
+<div class="end"><div><h3>运行与自测</h3><p>推荐 Windows 10/11 x64、4 GB 内存、近期版 Edge 或 Chrome。内置 Python 3.14.7，免安装，无需独显。12 项程序自检通过，浏览器覆盖 11 种视口。手机测试使用触控模拟，未验证实体设备。</p></div>
+<div><h3>演练边界</h3><p>八处示意点位，#01–#09 均为模拟来源，#08 默认关闭。样图由 AI 生成。看板不调用识别模型，不做人脸或身份比对，不自动处置。禁用真实监控。记录留在本机，演练图片仅在导师席展示。</p></div></div>
+<footer><span>CPython 许可见 runtime/LICENSE.txt　·　二维码组件 MIT 许可见 web/qr.js</span><span>1 / 1</span></footer>
+</body></html>
