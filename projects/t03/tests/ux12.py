@@ -1,0 +1,213 @@
+"""T03 in-browser regression in an isolated sample shop. No image generation, QQ or real messages."""
+
+from browser import sync_playwright, go, click, expect, closed, fill, service, read_code
+from pathlib import Path
+from contextlib import nullcontext
+import argparse
+import re
+
+arg = argparse.ArgumentParser()
+arg.add_argument("--url")
+arg.add_argument("--engine", default="chromium")
+a = arg.parse_args()
+root = Path(__file__).resolve().parents[1]
+out = Path("state/t03-build/ux12") / ("public" if a.url else "local")
+if a.engine != "chromium":
+    out = out / a.engine
+out.mkdir(exist_ok=True, parents=True)
+with nullcontext(a.url) if a.url else service() as base, sync_playwright() as pw:
+    b = getattr(pw, a.engine).launch()
+    o = b.new_page(viewport=dict(width=1320, height=900))
+    kitchen = b.new_page(viewport=dict(width=800, height=760))
+    guest = b.new_page(viewport=dict(width=390, height=844))
+    errors = []
+    for p in (o, kitchen, guest):
+        p.set_default_timeout(11000)
+        p.on("pageerror", lambda x: errors.append(str(x)))
+    expect.set_options(timeout=10500)
+
+    def snap(name, p=o):
+        p.wait_for_timeout(230)
+        assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1"), name
+        for el in p.locator("dialog[open], dialog[open] .sheet-main").all():
+            assert el.evaluate("el=>el.scrollWidth<=el.clientWidth+2"), name
+        p.screenshot(path=out / (name + ".png"))
+
+    def loaded(loc):
+        loc.scroll_into_view_if_needed()
+        expect(loc).to_have_js_property("complete", True)
+        assert loc.evaluate("el => el.naturalWidth > 0 && el.naturalHeight > 0")
+
+    o.goto(base)
+    click(o, "entrances")
+    click(o, "show-qr", "kitchen")
+    kitchen.goto(read_code(o.locator("dialog .qr")))
+    expect(kitchen.locator(".kitchen .connection")).to_have_text("实时同步")
+    click(o, "close")
+    go(o, "today")
+    click(o, "kitchen-note")
+    expect(o.locator("#pin")).to_have_value("")
+    click(o, "choose-topic")
+    expect(o.locator("#pin")).not_to_have_value("")
+    fill(o, pin="打包前再按一次盒盖")
+    click(o, "send-pin")
+    closed(o)
+    expect(kitchen.locator(".kitchen-board")).to_contain_text("打包前再按一次盒盖")
+    click(o, "kitchen-note")
+    expect(o.locator("#pin")).to_have_value("")
+    fill(o, pin="鱼籽和面分开装")
+    click(o, "send-pin")
+    closed(o)
+    expect(kitchen.locator(".kitchen-board")).to_contain_text("鱼籽和面分开装")
+    click(kitchen, "pin-history")
+    expect(kitchen.locator(".pin-list p")).to_have_text(["鱼籽和面分开装", "打包前再按一次盒盖"])
+    click(o, "kitchen-note")
+    expect(o.locator("#pin")).to_have_value("")
+    click(o, "reuse-note")
+    expect(o.locator("#pin")).to_have_value("打包前再按一次盒盖")
+    snap("kitchen")
+    click(o, "remove-pin")
+    closed(o)
+    expect(kitchen.locator(".pin-list")).to_contain_text("已撤下")
+    print("kitchen cross-device, tags, fresh input, replace, history, reuse, revoke")
+    go(o, "deals")
+    click(o, "new-pack")
+    fill(o, dealName="老友过早")
+    for x in ["鱼籽炸酱面", "绿豆汤"]:
+        o.get_by_label(x + "份数", exact=True).fill("1")
+    fill(o, dealRate="8.5")
+    expect(o.locator("#dealCost")).to_have_value("17.85")
+    fill(o, dealCost="16.8")
+    expect(o.locator("#dealRate")).to_have_value("8")
+    o.get_by_label("绿豆汤份数", exact=True).fill("2")
+    expect(o.locator("#dealRate")).to_have_value("7")
+    click(o, "set-rate", "8.5")
+    expect(o.locator("#dealCost")).to_have_value("20.4")
+    o.get_by_label("绿豆汤份数", exact=True).fill("1")
+    expect(o.locator("#dealCost")).to_have_value("17.85")
+    fill(o, dealRate="12")
+    click(o, "preview-deal")
+    expect(o.locator("#formError")).to_contain_text("折扣")
+    fill(o, dealRate="8.5")
+    expect(o.locator("#formError")).not_to_be_visible()
+    snap("offer")
+    click(o, "preview-deal")
+    expect(o.locator("dialog")).to_contain_text("17.85")
+    click(o, "confirm-step")
+    closed(o)
+    expect(o.locator("main")).to_contain_text("老友过早")
+    print("2-way discount, quantity updates, invalid entry blocked, saved")
+    go(o, "menu")
+    click(o, "sections")
+    fill(o, section0="招牌现做")
+    click(o, "rename-section", 0)
+    expect(o.locator("#toast")).to_contain_text("分类")
+    click(o, "close")
+    row = o.locator(".dish-row").filter(has_text="招牌现做").first
+    expect(row).to_contain_text("集章")
+    button = row.locator("[data-do=stamp-dish]")
+    expect(button).to_have_text("取消集章")
+    button.click()
+    expect(button).to_have_text("参与集章")
+    button.click()
+    expect(button).to_have_text("取消集章")
+    click(o, "dish-edit", "")
+    assert o.locator("#dishCategory option").count() > 2
+    o.select_option("#dishCategory", "")
+    fill(o, dishName="测试面食小份", sectionName="小份尝鲜", dishPrice="9.5")
+    o.select_option("#dishStamp", "yes")
+    photo = o.locator("#dishPic")
+    photo.set_input_files(dict(name="bad.jpg", mimeType="image/jpeg", buffer=b"no image"))
+    expect(o.locator("#photoState")).to_contain_text("无法识别")
+    expect(o.locator("#dishName")).to_have_value("测试面食小份")
+    photo.set_input_files(
+        dict(
+            name="photo.bin",
+            mimeType="application/octet-stream",
+            buffer=(root / "static/dishes/02.webp").read_bytes(),
+        )
+    )
+    expect(o.locator("#photoState")).to_contain_text("已压缩")
+    click(o, "clear-photo")
+    photo.set_input_files(root / "static/dishes/02.webp")
+    expect(o.locator("#photoState")).to_contain_text("已压缩")
+    snap("add")
+    with o.expect_response(lambda r: r.url.endswith("/owner/menu")) as upload:
+        click(o, "save-dish")
+    r = upload.value
+    print("image bytes", len(r.request.post_data_buffer), r.status)
+    assert r.ok, (r.status, r.text()[:110])
+    closed(o)
+    entry = o.locator(".dish-row").filter(has_text="测试面食小份")
+    expect(entry).to_contain_text("小份尝鲜")
+    expect(entry.locator("img")).to_have_attribute("src", re.compile("api/photo/img-"))
+    src = entry.locator("img").get_attribute("src")
+    loaded(entry.locator("img"))
+    entry.locator("[data-do=dish-edit]").click()
+    expect(o.locator("#dishCategory")).to_have_value("小份尝鲜")
+    o.select_option("#dishCategory", "招牌现做")
+    click(o, "save-dish")
+    closed(o)
+    expect(entry).to_contain_text("招牌现做")
+    room = o.url.split("#owner/")[1].split("/")[0]
+    guest.goto(base + "#guest/" + room + "/web/menu?phone=1&table=4")
+    if guest.locator("[data-do=begin-meal]").is_visible():
+        click(guest, "begin-meal")
+    expect(guest.locator("main")).to_contain_text("测试面食小份")
+    image = guest.locator('img[src="' + src + '"]').first
+    loaded(image)
+    for channel in ("mt", "elm"):
+        guest.goto(base + "#guest/" + room + "/" + channel + "/dishes?phone=1")
+        new = guest.locator(".catalog-line").filter(has_text="测试面食小份")
+        expect(new).to_contain_text("招牌现做")
+        expect(new.locator("img")).to_have_attribute("src", src)
+        loaded(new.locator("img"))
+    print("renamed, toggle stamps, selected/moved section, JPEG visible on web, mt and elm")
+    go(o, "members")
+    expect(o.locator(".member-row")).to_have_count(8)
+    snap("people")
+    click(o, "choose-all")
+    expect(o.locator("#pickAll")).to_have_text("取消全选")
+    total = int(re.search(r"\d+", o.locator("#previewBtn").inner_text()).group(0))
+    assert total > 8
+    click(o, "people-page", 1)
+    assert o.locator(".pick-member:checked").count() == total - 8
+    click(o, "preview-msg")
+    expect(o.locator(".recipients summary")).to_contain_text(str(total))
+    click(o, "close")
+    click(o, "member-tab", "blocked")
+    assert o.locator(".pick-member:enabled").count() == 0
+    click(o, "member-tab", "all")
+    fill(o, memberSearch="不存在的会员")
+    expect(o.locator("#peopleList")).to_contain_text("没有符合")
+    fill(o, memberSearch="")
+    o.set_viewport_size(dict(width=375, height=812))
+    snap("people-mobile")
+    for section in ["benefits", "plans", "history", "customers"]:
+        click(o, "member-section", section)
+        snap("people-" + section)
+    print("all eligible across pages", total, "blocked excluded, search, 4 tabs")
+    o.set_viewport_size(dict(width=1320, height=900))
+    go(o, "media")
+    click(o, "view-plan", "e2")
+    fill(o, **{"title-0": "手动改过的标题"})
+    click(o, "focus-word", "武汉过早")
+    expect(o.locator("#title-0")).to_have_value("手动改过的标题")
+    expect(o.locator("#focusHelp")).to_contain_text("武汉过早")
+    assert not o.locator("#creative-brief").count()
+    click(o, "revise-brief")
+    expect(o.locator(".brief-source")).to_contain_text("武汉过早")
+    click(o, "return-source")
+    expect(o.locator("#title-0")).to_have_value("手动改过的标题")
+    o.keyboard.press("Escape")
+    expect(o.locator("#exitPlan")).to_be_visible()
+    click(o, "stay-editor")
+    expect(o.locator("#title-0")).to_have_value("手动改过的标题")
+    o.mouse.click(4, 4)
+    expect(o.locator("#exitPlan")).to_be_visible()
+    snap("leave")
+    click(o, "leave-editor")
+    closed(o)
+    print("keyword keeps edits, revise then back, Escape/outside click guarded", errors)
+    assert not errors, errors
+    b.close()

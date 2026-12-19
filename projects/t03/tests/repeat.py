@@ -1,0 +1,66 @@
+from browser import service, click, go, fill, expect, sync_playwright
+from contextlib import nullcontext
+import argparse
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--url")
+a = ap.parse_args()
+with nullcontext(a.url) if a.url else service() as root, sync_playwright() as pw:
+    b = pw.chromium.launch()
+    p = b.new_page(viewport={"width": 1440, "height": 960})
+    p.set_default_timeout(10000)
+    p.goto(root + "try.html")
+
+    def frame(key):
+        return p.locator('iframe[name="t03-' + key + '"]').element_handle().content_frame()
+
+    g = frame("guest")
+    o = frame("owner")
+    expect(g.locator(".store-front")).to_be_visible()
+    click(g, "channel", "mt")
+    x = g.locator(".voucher").filter(has_text="两人同行券").first
+    print("before", x.inner_text().splitlines())
+    x.locator("[data-do=purchase]").click()
+    click(g, "confirm-step")
+    expect(x.locator("[data-do=show-code]")).to_be_visible()
+    print("wallet", x.inner_text().splitlines())
+    click(g, "goto", "landing")
+    expect(x.locator("[data-do=purchase]")).to_be_visible()
+    print("after", x.inner_text().splitlines())
+    click(g, "goto", "dishes")
+    g.wait_for_timeout(1200)
+    sizes = g.evaluate(
+        """performance.getEntriesByType('resource').filter(r=>/webp|jpg|png/.test(r.name)).map(r=>[r.name.split('/').pop(),r.encodedBodySize,Math.round(r.duration)])"""
+    )
+    print("images", len(sizes), sum(x[1] for x in sizes), sorted(sizes, key=lambda x: -x[1])[:4])
+    assert sizes and sum(x[1] for x in sizes) < 500000
+    click(g, "wallet")
+    expect(x.locator("[data-do=purchase]")).to_be_visible(timeout=1800)
+    x.locator("[data-do=purchase]").click()
+    click(g, "confirm-step")
+    expect(g.locator("[data-do=show-code]")).to_have_count(2)
+    click(g, "channel", "elm")
+    click(g, "goto", "landing")
+    expect(x).to_contain_text("已达限购")
+    expect(x.locator("[data-do=purchase]")).to_have_count(0)
+    click(g, "deal-receipts")
+    expect(g.locator("dialog")).to_contain_text("累计限购")
+    click(g, "close")
+    go(o, "deals")
+    card = o.locator(".deal-card").filter(has_text="两人同行券")
+    card.locator("[data-do=edit-deal]").last.click()
+    fill(o, dealLimit=3)
+    o.locator("#limitMode").select_option("held")
+    click(o, "preview-deal")
+    click(o, "confirm-step")
+    expect(x).to_contain_text("同时持有 3 张")
+    expect(x).to_contain_text("还可买 1 张")
+    click(g, "purchase")
+    click(g, "confirm-step")
+    expect(g.locator("[data-do=show-code]")).to_have_count(3)
+    click(g, "return-ticket")
+    click(g, "confirm-step")
+    expect(g.locator("[data-do=show-code]")).to_have_count(2)
+    expect(g.locator("[data-do=purchase]")).to_have_count(1)
+    print("repeat, limit, live edit and return ok")
+    b.close()
