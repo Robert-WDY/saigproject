@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>场记 · 从客户需求到现场验收</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="logo.svg">
+<style>
+:root{--ink:#1e2b25;--green:#265b48;--orange:#ba4524;--light:#f6f5ef;--line:#dedfd9;--muted:#59665f}
+*{box-sizing:border-box}body{margin:0;background:#f3f4ef;color:var(--ink);font:15px/1.76 "Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:var(--orange)}p,h1,h2,h3,ul,ol{margin:0}b,strong{font-weight:700}p+p{margin-top:7px}
+nav,main{width:min(920px,calc(100% - 40px));margin:auto}nav,.brand,.back,.mast,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{padding:24px 0;flex-wrap:wrap}.actions{flex-wrap:wrap}nav a{font-size:14px;font-weight:600;border:1px solid #d0d8d0;background:white;border-radius:9px;padding:8px 16px;text-decoration:none}
+nav a:first-child{background:transparent;border:0;padding-left:0}nav .primary{color:white;background:var(--ink)}main{padding-bottom:50px}
+.sheet,.extra{background:#fff;border-radius:19px;border:1px solid var(--line);padding:54px 56px;margin-bottom:24px}
+.mast{padding-bottom:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.brand{justify-content:flex-start;font-size:22px;font-weight:750;color:var(--ink)}.brand img{width:34px;height:34px}.brand small{font-size:13px;font-weight:500;color:var(--muted);border-left:1px solid #c7c9c1;padding-left:12px}
+h1{font-size:36px;margin:23px 0 4px;line-height:1.4;letter-spacing:-.02em}.lead{color:var(--muted);margin-bottom:21px}
+.big{display:grid;grid-template-columns:1fr 1fr 1fr;border-radius:14px;background:#243c32;color:white;overflow:hidden;padding:19px 0}
+.big div{display:grid;padding:0 22px;line-height:1.65}.big div+div{border-left:1px solid #ffffff36}.big strong{font-size:25px;font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.big span{font-size:14px;color:#dfede6}.big small{font-size:13px;color:#d4e2d5}.big .over strong{color:#ffb186}.big .yes strong{color:#bce5be}
+h2{font-size:21px;margin:25px 0 8px}.line{display:grid;grid-template-columns:106px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line h3{font-size:16px;white-space:nowrap}.line p{color:#38443f}.line small{display:block;color:var(--orange);font-size:12px;font-weight:650;letter-spacing:.025em}.block{margin:20px 0 18px;background:#f6f5ef;padding:15px 20px;border-radius:12px}
+.block p{font-size:14px}.foot{display:flex;justify-content:space-between;gap:12px;color:#607169;font-size:12px;line-height:1.65}
+.extra h2:first-child{margin-top:0}.extra h2{font-size:22px}.extra h3{font-size:16px;margin-top:20px}.extra p,.extra li{color:#46534a}.extra ul,.extra ol{padding-left:1.4em}.extra li+li{margin-top:8px}
+code{font:14px/1.7 Consolas,monospace;color:#8e432b;background:#f5eee8;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+.note{padding:13px 17px;background:#fff1e7;border-radius:10px;margin:15px 0}.extra hr{border:none;border-top:1px solid var(--line);margin:30px 0}
+@media screen and (max-width:700px){.sheet,.extra{padding:24px 20px}.back,nav{font-size:13px}.mast>span{display:none}.line{grid-template-columns:1fr;gap:3px}.line small{display:inline-block;margin-right:9px}h1{font-size:26px}.big{grid-template-columns:1fr;gap:9px}.big div{grid-template-columns:1fr 1fr;align-items:center}.big div+div{border-left:0;border-top:1px solid #ffffff35;padding-top:8px}.big strong{font-size:19px;text-align:right}.big small{grid-column:span 2}.foot{flex-flow:column}.actions{gap:4px}nav a{padding:6px 9px}nav,main{width:calc(100% - 24px)}}
+@page{size:A4;margin:0}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}nav,.extra{display:none}body{font-size:10.5pt;line-height:1.65;background:white}
+main{width:210mm;margin:0;padding:0}.sheet{border:0;padding:14mm 15mm 10mm;border-radius:0;margin:0}.mast{padding-bottom:14px}.big div{padding:0 17px}
+h1{font-size:28px;margin-top:19px}.lead{margin-bottom:17px}.big strong{font-size:23px}.big span{font-size:13px}.big small{font-size:12px}
+.line{padding:13px 0;grid-template-columns:106px 1fr;gap:10px}.line h3{font-size:15px}.block{margin:18px 0 15px;padding:14px 17px}.block p{font-size:13px}
+h2{font-size:18px;margin-top:18px}.foot{font-size:11.5px}.brand{font-size:22px}}
+</style>
+</head>
+<body>
+<nav><a class="back" href="/">← 返回工作台</a><div class="actions"><a href="#practice">操作手册</a><a href="/plan" rel="noopener" target="_blank">产品规划与调研</a><a href="/api/guide">一页 PDF</a><a class="primary" href="/api/practice">下载演练文件 ↓</a></div></nav>
+<main>
+<article class="sheet">
+<div class="mast"><div class="brand"><img src="logo.svg" alt="">场记<small>活动执行工作台</small></div><span>T05　/　蜂鸟创意场景演练</span></div>
+<h1>客户临时加四个摊，哪些东西要跟着改？</h1>
+<p class="lead">同一个点位编号串起客户提案、物料报价、印刷文件和现场验收。以下用一场含税预算 7,200 元的市集，演练从改方案到返工复核的全过程。</p>
+<div class="big">
+<div><span>原计划　12 摊</span><strong>¥ 6,497.38</strong><small>15 个点位，15 款印件</small></div>
+<div class="over"><span>加四摊　16 摊</span><strong>¥ 7,459.86</strong><small>超预算 259.86 元</small></div>
+<div class="yes"><span>协商后　14 摊</span><strong>¥ 6,978.62</strong><small>新增 B13、B14 两处</small></div>
+</div>
+<h2>用五分钟走一遍</h2>
+<div class="line"><h3><small>00′ — 01′</small>接单和试排</h3>
+<p>完整解压后双击 <b>启动场记.cmd</b>，保留窗口。打开“沿江手作市集”，在“编辑需求”把摊位改为 16，预览超支和新增印件。返回改为 14 再看差额。演练回签前保留原来的 12 摊。</p></div>
+<div class="line"><h3><small>01′ — 02′</small>核对报价</h3>
+<p>到“物料报价 → 核对回签单”，导入“市集-五处改动.csv”。查改宽、税率、单价、漏项和大写。再导入“市集-原回签.csv”核对。客户自备的物料可单独改成零元，到场仍须检查。</p></div>
+<div class="line"><h3><small>02′ — 03′</small>出稿和开工</h3>
+<p>在“印刷出稿”用尺寸表和十份 PDF 批量换稿。尺寸变了，总价未变，旧回签仍会过期。导出新明细，演练时将它作为模拟回签重新核对。回总览写明依据，确认开工后下载生产包。</p></div>
+<div class="line"><h3><small>03′ — 04′</small>发现装反</h3>
+<p>在“现场验收 → 施工打卡入口”打开本机打卡页。首次填工号，找到 D01，点“定位与参考 → 选照片”，上传“D01-反向.jpg”。负责人对照箭头，写明“箭头朝上”并退回整改。</p></div>
+<div class="line"><h3><small>04′ — 05′</small>返工和交付</h3>
+<p>师傅上传“D01-改正.jpg”，负责人核实后通过，导出内部进度表。若改为 14 摊，再核新回签后发 V2。原版本已全部制作时，只需增印 B13-P 和 B14-P。旧打卡入口失效，未变点位保留验收记录。</p></div>
+<div class="block">
+<p><b>真单先核实</b>　场地按矩形净区实测，入口朝下，框出柱位与禁摆区。效果图均为示意。单价、税率、安装条件和印刷校样由项目方确认。照片比对只提示疑点。</p>
+<p><b>分开交付</b>　客户只取提案 PDF。历史报价、设计稿、现场照片和备份留在授权范围内。手机扫码仅在可信内网使用，收工后关闭入口。</p>
+</div>
+<div class="foot"><span>练习文件在 output / examples，成品提案在 output / pdf<br>在工作台的“使用帮助”中也能下载演练文件。</span><span>样例价格与场地为自拟数据<br>Windows x64　本机使用</span></div>
+</article>
+
+<article class="extra" id="practice">
+<h2>第一次接客户的单</h2>
+<p>新客户请从“新建项目”开始。客户只说“下周办场活动”时，粘贴原话，点“生成追问”，按实际情况修改再发。程序只生成文字，不会代发。资料不齐可点“暂存询价”，原话、照片和平面图保存在本机“待补询价”。补齐后再点“提取需求”。来宾和目标会出现在自动生成的提案中，请确认适合对外。</p>
+<div class="note">可以粘贴这段试用。客户：青禾社，《冬日青年论坛》，场地：一号厅，2026年12月26日 14:30，净区 16 米 × 12 米，36 人，含税预算 0.9 万，主通道 2 米。</div>
+<p>提取使用本地规则，支持常见数字和部分中文表达。“下周六”按这台电脑的日期换算。若客户同时写了不同时间、多个尺寸或几版数量，请亲自确认。客户原话仅供内部参考，写在原话里的例外条款须落实到对应点位、价格或提案说明。</p>
+<h3>一张清单追到最后</h3>
+<p>首页“整单清单”点 B03，或在点位图选中 B03，依次查看位置、台体、台卡、含税小计、校样和当前版本的打卡记录。交给客户或印厂时点“交付文件”，注意核对草稿和执行版。如果只拿到一份供应商报价，可以从“新建项目 → 核对供应商表”直接开始。</p>
+<p>折页或胸卡用“添加批量物料”。按总份数填一次，不再乘场次。例，400 份折页只增加一个批次和一张稿，交签到处。自供项保留交接，正式制作需上传实际单面定稿。开工后点该批次“登记与历史”，分次录入实收及依据，错录可更正累计数。增加同版份数时沿用实收。换稿、换交付处等条件变化需重新核实。实收与送印、结算相互独立。</p>
+<h3>先把场地放对</h3>
+<ul>
+<li>可从市集展售、发布会议两种布置起步。净宽和进深各 8 至 60 米，主通道 1 至 6 米。场地复杂时先取实际可用的矩形区域。入口在底边，上方为主背景，左上角为原点，坐标单位为毫米。</li>
+<li>上传 JPG、PNG 或 WebP 图片，单张 24 MB 以内。底图裁掉白边、旋转至入口朝下，核对宽深比。点“照片定位”按提示标四角，配合平面图检查占位。没有可靠尺寸或四角不可见时，先复尺。</li>
+<li>在“布置点位”框选柱位和设备区，检查通道，拖拽点位或录入精确坐标。也可补加服务台、导视和展板。示意视角可能有遮挡，放样请看平面图与施工清单。软件不计算承重、消防疏散或用电条件。</li>
+<li>同一套布置可按场次统一计价，占位和验收按一套现场记录。若各场须分别搭建、打卡、验收，按场建立独立项目，可沿用物料价表。不要把一场照片当作多场验收。</li>
+</ul>
+<h3>把客户要看的内容写清楚</h3>
+<p>总览的“交付文件 → 编辑文案”可填写团队署名、布置思路和费用边界。客户 PDF 包含场地、示意图、点位、报价及大写。没有上传现场照片、设计原文件、施工照片、内部原话与交底。检查客户版文字和物料名称中是否有不宜对外的内容。</p>
+<hr>
+<h2>改单和报价</h2>
+<p>点击价格表可统一调整同类价格。点击明细可以只改一行，例如把某一块台卡标为客户自备。支架和画面分开计费，若两者都由客户提供，应分别设置。运输、搭撤、其他费用和复用要在本项目逐一确认。</p>
+<p>未税口径先将计价量乘单价取到分，再算税额。含税口径先取含税金额，再按税率反算税额。面积按宽乘高，地台按宽乘深，米价按宽度，件价乘件数和计费场次。各行金额四舍五入到分后汇总。</p>
+<p>回签表按编号核对。请保留下载明细的单张表头、合计和大写行，支持 CSV、XLS、XLSX。历史供应商格式在“其他格式 Excel”读取。只有原单或完整点位清单才能据此判断漏项。表格只在当前浏览器里检查，公式依赖已保存的结果，不执行宏。</p>
+<p>回签过期时，先检查触发变化的明细。即使合计相同，规格和数量仍须重核。导出新明细，请对方确认，再核对新回签。导出原样回读仅用于演练，不能证明真实客户已同意。需要放弃外表对照时明确选“改用系统报价”，操作留痕。</p>
+<h3>客户中途改主意时</h3>
+<p>编辑的是草稿，现场继续按原执行版作业。更换画面、实物尺寸或场地后旧实景对照可能失效，需要按新版补充。重新确认前看增减费用、复验项和重印项。执行版确认后再发新入口，通知印厂停用撤销和换稿项。需回看旧单可打开“版本与记录”。已下载或交付的文件不能被远程收回。</p>
+<hr>
+<h2>把正确的一版交给印厂</h2>
+<p>只有图和表时，可从“新建项目 → 只做印单”进入，不生成虚构点位和价格。填写印单名后，选择空白模板或演练中的十款尺寸表，按编号批量导入原稿，再看校样。再次导入只更新表内编号。每款对应单页文件，另核多面、多页、折线、拼版和专色要求。</p>
+<ol>
+<li>先下载当前尺寸表。每个编号对应本项目的一款印件。批量导入时保留要换稿的行，设计稿列必须与文件名完全一致。</li>
+<li>成品 30 至 5,000 mm，每边出血 1 至 10 mm。按成品比例提交会居中放大并裁掉边缘，建议提供已含出血的稿件。四边留好文字安全距离。</li>
+<li>采用单页 PDF 或合并后的 PNG、JPG。PDF 需嵌入字体或转曲，避免交互表单、蒙版及图案填充。位图按最终尺寸默认检查 300 ppi，包括 PDF 内嵌图。大幅标牌只有在印厂明确接受时，才勾选 150 ppi 并记录确认依据。混合要求请分批上传，换稿后重新核实。单个文件限 24 MB，单图不超过 4,800 万像素，大幅面优先选矢量。工作台不做自动锐化或无损放大承诺。</li>
+<li>开工前看带裁线校样。正式包的 PDF 以 TrimBox 为成品，BleedBox 为出血，外围还有工单和裁线。请核对真实材质、颜色、拼接与打样。RGB 预览不能代替实际色样。</li>
+<li>全套是本版总量。增改包假定上版已全部制作，另附改版通知。若仅部分印过，先与印厂逐项对账。纯停印或减量时，通知包可以没有新 PDF。</li>
+</ol>
+<hr>
+<h2>已有施工单位的点位表</h2>
+<p>单独负责施工时，点“新建项目 → 已有点位表”，下载模板或选“现场演练 / 独立施工点位.csv”。每行填写编号、点位名称、安装位置和班组，另可写安装要求和核对文案。只读一张工作表，1 至 300 行点位。编号请用文字格式保留前导零。已有精确尺寸时请写进安装要求，原图另行交底。核对预览后建立施工单，点一行补充参考图，确认后派工。</p>
+<p>已有项目请从“现场验收 → 同步分工”更新，避免重复建单。优先下载当前施工清单，只改小组或安装备注列。相同编号匹配，空白沿用原值，旧表中的已验收状态不导入。只换班组保留原记录，改变安装要求、位置或对照图要复验。草稿确认前仍按上版施工。</p>
+<h2>交底、打卡与收工</h2>
+<p>负责人填写进场、撤场、集合口和注意事项。施工端按当前版本同步。紧急变动还应当面确认。不要在打卡页可见的交底里写私密资料。变更地点或开场时间后，请重新确认交底。</p>
+<p>手机与负责人电脑连同一可信 Wi-Fi，在“施工打卡入口”选择电脑对应网卡，主动开启后扫码。二维码 8 小时有效。保持电脑开机并保留服务窗口。访客网络隔离或系统防火墙可能阻止连接，可换可信热点或由负责人在本机登记。工作台不自动修改网络策略。</p>
+<p>填写一次工号后，按点位拍照，确认后自动提交。尽量正对标牌，完整拍到文字与方向，避开无关人员。缺料在“定位与参考”报告受阻。看到“未收到回执”时请保留本页，恢复网络后点重试。程序会先查提交回执，避免重复上报。尚未传到负责人电脑的照片只在当前页面内存中，刷新后须重新选择。已提交的照片按点位留存，疑似不符需重点核验，负责人通过后才计入已完成。</p>
+<div class="note">限时链接持有者均能提交任务，工号为本人填写。内网通道使用 HTTP。请保管好链接，避免公共网络和端口映射。使用后点“关闭全部入口”，或归档、关闭工作台。项目管理员为这台电脑上的使用人。</div>
+<h3>保护与恢复资料</h3>
+<p>“本机备份”保存当前全部项目到 <code>state/backups</code>，含历史报价、设计和照片。工作目录及备份没有独立加密，请保存在授权电脑受保护的文件夹里。不要把整个使用过的文件夹当作安装包发送。</p>
+<p>恢复时将干净压缩包解压到全新目录，先双击“恢复备份.cmd”，把受信任的备份文件拖入窗口并按回车。成功后双击“启动场记.cmd”。恢复工具遇到已有数据库会停下，旧目录可继续保留。</p>
+<hr>
+<h2>客户带着采购清单来怎么办</h2>
+<p>新建 → 客户采购清单。选一张 Excel、CSV 或本地保存的网页，核对编号、单位、规格、总额和日期。对照另一版时按编号核对，换序、增删或改规格须逐项复核。报价截止日期与活动日期分开填。原表与核价中可回填公司成本及税率，含税收入扣除销项税后再减未税成本。不要把客户预算或成交价当成本。</p>
+<p>踏勘与配套记录测量和责任依据。采购清单按行核对，批量项目要补现场分区和逐点清单。设计交底可下载 SVG 成品底板，按确认的印厂标准另做分稿、刀线、转曲、CMYK 和色样。历史复盘只核公开资料，无法出正式报价或验收通过。手机记录提交时间和所选点位，不能证明拍摄时间及 GPS 位置。</p>
+<h2>样例与来源</h2>
+<p>示例客户、日期、净区和价格均用于演练。效果示意只表达视觉方向。内置两张氛围图取自同工作区既有生成素材，其他项目用实测参数绘制入口视角和空间示意。台卡内容、陶器和花材均为示意。十份练习设计稿由本项目绘制。</p>
+<p>市集展厅原照为 Cory Doctorow 的 <a href="https://commons.wikimedia.org/wiki/File:Empty_exhibits_hall,_ALA_Liblearnx,_convention_center,_warehouse_district,_New_Orleans,_Louisiana,_USA.jpg" rel="noreferrer" target="_blank">新奥尔良展厅</a>，原图及据此改绘的市集氛围图采用 <a href="https://creativecommons.org/licenses/by-sa/2.0/" target="_blank" rel="noreferrer">CC BY-SA 2.0</a>。发布会参考照片为 Jdforrester 的 <a href="https://commons.wikimedia.org/wiki/File:WikiConference_North_America_2024_-_Main_hall,_empty.jpg" rel="noreferrer" target="_blank">WikiConference 场地</a>，采用 <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>。链接需手动点击才会离开本机。</p>
+</article>
+</main>
+</body>
+</html>
+

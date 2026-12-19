@@ -1,0 +1,248 @@
+{
+  "A": {
+    "original_sha256": "56c5318ace8ca2e5239f218ab69902f97f183d8bff823a56632105d2f5bae978",
+    "changed_sha256": "4b38434af1e762f1353a2ec8a25c81d2d460506c545febc44d321fd37487e977",
+    "published_award": 468443,
+    "original": {
+      "count": 53,
+      "line_total": 403356.0,
+      "qty_times_price_total": 403356.0,
+      "subtotals": {
+        "I16": 62166.0,
+        "I57": 341190.0
+      }
+    },
+    "mutated": {
+      "count": 52,
+      "line_total": 373648.8,
+      "qty_times_price_total": 373048.8,
+      "subtotals": {
+        "I16": 34958.8,
+        "I57": 338690.0
+      }
+    },
+    "edits": [
+      {
+        "sheet": "预算",
+        "row": 4,
+        "field": "price",
+        "cells": "H4",
+        "old": {
+          "H4": 2132
+        },
+        "new": 213.2,
+        "dependent_cache": {
+          "I4": 2984.8
+        }
+      },
+      {
+        "sheet": "预算",
+        "row": 14,
+        "field": "qty",
+        "cells": "G14",
+        "old": {
+          "G14": 54
+        },
+        "new": 50,
+        "dependent_cache": {
+          "I14": 4300.0
+        }
+      },
+      {
+        "sheet": "预算",
+        "row": 29,
+        "field": "unit",
+        "cells": "F29",
+        "old": {
+          "F29": "组"
+        },
+        "new": "套"
+      },
+      {
+        "sheet": "预算",
+        "row": 42,
+        "field": "missing",
+        "cells": "B42:I42",
+        "old": {
+          "B42": 39,
+          "C42": "防滑地贴",
+          "D42": "内容设计定制，尺寸：17㎡，制作材料：高清车贴、斜纹膜、辅材",
+          "E42": "定制",
+          "F42": "项",
+          "G42": 1,
+          "H42": 3100,
+          "I42": 3100
+        },
+        "new": null
+      },
+      {
+        "sheet": "预算",
+        "row": 51,
+        "field": "amount",
+        "cells": "I51",
+        "old": {
+          "I51": 24000
+        },
+        "new": 24600
+      }
+    ],
+    "notes": "两处合并小计之和为附件中可见明细总额，与公告成交额不符，不能以公告金额代替附件重算值。各按件计价，说明中的尺寸仅用于描述。公式缓存随上游修改重算。"
+  },
+  "B": {
+    "original_sha256": "ec6aea157d0165b98665d3ff4960fd47c9e376289b594a9b2f39ae6d266461b7",
+    "changed_sha256": "bc826ef657eff4643a0500a904728a27d36dd95ac49a369b1bff1af0f2a18619",
+    "published_award": 125000,
+    "original": {
+      "count": 11,
+      "line_total": 125000.0,
+      "qty_times_price_total": 125000.0,
+      "subtotals": {
+        "F14": 125000.0
+      }
+    },
+    "mutated": {
+      "count": 10,
+      "line_total": 96000.0,
+      "qty_times_price_total": 188250.0,
+      "subtotals": {
+        "F14": 96000.0
+      }
+    },
+    "edits": [
+      {
+        "sheet": "Sheet1",
+        "row": 6,
+        "field": "qty",
+        "cells": "C6",
+        "old": {
+          "C6": 52
+        },
+        "new": 25
+      },
+      {
+        "sheet": "Sheet1",
+        "row": 7,
+        "field": "price",
+        "cells": "E7",
+        "old": {
+          "E7": 100
+        },
+        "new": 1000
+      },
+      {
+        "sheet": "Sheet1",
+        "row": 8,
+        "field": "amount",
+        "cells": "F8",
+        "old": {
+          "F8": 10000
+        },
+        "new": 1000
+      },
+      {
+        "sheet": "Sheet1",
+        "row": 10,
+        "field": "unit",
+        "cells": "D10",
+        "old": {
+          "D10": "人"
+        },
+        "new": "天"
+      },
+      {
+        "sheet": "Sheet1",
+        "row": 12,
+        "field": "missing",
+        "cells": "A12:G12",
+        "old": {
+          "A12": "广电主宣",
+          "B12": "湖南经视、芒果tv系列宣传",
+          "C12": 1,
+          "D12": "项",
+          "E12": 20000,
+          "F12": 20000,
+          "G12": "—"
+        },
+        "new": null
+      }
+    ],
+    "notes": "原始行额为硬编码，数量或单价变化后原行额保持不变，合计公式按行额更新。"
+  },
+  "C": {
+    "original_sha256": "378bdad13abe9d477dd7f04223a8f05988678040ee2d55e6b0d863a42a8e661e",
+    "changed_sha256": "24b58c1adf69ef0e95371d563e4030bbd960c840385a0e1fd6b640ac45a02516",
+    "published_award": 177900,
+    "original": {
+      "count": 24,
+      "line_total": 328000.0,
+      "qty_times_price_total": null,
+      "subtotals": {
+        "F27": 328000.0
+      }
+    },
+    "mutated": {
+      "count": 23,
+      "line_total": 327800.0,
+      "qty_times_price_total": null,
+      "subtotals": {
+        "F27": 327800.0
+      }
+    },
+    "edits": [
+      {
+        "sheet": "Sheet1 (2)",
+        "row": 7,
+        "field": "amount",
+        "cells": "F7",
+        "old": {
+          "F7": 15000
+        },
+        "new": 16000
+      },
+      {
+        "sheet": "Sheet1 (2)",
+        "row": 8,
+        "field": "amount",
+        "cells": "F8",
+        "old": {
+          "F8": 8000
+        },
+        "new": 7000
+      },
+      {
+        "sheet": "Sheet1 (2)",
+        "row": 17,
+        "field": "qty",
+        "cells": "D17",
+        "old": {
+          "D17": 1
+        },
+        "new": 2
+      },
+      {
+        "sheet": "Sheet1 (2)",
+        "row": 20,
+        "field": "unit",
+        "cells": "E20",
+        "old": {
+          "E20": "项"
+        },
+        "new": "台"
+      },
+      {
+        "sheet": "Sheet1 (2)",
+        "row": 24,
+        "field": "missing",
+        "cells": "C24:F24",
+        "old": {
+          "C24": "矿泉水",
+          "D24": 1,
+          "E24": "项",
+          "F24": 200
+        },
+        "new": null
+      }
+    ],
+    "notes": "无单价列，只有计价小计和数量；优惠价与公告金额一致，整体费用合计为折前。两个相邻项目小计相抵。"
+  }
+}

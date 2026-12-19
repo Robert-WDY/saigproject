@@ -1,0 +1,7 @@
+.xview h1{overflow-wrap:anywhere}.xview .bar>div{min-width:0}
+.xinfo{background:#f2f8f6;color:#405e5a;padding:12px 18px;font-size:13px}
+.xinfo p{color:#88613c;margin-top:4px}
+.xtext{min-width:145px;max-width:280px;white-space:normal;overflow-wrap:anywhere}
+.xview tbody td:not(.xtext){max-width:155px;white-space:normal;overflow-wrap:anywhere}
+.xview .issue h3{overflow-wrap:anywhere}
+@media print{.xview .tools{display:block}.xview .tools select{border:0;appearance:none}}
