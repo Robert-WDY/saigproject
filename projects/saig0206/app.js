@@ -377,7 +377,11 @@ function wall(){
 }
 function reviewEvidence(f,i,road){
  if(road)return road[i].events.map(e=>'T'+e.track+' · '+(e.speed?'快速混行':'驶入')).join('，')||'未触发穿行规则';
- return '';
+ if(!f.items.length)return '未检出 · 可在原图点选放大';
+ return f.items.map(d=>{
+  const check=inspectBlade(f,frames[i-1],d,zones.stall,config());
+  return [pct(d),d.arm?'腕部关联':'独立候选',check.urgent?'优先核实':zones.stall?.length&&inside([(d.box[0]+d.box[2])/2,(d.box[1]+d.box[3])/2],zones.stall)?'餐饮区留档':'人工核实'].join(' · ');
+ }).join('，');
 }
 on('ops',()=>{
  if(busy||!frames.length)return msg('请等待图片加载完成');
