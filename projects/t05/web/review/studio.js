@@ -80,10 +80,11 @@ function renderHeader(){
 }
 let crewOnly=step===28&&location.hash.endsWith('/phone');
 function draw(){
+ document.documentElement.dataset.area=String(step);
  if(taskMobile){taskPage();return}
  if(step!==28)crewOnly=false;
  document.body.classList.toggle('crew',crewOnly);
- warn('');$('#toast').hidden=true;renderHeader();history.replaceState({},'','#'+site+'/'+step+(crewOnly?'/phone':''));
+ warn('');$('#toast').hidden=true;renderHeader();workspaceHeading();workNav();history.replaceState({},'','#'+site+'/'+step+(crewOnly?'/phone':''));
  ({26:designPage,27:quotePage,29:printPage,28:fieldPage})[step]();
 }
 function designPage(){
@@ -111,7 +112,7 @@ function designPage(){
  $('#conditions').onsubmit=e=>{
   e.preventDefault();const v=new FormData(e.target);
   for(const [k,s] of v)if(k.startsWith('col'))cfg.columns[+k[3]][+k[4]]=+s;else cfg[k]=['title','theme','audience'].includes(k)?s.trim():+s;
-  delete files.inputs;commit();view='plan';draw();toast('点位、计价量及关联净尺寸已更新')
+  delete files.inputs;commit();delete files.sheet;delete files.order;delete files.batchNote;view='plan';draw();toast('点位、计价量及关联净尺寸已更新')
  };
  const formAB=$('#conditions');
  if(files.inputs){

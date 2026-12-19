@@ -95,7 +95,7 @@ function wireStations(root,initial,change){
 }
 function mountStations(){
  const list=stationList(),root=$('#stations'),bad=layoutAB().blocked;
- root.innerHTML='<div class="bar"><h2>施工点位图　·　'+list.length+' 处</h2><div class="ops">'+fileInput('base','上传原平面图')+btn('导出工人地图','workBook','main',bad.length?'disabled':'')+'</div></div><p>点击色块或编号看效果。橙框为选中位置，红框内禁放。坐标取占地左上角，按组拍照验收。</p>'+bad.map(x=>'<p class="red">'+E(x)+'</p>').join('')+stationPanel(list)+'<small>按录入尺寸生成的局部示意。底图和现场尺寸、朝向、支撑、通道均须现场复核。工人地图含底图、图稿与打卡入口，仅供项目内部使用。</small>';
+ root.innerHTML='<div class="bar"><h2>施工点位图　·　'+list.length+' 处</h2><small>'+cfg.width+' × '+cfg.length+' m　净高 '+cfg.ceiling+' m　·　'+cfg.people+' 人　·　含税 ¥'+cash(calc().gross)+' / 预算 ¥'+show(cfg.budget)+'</small><div class="ops">'+fileInput('base','上传原平面图')+btn('导出工人地图','workBook','main',bad.length?'disabled':'')+'</div></div><p>点击色块或编号看效果。橙框为选中位置，红框内禁放。坐标取占地左上角，按组拍照验收。</p>'+bad.map(x=>'<p class="red">'+E(x)+'</p>').join('')+stationPanel(list)+'<small>按录入尺寸生成的局部示意。底图和现场尺寸、朝向、支撑、通道均须现场复核。工人地图含底图、图稿与打卡入口，仅供项目内部使用。</small>';
  for(const input of root.querySelectorAll('[data-mock]'))input.onchange=async()=>{
   try{
    if(!input.files[0])return;
@@ -117,7 +117,7 @@ function mountStations(){
 handlers.clearMock=d=>{delete files.mock[d.key];designPage()};
 handlers.stationCheck=d=>{
  roomReady();if(layoutAB().blocked.length)throw Error('请先处理点位冲突');
- step=28;draw();$('#check'+d.id).scrollIntoView({block:'center'})
+ delete files.filter;step=28;draw();$('#check'+d.id).scrollIntoView({block:'center'})
 };
 handlers.saveStation=async d=>save(d.key+'-效果.jpg',bytes(await stationView(stationList().find(t=>t.key===d.key))),'image/jpeg');
 handlers.workBook=async()=>{
