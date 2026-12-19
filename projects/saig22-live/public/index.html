@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>沿街散步 · 实景文创工作室</title><link rel="stylesheet" href="/style.css"></head>
+<body><header><strong>沿街散步</strong><span>老街文创设计助手　 /　22</span></header>
+<main><section id="hero">
+<div class="tag">POSTCARD STUDIO</div><h1>从一个地名，寄出三张明信片。</h1>
+<form><input aria-label="地点" maxlength="40" placeholder="输入城市和具体地标、街道或街区" required>
+<select aria-label="画风"><option>旅行水粉</option><option>木刻版画</option><option>钢笔淡彩</option></select>
+<button class="primary">联网查找并绘制　→</button></form>
+<p>输入新地点后点「联网查找并绘制」。每次都重新搜索公开资料，提取三个当地特征，分别生成新插画。需要网络，消耗本机 Codex 账户额度，通常需等待几分钟。</p>
+</section>
+<section id="progress" hidden><div class="row"><h2 id="status" role="status"></h2><span id="elapsed"></span></div><div class="row meterTitle"><span>生成进度 · 按完成步骤计算</span><strong id="percent"></strong></div>
+<div id="meter" role="progressbar" aria-label="生成进度" aria-valuemin="0" aria-valuemax="100"><div id="fill"></div></div>
+<div id="steps"></div><p id="detail"></p><button id="retry" hidden>只重试失败的图片</button></section>
+<section id="results" hidden><div class="row"><h2 id="heading"></h2><button id="pack" class="primary">下载全部印刷稿 ZIP</button></div>
+<div id="grid"></div>
+<section id="edit" hidden>
+<div class="row"><h2 id="selected"></h2><button id="close">收起预览</button></div>
+<div class="row tabs"><div id="types"><button>明信片正面</button><button>明信片背面</button><button>帆布袋</button><button>冰箱贴</button></div></div>
+<div class="preview"><div id="art"></div><div><label for="words">给收件人的话</label><textarea id="words" rows="4" maxlength="75" placeholder="可留白手写。每行 15 字，最多 5 行。"></textarea>
+<p id="measure"></p><button id="pdf" class="primary">下载双面明信片 PDF</button><p>图片来源为本次 AI 生成，文字由浏览器本机排版。请核对史实与建筑细节，再交给印厂打样。</p></div></div>
+</section>
+<details><summary>查看本次搜索、取材与绘图记录</summary><div id="sources"></div></details>
+</section>
+<div id="feedback" role="status"></div>
+<footer>AI 生成　 /　原始网页仅用于查证文字信息。画面为艺术想象，保留 AI 标识。　 ·　寄语仅在浏览器内处理。</footer>
+</main><script src="/print.js"></script><script src="/app.js"></script></body></html>

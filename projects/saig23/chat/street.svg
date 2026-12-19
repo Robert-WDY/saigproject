@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" id="art" viewBox="0 0 420 262"><defs>
+<pattern id="brick" width="15" height="8" patternUnits="userSpaceOnUse"><path stroke="#5c2f25" opacity=".33" fill="none" stroke-width=".6" d="M0 0H15M0 4H15M4 0V4M11 4v4"/></pattern>
+<g id="sash"><path fill="#f1d1a1" stroke="#613327" d="M0 36V11a10 10 0 0 1 20 0v25z"/><path fill="#393931" d="M3 34V11a7 7 0 0 1 14 0v23z"/><path stroke="#e5c393" d="M10 4v31M3 13h14M3 24h14M-3 36h26"/><path stroke="#693f2d" stroke-width="3" d="M-3 38h26"/></g>
+<g id="block"><path fill="#ae5236" d="M0 0h201v196H0z"/><path fill="url(#brick)" d="M0 0h201v196H0z"/>
+<path stroke="#6c3123" stroke-width="7" d="M-3 1h207M0 58H201M0 115H201M0 174H201"/><path stroke="#f5ca92" stroke-width="3" d="M-3 5h207M0 61H201M0 118H201M0 177H201"/>
+<g id="floor"><use href="#sash" x="10" y="12"/><use href="#sash" x="50" y="12"/><use href="#sash" x="90" y="12"/><use href="#sash" x="130" y="12"/><use href="#sash" x="170" y="12"/></g><use href="#floor" y="57"/><use href="#floor" y="114"/></g>
+</defs>
+<circle fill="#fbebc8" cx="233" cy="104" r="93"/><g fill="none" stroke="#754632" stroke-width="1.7"><path d="M78 77q8 -3 13 4q5 -8 13 -6M112 54q7 -3 12 4q5 -8 13 -6M45 70q4 -2 8 3q4 -6 9 -5"/></g>
+<g transform="translate(252 68) skewY(20)"><use href="#block"/><path fill="#46271d" opacity=".38" d="M0 0h201v196H0z"/></g>
+<g transform="translate(12 149) skewY(-19) scale(1.2 1)"><use href="#block"/></g>
+<g transform="translate(197 0)"><path fill="#673b29" d="M0 75l13-10q2-31 30-39l2-18 3 18q29 11 31 39l13 10z"/><path fill="#b25c3f" d="M14 63q4-27 29-35q-12 14-11 35zM47 28q12 14 12 35H36q-2-21 11-35"/><path fill="#bf6643" stroke="#6b3724" d="M4 72h83v196H4z"/><path fill="url(#brick)" d="M4 72h83v196H4z"/><path stroke="#623427" stroke-width="8" d="M0 74h91M1 131h89M1 190h89"/><path stroke="#f8d19d" stroke-width="3" d="M0 78h91M1 135h89M1 194h89"/><g id="twin"><use href="#sash" x="17" y="85"/><use href="#sash" x="54" y="85"/></g><use href="#twin" y="58"/><use href="#twin" y="117"/></g>
+<path fill="#34483d" d="M0 262v-42q5-22 22-17q-2-30 27-26q23-19 39 4q20-4 21 20q31-2 26 30q40 1 37 31M333 262q-9-26 21-33q-14-30 18-34q-8-26 19-32q8-24 32-15v115"/></svg>

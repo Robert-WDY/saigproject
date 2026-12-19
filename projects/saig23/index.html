@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>听见江岸 · Hankou Audio Walk</title>
+<style>
+*{box-sizing:border-box}body{--ink:#202f2c;--rust:#aa4227;--paper:#faf7ef;--line:#dcd7c9;margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}
+button,input{font:inherit;color:inherit;min-width:0}button{cursor:pointer;border:none;background:none;padding:0}button:hover,a:hover{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #277b99;outline-offset:2px}a{color:#924126;text-underline-offset:3px;overflow-wrap:anywhere}
+header,main{max-width:1200px;margin:auto;padding:0 34px}header,.row,.logo,.listen,form,.links,.head,.item,.pills,nav{display:flex;align-items:center;gap:12px}
+header{height:83px;justify-content:space-between}.logo{font:bold 24px Georgia,SimSun,serif;letter-spacing:.07em}.logo small{font:11px Georgia;letter-spacing:.17em}.logo svg{background:var(--rust);padding:6px;color:#fff;border-radius:50%;width:39px;height:39px}
+nav button{font-size:14px;padding:8px 13px}#lang{border:1px solid #a8ab9d;border-radius:30px}svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
+.layout{display:grid;grid-template-columns:282px minmax(0,1fr);gap:36px;border-top:1px solid var(--line);padding-top:26px}
+aside{border-right:1px solid var(--line);padding-right:23px}
+.head{justify-content:space-between;margin-bottom:14px;font-weight:600}.num,.eyebrow{font:12px/1.5 Consolas,monospace;letter-spacing:.1em;color:var(--rust)}.item{border-top:1px solid var(--line);text-align:left;min-height:58px;width:100%;padding:9px 10px;gap:13px;font-size:15px}
+.item .num{color:#858276}.item span:nth-child(2){flex:1}.item[aria-current=true]{background:#283f39;color:white;border-color:transparent;border-radius:5px}.item[aria-current=true] .num{color:#f7c58f}.item[aria-current=true]+button{border-color:transparent}
+#hero{isolation:isolate;position:relative;overflow:hidden;border-radius:9px;background:linear-gradient(115deg,#efe6d2,#efd5b6);padding:30px 34px}
+#art{position:absolute;z-index:-1;bottom:0;right:-8px;width:48%;height:auto}
+h1,h2,h3{font-family:Georgia,"Songti SC",SimSun,serif;margin:0;line-height:1.3}h1{font-size:clamp(28px,3.6vw,46px);margin:12px 0 8px;max-width:67%;text-wrap:balance}h2{font-size:25px}#pin{font-size:14px;max-width:58%;margin-bottom:22px}
+.listen{background:var(--rust);padding:11px 19px;border-radius:32px;color:white;font-weight:bold;font-size:15px}.listen:hover,#send:hover{background:#88351d;color:white;text-decoration:none}.listen span{font-size:12px;font-weight:400}
+#progress{position:absolute;bottom:0;left:0;height:4px;background:var(--rust);width:0}
+article{padding:23px 0 18px}#copy{font:18px/1.9 Georgia,"Songti SC","Microsoft YaHei",sans-serif;margin:10px 0}
+.links{font-size:13px;flex-wrap:wrap;color:#605b50;gap:7px 16px}.links a{text-decoration:none;border-bottom:1px dotted}
+#ask{border-top:1px solid var(--line);padding-top:18px}form{padding:6px 7px 6px 15px;background:white;border:1px solid #b6b9ac;border-radius:9px;gap:8px}input{flex:1;width:100%;background:none;border:0;font-size:16px;padding:8px 0}input:focus-visible{outline:none}form:focus-within{border-color:#285846;box-shadow:0 0 0 2px #28584626}#send,#mic{height:43px;min-width:43px;border-radius:6px}#send{background:#253f38;color:white}#mic{border:1px solid var(--line)}
+.pills{gap:7px;flex-wrap:wrap;margin:12px 0}.pills button{border:1px solid var(--line);padding:6px 13px;border-radius:24px;font-size:14px;background:#f4efe4}
+#status{color:#96421e;font-size:14px}#status:not(:empty){padding:6px 0}#answer:not(:empty){background:#e8eee7;border-radius:8px;padding:16px 20px;margin-bottom:16px;overflow-wrap:anywhere}
+#answer p{font-size:17px;margin:8px 0}#answer small{font-size:14px;color:#4b6558}#answer button{float:right;margin:0 0 8px 10px}
+footer{font-size:13px;color:#676961;margin:24px 0;border-top:1px solid var(--line);padding:16px 0}
+dialog{background:var(--paper);color:var(--ink);max-width:min(720px,95vw);border:0;padding:24px;border-radius:10px}dialog::backdrop{background:#19242299}dialog section{border-top:1px solid var(--line);padding:14px 0}dialog p{margin:8px 0}#close{font-size:25px;padding:0 10px}dialog .head{position:sticky;top:-24px;background:var(--paper);padding:10px 0}
+@media(max-width:920px){.layout{grid-template-columns:minmax(0,1fr);gap:14px;padding-top:14px}aside{border:0;padding:0}#places{display:flex;overflow-x:auto;gap:7px;padding:4px 0;scrollbar-width:thin}.item{flex-shrink:0;width:auto;border:1px solid var(--line);border-radius:5px;min-height:43px;gap:7px;font-size:14px}.head{margin-bottom:5px}}
+@media(max-width:640px){.logo small{display:none}.logo{font-size:20px;gap:6px;letter-spacing:0}.logo svg{width:32px;height:32px}header,main{padding:0 15px}header{height:63px}nav,header{gap:3px}nav button{padding:7px;font-size:13px}#hero{padding:20px 16px}#art{width:49%}#pin{font-size:13px;max-width:62%;margin-bottom:15px}.listen{padding:10px 14px;font-size:14px;gap:6px}h1{font-size:27px;max-width:80%;margin:9px 0}h2{font-size:22px}#copy{font-size:16px;line-height:1.8}article{padding:17px 0}.links{font-size:12px}.pills button{font-size:13px;padding:7px 10px}.pills{gap:6px}.eyebrow{font-size:11px}.head{font-size:14px}dialog{padding:16px}dialog .head{top:-16px}#q{font-size:16px}#answer p{font-size:16px}}
+</style></head><body>
+<header><div class="logo"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V10L14 3l11 7v11M8 20v-7m4 10V9m4 12V7m4 12v-8M3 25h22"/></svg>听见江岸<small>HANKOU AUDIO WALK</small></div><nav><button id="refs"></button><button id="lang"></button></nav></header>
+<main><div class="layout"><aside><div class="head"><span id="directory"></span><span class="num" id="counter"></span></div><div id="places"></div></aside>
+<div><div id="hero">
+<svg aria-hidden="true" id="art" viewBox="0 0 420 262"><defs>
+<pattern id="brick" width="15" height="8" patternUnits="userSpaceOnUse"><path stroke="#5c2f25" opacity=".33" fill="none" stroke-width=".6" d="M0 0H15M0 4H15M4 0V4M11 4v4"/></pattern>
+<g id="sash"><path fill="#f1d1a1" stroke="#613327" d="M0 36V11a10 10 0 0 1 20 0v25z"/><path fill="#393931" d="M3 34V11a7 7 0 0 1 14 0v23z"/><path stroke="#e5c393" d="M10 4v31M3 13h14M3 24h14M-3 36h26"/><path stroke="#693f2d" stroke-width="3" d="M-3 38h26"/></g>
+<g id="block"><path fill="#ae5236" d="M0 0h201v196H0z"/><path fill="url(#brick)" d="M0 0h201v196H0z"/>
+<path stroke="#6c3123" stroke-width="7" d="M-3 1h207M0 58H201M0 115H201M0 174H201"/><path stroke="#f5ca92" stroke-width="3" d="M-3 5h207M0 61H201M0 118H201M0 177H201"/>
+<g id="floor"><use href="#sash" x="10" y="12"/><use href="#sash" x="50" y="12"/><use href="#sash" x="90" y="12"/><use href="#sash" x="130" y="12"/><use href="#sash" x="170" y="12"/></g><use href="#floor" y="57"/><use href="#floor" y="114"/></g>
+</defs>
+<circle fill="#fbebc8" cx="233" cy="104" r="93"/><g fill="none" stroke="#754632" stroke-width="1.7"><path d="M78 77q8 -3 13 4q5 -8 13 -6M112 54q7 -3 12 4q5 -8 13 -6M45 70q4 -2 8 3q4 -6 9 -5"/></g>
+<g transform="translate(252 68) skewY(20)"><use href="#block"/><path fill="#46271d" opacity=".38" d="M0 0h201v196H0z"/></g>
+<g transform="translate(12 149) skewY(-19) scale(1.2 1)"><use href="#block"/></g>
+<g transform="translate(197 0)"><path fill="#673b29" d="M0 75l13-10q2-31 30-39l2-18 3 18q29 11 31 39l13 10z"/><path fill="#b25c3f" d="M14 63q4-27 29-35q-12 14-11 35zM47 28q12 14 12 35H36q-2-21 11-35"/><path fill="#bf6643" stroke="#6b3724" d="M4 72h83v196H4z"/><path fill="url(#brick)" d="M4 72h83v196H4z"/><path stroke="#623427" stroke-width="8" d="M0 74h91M1 131h89M1 190h89"/><path stroke="#f8d19d" stroke-width="3" d="M0 78h91M1 135h89M1 194h89"/><g id="twin"><use href="#sash" x="17" y="85"/><use href="#sash" x="54" y="85"/></g><use href="#twin" y="58"/><use href="#twin" y="117"/></g>
+<path fill="#34483d" d="M0 262v-42q5-22 22-17q-2-30 27-26q23-19 39 4q20-4 21 20q31-2 26 30q40 1 37 31M333 262q-9-26 21-33q-14-30 18-34q-8-26 19-32q8-24 32-15v115"/></svg>
+<div id="tag" class="eyebrow"></div><h1 id="place"></h1><div id="pin"></div><button class="listen" id="listen"></button><div id="progress"></div></div>
+<article><h2 id="title"></h2><p id="copy"></p><div class="links" id="citations"></div></article>
+<section id="ask"><div id="answer" aria-live="polite"></div><form id="form"><input id="q" maxlength="220" autocomplete="off" required><button id="mic" type="button"></button><button id="send"></button></form>
+<div id="status" role="status"></div><div class="pills" id="pills"></div></section>
+</div></div><footer id="note"></footer></main>
+<dialog id="modal"><div class="head"><h2 id="catalog"></h2><button id="close" aria-label="关闭 Close">×</button></div><div id="sources"></div></dialog>
+<audio id="audio" preload="none"></audio>
+<script src="data.js"></script><script src="facts.js"></script><script src="guide.js"></script><script src="ui.js"></script>
+</body></html>
