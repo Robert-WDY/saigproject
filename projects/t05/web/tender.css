@@ -1,0 +1,15 @@
+.tender{padding:22px 24px;display:grid;gap:12px;overflow-wrap:anywhere}
+.sourceStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:14px 18px;background:#f2f5f0;border-radius:10px;gap:15px}
+.sourceStats b{display:block;font-size:18px;margin-top:5px;font-variant-numeric:tabular-nums}
+.auditLine{border-left:3px solid #d69a49;padding:4px 13px;line-height:1.6;overflow-wrap:anywhere}
+.auditLine p{font-size:14px;color:var(--muted)}
+.listPreview{overflow:auto;max-height:42vh}
+.listPreview table{min-width:620px}
+.listPreview td:first-child{min-width:145px}
+.listPreview small{display:block;white-space:normal;overflow-wrap:anywhere;line-height:1.5}
+.listPreview td input{width:84px;padding:8px;border:1px solid var(--border);border-radius:6px}
+.listPreview td input[type=text]{width:106px}
+.listPreview th{position:sticky;top:0;background:#f6f7f4}
+.listPreview td{white-space:normal}
+@media(max-width:850px){.sourceStats{grid-template-columns:1fr 1fr}.tender{padding:16px}.tender .actions,.entryShortcuts .actions{flex-wrap:wrap}.tender h2{font-size:18px}}
+.journey{display:grid;gap:12px;padding:16px 0 4px;min-width:0}.journey details{min-width:0}.stageBlock{background:#f1f5f1;padding:14px;border-radius:10px}.stageStrip{display:flex;gap:3px;text-align:center;align-items:flex-start;margin:12px 0;font-size:13px;color:#fff}.stageStrip span,.stageStrip b{background:#49847b;padding:10px 0;border-radius:3px}.stageStrip b{background:#174d46;padding:18px 0;border-top:4px solid #ce7549}.journey td small{display:block}

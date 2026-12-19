@@ -1,0 +1,18 @@
+body{max-width:640px;margin:auto;padding:0 16px;min-height:100dvh}
+header,header>div{display:flex;align-items:center;gap:8px}header{height:65px;justify-content:space-between;border-bottom:1px solid var(--border)}
+header>div{font-size:19px;letter-spacing:.03em;font-weight:750}header span{font-size:14px;color:var(--muted);font-weight:500;border-left:1px solid var(--line);padding-left:12px;margin-left:3px}
+#person{max-width:42%;overflow:hidden;text-overflow:ellipsis;color:var(--accent);padding:0}
+main{padding:21px 0 30px}h1{font-size:25px}
+.crewTitle p,.taskInfo p{color:var(--muted);font-size:13px;margin-top:5px}
+.crewStatus{color:white;background:#25352e;padding:16px 18px;margin:18px 0;border-radius:15px}
+.crewStatus>div:nth-child(2){height:5px;border-radius:10px;background:#ffffff29;margin:12px 0 8px;overflow:hidden}.crewStatus i{background:#e7b879;height:100%;display:block}
+.crewStatus small{color:#e0eae0}.crewSearch input{flex:1}
+.crewTabs{display:flex;margin:12px 0}.crewTabs button{flex:1;min-height:39px;padding:8px}
+#cards{gap:12px}.task{padding:15px 16px}.taskInfo{width:100%;text-align:left}.code{font-size:17px;color:var(--accent)}
+.taskInfo h3{font-size:16px}.taskInfo p.face{font-size:14px;color:var(--ink);margin-top:6px}.taskInfo .notice{margin-top:10px}
+.taskActions{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--border);padding-top:12px;margin-top:10px}
+.taskActions .btn{min-width:121px}.details{font-size:13px;min-height:44px;color:var(--muted)}
+.crewTip{font-size:12px;color:var(--muted);margin:20px 0}
+#crewRef,.locate{background:#f5f5ef;border-radius:10px;overflow:hidden}
+#crewRef img{max-height:310px;margin:auto}#modal .mfoot{gap:6px}.mfoot .btn{padding:0 11px}
+@media(max-width:359px){.mfoot .btn{font-size:12px;padding:0 7px}.crewTabs button{padding:7px 5px}.task{padding:13px}.crewStatus{font-size:13px}}

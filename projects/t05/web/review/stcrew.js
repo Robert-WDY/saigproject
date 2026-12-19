@@ -1,0 +1,101 @@
+'use strict';
+// Only the room code, dimensions, quantity and coarse colour/count features leave the manager's screen.
+// A URL fragment is consumed on the phone; it is never uploaded as an HTTP parameter.
+const paletteAB=['中性','蓝','红','金橙','绿','紫'];
+function parseAssignment(hash){
+ if(!/^#[AB]\/28\/phone~/.test(hash))return null;
+ try{
+  const raw=hash.split('~')[1];
+  if(raw.length>900)throw Error();
+  const [code,...specs]=JSON.parse(atob(raw.replaceAll('-','+').replaceAll('_','/')));
+  if(!/^[a-f0-9]{24}$/.test(code)||specs.length!==(hash[1]==='A'?6:3))throw Error();
+  for(const s of specs)if(!Array.isArray(s)||s.length!==9||s.some(v=>!Number.isInteger(v)||v<0||v>30000)||s[2]<1||s[2]>500||s[3]>=paletteAB.length||s[4]>1000||s[5]>50||s[6]>50||s[7]>1||s[8]>1)throw Error();
+  return {code,specs}
+ }catch{return {invalid:true}}
+}
+const taskMobile=parseAssignment(location.hash);
+const assignmentKey=()=>storeKey(site)+'.handoff';
+const crewKey=()=>storeKey(site)+'.crew.'+taskMobile.code;
+function taskSignature(){return JSON.stringify(pointList().map(refKey))}
+function activeTask(){
+ const x=JSON.parse(localStorage.getItem(assignmentKey())||'null');
+ return x&&x.signature===taskSignature()?x:null
+}
+function qrImage(url){
+ const code=qrcode(0,'M');code.addData(url,'Byte');code.make();
+ const n=code.getModuleCount(),s=8,p=canvasAB(s*(n+8),s*(n+8));
+ p.fillStyle='#fff';p.fillRect(0,0,p.canvas.width,p.canvas.height);p.fillStyle='#102422';
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(code.isDark(i,j))p.fillRect((j+4)*s,(i+4)*s,s,s);
+ return p.canvas.toDataURL('image/png')
+}
+async function openCode(){
+ if(layoutAB().blocked.length)throw Error('点位有冲突，请先在布置页处理。');
+ if(files.inputs||files.rates)throw Error('有未保存改动，请先保存或检查参数。');
+ const s=site,signature=taskSignature(),current=activeTask();
+ const code=current?.code||Array.from(crypto.getRandomValues(new Uint8Array(12)),c=>c.toString(16).padStart(2,'0')).join('');
+ const params=[code];
+ for(const r of pointList()){
+  const a=await features(await renderRef(r)),base=a.withWhite.length===r.q?a.withWhite:a.solid;
+  params.push([Math.round(r.w*1000),Math.round(r.h*1000),r.q,paletteAB.indexOf(a.primary),Math.round(a.color*1000),
+   a.solid.length,a.withWhite.length,+base.every(t=>t.feet),+(a.toneName==='红金')])
+ }
+ if(step!==28||site!==s||signature!==taskSignature())throw Error('项目已更新，请重新生成');
+ const fragment='#'+site+'/28/phone~'+btoa(JSON.stringify(params)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+ const url='https://projects.wuduoyi.cn/t05/review/studio.html'+fragment;
+ const png=qrImage(url);
+ localStorage.setItem(assignmentKey(),JSON.stringify({signature,code}));
+ popup('手机任务码　/　'+code.slice(-6).toUpperCase(),`<div class="taskQR"><img id="assignmentQR" alt="当前点位任务码" src="${png}"><div><h3>${E(cfg.title)} · ${pointList().length} 个点位</h3>
+ <p>仅限项目内部验收使用。扫码打开免登录点位页。手机端可见编号、尺寸、数量，按颜色和区域特征初筛。码内不含报价、原稿、项目名称或照片。</p>
+ <p>手机打卡后点“导出手机记录”，用内部渠道交回。在此设备点“接收手机记录”，用当前定稿重新比对。换图或调整点位后须重新出码。</p>
+ <a id="openCrewTask" href="${url}" target="_blank" rel="noopener noreferrer">预览手机页 ↗</a>
+ <div class="ops op">${btn('保存任务码','qrSave','main')+btn('复制链接','qrCopy')+btn('停止接收此码','qrStop','sm')}</div>
+ <small>停止接收只影响本机导入。已下载的照片和任务码需各自清理。</small></div></div>`)
+}
+function crewData(){return JSON.parse(localStorage.getItem(crewKey())||'{}')}
+function assignmentRows(){
+ return pointList().map((r,i)=>{
+  const [w,h,q,t,color,solid,mixed,feet,red]=taskMobile.specs[i],primary=paletteAB[t];
+  return {id:r.id,name:r.name,where:r.where,material:r.material,w:w/1000,h:h/1000,q,features:{compact:true,primary,color:color/1000,toneName:red?'红金':primary+'色',solid:Array(solid).fill({feet}),withWhite:Array(mixed).fill({feet})}}
+ })
+}
+let activeCrewPhoto;
+function taskPage(){
+ document.body.classList.add('crew');
+ if(taskMobile.invalid){$('#content').innerHTML='<p>任务码信息不完整，请重新扫描。</p>';return}
+ const shots=crewData(),list=assignmentRows();
+ $('#content').innerHTML=`<div class="stack mobileCrew"><h2>任务 ${taskMobile.code.slice(-6).toUpperCase()}　·　场地 ${site}</h2>
+ <p>仅限项目内部验收使用 · 拍全画面和底托。手机只做初筛，须导出后交负责人接收。</p>
+ ${list.map(r=>{const x=shots[r.id];return '<section class="card">'+captureAB(r,x,true)+'<small>'+spec(r)+' × '+r.q+'　'+(x?E(x.stamp):'未提交')+'</small>'+(x?'<p>'+E(x.reason)+'</p>':'')+'</section>'}).join('')}
+ <div class="ops">${btn('导出手机记录','qrDeliver','main')+btn('清空手机记录','qrClear')}</div></div>`;
+ for(const el of document.querySelectorAll('[data-pid]'))el.onchange=async()=>{
+  if(!el.files.length)return;
+  try{
+   const r=list.find(p=>p.id===el.dataset.pid),url=await cameraThumbnail(el.files[0]);
+   activeCrewPhoto={r,url};popup(r.id+' · '+r.name,'<img style="width:100%;max-height:45vh;object-fit:contain" src="'+url+'"><p>仅限项目内部验收使用。重拍将替换本机原记录。</p>'+btn('提交打卡','qrSubmit','main shoot'))
+  }catch(e){toast(e.message)}finally{el.value=''}
+ }
+}
+async function cameraThumbnail(file){
+ const img=await bitmap(await imageURL(file)),k=Math.min(1,960/Math.max(img.width,img.height));
+ const p=canvasAB(Math.max(1,Math.round(img.width*k)),Math.max(1,Math.round(img.height*k)));
+ p.drawImage(img,0,0,p.canvas.width,p.canvas.height);
+ return p.canvas.toDataURL('image/jpeg',.86)
+}
+Object.assign(handlers,{
+ createTask:openCode,
+ qrCopy:async()=>{await navigator.clipboard.writeText($('#openCrewTask').href);$('#popup h2').textContent='已复制手机任务链接'},
+ qrSave:()=>save('场地'+site+'-内部任务码.png',bytes($('#assignmentQR').src),'image/png'),
+ qrStop:()=>{localStorage.removeItem(assignmentKey());handlers.close();toast('本机已停止接收此任务码')},
+ qrSubmit:async()=>{
+  const {r,url}=activeCrewPhoto,result=compareAB(r,r.features,await features(url));
+  const reason=result.parts.some(v=>v.kind==='fail')?result.reason:'已打卡，待负责人用定稿复核';
+  const shots=crewData();shots[r.id]={url,reason,stamp:new Date().toLocaleString('zh-CN',{hour12:false})};
+  localStorage.setItem(crewKey(),JSON.stringify(shots));handlers.close();taskPage();toast(r.id+' · '+reason)
+ },
+ qrDeliver:()=>{
+  const shots=crewData();if(!Object.keys(shots).length)throw Error('请先拍照打卡。');
+  save('任务'+taskMobile.code.slice(-6)+'-内部交接.json',JSON.stringify({type:'CJ-Assigned-1',code:taskMobile.code,site,shots}),'application/json')
+ },
+ qrClear:()=>{if(confirm('删除此码下的本机打卡照片？')){localStorage.removeItem(crewKey());taskPage()}}
+});
+$('#popup').addEventListener('close',()=>{activeCrewPhoto=null});

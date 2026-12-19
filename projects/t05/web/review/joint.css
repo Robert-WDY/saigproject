@@ -1,0 +1,55 @@
+.jointSteps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 19px}
+.jointSteps button{display:flex;align-items:center;gap:12px;padding:14px 16px;background:#fff;border:1px solid var(--border);border-radius:13px;min-width:0}
+.jointSteps button:hover,.jointSteps button.current{background:#edf5f0;border-color:#9bb8aa}
+.jointSteps i{font:700 14px/34px Inter,Arial,sans-serif;flex:none;text-align:center;width:34px;border-radius:50%;color:#1e644a;background:#e6f1ea}
+.jointSteps .current i{background:#235a46;color:white}.jointSteps small,.jIssue small,.jName small{display:block;color:var(--muted);font-size:12px}
+.jointSteps span{min-width:0}.jointSteps small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jModes{display:flex;gap:18px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow:auto}
+.jModes button{padding:7px 3px 11px;white-space:nowrap;color:var(--muted);border-bottom:3px solid transparent}
+.jModes button[aria-pressed=true]{color:var(--accent);font-weight:650;border-color:currentColor}
+.jointScan{display:block;width:100%;height:82vh;min-height:610px;border:1px solid var(--border);border-radius:14px;background:white}
+.jBar,.jTools,.jActions,#jTotals>div,#jTotals label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.jBar{margin-bottom:14px}.jBar label{display:flex;align-items:center;gap:9px;cursor:pointer}.jBar small{margin-left:auto;overflow-wrap:anywhere;color:var(--muted)}
+#joint :is(input,select){border:1px solid var(--line);border-radius:7px;background:white;padding:7px 9px;font-size:13px;min-width:0;height:36px;line-height:1.4}
+#joint :is(input,select):focus{outline:2px solid #19694e;outline-offset:-1px;background:#fff}
+#joint #jCase{font-weight:600;color:#164c36;min-width:185px}
+.jSummary{display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:14px;border:1px solid var(--border);margin-bottom:14px;padding:14px 0}
+.jSummary>div{padding:0 18px;border-right:1px solid var(--border)}.jSummary div:last-child{border-right:0}.jSummary b{display:block;font-size:21px}.jSummary small{color:var(--muted)}
+.jColumns{display:grid;grid-template-columns:minmax(0,1fr) clamp(285px,26%,390px);gap:14px}
+.jEdit,.jReview{min-width:0;overflow:hidden}.jTools{padding:12px 14px;justify-content:space-between;min-height:59px;border-bottom:1px solid var(--border)}
+#joint #jSearch{max-width:190px;flex:auto;margin-left:auto}
+#jColumns{color:var(--green);font-weight:600;font-size:13px}
+.jGrid{height:42vh;min-height:265px;overflow:auto}
+.jGrid table{border-spacing:0;border-collapse:separate;min-width:100%;width:max-content}
+.jGrid td,.jGrid th{padding:3px 4px;text-align:right;font-size:12px;border-bottom:1px solid #e7ebe6;border-right:1px solid #eef0ec;white-space:nowrap}
+.jGrid th{background:#f3f6f2;position:sticky;top:0;z-index:3;padding:8px 9px}
+.jGrid td:first-child,.jGrid th:first-child{position:sticky;left:0;text-align:left;z-index:2;background:#fff;border-right:1px solid #dae3db}
+.jGrid th:first-child{background:#f3f6f2;z-index:4}
+.jName{display:flex;gap:7px;align-items:center;padding:1px 3px;width:164px}
+.jName span{font-size:11px;color:#7c857d}.jName div{overflow:hidden}.jName :is(b,small){display:block;overflow:hidden;text-overflow:ellipsis;max-width:112px}
+.jName button{margin-left:auto;color:#b34220;background:#fff2eb;border-radius:6px;text-align:center;flex:none;width:23px;height:24px;font-size:18px;line-height:1}
+#joint .jGrid :is(input,select){text-align:right;width:76px;height:31px;padding:4px;border-color:transparent;font-size:13px}
+#joint .jGrid td:is(.jkqty,.jktimes,.jktax,.jkunit) input{width:47px}
+#joint .jGrid td:is(.jkw,.jkh) input{width:57px}
+#joint .jGrid td:is(.jkname,.jkmaterial) input{width:168px;text-align:left}
+#joint .jGrid tr:hover input{border-color:#cbdbd2}
+#joint :is(input,select).jErr{background:#eaf3ff;border:1px solid #6293c6;color:#174b81}
+#joint :is(input,select).jDiff{background:#fff0de;border:1px solid #e09c63;color:#944211}
+.jBlue{color:#17548b}.jAmber{color:#a3470e}
+#jTotals{padding:12px;display:grid;gap:9px;border-top:1px solid var(--line)}#jTotals label{font-size:12px;color:var(--muted);flex-wrap:nowrap;flex:1;white-space:nowrap}
+#jTotals input{width:100%;flex:1}#jTotals>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.jReview{display:flex;flex-direction:column}#jResult{height:42vh;min-height:260px;overflow:auto;flex:1 1 0}
+#jResult h3{font-size:13px;margin:0;padding:12px 14px 6px}
+.jIssue{padding:9px 14px;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.jIssue:hover{background:#fafbf8}.jIssue>button:first-child{display:grid;gap:4px;width:100%;font-size:13px;white-space:normal}
+.jIssue>button.btn{margin-top:7px}.jIssue span{color:#162b1c;font-variant-numeric:tabular-nums}
+.jActions{padding:12px;border-top:1px solid var(--border)}.jOK{text-align:center;padding:40px 18px;color:var(--green)}
+.jOK p,.jFoot{font-size:13px;color:var(--muted);line-height:1.7;margin:10px auto}
+.jMargin{padding:12px 18px}.jMargin summary{cursor:pointer;font-weight:600}.jMargin .jTools{border:0}
+@media(max-width:1150px){.jointSteps button{padding:11px 9px;gap:6px}.jointSteps i{width:27px;line-height:27px}.jointSteps small{font-size:11px}.jColumns{grid-template-columns:minmax(0,1fr) 278px}#jTotals label{flex-wrap:wrap}#jTotals input{flex-basis:97%}}
+@media(max-width:900px){.jointSteps,.jSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.jColumns{grid-template-columns:100%}.jReview{max-height:540px}#jResult{flex:auto}.jBar small{margin-left:0}.jSummary b{font-size:17px}.jSummary>div{padding:0 10px}.jName{width:125px;gap:4px}.jName :is(b,small){max-width:71px}.jGrid{min-height:230px;height:36vh}.jTools{gap:6px}#joint #jSearch{max-width:124px}.jFoot{font-size:12px}.jModes{gap:10px}.jModes button{font-size:13px}}
+
+.jBar label{white-space:nowrap}.jBar label:first-child{width:max-content;max-width:100%}#joint #jCase{width:auto;max-width:230px}
+.jImpact{padding:10px 12px;background:#f3f5f1;font-size:12px;color:#42574d;overflow-wrap:anywhere}.jImpact summary{cursor:pointer;font-weight:600}.jImpact div{padding:5px 0}
+@media(min-width:1150px){#content:has(#joint){padding-top:20px}#content:has(#joint) .pagehead{margin-bottom:15px}#content:has(#joint) .jointSteps{margin-bottom:10px}#content:has(#joint) .jointSteps button{padding:9px 14px}#joint .jSummary{padding:9px 0}#joint .jGrid td,#joint .jGrid th{padding-left:2px;padding-right:2px}#joint .jGrid .jName{width:151px}#joint .jGrid :is(input,select){width:72px}#joint .jGrid td:is(.jkqty,.jktimes,.jktax,.jkunit) input{width:43px}}
+
