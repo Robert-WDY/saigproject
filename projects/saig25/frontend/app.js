@@ -116,6 +116,7 @@ function updateSummary() {
 }
 
 function renderQueue() {
+  updatePager();
   const list = $('queueList');
   list.replaceChildren();
   items.forEach((r, idx) => {
@@ -941,13 +942,14 @@ async function restore(){
 function syncTray(){
  const n=drafts.length, wait=items.filter(x=>!x.done).length;
  $('tray').hidden=!n;
+ if(!n)setDraftExpanded(false);
  $('draftInfo').textContent='待检 '+n+' 张';
  $('startCheck').disabled=loading||busy||writing||!n;
  $('startCheck').textContent=loading?'准备图片…':busy?'检测中…':items.length?'追加并检测':'开始检测';
  document.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=loading;b.setAttribute('aria-pressed',String(+b.dataset.mode===mode))});
  if(mode&&!busy&&!loading)$('startCheck').textContent=mode===1?'检测后去写入':'检测后去登记';
  $('resetDraft').disabled=loading;
- $('trayHint').textContent=(wait?'将同时继续上次未完成的 '+wait+' 张。':'')+'确认后上传检测。图片和进度仅缓存在此浏览器。';
+ $('trayHint').textContent=(wait?'将继续未完成的 '+wait+' 张。':'')+'确认后上传，进度保存在本浏览器。';
  $('continueCheck').hidden=busy||!wait;
  $('continueCheck').disabled=loading||writing;
  $('resumeInfo').textContent='已检 '+(items.length-wait)+' / '+items.length+' 张';
@@ -1082,7 +1084,6 @@ for(const id of ['batchSource','markActor','markLabel','markVisPos','markVisText
  $(id).addEventListener(id==='chkAddVisible'?'change':'input',saveSession)
 }
 $('btnUpload').disabled=true;
-restore();
 
 
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;syncTray();saveSession()});
@@ -1161,3 +1162,56 @@ $('reviewOpen').onclick=async()=>{
  }catch{$('reviewList').textContent='暂时无法汇总，请关闭窗口后重试。'}
 };
 $('reviewExport').onclick=()=>{reviewDialog.close();openExport()};
+
+// Appearance is stored separately from the batch and source records.
+const themeKey = 'saig25.appearance';
+const darkMedia = matchMedia('(prefers-color-scheme: dark)');
+function loadAppearance() {
+  try { return localStorage.getItem(themeKey); } catch { return null; }
+}
+function applyAppearance(mode) {
+  const dark = mode ? mode === 'dark' : darkMedia.matches;
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const next = dark ? '切换浅色模式' : '切换深色模式';
+  $('appearance').title = next;
+  $('appearance').setAttribute('aria-label', next);
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#111111' : '#ffffff';
+}
+$('appearance').onclick = () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyAppearance(next);
+  try { localStorage.setItem(themeKey, next); } catch {}
+};
+darkMedia.addEventListener?.('change', () => applyAppearance(loadAppearance()));
+applyAppearance(loadAppearance());
+
+$('moreMenu').onclick = () => $('moreDialog').showModal();
+for (const button of document.querySelectorAll('#moreDialog [data-open]')) {
+  button.onclick = () => {
+    $('moreDialog').close();
+    $(button.dataset.open).click();
+  };
+}
+function setDraftExpanded(expanded) {
+  $('tray').classList.toggle('expanded', expanded);
+  $('toggleDraft').setAttribute('aria-expanded', String(expanded));
+  $('toggleDraft').textContent = expanded ? '收起' : '查看';
+}
+$('toggleDraft').onclick = () => setDraftExpanded(!$('tray').classList.contains('expanded'));
+
+function updatePager() {
+  const matches = items.filter(matchesFilter);
+  const index = matches.indexOf(items[selectedIdx]);
+  $('pager').hidden = matches.length < 2 || index < 0;
+  $('position').textContent = (index + 1) + ' / ' + matches.length;
+  $('prevWork').disabled = index <= 0;
+  $('nextWork').disabled = index === matches.length - 1;
+  function showAt(pos) {
+    const target = matches[pos];
+    if (target) selectRecord(items.indexOf(target), 0);
+  }
+  $('prevWork').onclick = () => showAt(index - 1);
+  $('nextWork').onclick = () => showAt(index + 1);
+}
+
+restore();

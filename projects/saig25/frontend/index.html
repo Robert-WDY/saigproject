@@ -2,16 +2,25 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
   <title>墨检 · AIGC 作品标识与版权自查</title>
-  <link rel="stylesheet" href="style.css?v=edition25.1">
-  <script defer src="app.js?v=edition25.1"></script>
+  <link rel="stylesheet" href="style.css?v=ink25.3">
+  <script defer src="app.js?v=ink25.3"></script>
 </head>
 <body>
 <header><div class="wrap head">
 <button id="home" aria-label="墨检首页"><b>墨</b><strong>墨检</strong><span>AIGC 作品自查</span></button>
-<nav><button id="reviewOpen">复核后台</button><button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.6 9A9 9 0 1 1 4 16M12 7v5l3 2"/></svg>检测历史</button><button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v4M18 21h3M14 21h.2"/></svg>手机扫码</button><button id="guide">使用指南</button></nav>
+<nav><button id="reviewOpen">复核后台</button><button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.6 9A9 9 0 1 1 4 16M12 7v5l3 2"/></svg>检测历史</button><button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v4M18 21h3M14 21h.2"/></svg>手机扫码</button><button id="guide">使用指南</button><button id="appearance" aria-label="切换深色模式"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path fill="currentColor" stroke="none" d="M12 3a9 9 0 0 1 0 18Z"/></svg></button>
+<button id="moreMenu" aria-label="更多功能" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav>
 </div></header>
+<dialog id="moreDialog" aria-labelledby="moreTitle"><h2 id="moreTitle">更多功能</h2>
+<button class="close" aria-label="关闭">×</button>
+<button data-open="share">手机扫码<span>↗</span></button>
+<button data-open="guide">使用指南<span>↗</span></button>
+<button data-open="reviewOpen">复核后台<span>↗</span></button>
+<button data-open="history">检测历史<span>↗</span></button>
+</dialog>
 <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
 <div id="statusBanner" class="banner" hidden role="status"></div>
 <main class="wrap">
@@ -19,14 +28,14 @@
 <section id="landing">
 <div id="resume" class="row" hidden><div><b>当前批次</b>　<span id="resumeInfo"></span></div><button class="outline" id="resumeBtn">返回工作台 →</button></div>
 <div class="hero" id="dropzone">
-<div class="overline">墨检　 /　作品发布前检查</div>
+<div class="overline">作品发布前检查</div>
 <h1>检查 AI 标识，<br>为作品<span>留下出处。</span></h1>
-<p>检查画面角标和隐式标识。<br>可补标、登记来源并导出。</p>
+<p>核对画面角标与文件标识，<br>登记素材来源，导出自查单。</p>
 <div class="heroButtons"><button disabled id="btnUpload" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>选择图片</button><div><b>或拖入图片到这里</b><small>PNG / JPEG / WebP · 每张 ≤ 20 MB</small></div></div>
-<div id="quick"><button id="hiddenDemo">试试隐式标识对照 →</button><button id="browse">浏览样图 ↓</button></div>
+<div id="quick"><button id="hiddenDemo">隐式标识对照 →</button><button id="browse">浏览样图 ↓</button></div>
 </div>
 <section id="library">
-<div class="sectionTitle"><h2>样图库</h2><span>点击选图，或拖到上方</span><a href="scenes.zip" download="墨检-32张场景与来源.zip">下载 32 张场景图 ↓</a></div>
+<div class="sectionTitle"><h2>样图库</h2><span>点击选图，或拖到上方</span><a href="scenes.zip" download="墨检-32张场景与来源.zip">下载 32 张样图 ↓</a></div>
 <div class="row galleryNav">
 <div id="groups"><button data-group="B" aria-pressed="true">复杂场景</button><button data-group="A">快速体验</button><button data-group="C">补标前后</button><button data-group="E" id="sampleBatch">标准自测</button></div>
 <button id="pickGroup" class="outline"></button></div>
@@ -34,7 +43,7 @@
 <div class="row libraryBottom"><button id="moreScenes"></button><a href="CDLA-Permissive-2.0.txt" target="_blank" rel="noopener">Rapidata 数据许可</a></div>
 </section>
 <div id="tray" hidden>
-<div class="row"><b id="draftInfo" role="status"></b><button id="resetDraft">清空待检</button><button class="primary" id="startCheck">开始检测</button></div>
+<div class="row"><b id="draftInfo" role="status"></b><button id="toggleDraft" aria-controls="drafts" aria-expanded="false">查看</button><button id="resetDraft">清空待检</button><button class="primary" id="startCheck">开始检测</button></div>
 <div id="intent"><button data-mode="0" aria-pressed="true">识别标识</button><button data-mode="1">写入隐式标识</button><button data-mode="2">登记来源</button></div><div id="drafts"></div><small id="trayHint"></small>
 </div>
 </section>
@@ -62,6 +71,7 @@
       </div>
 
       <div id="recordPane" hidden>
+        <div id="pager"><button id="prevWork">← 上一张</button><span id="position" aria-live="polite"></span><button id="nextWork">下一张 →</button></div>
         <div class="rec-header">
           <div>
             <h2 id="recName">-</h2>
