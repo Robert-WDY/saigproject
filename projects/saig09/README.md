@@ -1,56 +1,18 @@
-# 寻帧 · SAIG 第 09 题 · 口述与轨迹离线版
+# T01-09 寻帧一句话查图
 
-**直接双击「启动口述找图.cmd」**。接报用法、数据来源、#07 衔接和实测边界见 口述找图说明（交付包）。口述页默认搜索 200 张演示图，共 11 类，含 7 组四机位模拟演示。需要限定时间、机位或数据源时，展开「高级搜索」。下方综合图库是原有 32 张商品、动作与街景图，两个入口共用同一进程内的现场库。只需启动一次，从页面上方切换。
+寻帧把零散描述整理成可核对的时间、机位和物件线索。每轮都能查看条件、撤销或继续缩小范围，原图与来源清单一起交给复核人员。
 
-## 全库混合检索
+## 运行与验证
 
-- Windows 64 位轻量包为工作区根目录的「SAIG-09-寻帧-200张混合检索离线版.zip」。完整解压后双击「启动寻帧.cmd」。自带 Python、CPU 语义模型和 200 张演示图，不含导入新图所需的大型视觉模型。源码目录的「启动口述找图.cmd」仍提供现场导入。
-- 搜“人”优先找人物为主体的画面，排除“空无一人”“未见人物”、人行道字样、手部特写和仅在远处出现骑行者的道路图。搜“行人”收窄到步行或站立的人。搜操作过程时可匹配手部。以上判断基于预先生成的中文描述，未做人脸或身份识别。模型描述不准确时也可能漏检或误检。
-- 直接输入独立主题会切换，例如先搜“茶壶”再搜“人”。补充“排除外卖员”“车身是蓝色”等会继承条件。自动切换是常见词规则，任意主题切换请点「重新搜索」。明确要取交集时，输入新条件并点「在结果中找」。
-- 运行 check_hybrid.py 在独立进程内限制非回环连接，测试人物、否定描述、语义回退和重复查询。pack_offline.py 生成轻量包。详见 proof/hybrid.json、proof/mixed-fast.json 以及 proof/direct 和 proof/full。当前结果是开发图库回归，不代表陌生图库准确率。旧版 mixed_report.json 及下方历史评测针对原 32 图模型版本。
+在此目录使用 Python 3.13，安装 Pillow、numpy、onnxruntime、tokenizers。将随参赛材料提供的图库资源压缩包解压至当前目录，保留 sample、sequence、carla、coco、thumb、encoder 的层级。执行 `python server.py --clues`。本地完整交付版可直接运行「启动口述找图.cmd」。导入新图另需 requirements.txt、model 目录的 Qwen3-VL-2B-Instruct 权重和相应硬件。线上入口只使用内置样本，禁传真实监控。
 
-## 综合图库
+- 前端 clues.html 负责逐轮条件和后台查询面板，index.html 提供综合检索。
+- 后端 server.py 接收检索与导出请求，clues.py 解析时间与属性，embedding.py 补充语义排序。public_site.py 提供只读图库入口。
+- index.json、frames.json、public.json 保存图片索引。图片哈希在读入时校验。时间和机位为模拟值。
+- 复测可以从接报示例开始，追加「排除外卖员」，核对 8 张变为 4 张，导出并查看复核清单。仅按可见配送箱筛选，不能据此判定职业或身份。
 
-完整解压后双击「启动寻帧.cmd」。保留窗口，用浏览器访问终端显示的 127.0.0.1 地址。关闭终端停止服务并清空内存现场库。图文流程见「一页说明.pdf」，浏览、筛选、换库和商品检索截图在 proof/00 至 08。仅在导师席演示。
+## 技术与来源
 
-建议先在全部类别里检索。只输入「蓝色耳机」可以一起找单品和佩戴场景。换成「戴着耳机在电脑前办公」或「蓝色耳机的商品图」来指定用途。也可以试「能烧开水的电器」「正在往杯子里倒水」「给包裹封箱」。不要求输入文件名或标签。
+中文检索采用 [BGE-small-zh-v1.5](https://huggingface.co/Xenova/bge-small-zh-v1.5) 和 ONNX Runtime。部分建库描述由 [Qwen3-VL](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) 辅助生成，可能有误。样本包含 60 张 AI 合成图、50 张 [IPL-CARLA](https://huggingface.co/datasets/isp-uv-es/IPL-CARLA-dataset) 道路图及 90 张 COCO 非人物对照图。道路图按 Apache 2.0 保留许可，COCO 逐图作者与 CC BY 2.0 许可见 public.json。
 
-每张图由模型独立生成内容描述，并选出商品、物品、动作、街景中的一个主类别。商品偏向纯背景展示照，动作偏向操作物品的画面。标签有重叠，可能分错。选中某类会排除其他分类，重置可恢复全部。样图和现场库采用同一视觉解析程序。
-
-- 现场库和合成图库分开。每批用同一机位、同一天内的时间，允许分批导入。支持静态 JPEG、PNG、WebP，单张不超过 12 MiB、2400 万像素。每进程上限 100 张或转码后 512 MiB。实例内各浏览器标签共用现场库，建议单人本机使用。只用许可数据，禁止真实监控。
-- 未填查询和机位时段时可浏览整库，检索最多返回 5 张。可单张或批量导出 ZIP，包含 PNG 与时间、机位、随机编号或样图编号。导入图导出时会重编码，不能用于原文件保全。
-- 网页使用本地 BGE 中文向量模型和 ONNX Runtime，对已建库描述做相似度匹配。结合关键词、属性和类别排序，颜色与物品明确时提高词项匹配权重。缺少语义模型时回退到关键词。导入新图仍由本地 Qwen3-VL 提取描述。
-- 当模型返回空候选或首选图缺少可见线索时，程序会尝试用多项直接命中或常见实物名补查。补查结果仍须核对，部分候选可能只符合一种颜色、物品或用途。没有符合条件的图片时允许返回空结果。
-- 浏览器等待 12 秒后会另发快速匹配请求，有命中时先展示预览。语义排序返回后自动更新，预览可能与最终结果不同。首次开机、低功耗运行或同时导入图片可能延长推理，未保证每条语义查询都在 30 秒内完成。预览逻辑经模拟延迟验证，浏览器计时记录的是等待完整返回的耗时。
-- 本机版检索只连接本机。图片详情包含模型生成的文字，可能有误。来源链接仅供查证，离线无需点击。不要公开演示图、截图和现场材料。
-
-## 复用记录
-
-源为本机 Git 仓库 multi-RAG，提交 c3edf63605679747c0c8b3a2a18881ec98fa925d。未改动源仓库，未复制原业务图库、数据库、配置和凭据。
-
-| 目标 | 对应来源和用法 |
-|---|---|
-| multi/image_fields.py | src/multirag/image_vision.py 中 _normalize_attributes、_semantic_text 及辅助函数。提取纯函数，替换在线图片解析服务 |
-| multi/text.py | src/multirag/chunking.py 和 retrieval.py，抽取 normalize_text、keyword_terms、metadata_matches 和依赖，用于中文二至四字切分与机位、分钟过滤 |
-| multi/contracts.py 与 fusion.py | 原样取自 src/multirag/control_plane。用 Candidate 和 Provenance 区分记录与图，weighted_rrf 融合，dedupe_refill 按原文件哈希去重并补位 |
-| multi/scoring_v2.py | 原样取自 benchmark/scripts/scoring_v2.py 2.1.0。预测仅取前 1 或 5，再用 group_candidates 和 ranked_group_recall 比对同一资产与节点，单题一个目标组 |
-| vision.py、search.py | 新增本机 Qwen3-VL-2B-Instruct 画面描述、时段解析、词项加权与属性匹配。未用旧项目的向量模型、外部重排服务和 Qdrant。对未识别的词不保证语义匹配 |
-
-模型卡和 Apache 2.0 正文见 model 文件夹。各依赖版本见 requirements.txt，许可见 runtime 中各发行包。旧仓库未发现顶层开源许可证，代码复用范围按本地项目处理，未授权对外再分发。打包前请核实原项目和运行环境的分发权限。
-
-## 复测
-
-在本目录运行下列命令。前两条仅用索引测快速匹配，第三条需要权重，建议关闭运行中的服务以释放显存。最后一条可选，会逐张重新识别并覆盖 index.json，之后应重跑前三条。不同硬件和依赖可能引起输出差异。
-
-~~~bat
-runtime\python.exe -B -X utf8 evaluate.py
-runtime\python.exe -B -X utf8 challenge.py
-runtime\python.exe -B -X utf8 mixed_eval.py
-runtime\python.exe -B -X utf8 vision.py
-~~~
-
-- sample 来自 OpenAI 图像生成工具生成的两张 4×4 拼图，共 32 张，均有 AI 生成角标。无真实监控图和原项目业务图。index.json 含模型描述及模拟时间机位，建库时不读取题目、答案或文件名语义。
-- mixed_report.json 为默认语义模式。20 条跨类别描述各指定一个目标，另有 6 个名称各对应两张图片，要求两张都进入前五。实际报告用 mixed_eval.py 的题目与评分函数访问本机服务，计时包括部分并行演示的排队时间。直接执行脚本走同一检索函数，耗时可变。评测中发现模型只选一张同名商品、忽略静物与操作差别，已据此调整检索。开发题对实现者可见，不能当作陌生图库或导师验收结果。
-- 快速匹配单独记录在 report.json（开发与改写各 16 条）和 challenge.json（另 10 条间接描述）。before.json、search_before.txt 来自早期 16 张图库，仅供历史参考。单目标命中仅检验目标在前五内，不要求另外四张全部相关。未运行原项目整套端到端测评。
-- proof/browser.json 是 Chrome 对开发题前 10 条的网页耗时及换库核对。换库使用 6 张重命名的样图重新推理，非未见素材。单张和批量导出见 proof/one.zip、batch.zip。可选浏览器回归需要另装 Node.js、Playwright 和 Chrome，先用 runtime\python.exe -B -X utf8 server.py 18909 启动空现场库，再运行 node browser.cjs。脚本会清空测试时导入的 6 张图。
-- 硬件和演示步骤见 guide.html。离线启动不需要安装 Python、Node 或下载权重。
+开发与测试由 OpenAI Codex 辅助完成。实机视频、交互入口及前后台截图随导师席材料单独交付，素材仅供验收。

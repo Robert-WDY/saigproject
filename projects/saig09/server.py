@@ -78,6 +78,12 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if not self.allowed():return self.reply({},status=403)
+        if self.path=='/inventory':
+            from collections import Counter
+            rows=demo+extra
+            return self.reply(dict(total=len(rows),vectors=len(embedding._vectors),
+                ready=embedding._ready,counts=Counter(r.get('subset','sample') for r in rows),
+                cameras=Counter(r['camera'] for r in rows)))
         if self.path=='/':
             return self.reply((BASE/'index.html').read_bytes().replace(b'__TOKEN__',nonce.encode()),'text/html; charset=utf-8')
         if self.path.split('?')[0]=='/clues':

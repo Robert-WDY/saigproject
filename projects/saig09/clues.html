@@ -12,7 +12,22 @@ html{-webkit-font-smoothing:antialiased}body{background:#f6f8f9;font-variant-num
 @media(max-width:760px){h1{font-size:24px;margin:24px 0 16px}.bar svg,nav span{display:none}.bar input{padding:10px 5px}.bar #advanced,.bar button{font-size:14px;padding:10px 7px;min-height:44px}.bar{gap:2px;padding:5px}.tools{padding:10px;gap:10px}.links{gap:3px;margin:4px 0}.links button,.sub{min-height:40px;padding:5px 8px}.links .space{display:none}.result{margin-top:15px;gap:6px}.result select,.result button{font-size:13px;padding:7px}.grid{gap:10px}.cardbody{padding:9px}.caption,.tag{font-size:13px}.trace{min-height:40px}.stamp{font-size:13px}.result .note:empty{display:none}.result h2{font-size:16px}nav strong{letter-spacing:1px}nav a{font-size:13px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:active:not(:disabled){scale:1}}
 </style>
-<header><nav><strong>寻帧</strong><span>口述找图</span><div class="space"></div><small>●　本机离线</small><button class="sub" id="how">样本说明</button><a href="/">综合图库与导入 ↗</a></nav></header>
+<header><nav><strong>寻帧</strong><span>口述找图</span><div class="space"></div><small>●　本机离线</small><button class="sub" id="ops">检索后台</button><button class="sub" id="how">样本说明</button><a href="/">综合图库与导入 ↗</a></nav></header>
+<style>
+#monitor{width:min(780px,94vw);padding:26px;color:#14383a}
+#monitor section{padding:15px 0;border-top:1px solid #dee9eb;margin-top:16px}
+#metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-block:18px}
+#metrics div{background:#eaf6f4;border-radius:10px;padding:15px;color:#226961}
+#metrics b{display:block;font-size:25px;margin-top:7px}
+#sources div{display:grid;grid-template-columns:110px 1fr 45px;gap:12px;align-items:center;margin-top:14px}
+#sources i{height:9px;background:#118277;border-radius:9px}
+#recent{line-height:2;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:700px){header nav{flex-wrap:wrap;height:auto;padding-block:8px}#monitor{padding:15px}#metrics div{padding:8px;font-size:12px}#metrics b{font-size:17px}}
+</style>
+<dialog id="monitor"><div class="row"><h2>检索后台</h2><div class="space"></div><button class="close">返回检索</button></div>
+<div id="metrics"></div><section><b>内置图库 · 来源分布</b><div id="sources"></div></section>
+<section><b>当前页面 · 最近一次检索</b><p id="recent"></p></section>
+<small>仅读取索引统计与本页查询结果，不展示其他访客的检索内容。</small></dialog>
 <main>
 <h1>描述你想找的画面</h1>
 <section class="panel">
@@ -125,6 +140,7 @@ async function run(){
  for(const key of ['now','camera','start','end'])query[key]=$(key).value
  try{const r=await post('clues',{query});if(serial!==id)return
  turns=r.turns
+ $('recent').textContent=[r.mode+'　·　'+r.hits.length+' 张候选　·　服务端耗时 '+r.ms+' ms',r.labels.join('　/　'),r.lo+' – '+r.hi+'　·　'+(r.camera?r.camera+' 机位':'全部机位')].join('\n')
  $('history').replaceChildren(...turns.map((s,i)=>element('div',(i+1)+'　'+s,'bubble')))
  results=r.hits;page=0;draw()
  $('count').textContent=results.length+' 张'
@@ -170,6 +186,20 @@ $('go').onclick=()=>{$('big').close();trace(active.id)}
 $('saveTrace').onclick=()=>save(track)
 $('one').onclick=()=>save([active])
 $('how').onclick=()=>$('about').showModal()
+$('ops').onclick=async()=>{
+ try{
+ const info=await (await fetch('/inventory')).json()
+ $('metrics').replaceChildren(...[['图片数量',info.total],['向量索引',info.vectors],['语义引擎',info.ready?'已加载':'规则模式']].map(([k,v])=>{
+   const box=element('div',k);box.append(element('b',v));return box
+ }))
+ $('sources').replaceChildren(...Object.entries({coco:'COCO 实景',carla:'模拟道路',sample:'综合样图',sequence:'四机位序列'}).map(([k,label])=>{
+   const box=element('div',''),bar=element('i',''),n=info.counts[k]||0
+   bar.style.width=n*100/Math.max(...Object.values(info.counts))+'%'
+   box.append(element('span',label),bar,element('b',n+' 张'));return box
+ }))
+ $('monitor').showModal()
+ }catch{warn('暂时无法读取索引，请稍后再试')}
+}
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close()
 if(!live&&!params.has('anchor')&&params.get('q')?.trim())turns=[params.get('q').trim().slice(0,180)]
 setSource();run().then(()=>{if(params.has('anchor'))trace(params.get('anchor'))})
