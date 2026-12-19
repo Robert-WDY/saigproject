@@ -63,7 +63,7 @@ function choose(v){const updating=!!parentRecord&&draft[6]!==null;sources[pos]={
 async function parse(e){
  e.preventDefault();
  const s=$('textarea').value.normalize('NFKC').trim(), feedback=$('#feedback'),send=$('#parse button');
- if(!s||/[\d]{7}|@|https?:\/\/|身份证|手机号|微信号/i.test(s.replace(/[\s-]/g,'')))return toast('请填写简短的业务情况，去掉个人信息和联系方式');
+ if(!s||/(?<!\d)1[3-9]\d{9}(?!\d)|(?<!\d)\d{15,18}[\dXx]?(?!\d)|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|https?:\/\/|(?:身份证号?|手机号?|微信号?|电话号码?)\s*[:：=是为]?\s*[A-Za-z0-9_]{6,}/i.test(s.replace(/[\s-]+/g,'')))return toast('请填写简短的业务情况，去掉个人信息和联系方式');
  pending=new AbortController();
  const ac=pending;const timer=setTimeout(()=>ac.abort(),20000);
  send.disabled=true;send.textContent='识别中…';feedback.textContent='正在整理业务信息，也可直接点选上方答案。';

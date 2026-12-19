@@ -132,8 +132,10 @@ function openPanel(title,html){
 }
 async function verifyEntry(e){
  const b=e.body;
+ const fundOk=b?.fund==null||(typeof b.fund==='object'&&(b.fund.value==null||(Number.isSafeInteger(b.fund.value)&&b.fund.value>=0&&b.fund.value<=999999)));
+ const agentOk=!b?.r?.agent||(Array.isArray(b.r.agent.sources)&&b.r.agent.sources.every(s=>s&&typeof s.url==='string'&&publicUrl(s.url)));
  if(!b||b.id!==e.id||b.created!==e.created||!/^QC-[0-9]{6}-[A-F0-9]{12}$/.test(e.id)||
-    e.sample!==-1||b.sample!==-1||!Array.isArray(b.d)||b.d.length!==7||!validName(b.d[0],true)||
+    e.sample!==-1||b.sample!==-1||!Array.isArray(b.d)||b.d.length!==7||!validName(b.d[0],true)||!fundOk||!agentOk||
     !choices.every((row,i)=>(b.r?.brief&&b.d[i+1]===null)||(Number.isInteger(b.d[i+1])&&row[b.d[i+1]]))||
     b.answers.length!==7||b.r.plans.length!==3||e.hash!==await digest(JSON.stringify(b)))throw Error('invalid');
 }

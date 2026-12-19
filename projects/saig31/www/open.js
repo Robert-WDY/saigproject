@@ -29,9 +29,9 @@ function priceAgent(body,doc){
  body.r={agent:doc,version:'问策 · 开放调研 1.0',name:r.name,decision:{status,limit},plans,first,brief:{title:doc.title},web:{at:doc.at}};
 }
 function auditBlock(a){
- return '<div class="auditBlock"><h3>检索目标与停止条件</h3><p>'+esc(a.goal)+'</p><p>'+esc(a.criteria)+'</p><p>最多 '+a.limits.rounds+' 轮、'+a.limits.queries+' 个检索词、'+a.limits.documents+' 份资料，检索与筛选最多 '+a.limits.seconds+' 秒。写作另计。</p>'+
- a.log.map(x=>'<div class="queryLine"><small>第 '+x.round+' 轮 · '+esc(paperKind[x.kind])+'</small><b>'+esc(x.query)+'</b><span>'+(x.failed?'查询未完成':'读到 '+x.read+' 份')+'</span></div>').join('')+
- '<p>检索和筛选用时 '+a.seconds+' 秒，读到 '+a.read+' 份，筛选后留下 '+a.kept+' 份。'+esc(a.reason)+'。</p>'+(a.gap?'<p>'+esc(a.gap)+'</p>':'')+'</div>';
+ return '<div class="auditBlock"><h3>检索目标与停止条件</h3><p>'+esc(a.goal)+'</p><p>'+esc(a.criteria)+'</p><p>最多 '+Number(a.limits.rounds)+' 轮、'+Number(a.limits.queries)+' 个检索词、'+Number(a.limits.documents)+' 份资料，检索与筛选最多 '+Number(a.limits.seconds)+' 秒。写作另计。</p>'+
+ a.log.map(x=>'<div class="queryLine"><small>第 '+Number(x.round)+' 轮 · '+esc(paperKind[x.kind])+'</small><b>'+esc(x.query)+'</b><span>'+(x.failed?'查询未完成':'读到 '+Number(x.read)+' 份')+'</span></div>').join('')+
+ '<p>检索和筛选用时 '+Number(a.seconds)+' 秒，读到 '+Number(a.read)+' 份，筛选后留下 '+Number(a.kept)+' 份。'+esc(a.reason)+'。</p>'+(a.gap?'<p>'+esc(a.gap)+'</p>':'')+'</div>';
 }
 function costBlock(body){
  const {plans,decision}=body.r;
@@ -66,7 +66,7 @@ function agentReport(entry,standalone=false){
  '<h3>最值得先解决的问题</h3><p>'+esc(d.problem)+'</p>'+fact(d.fact)+'<p><b>判断依据</b>　'+esc(d.reason)+'</p>'+
  '<div class="smallTrial"><h3>先用现有工具验证</h3><p>'+esc(d.experiment)+'</p><p><b>何时值得继续</b>　'+esc(d.gate)+'</p></div>'+
  '<h3>现在先不做什么</h3><p>'+esc(d.avoid)+'</p><p><b>还要确认</b>　'+esc(d.unknown)+'</p>'+example+
- '<div class="budgetNote"><small>首项定制原型 · 人力费估算</small><strong>'+price(r.first)+'</strong><p>'+esc(fundOrigin(body))+'。'+esc(r.decision.limit)+'</p><small>从已导出的文件起步，按一人开发 '+span(r.first)+' 估算。试验沿用手头工具，内部人工另计。</small></div>'+
+ '<div class="budgetNote"><small>首项定制原型 · 人力费估算</small><strong>'+esc(price(r.first))+'</strong><p>'+esc(fundOrigin(body))+'。'+esc(r.decision.limit)+'</p><small>从已导出的文件起步，按一人开发 '+esc(span(r.first))+' 估算。试验沿用手头工具，内部人工另计。</small></div>'+
  details('实施方案','三个备选，先验证第一项',plans)+
  details('工期与费用怎么算','任务、人日、费率与不含项',costBlock(body))+
  details('原文与检索记录',d.sources.length+' 份引用 · '+d.audit.log.length+' 次检索',sources+auditBlock(d.audit))+
@@ -106,7 +106,7 @@ function openChat(entry=null){
   '<div class="conversationLog" role="log" aria-label="诊断对话">'+items+'</div>'+
   (ready?'<div class="offer"><div><small>'+(entry?'可继续追问或纠正，再生成新版本':'当前优先核实')+'</small><b>'+esc(last?.focus||entry?.body.r.agent.problem||'已选择的业务环节')+'</b></div>'+reportButton+'</div>':'')+
   (!limit?'<form id="talk"><div class="compose"><textarea maxlength="240" rows="2" aria-label="对话消息" placeholder="'+(entry?'追问这份报告，或补充新情况…':intro?'说说你在做什么，最近一次卡在哪里…':'继续说，或输入「出报告」')+'"></textarea><button aria-label="发送">'+icon('arrow')+'发送</button></div><small id="chatStatus" role="status">对话和报告会使用云端 AI，请先脱敏。公开检索只用通用业务词。</small></form>':'<p>本次已满 9 轮，可按现有信息出报告，或开始新访谈。</p>')+
-  (trialFund?'<div class="fundTag">试错上限　'+fundText(trialFund)+' · 可在下方修正</div>':'')+
+  (trialFund?'<div class="fundTag">试错上限　'+esc(fundText(trialFund))+' · 可在下方修正</div>':'')+
   (!intro||draft.some(x=>x!=null)?'<details class="factsheet"><summary>查看已知条件、试错上限及报告抬头</summary><div class="tags">'+shortFields()+'</div>'+fundEditor()+'<input id="org" aria-label="对话企业简称" placeholder="企业简称（可匿名）" maxlength="24" value="'+esc(draft[6]||'')+'">'+saveNotice()+'</details>':'')+
   (intro?'</section><footer>想先看看诊断结果？'+button('examples','查看样例报告 '+icon('jump'),'link')+'</footer>':'<div class="consultFoot">'+button('examples','看样例报告','link')+'<small>最多 9 轮 · 可直接要求出报告</small></div>');
  bindFund();
@@ -129,7 +129,9 @@ async function sendOpen(e,entry){
  e.preventDefault();
  if(pending||turns.length>=9||($('#fund')&&!$('#fund').reportValidity()))return;
  const field=$('#talk textarea'),q=field.value.trim(),send=$('#talk button'),status=$('#chatStatus');
- if(!q||/\d{7}|@|https?:\/\/|身份证|手机号|微信号/i.test(q.normalize('NFKC').replace(/[\s-]/g,'')))return toast('请填写业务描述，去掉个人号码和联系方式');
+ if(draft[5]===0)return toast('当前已选择「仅限内网」，不会把对话发往云端 AI；请切换到「逐项选择」后使用本机试算');
+ const qCompact=q.normalize('NFKC').replace(/[\s-]+/g,'');
+ if(!q||/(?<!\d)1[3-9]\d{9}(?!\d)|(?<!\d)\d{15,18}[\dXx]?(?!\d)|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|https?:\/\/|(?:身份证号?|手机号?|微信号?|电话号码?)\s*[:：=是为]?\s*[A-Za-z0-9_]{6,}/i.test(qCompact))return toast('请填写业务描述，去掉个人号码和联系方式');
  const ac=pending=new AbortController(),timer=setTimeout(()=>ac.abort(),25000);
  const fund=readFund(q,/预算|上限|花多少钱|投入多少钱|试错/.test(turns.at(-1)?.question||'')||(!!trialFund&&/改为|改成/.test(q)),turns.length+1);
  const payload=openPayload();
@@ -158,7 +160,7 @@ async function sendOpen(e,entry){
    if(row.report)$('[data-act=quickReport]')?.click();
    else if($('#talk'))$('#talk').scrollIntoView({block:'nearest'});
  }catch(err){
-   if(field.isConnected){field.disabled=send.disabled=false;status.textContent=err.message==='429'?'本分钟访谈较多，稍后重试。':'未收到可靠答复，原话已保留。请稍后重试。'}
+   if(field.isConnected){field.disabled=send.disabled=false;status.textContent=err.message==='403'?'当前为「仅限内网」权限，未向云端发送对话。请改用逐项选择与本机试算。':err.message==='429'?'本分钟访谈较多，稍后重试。':'未收到可靠答复，原话已保留。请稍后重试。'}
  }finally{clearTimeout(timer);if(pending===ac)pending=null}
 }
 function openPDF(entry){
@@ -198,7 +200,7 @@ function openPDF(entry){
  line(d.audit.log.map(x=>'第'+x.round+'轮 · '+x.query+'（'+x.read+'份）').join('　'),'note');
  for(const [i,s] of d.sources.entries()){
    line('资料 '+(i+1)+'　'+paperKind[s.kind]+'　·　'+s.passage,'h');
-   line(s.title+' ↗','link',s.url);line(s.quote,'note');
+   line(s.title+(publicUrl(s.url)?' ↗':''),'link',publicUrl(s.url)?s.url:null);line(s.quote,'note');
  }
  line('点击带箭头的标题可复查原文。外部案例不代表本企业效果，完整检索信息及校验值见 HTML 导出。','note');
  let canvas,ctx,y,title,links;
@@ -227,7 +229,8 @@ function openPDF(entry){
      if(y+lines.length*(size+9)+(header?72:12)>1040){finish();start(title.replace('（续）','')+'（续）');ctx.font=font}
      if(header)y+=10;
      for(const str of lines){
-       if(row.url){ctx.fillStyle='#efefef';ctx.fillRect(50,y-3,690,size+9);links.push({y:y-4,url:row.url})}
+       const safeUrl=row.url&&(publicUrl(row.url)||row.url===referenceBook[5][2])?row.url:null;
+       if(safeUrl){ctx.fillStyle='#efefef';ctx.fillRect(50,y-3,690,size+9);links.push({y:y-4,url:safeUrl})}
        ctx.fillStyle=row.style==='note'?'#4a4a4a':'#131313';ctx.fillText(str,55,y);y+=size+9;
      }y+=7;
    }finish();

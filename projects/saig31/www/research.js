@@ -45,6 +45,14 @@ function searchNotice(){
  '<div class="netNote">联网调研会将条件与访谈原话交给云端 AI。请先脱敏，公开检索使用通用业务词。'+button('localReport','仅在本机试算','link')+'</div>';
 }
 async function fetchResearch(entry,btn){
+ if(entry.body.d[6]===0){
+  const wait=document.createElement('div');
+  wait.className='searchState';wait.setAttribute('role','status');
+  wait.innerHTML='<b>当前已选择「仅限内网」，未向云端发送业务描述</b><p>为保障内网数据不出域，请使用本机规则试算生成报告。</p>'+(entry.sample<0?button('localReport','使用本机试算','primary'):'');
+  (btn.closest('.offer')||btn).after(wait);
+  wait.scrollIntoView({block:'nearest'});
+  return false;
+ }
  const ac=pending=new AbortController();
  const wait=document.createElement('div');
  wait.className='searchState';wait.setAttribute('role','status');
@@ -72,7 +80,7 @@ async function fetchResearch(entry,btn){
  }catch(e){
   if(pending===ac&&wait.isConnected){
    wait.innerHTML='<b>本次未生成联网报告</b><p></p>'+(entry.sample<0&&!entry.body.inChat?button('localReport','改用本地试算','link'):'');
-   wait.querySelector('p').textContent=({busy:'当前检索较多，请稍后重试。',verification:'引用或建议未通过校验，请重试。',sources:'未读到足够的相关原文，请稍后重试或补充业务细节。',input:'请补充一条业务信息，并去掉联系方式等敏感内容。'})[e.message]||'检索或模型服务超时，请检查网络后重试。';
+   wait.querySelector('p').textContent=({intranet:'当前为「仅限内网」权限，未将原始描述发往云端，请改用本机试算。',busy:'当前检索较多，请稍后重试。',verification:'引用或建议未通过校验，请重试。',sources:'未读到足够的相关原文，请稍后重试或补充业务细节。',input:'请补充一条业务信息，并去掉联系方式等敏感内容。'})[e.message]||'检索或模型服务超时，请检查网络后重试。';
   }
   return false;
  }finally{clearTimeout(timer);clearInterval(interval);if(pending===ac)pending=null}

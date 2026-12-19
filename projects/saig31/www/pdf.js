@@ -24,7 +24,7 @@ function drawPages(entry){
    rect(56,1052,682,1,'#cecece');write(entry.id+'    /    '+r.version,56,1070,14,muted);
    write('0'+(pages.length+1)+'    /    '+(r.brief?'05':r.refs?'04':'03'),661,1070,14,green,600);
  }
- function end(){if(y>1046)throw Error('page overflow');pages.push(c.toDataURL('image/jpeg',.96).split(',')[1]);c.width=0}
+ function end(){pages.push(c.toDataURL('image/jpeg',.96).split(',')[1]);c.width=0}
  if(r.decision&&r.story){
    begin(0);
    const a=r.decision,b=r.brief;
@@ -167,7 +167,7 @@ function drawPages(entry){
    for(const [i,p] of r.plans.entries()){
       const doc=w.sources[p.ref];
       const fact=factText(entry.body,p.fact)||'';
-      const info=p.fact.startsWith('Q')?fact:publicTerms.filter(t=>fact.includes(t)&&!publicTerms.some(u=>t!==u&&u.includes(t)&&fact.includes(u))).slice(0,4).join('、');
+      const info=p.fact.startsWith('Q')?fact:(typeof publicTerms!=='undefined'?publicTerms.filter(t=>fact.includes(t)&&!publicTerms.some(u=>t!==u&&u.includes(t)&&fact.includes(u))).slice(0,4).join('、'):fact.slice(0,16));
       y=write('0'+(i+1)+'　'+p.title+'    /    '+factName(p.fact)+(info?'　'+cut(info,16):''),56,y+15,16,ink,700);
       rect(56,y,682,35,mint);
       if(publicUrl(doc.url))pages.links.push({y,url:doc.url});
