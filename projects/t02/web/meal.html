@@ -9,6 +9,7 @@
     <link rel="icon" href="fin.svg" />
     <link rel="stylesheet" href="meal.css" />
     <script defer src="loop.js"></script>
+    <script defer src="stage.js"></script>
     <script defer src="meal.js"></script>
   </head>
   <body>
@@ -19,9 +20,11 @@
           <button data-a="home">互助单</button><button data-a="diary">日记与账本</button
           ><button data-a="wire">A2A 实况</button>
         </nav>
+        <a id="startShow" href="meal.html?show=1" target="_blank" rel="noopener">五分钟演示 ↗</a>
         <span id="identity">连接中</span>
       </div>
     </header>
+    <section id="stage" aria-label="现场演示" hidden></section>
     <div id="tools" aria-label="我的工具" hidden></div>
     <main>
       <section id="content" aria-live="polite">正在连接豚豚…</section>

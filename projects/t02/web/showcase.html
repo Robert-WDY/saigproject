@@ -1,0 +1,1672 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>五分钟回放 · 一份赶在汇报前的午饭</title><link rel="stylesheet" href="showcase.css"><script defer src="showcase.js"></script>
+    <body><header><b><img src="fin.svg" alt="">豚豚互助</b><span>历史回放 · 虚构学生 · 虚拟积分</span><a href="https://projects.wuduoyi.cn/t02/meal.html?show=1" target="_blank" rel="noopener">切到在线演示 ↗</a></header>
+    <nav><a href="#step-1">说需求</a><a href="#step-2">看协商</a><a href="#step-3">人拍板</a><a href="#step-4">验交付</a><a href="#step-5">查结果</a></nav><main><article id="step-1"><div class="hero"><div class="lead"><small>01　/　发单人 · #11</small><h1>一份午饭，<br>能少问几次？</h1><p>小禾还在图书馆赶汇报。她不想在群里挨个求人，也不想让代理替她加钱。</p></div>
+    <aside><h2>小禾的原话</h2><p>我在图书馆赶小组汇报，能帮我带份鸡腿饭吗？一点辣都不要，别放香菜。能在12点20前送到图书馆东门吗？饭钱加跑腿一共最多20分，跑腿最多3分。没鸡腿饭的话番茄炒蛋盖饭也行。</p><div class="numberline"><span>实际授权上限</span><b>餐费 17 ＋ 跑腿 3</b></div><div class="numberline"><span>最晚送达</span><b>12:20 · 图书馆东门</b></div></aside></div><div class="note">这一单选择了先比价。此时不扣积分，也不打扰同学本人。</div><details><summary>查看本单解析结果 · 发单人视角</summary><pre tabindex="0">{
+  &quot;avoid&quot;: &quot;不辣，不放香菜&quot;,
+  &quot;backup&quot;: &quot;1份番茄炒蛋盖饭&quot;,
+  &quot;budget&quot;: 17,
+  &quot;building&quot;: 6,
+  &quot;dish&quot;: &quot;1份鸡腿饭&quot;,
+  &quot;minutes&quot;: 20,
+  &quot;mode&quot;: &quot;公共点自取&quot;,
+  &quot;public&quot;: {
+    &quot;site&quot;: &quot;图书馆&quot;,
+    &quot;spot&quot;: &quot;东门&quot;
+  },
+  &quot;shop&quot;: &quot;一食堂&quot;,
+  &quot;tip&quot;: 3
+}</pre></details></article><article id="step-2"><div class="hero"><div class="lead"><small>02　/　两边的代理 · #15 / #11</small><h1>说好条件，<br>还不能出发。</h1><p>接单方按自己的条件报价。小禾的豚豚检查费用、口味和时限，向主人推荐候选。</p></div>
+    <aside><h2>这一轮实际收到的报价</h2><div class="numberline"><span>橘子的豚豚</span><b>20 分钟 · 跑腿 3 分</b></div><div class="numberline"><span>小橙的豚豚</span><b>20 分钟 · 跑腿 3 分</b></div><div class="numberline"><span>南瓜的豚豚</span><b>20 分钟 · 跑腿 3 分</b></div><div class="numberline"><span>当前冻结</span><b>0 分</b></div></aside></div><div class="note">展开下方协议记录，可以查到两只豚豚各自的请求、回复，以及同一笔单的 contextId。</div><details><summary>协商 · 6 次模型往返及结束回执</summary><pre tabindex="0">[
+  {
+    &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 1,
+    &quot;ms&quot;: 2218.58,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;d09f4df6-2cd4-415a-b214-02518bba5c84&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;7982ac3b-40db-4ca7-aa99-6704852e6f49&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;offer&quot;,
+                &quot;brief&quot;: {
+                  &quot;area&quot;: &quot;校园公共区&quot;,
+                  &quot;avoid&quot;: &quot;不辣，不放香菜&quot;,
+                  &quot;backup&quot;: &quot;1份番茄炒蛋盖饭&quot;,
+                  &quot;dish&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;menu&quot;: {
+                    &quot;backup&quot;: 12,
+                    &quot;dish&quot;: 14
+                  },
+                  &quot;minutes&quot;: 20,
+                  &quot;mode&quot;: &quot;公共点自取&quot;,
+                  &quot;offer&quot;: 3,
+                  &quot;quoteOnly&quot;: true,
+                  &quot;shop&quot;: &quot;一食堂&quot;
+                },
+                &quot;history&quot;: []
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;d09f4df6-2cd4-415a-b214-02518bba5c84&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;09139d6e-2700-4e6a-a35e-a3bbb00b5e2d&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;19093537-216b-455b-80ce-1ed1bd0ce9b1&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;鸡腿饭14积分，跑腿3积分，20分钟到。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;offer&quot;,
+                    &quot;cost&quot;: 14,
+                    &quot;eta&quot;: 20,
+                    &quot;fee&quot;: 3,
+                    &quot;model&quot;: {
+                      &quot;elapsed&quot;: 2215,
+                      &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                      &quot;tokens&quot;: 610,
+                      &quot;trace&quot;: &quot;fda932843b01&quot;
+                    },
+                    &quot;negotiation&quot;: {
+                      &quot;action&quot;: &quot;offer&quot;,
+                      &quot;actor&quot;: &quot;helperAgent&quot;,
+                      &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                      &quot;cost&quot;: 14,
+                      &quot;eta&quot;: 20,
+                      &quot;fee&quot;: 3,
+                      &quot;scope&quot;: &quot;proposal&quot;,
+                      &quot;type&quot;: &quot;NegotiationMessage&quot;,
+                      &quot;use&quot;: &quot;原菜&quot;
+                    },
+                    &quot;say&quot;: &quot;鸡腿饭14积分，跑腿3积分，20分钟到。&quot;,
+                    &quot;use&quot;: &quot;原菜&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;09139d6e-2700-4e6a-a35e-a3bbb00b5e2d&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_INPUT_REQUIRED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:16.393Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 0,
+    &quot;ms&quot;: 2244.37,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;ff548315-592a-4896-a1b8-17887f42565b&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;d08e2f24-ff4f-415d-9c46-be1dd63caac9&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;judge&quot;,
+                &quot;brief&quot;: {
+                  &quot;area&quot;: &quot;校园公共区&quot;,
+                  &quot;avoid&quot;: &quot;不辣，不放香菜&quot;,
+                  &quot;backup&quot;: &quot;1份番茄炒蛋盖饭&quot;,
+                  &quot;dish&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;menu&quot;: {
+                    &quot;backup&quot;: 12,
+                    &quot;dish&quot;: 14
+                  },
+                  &quot;minutes&quot;: 20,
+                  &quot;mode&quot;: &quot;公共点自取&quot;,
+                  &quot;offer&quot;: 3,
+                  &quot;quoteOnly&quot;: true,
+                  &quot;shop&quot;: &quot;一食堂&quot;
+                },
+                &quot;history&quot;: [],
+                &quot;proposal&quot;: {
+                  &quot;action&quot;: &quot;offer&quot;,
+                  &quot;cost&quot;: 14,
+                  &quot;eta&quot;: 20,
+                  &quot;fee&quot;: 3,
+                  &quot;item&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;say&quot;: &quot;鸡腿饭14积分，跑腿3积分，20分钟到。&quot;,
+                  &quot;use&quot;: &quot;原菜&quot;
+                }
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;ff548315-592a-4896-a1b8-17887f42565b&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;ea508f9b-450d-44be-b1b2-5f720e06e06c&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;5992ec1c-1ffc-4c51-aa97-f2b3c2bc4ba1&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;条件符合。仅供比价，未发单，请勿出发。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;recommend&quot;,
+                    &quot;model&quot;: {
+                      &quot;elapsed&quot;: 2240,
+                      &quot;filtered&quot;: &quot;quote_only&quot;,
+                      &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                      &quot;tokens&quot;: 471,
+                      &quot;trace&quot;: &quot;26cf85134d8c&quot;
+                    },
+                    &quot;say&quot;: &quot;条件符合。仅供比价，未发单，请勿出发。&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;ea508f9b-450d-44be-b1b2-5f720e06e06c&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:18.649Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 1,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小橙的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 13,
+    &quot;ms&quot;: 2080.49,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;e6b7246e-683a-41ea-acfa-5cfd72a5eb3f&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;ca7fe6ab-85c4-490d-a1b5-1379dcf061d2&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;offer&quot;,
+                &quot;brief&quot;: {
+                  &quot;area&quot;: &quot;校园公共区&quot;,
+                  &quot;avoid&quot;: &quot;不辣，不放香菜&quot;,
+                  &quot;backup&quot;: &quot;1份番茄炒蛋盖饭&quot;,
+                  &quot;dish&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;menu&quot;: {
+                    &quot;backup&quot;: 12,
+                    &quot;dish&quot;: 14
+                  },
+                  &quot;minutes&quot;: 20,
+                  &quot;mode&quot;: &quot;公共点自取&quot;,
+                  &quot;offer&quot;: 3,
+                  &quot;quoteOnly&quot;: true,
+                  &quot;shop&quot;: &quot;一食堂&quot;
+                },
+                &quot;history&quot;: []
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;e6b7246e-683a-41ea-acfa-5cfd72a5eb3f&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;88a4b2f9-8517-4d98-b42c-a31bfb7edf5a&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;b8456114-454e-49cd-99cc-8fa00626dded&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;鸡腿饭14分，跑腿3分，20分钟到。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;offer&quot;,
+                    &quot;cost&quot;: 14,
+                    &quot;eta&quot;: 20,
+                    &quot;fee&quot;: 3,
+                    &quot;model&quot;: {
+                      &quot;elapsed&quot;: 2077,
+                      &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                      &quot;tokens&quot;: 610,
+                      &quot;trace&quot;: &quot;ecb44bb8064f&quot;
+                    },
+                    &quot;negotiation&quot;: {
+                      &quot;action&quot;: &quot;offer&quot;,
+                      &quot;actor&quot;: &quot;helperAgent&quot;,
+                      &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                      &quot;cost&quot;: 14,
+                      &quot;eta&quot;: 20,
+                      &quot;fee&quot;: 3,
+                      &quot;scope&quot;: &quot;proposal&quot;,
+                      &quot;type&quot;: &quot;NegotiationMessage&quot;,
+                      &quot;use&quot;: &quot;原菜&quot;
+                    },
+                    &quot;say&quot;: &quot;鸡腿饭14分，跑腿3分，20分钟到。&quot;,
+                    &quot;use&quot;: &quot;原菜&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;88a4b2f9-8517-4d98-b42c-a31bfb7edf5a&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_INPUT_REQUIRED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:16.258Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 0,
+    &quot;ms&quot;: 1814.11,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;d9f0b841-74ca-49f8-833c-5840924e83d7&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;224f1d94-7624-499b-ae0f-13d07c5ffd19&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;judge&quot;,
+                &quot;brief&quot;: {
+                  &quot;area&quot;: &quot;校园公共区&quot;,
+                  &quot;avoid&quot;: &quot;不辣，不放香菜&quot;,
+                  &quot;backup&quot;: &quot;1份番茄炒蛋盖饭&quot;,
+                  &quot;dish&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;menu&quot;: {
+                    &quot;backup&quot;: 12,
+                    &quot;dish&quot;: 14
+                  },
+                  &quot;minutes&quot;: 20,
+                  &quot;mode&quot;: &quot;公共点自取&quot;,
+                  &quot;offer&quot;: 3,
+                  &quot;quoteOnly&quot;: true,
+                  &quot;shop&quot;: &quot;一食堂&quot;
+                },
+                &quot;history&quot;: [],
+                &quot;proposal&quot;: {
+                  &quot;action&quot;: &quot;offer&quot;,
+                  &quot;cost&quot;: 14,
+                  &quot;eta&quot;: 20,
+                  &quot;fee&quot;: 3,
+                  &quot;item&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;say&quot;: &quot;鸡腿饭14分，跑腿3分，20分钟到。&quot;,
+                  &quot;use&quot;: &quot;原菜&quot;
+                }
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;d9f0b841-74ca-49f8-833c-5840924e83d7&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;1a404e8c-e28c-432c-a1f2-ccf46d89732d&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;6089e0e3-0c79-41ec-bcfb-33400ce2d0fa&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;条件符合。仅供比价，未发单，请勿出发。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;recommend&quot;,
+                    &quot;model&quot;: {
+                      &quot;elapsed&quot;: 1811,
+                      &quot;filtered&quot;: &quot;quote_only&quot;,
+                      &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                      &quot;tokens&quot;: 465,
+                      &quot;trace&quot;: &quot;648153123605&quot;
+                    },
+                    &quot;say&quot;: &quot;条件符合。仅供比价，未发单，请勿出发。&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;1a404e8c-e28c-432c-a1f2-ccf46d89732d&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:18.081Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 13,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;南瓜的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 7,
+    &quot;ms&quot;: 1664.89,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;f62f51b6-e415-4d42-8946-2e9d1c929b70&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;f5cc06ec-5281-45d0-8500-83273a0cb3e0&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;offer&quot;,
+                &quot;brief&quot;: {
+                  &quot;area&quot;: &quot;校园公共区&quot;,
+                  &quot;avoid&quot;: &quot;不辣，不放香菜&quot;,
+                  &quot;backup&quot;: &quot;1份番茄炒蛋盖饭&quot;,
+                  &quot;dish&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;menu&quot;: {
+                    &quot;backup&quot;: 12,
+                    &quot;dish&quot;: 14
+                  },
+                  &quot;minutes&quot;: 20,
+                  &quot;mode&quot;: &quot;公共点自取&quot;,
+                  &quot;offer&quot;: 3,
+                  &quot;quoteOnly&quot;: true,
+                  &quot;shop&quot;: &quot;一食堂&quot;
+                },
+                &quot;history&quot;: []
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;f62f51b6-e415-4d42-8946-2e9d1c929b70&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;2c7c4a5e-63f0-4c44-b415-f543220ffd86&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;e4eae364-8326-406a-84ca-76debb98da27&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;鸡腿饭14积分，跑腿3积分，20分钟到。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;offer&quot;,
+                    &quot;cost&quot;: 14,
+                    &quot;eta&quot;: 20,
+                    &quot;fee&quot;: 3,
+                    &quot;model&quot;: {
+                      &quot;elapsed&quot;: 1659,
+                      &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                      &quot;tokens&quot;: 610,
+                      &quot;trace&quot;: &quot;c71f5ee402a6&quot;
+                    },
+                    &quot;negotiation&quot;: {
+                      &quot;action&quot;: &quot;offer&quot;,
+                      &quot;actor&quot;: &quot;helperAgent&quot;,
+                      &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                      &quot;cost&quot;: 14,
+                      &quot;eta&quot;: 20,
+                      &quot;fee&quot;: 3,
+                      &quot;scope&quot;: &quot;proposal&quot;,
+                      &quot;type&quot;: &quot;NegotiationMessage&quot;,
+                      &quot;use&quot;: &quot;原菜&quot;
+                    },
+                    &quot;say&quot;: &quot;鸡腿饭14积分，跑腿3积分，20分钟到。&quot;,
+                    &quot;use&quot;: &quot;原菜&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;2c7c4a5e-63f0-4c44-b415-f543220ffd86&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_INPUT_REQUIRED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:15.843Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 0,
+    &quot;ms&quot;: 1707.13,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;faa9045b-3118-41c3-8f33-bc77f2b3a844&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;49175669-b125-4327-97a8-e783dafb9d1f&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;judge&quot;,
+                &quot;brief&quot;: {
+                  &quot;area&quot;: &quot;校园公共区&quot;,
+                  &quot;avoid&quot;: &quot;不辣，不放香菜&quot;,
+                  &quot;backup&quot;: &quot;1份番茄炒蛋盖饭&quot;,
+                  &quot;dish&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;menu&quot;: {
+                    &quot;backup&quot;: 12,
+                    &quot;dish&quot;: 14
+                  },
+                  &quot;minutes&quot;: 20,
+                  &quot;mode&quot;: &quot;公共点自取&quot;,
+                  &quot;offer&quot;: 3,
+                  &quot;quoteOnly&quot;: true,
+                  &quot;shop&quot;: &quot;一食堂&quot;
+                },
+                &quot;history&quot;: [],
+                &quot;proposal&quot;: {
+                  &quot;action&quot;: &quot;offer&quot;,
+                  &quot;cost&quot;: 14,
+                  &quot;eta&quot;: 20,
+                  &quot;fee&quot;: 3,
+                  &quot;item&quot;: &quot;1份鸡腿饭&quot;,
+                  &quot;say&quot;: &quot;鸡腿饭14积分，跑腿3积分，20分钟到。&quot;,
+                  &quot;use&quot;: &quot;原菜&quot;
+                }
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;faa9045b-3118-41c3-8f33-bc77f2b3a844&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;3f02fcc2-de6b-4c69-8e18-124be68fee80&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;cc906c32-2f66-43c3-ad61-a9254edb90c0&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;条件符合。仅供比价，未发单，请勿出发。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;recommend&quot;,
+                    &quot;model&quot;: {
+                      &quot;elapsed&quot;: 1704,
+                      &quot;filtered&quot;: &quot;quote_only&quot;,
+                      &quot;model&quot;: &quot;qwen3.8-flash&quot;,
+                      &quot;tokens&quot;: 472,
+                      &quot;trace&quot;: &quot;4149a620f29b&quot;
+                    },
+                    &quot;say&quot;: &quot;条件符合。仅供比价，未发单，请勿出发。&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;3f02fcc2-de6b-4c69-8e18-124be68fee80&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:17.559Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 7,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 1,
+    &quot;ms&quot;: 2.31,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;4b125361-658b-4e5c-aabe-cad71a5858be&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;f413b48f-02cc-4f82-8394-b4d88c52cda2&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;close&quot;,
+                &quot;outcome&quot;: &quot;review&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;,
+          &quot;taskId&quot;: &quot;09139d6e-2700-4e6a-a35e-a3bbb00b5e2d&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;4b125361-658b-4e5c-aabe-cad71a5858be&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;09139d6e-2700-4e6a-a35e-a3bbb00b5e2d&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;1bdea048-19d2-4ca6-9649-86415195bd42&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;仅提交本人核对，尚未成交。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;closed&quot;,
+                    &quot;outcome&quot;: &quot;review&quot;,
+                    &quot;say&quot;: &quot;仅提交本人核对，尚未成交。&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;09139d6e-2700-4e6a-a35e-a3bbb00b5e2d&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:18.661Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小橙的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 13,
+    &quot;ms&quot;: 3.52,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;971cfa90-7e17-4c13-a304-1b0c2109de64&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;c0b69639-22e0-4279-a4f8-855fbbef9100&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;close&quot;,
+                &quot;outcome&quot;: &quot;review&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;,
+          &quot;taskId&quot;: &quot;88a4b2f9-8517-4d98-b42c-a31bfb7edf5a&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;971cfa90-7e17-4c13-a304-1b0c2109de64&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;88a4b2f9-8517-4d98-b42c-a31bfb7edf5a&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;beeb0628-9dce-49ff-98d4-6d64856b1e6f&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;仅提交本人核对，尚未成交。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;closed&quot;,
+                    &quot;outcome&quot;: &quot;review&quot;,
+                    &quot;say&quot;: &quot;仅提交本人核对，尚未成交。&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;88a4b2f9-8517-4d98-b42c-a31bfb7edf5a&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:18.098Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;南瓜的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 7,
+    &quot;ms&quot;: 2.46,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;9ff5b469-ed7a-4e5f-b3ed-92e02263b2e5&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;cbc32890-7cd1-4b87-a4d5-2e95684b2ea2&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;close&quot;,
+                &quot;outcome&quot;: &quot;review&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;,
+          &quot;taskId&quot;: &quot;2c7c4a5e-63f0-4c44-b415-f543220ffd86&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;9ff5b469-ed7a-4e5f-b3ed-92e02263b2e5&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;2c7c4a5e-63f0-4c44-b415-f543220ffd86&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;70b16b4f-d8e7-4882-a686-627a916bd515&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;仅提交本人核对，尚未成交。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;closed&quot;,
+                    &quot;outcome&quot;: &quot;review&quot;,
+                    &quot;say&quot;: &quot;仅提交本人核对，尚未成交。&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;2c7c4a5e-63f0-4c44-b415-f543220ffd86&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:17.571Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.meal&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  }
+]</pre></details><p>这一单三位同价，没有还价。想看谈不拢的过程，可另查<a href="explain.html#trace">另一单的还价和拒绝</a>。</p></article><article id="step-3"><div class="hero"><div class="lead"><small>03　/　双方本人 · #12</small><h1>先得到同意，<br>再交出位置。</h1><p>接单人先同意提议，小禾再核对费用和交接。两人都同意后才冻结积分，接单人也只看到当时需要的信息。</p></div>
+    <aside><h2>接单人三次看到的地址</h2><div class="numberline"><span>收到提议</span><b>校园公共区</b></div><div class="numberline"><span>双方确认</span><b>图书馆</b></div><div class="numberline"><span>快到了</span><b>图书馆 · 东门</b></div></aside></div><div class="note">两次 accept 分别来自接单人和发单人。第二次授权之后才有 lock 分录。</div><details><summary>两次本人确认与首次冻结的回执</summary><pre tabindex="0">[
+  {
+    &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 0,
+    &quot;ms&quot;: 2.92,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;ee58b223-9b3c-4e33-8674-388015131375&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;ee58b223-9b3c-4e33-8674-388015131375&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;accept&quot;,
+                &quot;actor&quot;: &quot;helper&quot;,
+                &quot;at&quot;: 1797649708,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;eventId&quot;: &quot;ee58b223-9b3c-4e33-8674-388015131375&quot;,
+                &quot;peer&quot;: 1,
+                &quot;scope&quot;: &quot;proposal&quot;,
+                &quot;type&quot;: &quot;NegotiationMessage&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;ee58b223-9b3c-4e33-8674-388015131375&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;b5a8a629-43fb-5f46-9915-13f75e34bd7b&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;33e18695-2ffe-5db6-9687-a37ecfaf6c70&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;f891fc3ab90e8bca66d619a8bb8244dba506d39d9113ee33c1259e029054da16&quot;,
+                    &quot;eventId&quot;: &quot;ee58b223-9b3c-4e33-8674-388015131375&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;b5a8a629-43fb-5f46-9915-13f75e34bd7b&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:28Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 1,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 1,
+    &quot;ms&quot;: 2.61,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;a58cf565-f6ec-408e-a07b-98d245aa4793&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;a58cf565-f6ec-408e-a07b-98d245aa4793&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;accept&quot;,
+                &quot;actor&quot;: &quot;owner&quot;,
+                &quot;at&quot;: 1797649709,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;eventId&quot;: &quot;a58cf565-f6ec-408e-a07b-98d245aa4793&quot;,
+                &quot;peer&quot;: 1,
+                &quot;scope&quot;: &quot;contract&quot;,
+                &quot;type&quot;: &quot;NegotiationMessage&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;a58cf565-f6ec-408e-a07b-98d245aa4793&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;1f20577d-5f0a-5c7d-b80c-a115c7817a42&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;18082a40-7008-5734-9d7c-6ae65c6415dc&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;41dc420fba682b9a71f1ad21ff5f26c30da49551a7346ae8eda06fbddf61fab7&quot;,
+                    &quot;eventId&quot;: &quot;a58cf565-f6ec-408e-a07b-98d245aa4793&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;1f20577d-5f0a-5c7d-b80c-a115c7817a42&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:29Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 1,
+    &quot;ms&quot;: 1.73,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;7a01d619-9428-4bed-8e0e-749391b23521&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;7a01d619-9428-4bed-8e0e-749391b23521&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;escrow&quot;,
+                &quot;actor&quot;: &quot;ledger&quot;,
+                &quot;amount&quot;: 2000,
+                &quot;at&quot;: 1797649709,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;entryId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73:1&quot;,
+                &quot;eventId&quot;: &quot;7a01d619-9428-4bed-8e0e-749391b23521&quot;,
+                &quot;held&quot;: 2000,
+                &quot;kind&quot;: &quot;lock&quot;,
+                &quot;paid&quot;: 0,
+                &quot;peer&quot;: 1,
+                &quot;returned&quot;: 0,
+                &quot;type&quot;: &quot;EscrowEvent&quot;,
+                &quot;unit&quot;: &quot;POINT_0.01&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;7a01d619-9428-4bed-8e0e-749391b23521&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;a4010322-a22a-5934-8256-93674e509ca5&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;cc93b514-98e6-5bd0-9332-177882f0c2f3&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;b124ea506e16c46a2c218076e8aaa0892d92b46f7abfde128d6e7579975b545b&quot;,
+                    &quot;eventId&quot;: &quot;7a01d619-9428-4bed-8e0e-749391b23521&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;a4010322-a22a-5934-8256-93674e509ca5&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:29Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  }
+]</pre></details></article><article id="step-4"><div class="hero"><div class="lead"><small>04　/　售罄换菜 · #13</small><h1>鸡腿饭没了，<br>还要再问吗？</h1><p>小禾已经同意番茄炒蛋盖饭。接单人按约换菜，上传 12 分的模拟小票。换成其他菜还需另问。</p></div>
+    <aside><h2>虚拟积分去了哪里</h2><div class="numberline"><span>成交冻结</span><b>20 分</b></div><div class="numberline"><span>小票退差</span><b>5 分</b></div><div class="numberline"><span>签收放款</span><b>12 ＋ 3 ＝ 15 分</b></div><div class="numberline"><span>剩余冻结</span><b>0 分</b></div></aside></div><div class="note">买到、快到和送达都有记录。送达时仍在担保，找不到饭可以先暂停放款。</div><details><summary>核对退差、进度和放款回执</summary><pre tabindex="0">[
+  {
+    &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 1,
+    &quot;ms&quot;: 2.44,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;b4ff211b-465d-46b2-bc26-43c3a30ed8cf&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;b4ff211b-465d-46b2-bc26-43c3a30ed8cf&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;escrow&quot;,
+                &quot;actor&quot;: &quot;ledger&quot;,
+                &quot;amount&quot;: 500,
+                &quot;at&quot;: 1797649714,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;entryId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73:2&quot;,
+                &quot;eventId&quot;: &quot;b4ff211b-465d-46b2-bc26-43c3a30ed8cf&quot;,
+                &quot;held&quot;: 1500,
+                &quot;kind&quot;: &quot;adjust&quot;,
+                &quot;paid&quot;: 0,
+                &quot;peer&quot;: 1,
+                &quot;returned&quot;: 500,
+                &quot;type&quot;: &quot;EscrowEvent&quot;,
+                &quot;unit&quot;: &quot;POINT_0.01&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;b4ff211b-465d-46b2-bc26-43c3a30ed8cf&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;f2602e7f-f197-5185-b8b9-526d02afa7f8&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;8641c350-bfee-51cd-814c-235ab1676171&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;5df1acd85d2359b2e70fecf627f4bc635988790707529f2e34ff14f849f4e6a5&quot;,
+                    &quot;eventId&quot;: &quot;b4ff211b-465d-46b2-bc26-43c3a30ed8cf&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;f2602e7f-f197-5185-b8b9-526d02afa7f8&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:34Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 0,
+    &quot;ms&quot;: 2.23,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;88e4f74a-cbcd-4494-8f11-4b397697c8c4&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;88e4f74a-cbcd-4494-8f11-4b397697c8c4&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;progress&quot;,
+                &quot;actor&quot;: &quot;helper&quot;,
+                &quot;at&quot;: 1797649714,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;eventId&quot;: &quot;88e4f74a-cbcd-4494-8f11-4b397697c8c4&quot;,
+                &quot;peer&quot;: 1,
+                &quot;stage&quot;: &quot;purchased&quot;,
+                &quot;type&quot;: &quot;ProgressEvent&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;88e4f74a-cbcd-4494-8f11-4b397697c8c4&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;456ad10d-fac0-5707-8729-b50686e5f382&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;c1ce790e-3ac2-5307-b7cf-090308caf4f9&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;64216242a6ecc90211104e1033a558f58d6e9dc03ed19cce12dcf3ea19d0feb0&quot;,
+                    &quot;eventId&quot;: &quot;88e4f74a-cbcd-4494-8f11-4b397697c8c4&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;456ad10d-fac0-5707-8729-b50686e5f382&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:34Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 1,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 0,
+    &quot;ms&quot;: 2.15,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;6d6df7c9-9d86-436b-b36f-e6dbd7d43176&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;6d6df7c9-9d86-436b-b36f-e6dbd7d43176&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;progress&quot;,
+                &quot;actor&quot;: &quot;helper&quot;,
+                &quot;at&quot;: 1797649715,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;eventId&quot;: &quot;6d6df7c9-9d86-436b-b36f-e6dbd7d43176&quot;,
+                &quot;peer&quot;: 1,
+                &quot;stage&quot;: &quot;near&quot;,
+                &quot;type&quot;: &quot;ProgressEvent&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;6d6df7c9-9d86-436b-b36f-e6dbd7d43176&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;bde9eafc-48d5-5e0d-b3af-0f5b49dd733d&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;cc8d1b72-cf94-511b-89fa-86e37e55e94a&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;8509fd190f4a66d680a41881e1e0aeb49dda6bb7b49eb5ec31eb8ed45a2bae3b&quot;,
+                    &quot;eventId&quot;: &quot;6d6df7c9-9d86-436b-b36f-e6dbd7d43176&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;bde9eafc-48d5-5e0d-b3af-0f5b49dd733d&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:35Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 1,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 0,
+    &quot;ms&quot;: 2.14,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;cf6ed07c-ac6d-45f7-b006-ee480f3a5fc6&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;cf6ed07c-ac6d-45f7-b006-ee480f3a5fc6&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;progress&quot;,
+                &quot;actor&quot;: &quot;helper&quot;,
+                &quot;at&quot;: 1797649727,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;eventId&quot;: &quot;cf6ed07c-ac6d-45f7-b006-ee480f3a5fc6&quot;,
+                &quot;peer&quot;: 1,
+                &quot;stage&quot;: &quot;delivered&quot;,
+                &quot;type&quot;: &quot;ProgressEvent&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;cf6ed07c-ac6d-45f7-b006-ee480f3a5fc6&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;55a383f5-c497-55c5-ac72-43a83b7a025c&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;f32fca83-fc2a-5834-8ce7-d74645367aed&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;f22eb97746d74dac93a05f6577a987ea87ffb8fac2fb2f5f48b2711a055bbca2&quot;,
+                    &quot;eventId&quot;: &quot;cf6ed07c-ac6d-45f7-b006-ee480f3a5fc6&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;55a383f5-c497-55c5-ac72-43a83b7a025c&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:47Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 1,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  },
+  {
+    &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+    &quot;binding&quot;: &quot;JSONRPC&quot;,
+    &quot;dest&quot;: 1,
+    &quot;ms&quot;: 2.15,
+    &quot;req&quot;: {
+      &quot;id&quot;: &quot;dd857495-91dc-4489-9f08-c765b0f1bccf&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;method&quot;: &quot;SendMessage&quot;,
+      &quot;params&quot;: {
+        &quot;configuration&quot;: {
+          &quot;acceptedOutputModes&quot;: [
+            &quot;application/json&quot;,
+            &quot;text/plain&quot;
+          ],
+          &quot;historyLength&quot;: 0
+        },
+        &quot;message&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;messageId&quot;: &quot;dd857495-91dc-4489-9f08-c765b0f1bccf&quot;,
+          &quot;parts&quot;: [
+            {
+              &quot;data&quot;: {
+                &quot;action&quot;: &quot;escrow&quot;,
+                &quot;actor&quot;: &quot;ledger&quot;,
+                &quot;amount&quot;: 1500,
+                &quot;at&quot;: 1797649730,
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;entryId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73:3&quot;,
+                &quot;eventId&quot;: &quot;dd857495-91dc-4489-9f08-c765b0f1bccf&quot;,
+                &quot;held&quot;: 0,
+                &quot;kind&quot;: &quot;release&quot;,
+                &quot;paid&quot;: 1500,
+                &quot;peer&quot;: 1,
+                &quot;returned&quot;: 0,
+                &quot;type&quot;: &quot;EscrowEvent&quot;,
+                &quot;unit&quot;: &quot;POINT_0.01&quot;
+              },
+              &quot;mediaType&quot;: &quot;application/json&quot;
+            }
+          ],
+          &quot;role&quot;: &quot;ROLE_USER&quot;
+        }
+      }
+    },
+    &quot;res&quot;: {
+      &quot;id&quot;: &quot;dd857495-91dc-4489-9f08-c765b0f1bccf&quot;,
+      &quot;jsonrpc&quot;: &quot;2.0&quot;,
+      &quot;result&quot;: {
+        &quot;task&quot;: {
+          &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+          &quot;id&quot;: &quot;626b117f-1ec3-57bc-9d24-ad0c315ae4f6&quot;,
+          &quot;status&quot;: {
+            &quot;message&quot;: {
+              &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+              &quot;messageId&quot;: &quot;c8b9f9e5-05a6-5b0d-af7e-7e06c8731d3f&quot;,
+              &quot;parts&quot;: [
+                {
+                  &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                },
+                {
+                  &quot;data&quot;: {
+                    &quot;action&quot;: &quot;ack&quot;,
+                    &quot;digest&quot;: &quot;a81f95632320b67ffa1e5ad8fb2b6470b1ec3b2f32e47a8cc4e6a1c87698df36&quot;,
+                    &quot;eventId&quot;: &quot;dd857495-91dc-4489-9f08-c765b0f1bccf&quot;
+                  },
+                  &quot;mediaType&quot;: &quot;application/json&quot;
+                }
+              ],
+              &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+              &quot;taskId&quot;: &quot;626b117f-1ec3-57bc-9d24-ad0c315ae4f6&quot;
+            },
+            &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+            &quot;timestamp&quot;: &quot;2026-12-19T03:08:50Z&quot;
+          }
+        }
+      }
+    },
+    &quot;sender&quot;: 0,
+    &quot;skill&quot;: &quot;campus.events&quot;,
+    &quot;version&quot;: &quot;1.0&quot;
+  }
+]</pre></details><details class="branch"><summary>评委追问　如果小禾改口说“卖完就算了”呢？</summary><p>另开一笔实测，只改最后一句。接单页不再提供「按约换」，接单人选择缺货全退后，系统按原路归还全部积分。</p><div class="numberline"><span>允许备选</span><b>退 5 分 · 放款 15 分</b></div><div class="numberline"><span>不允许备选</span><b>退 20 分 · 放款 0 分</b></div><pre tabindex="0">{
+  &quot;text&quot;: &quot;我在图书馆赶小组汇报，能帮我带份鸡腿饭吗？一点辣都不要，别放香菜。能在12点20前送到图书馆东门吗？饭钱加跑腿一共最多20分，跑腿最多3分。卖完就算了，别换其他的。&quot;,
+  &quot;phase&quot;: &quot;void&quot;,
+  &quot;ledger&quot;: [
+    [
+      &quot;按餐费上限和跑腿费预锁&quot;,
+      0,
+      0,
+      2000
+    ],
+    [
+      &quot;缺货未买，无责全退&quot;,
+      2000,
+      0,
+      0
+    ]
+  ]
+}</pre></details></article><article id="step-5"><div class="hero"><div class="lead"><small>05　/　互评与日记 · #14 / #16</small><h1>花了多少，<br>回头也查得清。</h1><p>原定鸡腿饭，实际收到番茄炒蛋盖饭。小禾实付 15 分，退回 5 分。先提交的评价已封存，双方都评完才揭晓。</p></div>
+    <aside><h2>本单复盘</h2><div class="numberline"><span>实际买到</span><b>1份番茄炒蛋盖饭</b></div><div class="numberline"><span>小禾给接单人</span><b>4 星</b></div><div class="numberline"><span>接单人给小禾</span><b>5 星</b></div><p>本单被标记隔离，不计星级。</p></aside></div><div class="note">这是一次快速演练。不到一分钟完成也可能触发反刷规则。<a href="rules.html">查看计分和隔离规则</a>　<a href="diaries.html">看其他订单的匿名日记</a></div><details><summary>查看本单原始分录与密封互评回执</summary><pre tabindex="0">{
+  &quot;ledger&quot;: [
+    [
+      &quot;按餐费上限和跑腿费预锁&quot;,
+      0,
+      0,
+      2000
+    ],
+    [
+      &quot;按小票退差&quot;,
+      500,
+      0,
+      1500
+    ],
+    [
+      &quot;本人签收&quot;,
+      0,
+      1500,
+      0
+    ]
+  ],
+  &quot;reviews&quot;: [
+    {
+      &quot;agent&quot;: &quot;橘子的豚豚&quot;,
+      &quot;binding&quot;: &quot;JSONRPC&quot;,
+      &quot;dest&quot;: 1,
+      &quot;ms&quot;: 1.92,
+      &quot;req&quot;: {
+        &quot;id&quot;: &quot;9c51a874-52ef-4096-a628-69c06488483d&quot;,
+        &quot;jsonrpc&quot;: &quot;2.0&quot;,
+        &quot;method&quot;: &quot;SendMessage&quot;,
+        &quot;params&quot;: {
+          &quot;configuration&quot;: {
+            &quot;acceptedOutputModes&quot;: [
+              &quot;application/json&quot;,
+              &quot;text/plain&quot;
+            ],
+            &quot;historyLength&quot;: 0
+          },
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+            &quot;messageId&quot;: &quot;9c51a874-52ef-4096-a628-69c06488483d&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;progress&quot;,
+                  &quot;actor&quot;: &quot;owner&quot;,
+                  &quot;at&quot;: 1797649730,
+                  &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                  &quot;eventId&quot;: &quot;9c51a874-52ef-4096-a628-69c06488483d&quot;,
+                  &quot;peer&quot;: 1,
+                  &quot;stage&quot;: &quot;sealedReview&quot;,
+                  &quot;type&quot;: &quot;ProgressEvent&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_USER&quot;
+          }
+        }
+      },
+      &quot;res&quot;: {
+        &quot;id&quot;: &quot;9c51a874-52ef-4096-a628-69c06488483d&quot;,
+        &quot;jsonrpc&quot;: &quot;2.0&quot;,
+        &quot;result&quot;: {
+          &quot;task&quot;: {
+            &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+            &quot;id&quot;: &quot;fac2f3a6-c7a7-5f0a-a91a-7f73affe55b5&quot;,
+            &quot;status&quot;: {
+              &quot;message&quot;: {
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;messageId&quot;: &quot;529b71de-ca9e-513f-98b7-0e360c12c4e8&quot;,
+                &quot;parts&quot;: [
+                  {
+                    &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                  },
+                  {
+                    &quot;data&quot;: {
+                      &quot;action&quot;: &quot;ack&quot;,
+                      &quot;digest&quot;: &quot;e8f5bcfbd32840cc911bb7f01afc3fa4fba405b43f9c70bd9e10d7739aeb0bfe&quot;,
+                      &quot;eventId&quot;: &quot;9c51a874-52ef-4096-a628-69c06488483d&quot;
+                    },
+                    &quot;mediaType&quot;: &quot;application/json&quot;
+                  }
+                ],
+                &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+                &quot;taskId&quot;: &quot;fac2f3a6-c7a7-5f0a-a91a-7f73affe55b5&quot;
+              },
+              &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+              &quot;timestamp&quot;: &quot;2026-12-19T03:08:50Z&quot;
+            }
+          }
+        }
+      },
+      &quot;sender&quot;: 0,
+      &quot;skill&quot;: &quot;campus.events&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    },
+    {
+      &quot;agent&quot;: &quot;小禾的豚豚&quot;,
+      &quot;binding&quot;: &quot;JSONRPC&quot;,
+      &quot;dest&quot;: 0,
+      &quot;ms&quot;: 3.56,
+      &quot;req&quot;: {
+        &quot;id&quot;: &quot;3fec1fa3-1251-497e-875b-551c9771904a&quot;,
+        &quot;jsonrpc&quot;: &quot;2.0&quot;,
+        &quot;method&quot;: &quot;SendMessage&quot;,
+        &quot;params&quot;: {
+          &quot;configuration&quot;: {
+            &quot;acceptedOutputModes&quot;: [
+              &quot;application/json&quot;,
+              &quot;text/plain&quot;
+            ],
+            &quot;historyLength&quot;: 0
+          },
+          &quot;message&quot;: {
+            &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+            &quot;messageId&quot;: &quot;3fec1fa3-1251-497e-875b-551c9771904a&quot;,
+            &quot;parts&quot;: [
+              {
+                &quot;data&quot;: {
+                  &quot;action&quot;: &quot;progress&quot;,
+                  &quot;actor&quot;: &quot;helper&quot;,
+                  &quot;at&quot;: 1797649733,
+                  &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                  &quot;eventId&quot;: &quot;3fec1fa3-1251-497e-875b-551c9771904a&quot;,
+                  &quot;peer&quot;: 1,
+                  &quot;stage&quot;: &quot;sealedReview&quot;,
+                  &quot;type&quot;: &quot;ProgressEvent&quot;
+                },
+                &quot;mediaType&quot;: &quot;application/json&quot;
+              }
+            ],
+            &quot;role&quot;: &quot;ROLE_USER&quot;
+          }
+        }
+      },
+      &quot;res&quot;: {
+        &quot;id&quot;: &quot;3fec1fa3-1251-497e-875b-551c9771904a&quot;,
+        &quot;jsonrpc&quot;: &quot;2.0&quot;,
+        &quot;result&quot;: {
+          &quot;task&quot;: {
+            &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+            &quot;id&quot;: &quot;c52c7524-01f0-52af-a985-3f7fef2a6f0c&quot;,
+            &quot;status&quot;: {
+              &quot;message&quot;: {
+                &quot;contextId&quot;: &quot;0d8d1d7d-6691-4fc7-898f-f9cd580cdd73&quot;,
+                &quot;messageId&quot;: &quot;f641f29d-0b22-51e3-84f9-f67e37cc49ae&quot;,
+                &quot;parts&quot;: [
+                  {
+                    &quot;text&quot;: &quot;已收到事件，仅作记录。&quot;
+                  },
+                  {
+                    &quot;data&quot;: {
+                      &quot;action&quot;: &quot;ack&quot;,
+                      &quot;digest&quot;: &quot;9631e2b195e6ff437ef53eb3a882e09f1b9072708db97e890af557ed231cf65b&quot;,
+                      &quot;eventId&quot;: &quot;3fec1fa3-1251-497e-875b-551c9771904a&quot;
+                    },
+                    &quot;mediaType&quot;: &quot;application/json&quot;
+                  }
+                ],
+                &quot;role&quot;: &quot;ROLE_AGENT&quot;,
+                &quot;taskId&quot;: &quot;c52c7524-01f0-52af-a985-3f7fef2a6f0c&quot;
+              },
+              &quot;state&quot;: &quot;TASK_STATE_COMPLETED&quot;,
+              &quot;timestamp&quot;: &quot;2026-12-19T03:08:53Z&quot;
+            }
+          }
+        }
+      },
+      &quot;sender&quot;: 1,
+      &quot;skill&quot;: &quot;campus.events&quot;,
+      &quot;version&quot;: &quot;1.0&quot;
+    }
+  ]
+}</pre></details></article></main>
+    <footer><div>同一笔实测记录 · 0d8d1d7d　/　可用键盘 ← → 翻页　<a href="explain.html">六题讲解</a></div><div class="pager"><button id="prev">← 上一幕</button><span id="number"></span><button id="next">下一幕 →</button></div></footer></body></html>

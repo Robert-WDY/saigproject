@@ -1,0 +1,33 @@
+{
+  "jsonrpc": "2.0",
+  "method": "SendMessage",
+  "id": "example-1",
+  "params": {
+    "message": {
+      "role": "ROLE_USER",
+      "messageId": "example-1",
+      "contextId": "sandbox-1",
+      "parts": [
+        {
+          "mediaType": "application/json",
+          "data": {
+            "type": "EscrowEvent",
+            "contextId": "sandbox-1",
+            "eventId": "demo-event-1",
+            "peer": 2,
+            "at": 1797622800,
+            "actor": "ledger",
+            "action": "escrow",
+            "kind": "split",
+            "entryId": "sandbox-1:4",
+            "unit": "POINT_0.01",
+            "amount": 1700,
+            "held": 0,
+            "returned": 200,
+            "paid": 1500
+          }
+        }
+      ]
+    }
+  }
+}

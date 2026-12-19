@@ -18,7 +18,7 @@ const sideCard = (cls, x) => `<div class="card ${cls}">${x}</div>`;
 const card = (x) => `<div class="card">${x}</div>`,
   row = (x) => `<div class="row">${x}</div>`,
   line = (a, b) => `<div class="line">${a}${b}</div>`;
-const storage = "t02-food-v2",
+const storage = isShowing ? "t02-food-stage-v1" : "t02-food-v2",
   val = (id) => $(id).value.trim(),
   num = (id) => Number(val(id)),
   active = (p) => p && !["no", "paid", "void"].includes(p);
@@ -104,6 +104,9 @@ async function api(op, b = {}, t = token) {
     method: "POST",
     headers: { "Content-Type": "application/json", ...(t ? { Authorization: "Bearer " + t } : {}) },
     body: JSON.stringify({ op, rev: S?.rev, ...b }),
+  }).catch((err)=>{
+    if(!isShowing) throw err;
+    throw Error("连接中断，请核对最新状态，暂勿重复操作。");
   });
   const v = await r.json().catch(() => ({ error: "暂时连不上服务。" }));
   if (!r.ok) {
@@ -124,6 +127,7 @@ function stop(text) {
   token = null;
   modal.close();
   $("content").innerHTML = card(`<h2>${e(text)}</h2>` + btn("fresh", "开启独立体验"));
+  if (isShowing) showOffline();
   $("aside").innerHTML = "";
   $("identity").textContent = "已退出";
   S = null;
@@ -313,7 +317,7 @@ function terms() {
  ${T.requestedMinutes ? "<small>你要求 " + clockLabel(T.requestedMinutes) + " 前到，本次只找 13:30 前能到的同学。</small>" : ""}
  <small>快到、送达时只发站内消息，不打电话。请留意本页。</small>
  ${Q ? `<div class="item">${isParcel() ? "只收" : `预计餐费 ${Q.cost} 分　`}跑腿 ${Q.fee} 分</div>` : ""}
- ${H ? `<small>${fitInfo(O.fit)}${O.fit?.upstairs === undefined ? "" : O.fit.upstairs ? " · 需到公共楼层" : " · 不用上楼"}${T.budget ? " · 餐费最多 " + T.budget + " 分" : ""}</small>` : `<small>${isParcel() ? "" : `餐费上限 ${T.budget} 分 + `}${Q ? "议定跑腿 " + Q.fee : "跑腿上限 " + T.tip} 分 = 最多 ${T.budget + (Q?.fee ?? T.tip)} 分<br>${e(privacy)}</small>`}</div>`;
+ ${H ? `<small>${fitInfo(O.fit)}${O.fit?.upstairs === undefined ? "" : O.fit.upstairs ? " · 需到公共楼层" : " · 不用上楼"}${T.budget ? " · 餐费最多 " + T.budget + " 分" : ""}</small>` : `<small>${isParcel() ? "" : `餐费上限 ${T.budget} 分 + `}${Q ? (O.agreed ? "议定跑腿 " : "提议跑腿 ") + Q.fee : "跑腿上限 " + T.tip} 分 = 最多 ${T.budget + (Q?.fee ?? T.tip)} 分<br>${e(privacy)}</small>`}</div>`;
 }
 const handoffSpots = [
   "取餐架上层",
@@ -950,6 +954,7 @@ function render() {
       "<h3>这是谁的决定？</h3><a href='meal-cases.html'>看豚豚如何把 4 分还到 3 分 →</a><small>模型只谈条件。两个人分别确认一次才成交。默认成交才冻结。可选先锁额度，超时无人接自动退回。1 积分等于 1 模拟元，无真实支付。单机可扮演另一方，扫码接管后只能各自操作。</small>",
     );
   layOutRoom();
+  if (isShowing) drawStage();
   clock();
 }
 
@@ -1211,7 +1216,7 @@ async function action(a) {
   }
   if (a == "fresh") {
     sessionStorage.removeItem(storage);
-    location.replace("meal.html?new=" + Date.now());
+    location.replace("meal.html?" + (isShowing ? "show=1&" : "") + "new=" + Date.now());
     return;
   }
   if (seat) return courtAction(a);
@@ -1491,6 +1496,7 @@ async function action(a) {
   modal.close();
   tab = "home";
   sync(data);
+  if (isShowing && ["pickOne","yes","near","talk","redo","star"].some(prefix=>a.startsWith(prefix))) window.scrollTo(0,0);
   if (a == "ride" || a == "volunteer") window.scrollTo(0, 0);
   if (a === "volunteer") activeSearch = null;
   if (a == "court") return courtPass(data);
@@ -1523,6 +1529,7 @@ document.addEventListener("click", async (ev) => {
   locked = true;
   n.disabled = true;
   const old = n.textContent;
+  if (isShowing && a === "switch") n.textContent = "正在切换…";
   if (["talk", "redo"].includes(a)) {
     n.textContent = "豚豚在整理…";
     $("feedback").textContent = "";
