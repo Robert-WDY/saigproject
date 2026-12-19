@@ -376,7 +376,7 @@ function wall(){
  }));
 }
 function reviewEvidence(f,i,road){
- if(road)return road[i].events.map(e=>'T'+e.track+' · '+(e.speed?'快速混行':'驶入')).join('，')||'未触发穿行规则';
+ if(road)return road[i].events.map(e=>'T'+e.track+' · '+e.text).join('，')||'未触发穿行规则';
  if(!f.items.length)return '未检出 · 可在原图点选放大';
  return f.items.map(d=>{
   const check=inspectBlade(f,frames[i-1],d,zones.stall,config());
