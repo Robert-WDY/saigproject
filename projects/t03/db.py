@@ -94,6 +94,9 @@ def setup(file):
           wait INTEGER DEFAULT 12, notice TEXT DEFAULT '', weather TEXT DEFAULT '不调整',
           extra INTEGER DEFAULT 0, kitchen_note TEXT DEFAULT '', settings_ver INTEGER DEFAULT 1
         );
+        CREATE TABLE IF NOT EXISTS table_carts(
+          shop TEXT, seat TEXT, data TEXT NOT NULL, touched REAL NOT NULL, PRIMARY KEY(shop,seat)
+        );
         CREATE TABLE IF NOT EXISTS guests(
           id INTEGER PRIMARY KEY, shop TEXT, token TEXT, name TEXT, joined TEXT, birth TEXT DEFAULT '',
           points INTEGER DEFAULT 0, consent TEXT DEFAULT '', cver INTEGER DEFAULT 0, sample INTEGER DEFAULT 0,

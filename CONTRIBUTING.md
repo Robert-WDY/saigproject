@@ -1,5 +1,9 @@
 # 如何维护这份作品集
 
+## 提交标题
+
+单题用「项目编号-题号 产品名：本次改动」。跨题整合用范围，作品集公共维护用 SAIG 和覆盖范围。已发布版本保留原标签。
+
 ## 改一个项目
 
 请在本仓库的工作副本里改动对应目录。历史交付文件和现用整合版各自维护。比如陶仙居顾客页在 `projects/t03/`，第 17 题的独立版本在 `projects/saig17-live/`。共享对话逻辑的改动还需要复查引用它的项目。
@@ -11,7 +15,7 @@ git switch -c codex/t03-notifications
 git add -- projects/t03
 git diff --cached --stat
 python tools/check_catalog.py
-git commit -m "T03 调整通知列表"
+git commit -m "T03-21 老顾客复购助手：调整通知列表与退订状态"
 git push -u origin HEAD
 ```
 

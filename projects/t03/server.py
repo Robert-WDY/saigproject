@@ -20,6 +20,7 @@ import webbrowser
 from aiohttp import web, WSMsgType
 
 import care
+import commerce
 import db
 import seed
 import shop
@@ -362,6 +363,18 @@ async def operation(req):
             identity(c, req).require_role("owner")
         req = req.clone(client_max_size=1000000)
     p = await payload(req)
+    if action == "table-cart":
+        with transaction(req.app["file"], "edit" in p) as c:
+            s = identity(c, req)
+            cart = commerce.table_edit(s, p)
+        if "edit" in p:
+            task = asyncio.create_task(share_seat(req.app, s.id, p["seat"]))
+            req.app["tasks"].add(task)
+            task.add_done_callback(req.app["tasks"].discard)
+        return as_json(cart)
+    if (action == "place" and req.match_info["role"] == "guest"
+            and p.get("mode") == "堂食"):
+        require("tableRev" in p, "请刷新页面，使用本桌共用购物车", 409)
     if action == "assistant":
         if p.get("action", "ask") == "ask":
             throttle(req, "language", 18)
@@ -538,15 +551,14 @@ async def operation(req):
 
 
 async def share_seat(app, room, seat):
-    # Presence and unsubmitted selections are transient. Only counts are relayed to other diners.
     others = {
-        w: (actor, pair[1])
-        for w, (role, actor) in app["listeners"].get(room, {}).items()
-        if role == "guest" and (pair := app["seating"].get(w)) and pair[0] == seat
+        w: actor for w, (role, actor) in app["listeners"].get(room, {}).items()
+        if role == "guest" and app["seating"].get(w) == seat
     }
     if not others:
         return
     with transaction(app["file"]) as c:
+        cart = commerce.table_public(commerce.table_read(c, room, seat))
         cooking = db.rows(
             c,
             """SELECT details FROM orders WHERE shop=? AND seat=? AND mode='堂食'
@@ -559,31 +571,18 @@ async def share_seat(app, room, seat):
     for order in cooking:
         for line in json.loads(order["details"]):
             ordered[line["name"]] += line["qty"]
-    groups = dict(others.values())
-    for ws, (actor, _) in others.items():
-        selected = collections.Counter()
-        for person, basket in groups.items():
-            if person != actor:
-                selected.update(basket)
+    table = dict(seat=seat, people=len(set(others.values())), cart=cart, ordered=list(ordered.items()))
+    for ws in others:
         try:
-            if not ws.closed:
-                await ws.send_json(
-                    dict(
-                        table=dict(
-                            seat=seat,
-                            people=len(groups),
-                            selecting=list(selected.items()),
-                            ordered=list(ordered.items()),
-                        )
-                    )
-                )
+            if not ws.closed and app["seating"].get(ws) == seat:
+                await ws.send_json(dict(table=table))
         except (ConnectionError, RuntimeError):
             continue
 
 
 def broadcast(app, s, rev, action, arrivals):
-    if action in ("place", "step", "swap"):
-        seats = {app["seating"][w][0] for w in app["listeners"].get(s.id, {}) if w in app["seating"]}
+    if action in ("place", "step", "swap", "return"):
+        seats = {app["seating"][w] for w in app["listeners"].get(s.id, {}) if w in app["seating"]}
         for seat in seats:
             task = asyncio.create_task(share_seat(app, s.id, seat))
             app["tasks"].add(task)
@@ -713,15 +712,10 @@ async def watch(req):
                 packet = msg.json()
                 require(isinstance(packet, dict), "请重新扫码")
                 seat = packet.get("seat")
-                pairs = packet.get("picks", [])
-                require(type(seat) is str and isinstance(pairs, list) and len(pairs) <= 50, "同桌数据无效")
+                require(type(seat) is str, "桌号无效")
                 if time.monotonic() - last_update < 0.045:
                     await asyncio.sleep(0.045)
                 last_update = time.monotonic()
-                choices = {}
-                for item in pairs:
-                    require(isinstance(item, list) and len(item) == 2, "菜品格式有误")
-                    choices[db.number(item[0], "菜品", 1, 99999999)] = db.number(item[1], "份数", 1, 99)
                 if seat:
                     require(re.fullmatch(r"[1-9][0-9]?", seat), "桌号无效")
                     with transaction(req.app["file"]) as c:
@@ -730,9 +724,9 @@ async def watch(req):
                         )
                     if int(seat) not in tables:
                         seat = ""
-                previous = req.app["seating"].pop(ws, ("", {}))[0]
+                previous = req.app["seating"].pop(ws, "")
                 if seat:
-                    req.app["seating"][ws] = (seat, choices)
+                    req.app["seating"][ws] = seat
                 for changed in {seat, previous} - {""}:
                     await share_seat(req.app, room, changed)
     except (
@@ -751,7 +745,7 @@ async def watch(req):
                 await relay_status(req.app, room)
             listeners[room].pop(ws, None)
             if previous := req.app["seating"].pop(ws, None):
-                await share_seat(req.app, room, previous[0])
+                await share_seat(req.app, room, previous)
             if not listeners[room]:
                 listeners.pop(room, None)
     return ws

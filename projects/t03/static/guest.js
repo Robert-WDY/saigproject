@@ -33,12 +33,11 @@ import {
 import { path, storeKey } from './net.js';
 import { account } from './accounts.js';
 import { offers, available, ticketsCount, wallet, offer } from './deals.js';
-import { cart, cartBar, quantity, summary, lack, startMeal } from './cart.js';
+import { cart, quantity, summary, lack, startMeal } from './cart.js';
 import { label, remedyInfo, changeSummary } from './orders.js';
 
 import { platformBar, dishes, shopHead, storePage, community, social } from './market.js';
 import { assistantLink, expiryBanner } from './assistant.js';
-export { cartBar };
 let category = '全部',
   query = '',
   orderFilter = 'all';
@@ -167,43 +166,6 @@ window.addEventListener(
   },
   { passive: true },
 );
-let tableState = null,
-  expanded = false,
-  lastSeat = '';
-function paintTable() {
-  const node = $('table-mates');
-  if (!node) return;
-  const state = tableState?.seat === String(cart().seat) ? tableState : null;
-  const live = state?.people > 1;
-  const selected =
-    state?.selecting.map(([id, n]) => [find('menu', id)?.name, n]).filter(([name]) => name) || [];
-  const lines = (xs) => xs.map(([name, n]) => e(name) + ' × ' + n).join('、');
-  const open = node.querySelector('details')?.open ?? expanded;
-  node.innerHTML = `<details ${open ? 'open' : ''}><summary><strong>${live ? state.people + ' 人同桌点餐' : '同桌一起点'}</strong>　${selected.length ? '同桌正在选 ' + lines(selected) : state?.ordered.length ? '本桌已点 ' + state.ordered.reduce((n, [, v]) => n + v, 0) + ' 份' : '扫同一桌码，各自付款'}</summary>
- ${state?.ordered.length ? '<div>已下单待上桌　' + lines(state.ordered) + '</div>' : ''}
- <small>同桌可看菜品和份数。各自加菜、用券和集章。</small></details>`;
-  node.firstChild.ontoggle = (ev) => {
-    if (ev.target.isConnected) expanded = ev.target.open;
-  };
-}
-A.tableUpdate = (table) => {
-  tableState = table;
-  paintTable();
-};
-export function syncTable() {
-  const c = cart(),
-    seat =
-      A.channel === 'web' && c.mode === '堂食' && ['orders', 'menu'].includes(A.page) && c.seat
-        ? String(c.seat)
-        : '';
-  if (lastSeat !== seat) {
-    tableState = null;
-    expanded = false;
-    lastSeat = seat;
-  }
-  A.reportTable(seat, seat ? Object.values(c.basket).map((i) => [+i.id, i.qty]) : []);
-  paintTable();
-}
 function menu() {
   const s = summary();
   const usual = A.data.orders.find(
@@ -213,7 +175,7 @@ function menu() {
    ${block()}${A.channel === 'web' ? nativeHeader() : shopHead()}${!s.n && usual ? row('<strong>' + e(usual.items[0].name) + (usual.items.length > 1 ? ' 等' : '') + '</strong>', button('照上次点', 'reorder', usual.id, 'green'), 'usual') : dealStripe()}
    ${cart().mode === '堂食' && cart().seat ? '<div id="table-mates" aria-live="polite"></div>' : ''}
    ${expiryBanner()}
-   ${cart().parent ? row(chip(cart().seat + ' 桌加菜 · 单独结账', 'warm'), button('改为新单', 'unlink-order', '', 'flat')) : ''}<div class="menu-line"><div class="actions quick-actions">${button('说一句', 'dictate', '', 'green compact', 'mic') + button('点餐助手', 'ask', '', 'compact help-order')}</div>
+   ${cart().parent ? row(chip(cart().seat + ' 桌加菜 · 整桌结账', 'warm'), button('改为新单', 'unlink-order', '', 'flat')) : ''}<div class="menu-line"><div class="actions quick-actions">${button('说一句', 'dictate', '', 'green compact', 'mic') + button('点餐助手', 'ask', '', 'compact help-order')}</div>
    
    <div class="menu-tools"><label class="search">${ico('search', 17)}<input id="dishSearch" aria-label="搜索菜名或配料" placeholder="搜菜名或口味" value="${e(query)}"></label>
    </div></div>

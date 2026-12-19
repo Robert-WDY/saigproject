@@ -19,7 +19,8 @@ import {
 } from './ui.js';
 import { route, newShop, path } from './net.js';
 import { owner, kitchen, cashier, openEntrances, showMore } from './owner.js';
-import { guest, cartBar, resetBrowse, syncTable } from './guest.js';
+import { guest, resetBrowse } from './guest.js';
+import { syncTable } from './cart.js';
 import { openReview } from './reviews.js';
 import { orderSheet, remedyState } from './orders.js';
 import './deals.js';
@@ -277,7 +278,6 @@ function render() {
   $('layout').innerHTML = { owner, guest, kitchen, cashier }[A.role]();
   if ($('attention')) $('attention').innerHTML = alertBar();
   if (A.role === 'guest') {
-    cartBar();
     syncTable();
   }
   if (!pageMoving) {

@@ -4,6 +4,14 @@
 
 [陶仙居双手机演示](https://projects.wuduoyi.cn/t03/try.html) · [陶仙居店主工作台](https://projects.wuduoyi.cn/t03/) · [巴公房子中英文住客助手](https://robert-wdy.github.io/saigproject/) · [版本记录](CHANGELOG.md) · [维护说明](CONTRIBUTING.md)
 
+## 陶仙居实机演示
+
+[五题连播与章节导航](https://projects.wuduoyi.cn/t03-video/) · [在线操作双手机与店主端](https://projects.wuduoyi.cn/t03/try.html)
+
+| 题号 | 视频 | 操作重点 |
+| --- | --- | --- |
+| 17 | [扫码点单智能体](https://projects.wuduoyi.cn/t03-video/#17) | 扫码和手动选桌进入同一张餐单。两人修改份数、合并支付，后厨收到一张带备注的单。原单加菜只计新增金额。 |
+
 ## 整合版
 
 | 题号 | 项目 | 可以体验的流程 |

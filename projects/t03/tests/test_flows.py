@@ -70,6 +70,36 @@ class ShopTest(unittest.TestCase):
         )
         return p | {"checked": self.call(actor, "quote", p)}
 
+    def test_table_cart_single_payment(self):
+        import commerce
+
+        def edit(actor, **change):
+            with db.transaction(self.path, True) as c:
+                s = db.Store(c, self.room, *actor, self.at)
+                return commerce.table_edit(s, dict(seat="6", round=0, **change))
+
+        line = dict(id=self.item["id"], ver=self.item["ver"], delta=1, rice=0)
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            list(pool.map(lambda a: edit(a, edit=db.uid(), lines=[line]), (self.a, self.b)))
+        current = edit(self.a)
+        self.assertEqual(current["basket"][str(line["id"])]["qty"], 2)
+        basket = [dict(id=line["id"], ver=line["ver"], qty=2)]
+        old = self.cart(self.a, tableRev=current["rev"], basket=basket)
+        key = db.uid()
+        changed = edit(self.b, edit=key, note="免葱", wasNote="")
+        self.assertEqual(changed, edit(self.b, edit=key, note="免葱", wasNote=""))
+        with self.assertRaises(db.Problem):
+            self.call(self.a, "place", old)
+        guests = [self.a, self.b]
+        bills = [self.cart(a, tableRev=changed["rev"], note="免葱", basket=basket) for a in guests]
+        self.race(lambda i: self.call(guests[i % 2], "place", bills[i % 2]))
+        self.assertEqual(len(self.state(self.k)["orders"]), 1)
+        paid = edit(self.a)
+        self.assertFalse(paid["basket"])
+        self.assertFalse(paid["note"])
+        with self.assertRaises(db.Problem):
+            edit(self.b, edit=db.uid(), lines=[line])
+
     def forward(self, oid):
         for x, y in zip(db.ACTIVE, ("cooking", "ready", "done")):
             self.call(self.k, "step", dict(id=oid, action=y, state=x))

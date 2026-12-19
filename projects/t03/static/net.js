@@ -335,14 +335,18 @@ export async function operate(action, p = {}, raw = false) {
 }
 let seatMessage = '',
   seatTimer;
-A.reportTable = (seat, picks) => {
-  const message = JSON.stringify({ seat, picks });
+function sendSeat() {
+  seatTimer = null;
+  if (ws?.readyState === WebSocket.OPEN && seatMessage) ws.send(seatMessage);
+}
+A.cartKey = randomId;
+A.tableRequest = (data) => request(endpoint('table-cart'), data, A.token);
+A.reportTable = (seat) => {
+  const message = JSON.stringify({ seat });
   if (message === seatMessage) return;
   seatMessage = message;
-  clearTimeout(seatTimer);
-  seatTimer = setTimeout(() => {
-    if (ws?.readyState === WebSocket.OPEN && seatMessage) ws.send(seatMessage);
-  }, 90);
+  // Coalesce bursts without waiting for the diner to stop tapping.
+  if (!seatTimer) seatTimer = setTimeout(sendSeat, 50);
 };
 function connect(gen) {
   if (gen !== epoch) return;
@@ -355,7 +359,7 @@ function connect(gen) {
     stream.send(JSON.stringify({ shop: A.shop, role: A.role, token: A.token }));
     if (A.role === 'guest' && seatMessage) {
       clearTimeout(seatTimer);
-      stream.send(seatMessage);
+      sendSeat();
     }
   };
   stream.onmessage = (ev) => {
@@ -381,6 +385,7 @@ function connect(gen) {
 }
 function disconnect() {
   clearTimeout(seatTimer);
+  seatTimer = null;
   seatMessage = '';
   A.tableUpdate?.(null);
   arrivals.clear();
@@ -453,6 +458,10 @@ export async function route() {
   foreground = () => {
     if (document.visibilityState === 'visible') {
       refresh();
+      if (ws?.readyState === WebSocket.OPEN && seatMessage) {
+        clearTimeout(seatTimer);
+        sendSeat();
+      }
       if (!ws || ws.readyState >= 2) {
         clearTimeout(retry);
         connect(gen);

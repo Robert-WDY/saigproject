@@ -76,6 +76,10 @@ export function cart() {
       },
       saved || {},
     );
+    if (seatOf(local)) {
+      local.basket = {};
+      local.note = '';
+    }
   }
   if (A.role === 'guest' && A.channel === 'web' && A.params.seat && local.scannedSeat !== A.params.seat) {
     if (local.seat !== A.params.seat) local.parent = null;
@@ -86,9 +90,237 @@ export function cart() {
   }
   return local;
 }
-function save() {
-  if (A.role === 'guest') sessionStorage.setItem('cart.' + local.key, JSON.stringify(local));
+// The server owns the table basket. A device sends deltas, never its stale snapshot.
+let room = null,
+  tableState = null,
+  expanded = false,
+  paying = false;
+function seatOf(c) {
+  return A.role === 'guest' && A.channel === 'web' && c.mode === '堂食' && c.seat ? String(c.seat) : '';
 }
+function storeLocal(c) {
+  const copy = seatOf(c) ? { ...c, basket: {}, note: '' } : c;
+  sessionStorage.setItem('cart.' + c.key, JSON.stringify(copy));
+}
+function resetBill(c) {
+  Object.assign(c, {
+    basket: {},
+    note: '',
+    parent: null,
+    ticket: 0,
+    spent: 0,
+    lostTicket: false,
+    pointOn: false,
+  });
+}
+function snap(c) {
+  return { basket: structuredClone(c.basket), note: c.note, diners: c.diners };
+}
+function remember(r, data) {
+  if (!r.latest || data.rev >= r.latest.rev) r.latest = data;
+}
+function receive(r) {
+  if (!r || room !== r || r.pending || !r.latest || !A.data || r.key !== local.key) return;
+  const c = local,
+    data = r.latest;
+  const reset = r.rev >= 0 && r.round !== data.round;
+  const changed = r.rev !== data.rev || r.recover;
+  const hadItems = Object.keys(c.basket).length;
+  const peer = reset && !paying && hadItems;
+  const people = Math.max(1, tableState?.people || 1);
+  if (reset) {
+    // Closing a focused textarea can dispatch change synchronously.
+    resetBill(c);
+    if ($('billNote')) $('billNote').value = '';
+  }
+  if (changed || r.recover) {
+    c.basket = structuredClone(data.basket);
+    c.note = data.note;
+    r.rev = data.rev;
+    r.round = data.round;
+    r.recover = false;
+  }
+  const diners = Math.max(people, data.diners || c.diners);
+  const redraw =
+    changed || diners !== c.diners || JSON.stringify(r.shadow.basket) !== JSON.stringify(c.basket);
+  c.diners = diners;
+  r.shadow = snap(c);
+  storeLocal(c);
+  if (!paying && (peer || (changed && $('tableQuote')))) {
+    if ($('cartForm') || $('tableQuote')) close();
+    if (peer) toast(data.paid ? '同桌已付款 · 取餐号 #' + data.paid + '，购物车已清空' : '本桌购物车已清空');
+    else if (summary().n) {
+      showCart();
+      toast('同桌修改了餐单，请重新核对');
+    }
+  }
+  if (redraw) {
+    if ($('cartForm')) {
+      if ($('billNote') && $('billNote').value !== c.note) $('billNote').value = c.note;
+      if ($('diners')) $('diners').value = c.diners;
+      $('selectedLines').innerHTML =
+        saleLines(summary()) || empty('还未选菜', '请先选择餐品', 'shopping-basket');
+      if ($('couponControls')) $('couponControls').innerHTML = couponControls(c, summary());
+      $('budget').innerHTML = budgetHTML();
+    }
+    A.render();
+  } else paintTable();
+}
+async function readRoom(r) {
+  if (room !== r) return;
+  const data = await A.tableRequest({ seat: r.seat });
+  remember(r, data);
+  receive(r);
+  return data;
+}
+function attach(c) {
+  const seat = seatOf(c),
+    keepPlan = c.newPlan;
+  delete c.newPlan;
+  if ((room?.seat || '') === seat && (!room || room.key === c.key)) return;
+  const previous = room;
+  room = null;
+  tableState = null;
+  expanded = false;
+  if (previous && previous.key === c.key && !keepPlan) {
+    // Do not move a table's dishes to another table or into a takeout order.
+    const parent = c.parent;
+    resetBill(c);
+    if (parent && find('orders', parent)?.seat === seat) c.parent = parent;
+  }
+  A.reportTable(seat);
+  if (!seat) return;
+  const r = (room = {
+    seat,
+    key: c.key,
+    rev: -1,
+    round: -1,
+    pending: 0,
+    queue: Promise.resolve(),
+    shadow: { basket: {}, note: '', diners: c.diners },
+  });
+  r.ready = readRoom(r).catch(() => null);
+  if (Object.keys(c.basket).length) enqueue(r, c);
+}
+function enqueue(r, c, clear = false) {
+  const old = r.shadow,
+    next = snap(c);
+  const lines = [];
+  for (const id of new Set([...Object.keys(old.basket), ...Object.keys(c.basket)])) {
+    const a = old.basket[id],
+      b = c.basket[id],
+      was = a?.qty || 0,
+      wasRice = a?.rice || 0;
+    const delta = (b?.qty || 0) - was,
+      rice = (b?.rice || 0) - wasRice;
+    if (delta || rice)
+      lines.push({ id: +id, was, wasRice, delta, rice, replace: !delta || delta < -1, ver: b?.ver });
+  }
+  const note = next.note.trim(),
+    wasNote = old.note.trim();
+  const party = next.diners !== old.diners && next.diners > 0;
+  if (!clear && !lines.length && (!Object.keys(c.basket).length || (note === wasNote && !party))) return;
+  r.shadow = next;
+  const msg = { seat: r.seat, edit: A.cartKey(), lines, clear };
+  if (note !== wasNote) Object.assign(msg, { note, wasNote });
+  if (party || (!Object.keys(old.basket).length && lines.length && next.diners > 1)) msg.diners = next.diners;
+  if (!lines.length && !clear && !party && r.typing) {
+    r.typing.note = note;
+    return;
+  }
+  r.typing = !lines.length && !clear && !party ? msg : null;
+  r.pending++;
+  r.queue = r.queue
+    .then(async () => {
+      if (room !== r || r.recover) return;
+      if (msg === r.typing) {
+        await new Promise((resolve) => setTimeout(resolve, 115));
+        if (msg === r.typing) r.typing = null;
+      }
+      await r.ready;
+      if (room !== r) return;
+      if (!r.latest) await readRoom(r);
+      const round = r.round < 0 ? r.latest.round : r.round;
+      const rev = r.rev < 0 ? r.latest.rev : r.rev;
+      const p = { ...msg, round, rev };
+      let data;
+      try {
+        data = await A.tableRequest(p);
+      } catch (e) {
+        if (e.status || room !== r) throw e;
+        data = await A.tableRequest(p);
+      }
+      remember(r, data);
+      if (data.round !== round && r.pending > 1 && !data.paid) r.round = data.round;
+      if (data.round !== round && !clear && data.paid) throw Error('同桌已经结账');
+    })
+    .catch(async (e) => {
+      if (room !== r) return;
+      r.typing = null;
+      r.failed = true;
+      r.recover = true;
+      toast(e.message);
+      await readRoom(r).catch(() => toast('未同步，请检查网络后重新核对'));
+    })
+    .finally(() => {
+      r.pending--;
+      if (!r.pending) receive(r);
+    });
+}
+function save(clear = false) {
+  if (A.role !== 'guest') return;
+  if (A.data) attach(local);
+  if (room) enqueue(room, local, clear);
+  storeLocal(local);
+}
+async function settled(c) {
+  const r = room;
+  if (!r || !seatOf(c)) return;
+  const signature = () =>
+    JSON.stringify([Object.values(c.basket).map((v) => [v.id, v.qty, v.rice || 0, v.ver]), c.note.trim()]);
+  const before = signature();
+  await r.ready;
+  while (r.pending) await r.queue;
+  if (!r.latest || r.failed) await readRoom(r);
+  if (room !== r || r.failed || before !== signature()) {
+    r.failed = false;
+    throw Error('本桌餐单已更新，请重新核对');
+  }
+}
+A.tableUpdate = (table) => {
+  if (!table || !room || table.seat !== room.seat || !A.data) return;
+  if (room.latest && table.cart.rev < room.latest.rev) return;
+  tableState = table;
+  remember(room, table.cart);
+  receive(room);
+};
+export function syncTable() {
+  if (A.role !== 'guest' || !A.data) return;
+  const c = cart();
+  attach(c);
+  A.reportTable(seatOf(c));
+  paintTable();
+}
+function paintTable() {
+  const node = $('table-mates');
+  if (node) {
+    const people = tableState?.people || 1;
+    const names = (tableState?.ordered || []).map(([n, q]) => e(n) + ' × ' + q).join('、');
+    node.innerHTML =
+      '<details ' +
+      (expanded ? 'open' : '') +
+      '><summary><strong>' +
+      (people > 1 ? people + ' 人同桌点餐' : '同桌一起点') +
+      '</strong>　' +
+      (names ? '已下单 · ' + names : '共用购物车，一人结账') +
+      '</summary><small>菜品和备注全桌可见，优惠券和集章归付款人。</small></details>';
+    node.firstChild.ontoggle = (ev) => {
+      if (ev.target.isConnected) expanded = ev.target.open;
+    };
+  }
+  cartBar();
+}
+
 export function startMeal(mode, count = 1, seat = '') {
   const c = cart();
   if (c.mode !== mode || (seat && seat !== c.seat)) c.parent = null;
@@ -123,16 +355,55 @@ export function summary() {
   });
   return { list, n, gross, changed, invalid };
 }
-export function cartBar() {
-  if (!$('cartBar')) return;
-  const { gross, n, invalid, changed } = summary();
-  $('cartBar').hidden = !n && A.page !== 'menu';
-  $('cartBar').innerHTML = n
-    ? `<button data-do="checkout" class="cart-open">
-    <span class="cart-count">${ico('shopping-bag', 22)}<b>${n}</b></span>
-    <span class="grow"><strong>${yuan(gross)}</strong><small>${invalid ? '请调整售罄菜品' : changed ? '菜品有更新，请核对' : '已选 ' + n + ' 份'}</small></span>
-    <span class="cart-next">去结算 ${ico('arrow-right', 17)}</span></button>`
-    : `<button disabled class="cart-open no-selection"><span class="cart-count">${ico('shopping-bag', 24)}</span><span class="grow">未选购商品</span><span class="cart-next">去结算</span></button>`;
+function cartBar() {
+  const bar = $('cartBar');
+  if (!bar) return;
+  const { gross, n, invalid, changed, list } = summary();
+  const shared = !!seatOf(cart());
+  bar.hidden = !n && A.page !== 'menu';
+  const dishes = list
+    .flatMap(({ d, entry }) => {
+      const name = e(d?.name || entry.name),
+        rice = entry.rice || 0;
+      return [
+        ...(entry.qty > rice ? [name + ' × ' + (entry.qty - rice)] : []),
+        ...(rice ? [name.replace(/面$/, '') + '粉 × ' + rice] : []),
+      ];
+    })
+    .join('、');
+  const label = invalid
+    ? '请调整售罄菜品'
+    : changed
+      ? '菜品有更新，请核对'
+      : shared
+        ? dishes
+        : '已选 ' + n + ' 份';
+  const heading = (shared ? '整桌合计 ' : '') + yuan(gross);
+  const count = n;
+  const html = n
+    ? '<button data-do="checkout" class="cart-open ' +
+      (shared ? 'with-mates' : '') +
+      '">' +
+      '<span class="cart-count">' +
+      ico('shopping-bag', 22) +
+      (count ? '<b>' + count + '</b>' : '') +
+      '</span>' +
+      '<span class="grow"><strong>' +
+      heading +
+      '</strong><small>' +
+      label +
+      '</small></span>' +
+      '<span class="cart-next">' +
+      (shared ? '整桌结账' : '去结算') +
+      ico('arrow-right', 17) +
+      '</span></button>'
+    : '<button disabled class="cart-open no-selection"><span class="cart-count">' +
+      ico('shopping-bag', 24) +
+      '</span><span class="grow">未选购商品</span><span class="cart-next">去结算</span></button>';
+  if (bar.cartMarkup !== html) {
+    bar.innerHTML = html;
+    bar.cartMarkup = html;
+  }
 }
 function capture() {
   if (!$('cartForm')) return;
@@ -204,7 +475,7 @@ on('empty-cart', () => {
     spent: 0,
     note: '',
   });
-  save();
+  save(true);
   close();
   A.render();
   toast('已清空本次选择');
@@ -236,10 +507,11 @@ on('add-rice', (id) => {
 });
 document.addEventListener('change', (ev) => {
   const id = ev.target.dataset.rice;
-  if (id) {
+  if (id && cart().basket[id]) {
     capture();
     cart().basket[id].rice = +ev.target.value;
     save();
+    syncTable();
   }
 });
 
@@ -351,6 +623,16 @@ function updateBill() {
 }
 document.addEventListener('input', (ev) => {
   if (!ev.target.closest('#cartForm')) return;
+  if (ev.target.id === 'seat' && ev.target.value !== cart().seat) {
+    cart().parent = null;
+    if (room) {
+      cart().seat = ev.target.value;
+      save();
+      showCart();
+      A.render();
+      return;
+    }
+  }
   if (ev.target.id === 'billCode') {
     local.verified = null;
     $('verification').innerHTML = '';
@@ -359,7 +641,7 @@ document.addEventListener('input', (ev) => {
 });
 document.addEventListener('change', (ev) => {
   if (ev.target.id === 'ticketSelect') cart().lostTicket = false;
-  if (ev.target.closest('#cartForm')) updateBill();
+  if (ev.target.closest('dialog[open] #cartForm')) updateBill();
 });
 function saleLines(info) {
   return info.list
@@ -488,7 +770,7 @@ export function showCart() {
   const modes = owner ? ['当面收款', '堂食', '打包'] : ['堂食', '打包'];
   const manual = c.mode === '当面收款';
   const content = `<div id="cartForm" class="stack">
-    ${c.parent ? row(chip('加菜 · 原单 #' + find('orders', c.parent)?.serial + ' · 单独付款', 'warm'), button('改为新单', 'unlink-order', '', 'flat')) : ''}
+    ${c.parent ? row(chip('加菜 · 原单 #' + find('orders', c.parent)?.serial + ' · 本次结账', 'warm'), button('改为新单', 'unlink-order', '', 'flat')) : ''}
     ${tabs(Object.fromEntries(modes.map((m) => [m, m === '当面收款' ? '只收款' : m])), c.mode, 'mode', 'fill')}
     ${c.mode === '堂食' ? '<div class="fields">' + select('桌号', 'seat', Object.fromEntries([['', '请选择桌号'], ...A.data.info.tables.map((n) => [n, n + ' 号桌'])]), c.seat) + numField('就餐人数', 'diners', c.diners || 1) + '</div>' : ''}
     ${c.verified && !manual ? hint(c.verified.name + ' · 选好餐品并确认收款后核销', 'ok') : ''}
@@ -496,6 +778,7 @@ export function showCart() {
       manual
         ? cashField('本单原价（元）', 'billGross', c.amount, '输入用券前的金额')
         : `${owner ? `<div class="counter-menu">${A.data.menu.map((d) => `<button type="button" class="btn" data-do="increase" data-id="${d.id}" ${lack(d) ? 'disabled' : ''}>${e(d.name)} · ${lack(d) ? '售罄' : yuan(d.price)}</button>`).join('')}</div>` : ''}
+      ${!owner && seatOf(c) ? '<strong class="my-cart-label">本桌共选 · 一人结账</strong>' : ''}
       <div id="selectedLines">${saleLines(info) || empty('还未选菜', '请先选择餐品', 'shopping-basket')}</div>
       <div class="actions">${['宽面', '细面', '煮软', '偏硬', '不要辣', '免葱', '免蒜', '汤面分装', '酱分装'].map((t) => button(t, 'taste', t, 'compact soft')).join('')}</div>
       ${area('给后厨的备注（选填）', 'billNote', c.note, 100, '如酱分装、不放葱')}`
@@ -510,11 +793,12 @@ export function showCart() {
     <div id="budget">${budgetHTML()}</div>
     <div id="cartNotice"></div></div>`;
   sheet(
-    owner ? '收银与验券' : '确认餐单',
+    owner ? '收银与验券' : seatOf(c) ? c.seat + ' 号桌 · 共用购物车' : '确认餐单',
     content,
     button('清空', 'empty-cart', '', 'flat') + button('核对金额', 'check-bill', '', 'primary', 'arrow-right'),
     { cleanup: () => (A.syncSheet = null) },
   );
+  if (!owner) syncTable();
   A.syncSheet = (prior) => {
     if (!$('cartForm')) return;
     capture();
@@ -564,9 +848,11 @@ on('verify', async () => {
 });
 on('check-bill', async () => {
   capture();
+  await settled(cart());
   const c = cart(),
     info = summary(),
     owner = A.role !== 'guest';
+  if (!owner && !info.n) throw Error('请先选择餐品');
   if (c.mode === '堂食' && !A.data.info.tables.includes(+c.seat)) throw Error('请先选择桌号');
   if (c.lostTicket) throw Error('原券已失效，请先选其他券，或确认不再使用原券');
   if (owner && c.code && !c.verified) throw Error('请先点“验券”，核对券名与使用门槛');
@@ -574,6 +860,7 @@ on('check-bill', async () => {
   const payload = {
     mode: c.mode,
     diners: c.mode === '堂食' ? c.diners : 0,
+    ...(seatOf(c) ? { tableRev: room.rev } : {}),
     payment: c.payment,
     parent: c.parent || null,
     seat: c.seat,
@@ -591,6 +878,8 @@ on('check-bill', async () => {
     ticket: c.ticket || null,
   };
   const q = await A.op('quote', payload);
+  if (payload.tableRev != null && (room?.rev !== payload.tableRev || room.pending))
+    throw Error('本桌餐单已变动，请重新核对');
   const action = owner
     ? q.ticket
       ? q.mode === '堂食'
@@ -600,14 +889,33 @@ on('check-bill', async () => {
     : '模拟支付 ' + yuan(q.paid);
   confirmSheet(
     owner ? '最后核对' : '核对并支付',
-    `${info.changed ? hint('菜单发生过更新，已按下列最新价格计算。', 'warm') : ''}
+    `${seatOf(c) ? '<strong id="tableQuote">整桌一笔支付 · 付款后全桌清空</strong>' : ''}${info.changed ? hint('菜单发生过更新，已按下列最新价格计算。', 'warm') : ''}
     <p>${e(q.payment)} · ${q.parent_no ? '加菜 #' + q.parent_no + ' · ' : ''}${e(q.mode)} ${e(q.seat)} ${q.mode === '堂食' ? '桌 · ' + q.diners + ' 人' : ''}</p>
     <div class="food-lines">${q.items.map((i) => row(e(i.name) + ' × ' + i.qty, yuan(i.price * i.qty))).join('')}</div>
     ${q.note ? hint(q.note, 'warm', 'pin') : ''}${q.ticket ? hint((c.verified?.name || find('tickets', q.ticket)?.name) + ' · 确认后核销', '', 'ticket-check') : ''}
     ${totals(q)}${!owner ? hint(stampsFor(q.items) ? '交付后可集 ' + stampsFor(q.items) + ' 章 · 当前 ' + A.data.user.stamps + ' / ' + A.data.rules.goal + (A.data.user.stamps + stampsFor(q.items) >= A.data.rules.goal ? '，达标后现金券自动入包' : '') : '本单餐品不参与集章') : ''}${!owner && stampsFor(q.items) && !A.data.user.cver && !A.data.user.auto_notice ? '<small>集章后自动接收站内福利，可在「我的」随时关闭。</small>' : ''}<p class="muted">${q.mode === '当面收款' ? '无需出餐。' : '确认后发送到后厨。'}</p>`,
     action,
     async () => {
-      const result = await A.op('place', { ...payload, checked: q });
+      if (payload.tableRev != null && (room?.rev !== payload.tableRev || room.pending))
+        throw Error('餐单有变化，请重新核对');
+      let result;
+      paying = true;
+      try {
+        result = await A.op('place', { ...payload, checked: q });
+      } catch (err) {
+        paying = false;
+        if (payload.tableRev != null && room && err.status === 409) {
+          await readRoom(room).catch(() => {});
+          if ($('tableQuote') && room?.rev !== payload.tableRev) {
+            close();
+            if (summary().n) showCart();
+          }
+        }
+        throw err;
+      } finally {
+        paying = false;
+      }
+
       Object.assign(c, {
         basket: {},
         parent: null,
@@ -619,7 +927,11 @@ on('check-bill', async () => {
         spent: 0,
         pointOn: false,
       });
-      save();
+      if (room) {
+        room.shadow = snap(c);
+        storeLocal(c);
+        readRoom(room).catch(() => {});
+      } else save();
       close();
       A.render();
       if (!owner) A.nav('orders');
@@ -761,6 +1073,7 @@ export function previewMeal(plan, ticket, service, diners) {
   if (mode !== c.mode) c.parent = null;
   Object.assign(c, {
     basket,
+    newPlan: true,
     ticket,
     lostTicket: false,
     mode,

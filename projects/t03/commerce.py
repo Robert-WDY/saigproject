@@ -1,5 +1,6 @@
 """One catalog, voucher wallet, till and order lifecycle across all three channels."""
 
+import time
 import operations
 import base64
 import io
@@ -440,6 +441,105 @@ def discount_for(s, ticket, items, total, mode):
     return discount
 
 
+# A single pending check per table. The round changes on payment or clearing,
+# so an edit delayed by a reconnect cannot bring back a previous meal.
+def table_read(c, room, seat):
+    raw = get(c, "SELECT data, touched FROM table_carts WHERE shop=? AND seat=?", room, seat)
+    if not raw:
+        return dict(rev=0, round=0, basket={}, note="", diners=0, recent=[])
+    data = json.loads(raw["data"])
+    if data["basket"] and time.time() - raw["touched"] > 2700:
+        return dict(rev=data["rev"]+1, round=data["rev"]+1, basket={}, note="", diners=0, recent=[])
+    return data
+
+
+def table_save(s, seat, data, *, paid=None):
+    data["rev"] += 1
+    if not data["basket"] or paid:
+        data.update(round=data["rev"], basket={}, note="", diners=0, recent=[], paid=paid)
+    s.c.execute(
+        """INSERT INTO table_carts(shop,seat,data,touched) VALUES(?,?,?,?)
+        ON CONFLICT(shop,seat) DO UPDATE SET data=excluded.data,touched=excluded.touched""",
+        (s.id, seat, dump(data), time.time()),
+    )
+
+
+def table_public(data):
+    return {k: v for k, v in data.items() if k != "recent"}
+
+
+def table_edit(s, p):
+    s.require_role("guest")
+    seat, _ = instructions("堂食", {"seat": p.get("seat")})
+    require(int(seat) in json.loads(s.info["tables_json"]), "请重新选择桌号")
+    data = table_read(s.c, s.id, seat)
+    if "edit" not in p:
+        return table_public(data)
+    key = string(p["edit"], "操作编号", 64)
+    if key in data["recent"]:
+        return table_public(data)
+    require(p.get("round") == data["round"], "本桌已结账或已清空，请重新选菜", 409)
+    lines = p.get("lines", [])
+    require(isinstance(lines, list) and len(lines) <= 50, "请核对餐品")
+    basket = data["basket"]
+    if not basket and not lines:
+        return table_public(data)
+    if p.get("clear"):
+        require(p.get("rev") == data["rev"], "同桌刚改了餐单，请再次确认清空", 409)
+        basket.clear()
+    else:
+        for change in lines:
+            require(isinstance(change, dict), "请核对餐品")
+            dish = number(change.get("id"), "餐品", 1, 99999999)
+            k = str(dish)
+            old = basket.get(k, {})
+            n = old.get("qty", 0)
+            rice = old.get("rice", 0)
+            delta = number(change.get("delta"), "份数变化", -99, 99)
+            if change.get("replace"):
+                require(n == change.get("was") and rice == change.get("wasRice"),
+                        "同桌改了这道菜，请重新核对", 409)
+            qty = n + delta
+            require(0 <= qty <= 99, "份数有变，请重新核对", 409)
+            if not qty:
+                basket.pop(k, None)
+                continue
+            d = s.row("menu", dish)
+            if delta >= 0:
+                require(not d["sold"] and not d["archived"] and (d["stock"] < 0 or d["stock"] >= qty),
+                        "库存不足，请核对本桌份数", 409)
+                require(change.get("ver") == d["ver"], "菜品有更新，请重新选菜", 409)
+            added = number(change.get("rice"), "换粉", -99, 99)
+            rice = min(qty, rice + added) if delta >= 0 or change.get("replace") else min(qty, rice)
+            require(0 <= rice <= qty and (not rice or d["variant"]), "请核对换粉份数")
+            basket[k] = dict(id=dish, qty=qty, rice=rice, name=d["name"], price=d["price"], ver=d["ver"])
+        require(len(basket) <= 50, "一单最多 50 种餐品")
+        if "note" in p:
+            _, note = instructions("堂食", p)
+            if p.get("wasNote") != data["note"] and note != data["note"]:
+                # Preserve simultaneous additions, never silently overwrite another edit.
+                old = p.get("wasNote")
+                require(isinstance(old, str) and note.startswith(old) and len(note) > len(old),
+                        "同桌刚修改备注，请在最新备注上补充", 409)
+                _, note = instructions("堂食", dict(seat=seat, note=data["note"]+"，"+note[len(old):].lstrip("，")))
+            data["note"] = note
+        if "diners" in p:
+            data["diners"] = number(p["diners"], "人数", 1, 99)
+    data["recent"] = data["recent"][-63:] + [key]
+    table_save(s, seat, data)
+    return table_public(data)
+
+
+def check_table(s, p, seat, note):
+    data = table_read(s.c, s.id, seat)
+    require(p.get("tableRev") == data["rev"] and data["basket"],
+            "本桌已结账或餐单有变，请返回购物车核对", 409)
+    expected = sorted((v["id"], v["qty"], v["rice"]) for v in data["basket"].values())
+    actual = sorted((v["id"], v["qty"], v.get("rice", 0)) for v in p["basket"])
+    require(expected == actual and note == data["note"], "本桌餐单有变化，请重新核对", 409)
+    return data
+
+
 def quote(s, p):
     """Calculate from the current catalog. A checked quote is required to commit."""
     s.require_role("owner", "cashier", "guest")
@@ -499,6 +599,8 @@ def quote(s, p):
                     }
                 )
             total += d["price"] * quantity
+    if not owner and mode == "堂食" and "tableRev" in p:
+        check_table(s, p, seat, note)
     require(0 < total <= 9999900, "请检查原价")
     payment = p.get("payment", "微信支付")
     require(
@@ -619,6 +721,9 @@ def place(s, p):
         f"#{serial:03d} {q['mode']}",
         ("核销 · " if q["ticket"] else "") + "实收 " + money(q["paid"]),
     )
+    if s.role == "guest" and q["mode"] == "堂食" and "tableRev" in p:
+        data = check_table(s, p, q["seat"], q["note"])
+        table_save(s, q["seat"], data, paid=serial)
     return {"id": oid, "serial": serial}
 
 

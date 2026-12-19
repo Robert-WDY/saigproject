@@ -6818,3 +6818,23 @@ details[open].other-deals summary:after {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* 同桌购物车：分开计价，已下单餐品不再计入待付数量。 */
+.mall .cart-open.with-mates { gap: 12px; padding-left: 14px; }
+.with-mates .grow { min-width: 0; text-align: left; }
+.with-mates .cart-count, .with-mates .cart-next { flex-shrink: 0; white-space: nowrap; }
+.with-mates .grow strong, .with-mates .grow small {
+  display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  line-height: 1.35; margin: 0;
+}
+.mall .with-mates .grow strong { font-size: 15px; }
+.mall .with-mates .grow small { font-size: 12px; color: #f1e8da; margin: 0; }
+#tableCart[hidden] { display: none; }
+.mate-list { padding: 12px 14px; background: #eff7f3; border-radius: 12px; color: #174d40; overflow-wrap: anywhere; }
+.mate-list .row { gap: 8px; margin: 0; flex-wrap: wrap; }
+.mate-list .row > :last-child { flex-shrink: 0; }
+.mate-list .mate-line { padding: 8px 0; border-bottom: 1px solid #dbeae1; }
+.mate-list .mate-line + .row:not(.mate-line) { margin-top: 8px; }
+.mate-list.placed { color: #555953; background: #f6f5f2; font-size: 14px; }
+.mate-list.placed div { margin-top: 5px; }
+.my-cart-label { font-size: 14px; }
