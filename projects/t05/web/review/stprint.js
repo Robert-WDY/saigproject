@@ -2,7 +2,7 @@
 function catalog(base=false){
  const [w,h]=dims(),a=isA();
  const specs=[
- ['M01','P01',a?'主舞台背景板':'拍照打卡墙',Math.round(w*1000),Math.round(h*1000),30,'桁架哑面宝丽布','四周留白边',72,1],
+ ['M01','P01',a?'主舞台背景板':'拍照打卡墙',Math.round(w*1000),Math.round(h*1000),30,a?'桁架哑面宝丽布':'哑面喷绘布',a?'四周留白边':'木纹主视觉包边',72,1],
  ['M02','P02','签到背景墙',Math.round(rows()[1].w*1000),Math.round(rows()[1].h*1000),30,'桁架阻燃喷绘布','包边',72,1],
  ['M03','P03','主题展板 A',1200,2000,5,'5mm高密度KT板','覆哑膜',100,Math.ceil(cfg.boards/2)],
  ['M04','P03','主题展板 B',1200,2000,5,'5mm高密度KT板','覆哑膜',100,Math.floor(cfg.boards/2)],
@@ -75,7 +75,7 @@ function printPage(){
  <div class="ops">${location.protocol==='file:'?'':'<a class="btn" href="bleed.html">印刷 PDF 加出血</a>'}${btn('下载尺寸表','artCsv')+btn('批量导出设计与 PDF','artZip','main')}</div></div></div>
  <div class="split"><section class="card">${table(['选择物料','点位','净尺寸 mm','出血','最低 DPI','状态'],list.map((r,i)=>[btn(r.id+' '+r.name,'chooseArt','sm'+(i===currentArt?' active':''),'data-i="'+i+'"'),r.p,r.w+' × '+r.h,r.b+' mm',r.dpi,pill(checkArt(r).status,checkArt(r).ok?'':'danger')]),'printTable')}
  <div class="note op">${isA()?'M03 / M04 按款分配展板，M05 按展架数量出稿。M07、M08、M10 是额外工艺测试，M09 对应追加需求。额外印件不计入基准报价。':'B 场地只列打卡墙、门型展架与桌卡。十款工艺自测请切换 A 场地。'}</div>
- ${isA()?'<div class="note amber op">待签样 · P05 报价为 A4 对折，M06 测试稿为 200 × 100 mm 双面。须先确认展开及折后尺寸。M08 四色工艺需印厂按其 ICC 转换打样。</div>':''}
+ ${isA()?'<div class="note amber op">P05 对应 M06 双面台卡，项目基准 200 × 100 mm。纸张、表面工艺及版面须签样。M08 四色工艺需印厂按其 ICC 转换打样。</div>':''}
  </section><section class="card stack"><div class="pair"><h2>${m.id} · ${m.name}</h2>${pill(m.q+' 件 / '+m.sides+' 面')}</div>
  <div class="preview">${svgArt(m)}</div>
  <div><b>${m.material} · ${m.finish}</b><p>含出血 ${m.w+2*m.b} × ${m.h+2*m.b} mm　·　外页 ${m.w+2*m.b+24} × ${m.h+2*m.b+24} mm</p></div>
@@ -97,11 +97,13 @@ async function testPicture(k){
 }
 async function sample(k){currentArt=catalog().findIndex(m=>m.id==='M10');artFiles.M10=await testPicture(k);printPage()}
 async function artPackage(){
- const list=catalog(),jobs=[],out={'尺寸与工艺.csv':artTable()};
+ const list=catalog(),jobs=[],checks=[],out={'尺寸与工艺.csv':artTable()};
  for(const m of list)if(!checkArt(m).ok)throw Error('停止整批导出：'+m.id+' '+checkArt(m).status);
  for(const m of list){
   const name=filename(m);
-  out['成品PDF/'+name+'.pdf']=await makePDF(m,jobs,out);
+  const pdf=await makePDF(m,jobs,out);
+  checks.push(readPressBoxes(pdf,m,name+'.pdf'));
+  out['成品PDF/'+name+'.pdf']=pdf;
   out['设计稿/'+name+'.svg']=svgArt(m);
   if(m.sides===2)out['设计稿/'+name+'-背.svg']=svgArt(m,true)
  }
@@ -110,8 +112,9 @@ async function artPackage(){
   out['低清与高清/M10_highres.png']=bytes((await testPicture(6)).url)
  }
  pythonFiles(out,jobs);
- out['交接说明.txt']='\ufeff样稿供工艺验收，正式下单须签样。成品框 TrimBox，出血框 BleedBox，外页每侧另留 12mm；超长页使用 PDF UserUnit，请按实际尺寸打印，禁用缩放适配。原生矢量不适用位图 DPI。彩色稿按 RGB 描述，须结合印厂 ICC 打样。位图边缘延展请逐张确认。'+(isA()?'M06 工艺样张为 200×100mm 并非 A4 对折；M07/08/09/10 不含在基准价内。':'');
- return zip(out)
+ out['印件复核.csv']=csv([pressHeaders,...checks]);
+ out['交接说明.txt']='\ufeff样稿供工艺验收，正式下单须签样。成品框 TrimBox，出血框 BleedBox，外页每侧另留 12mm；超长页使用 PDF UserUnit，请按实际尺寸打印，禁用缩放适配。原生矢量不适用位图 DPI。彩色稿按 RGB 描述，须结合印厂 ICC 打样。位图边缘延展请逐张确认。'+(isA()?'M06 双面台卡尺寸以本包尺寸与工艺表为准；M07/08/09/10 不含在基准价内。':'');
+ const data=zip(out);if(step===29)showPressProof(checks);return data
 }
 Object.assign(handlers,{
  chooseArt:d=>{currentArt=+d.i;printPage()},clearArt:()=>{delete artFiles[catalog()[currentArt].id];printPage()},
@@ -120,3 +123,34 @@ Object.assign(handlers,{
  artOne:()=>runPrintAction(async()=>{const m=catalog()[currentArt];save(filename(m)+'.pdf',await makePDF(m),'application/pdf')}),
  artZip:()=>runPrintAction(async()=>{warn('');toast('正在本地生成印件…');save(site+'-设计与出稿.zip',await artPackage());toast('已生成本地交接包')})
 });
+
+// Only for our local writer's uncompressed, single-line page dictionaries.
+const pressHeaders=['编号','PDF 文件名','成品 mm','含出血 mm','外页 mm','页数','分辨率','复核'];
+function readPressBoxes(pdf,m,name){
+ const doc=new TextDecoder('latin1').decode(pdf),pages=doc.match(/^<< \/Type \/Page\s[^\r\n]+/gm)||[];
+ const fail=msg=>{throw Error(m.id+' '+msg+'，停止出稿')};
+ if(pages.length!==m.sides)fail('页数不符');
+ let summary;
+ for(const line of pages){
+  const u=Number(/\/UserUnit\s+([\d.]+)/.exec(line)?.[1]||1);
+  const sizes=[];
+  for(const [box,pad] of [['TrimBox',0],['BleedBox',m.b],['MediaBox',m.b+12]]){
+   const match=line.split('/'+box)[1]?.match(/^\s*\[([\d.\s]+)\]/);
+   const a=match?.[1].trim().split(/\s+/).map(v=>Number(v)*u*25.4/72);
+   const edge=m.b+12-pad;
+   if(!a||a.length!==4||![edge,edge,edge+m.w+2*pad,edge+m.h+2*pad].every((v,i)=>Math.abs(v-a[i])<.02))fail(box+' 坐标不符');
+   sizes.push(Math.round(a[2]-a[0])+' × '+Math.round(a[3]-a[1]))
+  }
+  summary=sizes
+ }
+ return [m.id,name,...summary,String(pages.length),checkArt(m).status,'通过']
+}
+function showPressProof(checks){
+ document.getElementById('pressReport')?.remove();
+ const view=document.querySelector('.batch');
+ if(!view)return;
+ view.insertAdjacentHTML('afterend',`<section class="card proof" id="pressReport" tabindex="-1"><h2>已核对 ${checks.length} 份 PDF　·　${checks.reduce((s,x)=>s+Number(x[5]),0)} 页</h2><p>已读取成品框、出血框、外页和页数，结果在交接包「印件复核.csv」。矢量原稿无需按位图 DPI 换算。</p>
+ ${table(pressHeaders.filter((_,i)=>i!==1),checks.map(r=>r.filter((_,i)=>i!==1).map(E)))}
+ <details><summary>查看完整文件名</summary>${checks.map(r=>'<div class="fileName">'+E(r[1])+'</div>').join('')}</details></section>`);
+ document.getElementById('pressReport').scrollIntoView({block:'start'})
+}
