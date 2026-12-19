@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer"><title>陶仙居 · 回复评价</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f1;color:#262421;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+main{margin:auto;max-width:550px;padding:22px 16px calc(22px + env(safe-area-inset-bottom))}header,.line{display:flex;gap:9px;align-items:center}header img{width:36px}header small{margin-left:auto}small,footer{color:#736d65;font-size:13px}article{padding:20px;margin:16px 0;border-radius:16px;background:white;border:1px solid #e6e2d8}h1{margin:8px 0;font-size:22px}p{white-space:pre-wrap;overflow-wrap:anywhere}#review{font-size:19px}#stars,#error{color:#b13218}#topic{color:#933d15;background:#fff1e3;border-radius:6px;padding:2px 7px;font-size:14px}.line{justify-content:space-between;flex-wrap:wrap}textarea{width:100%;padding:14px;color:inherit;border:1px solid #d9d4ca;border-radius:12px;font:inherit;resize:vertical;margin:12px 0 2px}button{border:0;background:#f5ede3;font:inherit;font-weight:600;color:#933d15;border-radius:10px;padding:9px 15px}#publish{width:100%;margin-top:15px;background:#b53b22;color:white;padding:14px;font-size:18px}button:disabled{opacity:.5}#risk{color:#b13218}#done{color:#126444}footer{text-align:center}
+</style><script src="../../static/quick.js?v=57" defer></script></head>
+<body><main>
+<header><img src="../../static/brand.svg" alt=""><strong>陶仙居</strong><small>店主专用 · 模拟评价</small></header>
+<article id="loading">正在打开评价…</article>
+<article hidden id="details">
+<div class="line"><strong id="platform"></strong><span id="stars"></span></div>
+<small id="date"></small><p id="review"></p><span id="topic"></span><p id="risk" hidden>请先核查这条评价涉及的卫生或安全问题。</p>
+</article>
+<article hidden id="editor"><div class="line"><label for="draft"><strong>回复顾客</strong></label><button id="suggest">换一条</button></div>
+<textarea id="draft" rows="5" maxlength="260" placeholder="可以直接输入回复"></textarea>
+<small id="hint" role="status"></small>
+<button id="publish" disabled>核对并发布</button></article>
+<article id="done" role="status" hidden></article>
+<article id="warning" hidden><p id="error" role="alert"></p><button id="retry">重试</button></article>
+<footer>只可处理这一条评价 · 1 小时内有效<br>请勿转发此链接</footer>
+</main></body></html>

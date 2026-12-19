@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fffdf7">
+<title>陶仙居 · 五分钟试营业</title>
+<link rel="icon" type="image/svg+xml" href="static/brand.svg">
+<style>
+:root{font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#202e28;background:#f2f1eb;line-height:1.66;--red:#ad371f;--green:#105746;--sub:#58635e;--line:#dedfd6}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure{margin:0}
+article{max-width:980px;padding:38px clamp(18px,5vw,58px) 36px;margin:28px auto;background:#fffefa;border:1px solid #e4e4d9;border-radius:18px}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible{outline:3px solid #d95e3b;outline-offset:4px}
+.mast,.brand,.step,.sub,.evidence,footer{display:flex;align-items:center}
+.mast,footer{justify-content:space-between}
+.brand{font-size:22px;font-weight:750;gap:11px;letter-spacing:.04em}
+.brand img{width:42px}
+.mast small{color:var(--sub);font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 33%;gap:25px;align-items:center;margin:30px 0 24px}
+.hero figure{height:100%;min-height:205px;position:relative;overflow:hidden;border-radius:14px}
+.hero figure img{position:absolute;height:100%;width:100%;object-fit:cover}
+.hero figcaption{position:absolute;right:8px;bottom:8px;padding:2px 8px;font-size:11px;border-radius:5px;background:#1a160ccc;color:white}
+h1{font-family:"STSong","SimSun",serif;font-size:clamp(32px,5vw,43px);letter-spacing:.02em;line-height:1.32}
+.hero p{color:#45564e;margin:14px 0 19px;max-width:32em}
+.cta{display:inline-block;border-radius:9px;text-decoration:none;color:#fff;background:var(--red);font-weight:700;padding:10px 18px}
+.tip{background:#e9f2eb;color:#104f40;padding:15px 20px;border-radius:10px;font-size:15px}
+.tip b{margin-right:.6em}
+.steps{margin:16px 0 20px}
+.step{padding:20px 0;align-items:flex-start;gap:23px;border-bottom:1px solid var(--line)}
+.no{flex:none;width:44px;font:italic 31px Georgia;color:var(--red);line-height:1.05}
+h2{font-size:20px;line-height:1.45;margin-bottom:6px}
+.step p,.sub p{font-size:15.5px;color:var(--sub)}
+em{font-weight:700;font-style:normal;color:var(--green)}
+.math{display:flex;align-items:center;background:#f8f1e5;color:#624120;border-radius:9px;margin-top:12px;gap:13px;justify-content:center;padding:10px 17px;flex-wrap:wrap}
+.math b{font-size:17px;white-space:nowrap}
+.sub{align-items:flex-start;gap:22px;margin:24px 0}
+.sub>div{flex:1}
+h3{font-size:16px;margin-bottom:5px}
+.sub p{font-size:14px}
+.bottom{border-top:1px solid var(--line);padding-top:18px;display:grid;grid-template-columns:105px 1fr;gap:22px;align-items:center}
+.bottom img{display:block;width:100%;height:auto}
+.bottom strong{color:var(--green)}
+.bottom p{font-size:14px;color:var(--sub)}
+.bottom small{display:block;color:var(--sub)}
+footer{margin-top:16px;color:var(--sub);font-size:13px;gap:12px}
+.gallery{max-width:980px;margin:32px auto;padding:0 8px 40px}
+.evidence{gap:18px;align-items:stretch;margin:16px 0 0}
+.evidence a{flex:1;min-width:0;text-decoration:none;font-size:14px;font-weight:600}
+.evidence img{width:100%;height:158px;display:block;margin:0 0 7px;object-fit:contain;background:#fffefa;border-radius:10px;border:1px solid var(--line)}
+.print-only{display:none}
+@media screen and (max-width:730px){
+article{margin:0;border-radius:0;border:0;padding:22px 18px}
+.brand{font-size:19px}.brand img{width:35px}.mast small{font-size:12px}
+.hero{display:flex;flex-direction:column;gap:16px;align-items:stretch;margin:21px 0 18px}
+.hero figure{min-height:142px;order:-1}
+.hero p{font-size:15.5px}.cta{width:100%;text-align:center}
+.tip{padding:14px}.step{gap:8px;padding:17px 0}.no{font-size:22px;width:32px;line-height:1.27}
+h2{font-size:18px}.sub{display:grid;gap:13px;margin:15px 0 24px}.sub p,.bottom p{font-size:15px}
+.math{display:grid;gap:3px;justify-content:stretch;padding:10px 14px}.math i{display:none}.math b{font-size:15px}
+.bottom{display:block}.bottom img{width:110px;margin-bottom:7px}
+footer{align-items:flex-start;flex-direction:column}
+.gallery{margin:25px auto;padding:0 18px 25px}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+}
+@page{size:A4;margin:0}
+@media print{
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+:root{background:#fff;font-size:13.6px}
+article{width:210mm;margin:0;border:none;border-radius:0;padding:12mm 14mm 10mm}
+.gallery,.cta{display:none}.print-only{display:block}
+.mast{margin-bottom:6mm}.brand{font-size:20px}.brand img{width:38px}
+.hero{margin:0 0 5mm;grid-template-columns:1fr 32%;gap:5mm}
+.hero figure{min-height:34mm}.hero p{font-size:14px;margin:10px 0 0}
+h1{font-size:34px}.tip{padding:11px 14px;font-size:13.5px}
+.steps{margin:2mm 0 3mm}.step{gap:11px;padding:13px 0}.no{width:37px;font-size:26px}
+h2{font-size:17px;margin-bottom:4px}.step p{font-size:13.5px}.math{padding:6px 9px;margin-top:8px;gap:10px}
+.math b{font-size:14px}.sub{gap:15px;margin:4mm 0 5mm}.sub p,.bottom p{font-size:12.8px}.sub h3{font-size:14px}
+.bottom{grid-template-columns:29mm 1fr;gap:5mm;padding-top:3mm}.bottom small{font-size:12px}
+footer{margin-top:4mm;font-size:11.5px}
+}
+</style>
+</head>
+<body>
+<article>
+<header class="mast">
+  <div class="brand"><img src="static/brand.svg" alt="">陶仙居</div>
+  <small>T03　门店管家　/　五分钟试营业</small>
+</header>
+<div class="hero">
+ <div>
+  <h1>一碗面，从下单到补送</h1>
+  <p>午市只有两三个人当班。顾客能自己买券、点餐、看进度。店主忙着收银时，后厨能接到单，差评也有人看得见。</p>
+  <a class="cta" href="try.html" target="_blank" rel="noopener">一个人同屏体验　↗</a>　<a class="cta" href="./" target="_blank" rel="noopener">店主入口　↗</a>
+ </div>
+ <figure><img src="static/art/bowl.jpg" alt="一碗拌着鱼籽肉酱的面"><figcaption>AI 生成示意图</figcaption></figure>
+</div>
+<div class="tip"><b>先让大家进同一家店</b>独自操作就点「一个人同屏体验」，在任一手机点「模拟工作台」，选美团或饿了么写评价。多人操作时，由一人打开店主页，点「体验各端」。其他人扫对应角色码，扫总入口会各自开店。</div>
+<div class="tip"><b>让助手搭一餐</b>在顾客首页点「AI 点餐助手」，试试「两人各一碗，二十以内，给两种搭配」，再说「第二套都免葱」。展开用券方案，看买券和补款共要多少钱。核对桌号、备注和金额后再提交。到「券包」可以调整到期提醒。</div>
+<section class="steps">
+ <div class="step"><span class="no">01</span><div>
+   <h2>店主发券，顾客在美团买，回门店网页就能用</h2>
+   <p>在「优惠券」里新建一张售价 10 元、满 18 元抵 15 元的券，勾选三个渠道。顾客在美团模拟店点「团购券」购买，切到门店的「券包」出示券码。「改券与限购」可选累计限购或只限手上可用的券，三端共用额度。未达上限可在券包再买一张。店主改券后，饿了么能看到新价，<em>已买的那张仍按原条件用</em>。</p>
+ </div></div>
+ <div class="step"><span class="no">02</span><div>
+   <h2>收银先查券，再收差价。后厨只接需要做的餐</h2>
+   <p>打开「收银验券」，扫顾客的码或输入 8 位数字，填原价 18 元。确认前券仍可用，确认后再次验券会提示已核销。要一起出餐，验券后点「选桌上菜并核销」，选桌和餐品，核对后收款，后厨按备注制作。</p>
+   <div class="math"><b>美团售券收 10 元</b><i>＋</i><b>门店补收 3 元</b><i>＝</i><b>合计实收 13 元</b></div>
+ </div></div>
+ <div class="step"><span class="no">03</span><div>
+   <h2>顾客反映少了绿豆汤，店主当场收到提醒</h2>
+   <p>手机 2 打开「模拟工作台 → 美团 → 评价」，发布一星反馈。可选择已有的完成单。店主点「查看并回复」，在原单中可直接返回评价。点「换一条」调用千问，确认后一键发布。顾客在原平台可以删除自己的评价。</p>
+ </div></div>
+ <div class="step"><span class="no">04</span><div>
+   <h2>按原单补送，顾客能看到处理进度</h2>
+   <p>核实漏装后，点「补送或重做」，选漏装的绿豆汤 1 杯。后厨接补单、备好、交付，顾客无需再付钱。店主可在「待跟进」记录原因，提醒后厨封袋前清点配菜。</p>
+ </div></div>
+</section>
+<div class="sub">
+  <div><h3>收工只补漏掉的账</h3><p>「收支账本」自动记收款和退款。试用样例录音，核对 20 斤面条、60 元，再看备料采购。</p></div>
+  <div><h3>从周报选题做海报</h3><p>点击「分析两平台表现」，选一个主题写推文。可继续生成海报，或在推文草稿里稍后编辑。</p></div>
+  <div><h3>让熟客自己做主</h3><p>入会后可领生日月券。回访单独征得同意，顾客能一键退订。复购按不同消费日统计。</p></div>
+</div>
+<div class="bottom">
+ <a href="https://projects.wuduoyi.cn/t03/"><img src="static/how/start.svg" alt="店主首次使用扫码打开公网示例店"></a>
+ <div><strong>仅店主扫这个总入口　·　其他人扫店内角色码</strong>
+ <p>外部平台、付款、微信和短信均为站内模拟。仅连接了本机大肥鱼的专属店有 QQ 私信。请只填虚构资料，保管好店主、收银和后厨专属码。实时提醒需要保持页面运行，断网后重新连接可查看未处理反馈。</p>
+ <small><a href="https://projects.wuduoyi.cn/t03/">projects.wuduoyi.cn/t03/</a>　·　<a href="try.html">一个人同屏体验 ↗</a>　·　两部手机各自自动归券</small></div>
+</div>
+<footer><span>陶仙居鱼籽炸酱面　·　模拟门店</span><span>店主工作台　/　顾客　/　收银　/　后厨</span></footer>
+</article>
+<section class="gallery">
+ <h2>从早市到收工</h2>
+<div class="sub">
+<div><h3>分桌加菜</h3><p>店主打开「门店入口」，为每桌出码。多人扫同一个码可以查看同桌选了什么，各自结账。店主在「菜单管理」可直接设置推荐菜。顾客说“两碗鱼籽炸酱面，一碗换粉不要辣”，核对后选支付方式。打开「订单 → 本桌加菜」，新增部分单独付款。新店带价目牌上的 21 项，9 款可换粉，原有店可在菜单管理补齐。</p></div>
+<div><h3>售罄换菜与退款</h3><p>接单前经顾客同意可等价换菜。店主在订单详情里选整单退款或按份退商品。整单退原券，部分退按剩余金额核对原券门槛。顾客可保留返券或退回购券款。指定菜品团购券整套兑换，套餐内不拆退，加点可退。店主可以按销量获取团购建议，核对菜品、份量和价格后上架。</p></div>
+<div><h3>查漏账和备料</h3><p>手机点「记一笔」里的话筒，试说“今个卖哒两碗鱼籽炸酱面，搞了二十斤面条六十块，又付哒临时工八十块”。点「说完了」，改好转写再点「提取收支」。核对数量和方向，店里已入账的订单不用再报。选近 7 天看同比，再在「备料采购」填明天天气与假期，展开参考日查看依据。</p></div>
+<div><h3>外卖评价</h3><p>顾客切到美团或饿了么，点「评价 → 写模拟评价」。店主在「顾客评价」查看差评及 QQ 连接状态，五星反话也会单独分析，修改后发回原平台。点「周分析」把打包提醒发到后厨。</p></div>
+<div><h3>图文带客</h3><p>「海报图文」可按活动要求或 GEO 选题生成海报和两套文案。历史稿中先选词，再点「按当前稿改写」。找店海报锁定实拍门头。可保存提示词和推文草稿，确认生成后在历史里下载。在周分析中点「用这个主题写推文」可沿用选题和配图建议。模拟发布后，顾客在小红书和大众点评查看、点赞，店主周报会更新。实拍试排只在本机导出。</p></div>
+<div><h3>集章和回访</h3><p>默认每交付一碗粉面集一章，满五章送 3 元现金券。店主在「会员回访」查集章，在「菜单管理」改分类、上传菜图、设置哪些菜集章。店主进「会员回访 → 设置福利」，设定集章、订阅礼和回访券金额。集章自动开启站内通知，顾客在「我的」随时取消。店主可设置定时送券的起始日期、间隔、券额、类型和多久没来的顾客能收到。收银可扫码或核对券后四位。</p></div>
+<div><h3>模拟范围</h3><p>全站只用虚构交易和示例资料。平台和微信为模拟，QQ 私信仅在专属店启用。网页提示需页面在线。QQ 私信需要店主电脑上的大肥鱼和提醒程序在线。菜单参考实拍识别，配图含 AI 美化与补图。天气、假期和去年同期为演练数据。</p></div>
+</div>
+
+<h2><a href="try.html?view=platforms">打开四平台顾客页 ↗</a></h2>
+<p>点开美团或饿了么，进入陶仙居试买券或评价。切换小红书、大众点评，给店主的笔记点赞。在同屏体验的店主端点击最新点赞，查看互动记录和两平台周分析。</p>
+<p>点餐、记账、备料、回评、推广和回访都调用千问。请输入模拟资料，生成内容先核对再使用。网络或服务忙时可以手填，未确认的内容不会自动下单或发布。</p>
+</section>
+</body>
+</html>

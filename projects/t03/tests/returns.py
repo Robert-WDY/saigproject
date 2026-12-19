@@ -1,0 +1,95 @@
+"""Use a new demonstration shop with no alert relay."""
+
+from browser import service, click, go, closed, fill, expect, sync_playwright
+from contextlib import nullcontext
+from pathlib import Path
+import argparse
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--url")
+args = parser.parse_args()
+out = Path("state/t03-build/returns")
+out.mkdir(exist_ok=True, parents=True)
+with nullcontext(args.url) if args.url else service() as base, sync_playwright() as pw:
+    b = pw.chromium.launch()
+    p = b.new_page(viewport=dict(width=1540, height=960))
+    p.set_default_timeout(18000 if args.url else 5000)
+    expect.set_options(timeout=18000 if args.url else 5000)
+    errors = []
+    p.on("pageerror", lambda err: errors.append(str(err)))
+    p.goto(base + "try.html")
+
+    def frame(key):
+        return p.locator(f'iframe[name="t03-{key}"]').element_handle().content_frame()
+
+    g, o = frame("guest"), frame("owner")
+    try:
+        click(g, "channel", "mt")
+        g.locator(".voucher").filter(has_text="两人同行券").locator("[data-do=purchase]").first.click()
+        click(g, "confirm-step")
+        click(g, "show-code")
+        code = g.locator("#shownCode").inner_text().replace(" ", "")
+        click(g, "close")
+        click(g, "mini-wallet")
+        p.locator("[data-side=cashier]").click()
+        c = frame("cashier")
+        click(c, "cashier")
+        fill(c, billCode=code)
+        click(c, "verify")
+        click(c, "mode", "堂食", "#verification")
+        c.locator("#seat").select_option("2")
+        for name in ["鱼籽炸酱面", "鱼籽炸酱面", "绿豆汤"]:
+            c.locator("[data-do=increase]").filter(has_text=name).first.click()
+        click(c, "check-bill")
+        click(c, "confirm-step")
+        expect(g.locator("[data-do=show-code]")).to_have_count(0)
+        p.locator("[data-side=owner]").click()
+        go(o, "orders")
+        card = o.locator(".order-card").filter(has_text="绿豆汤").filter(has_text="鱼籽炸酱面").last
+        oid = card.get_attribute("data-order")
+        click(o, "swap", oid)
+        click(o, "choose-replacement")
+        click(o, "confirm-step")
+        closed(o)
+        click(o, "order", oid)
+        expect(o.locator("dialog")).to_contain_text("原券继续抵扣")
+        click(o, "refund-items")
+        o.locator("#refund-line-1").select_option("1")
+        click(o, "check-return")
+        expect(o.locator("dialog")).to_contain_text("原券继续抵扣")
+        click(o, "confirm-step")
+        expect(o.locator("dialog")).to_contain_text("累计退餐款 ¥3")
+        click(o, "refund-items")
+        o.locator("#refund-line-0").select_option("1")
+        click(o, "check-return")
+        expect(o.locator("dialog")).to_contain_text("店主同意免补 ¥12")
+        p.screenshot(path=out / "check.png")
+        click(o, "confirm-step")
+        expect(o.locator("#formError")).to_be_visible()
+        o.locator("#waive").check()
+        click(o, "confirm-step")
+        expect(g.locator("[data-do=show-code]")).to_have_count(1)
+        print("equal swap, retain voucher at threshold, return below threshold after waiver")
+        click(o, "refund")
+        fill(o, reason="原料售罄")
+        click(o, "confirm-step")
+        closed(o)
+        click(g, "goto", "orders", ".guest-nav")
+        click(g, "order", oid)
+        expect(g.locator("dialog")).to_contain_text("累计退餐款 ¥9")
+        expect(g.locator("dialog")).to_contain_text("店主免补 ¥12")
+        p.screenshot(path=out / "customer.png")
+        click(g, "return-ticket")
+        click(g, "confirm-step")
+        closed(g)
+        click(g, "channel", "mt")
+        click(g, "channel", "elm")
+        click(g, "wallet")
+        expect(g.locator("[data-do=show-code]")).to_have_count(0)
+        assert not errors, errors
+        print("remaining cash returned once, original ticket refunded from order, other platform updated")
+    except Exception:
+        print(errors)
+        p.screenshot(path=out / "error.png")
+        raise
+    b.close()
