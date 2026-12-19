@@ -1,0 +1,1442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一席咖啡 · 机器人咖啡厅远程工作台</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#203c32;--green:#105e48;--muted:#50685e;--border:#dce5dd;--soft:#e6f3eb;--apricot:#ffe0ad;font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:#f6f7f2;font-variant-numeric:tabular-nums}
+.large{font-size:22px}
+body,h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.4;text-wrap:balance}
+h1{font-size:1.95rem;letter-spacing:.025em}
+h2{font-size:1.32rem}
+h3{font-size:1.13rem}
+p{color:var(--muted);line-height:1.78;margin:1rem 0;text-wrap:pretty}
+small,footer,.muted{color:var(--muted)}
+.wrap{max-width:1240px;width:94%;margin:auto}
+.row,.bar,nav,.brand,.tools,footer,.line,.appointment,.step,button,.choice,.inline,.segment,.hero{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.between,.bar,footer,.line,.hero{justify-content:space-between}
+button,select,input{cursor:pointer;color:inherit;font:inherit;max-width:100%}
+button,select{min-height:44px;border:1px solid #bccdc3;border-radius:10px;background:white;padding:.52rem .96rem;font-weight:600}
+button{justify-content:center;gap:.42rem;transition:background-color .13s,scale .13s}
+button:hover,select:hover{background:#eef5ed}
+button:active{scale:.96}
+button:disabled{cursor:wait;opacity:.75}
+button.primary{background:var(--green);border-color:var(--green);color:#fff}
+button.primary:hover{background:#094533}
+button.end{color:#933815;border-color:#d69772;background:#fff4e9}
+button[aria-pressed=true],button[aria-current]{color:#104f3c;background:#dff0e6;border-color:#b9dac8}
+.ico{height:1.23em;width:1.23em;vertical-align:-.22em;flex:none}
+header{background:white;border-bottom:1px solid var(--border)}
+.bar{padding:16px 0;gap:12px}
+.brand{gap:10px;font-size:1.24rem;font-weight:800;line-height:1.3;letter-spacing:.045em}
+.brand small{display:block;font-size:.75rem;font-weight:500;letter-spacing:.04em;margin-top:3px}
+.tools,nav{gap:.28rem}
+nav button,.tools button,footer button{border:0;background:none;padding:.6rem .76rem}
+.tools{font-size:.95rem}
+.tools button{padding:.6rem}
+#mic{color:var(--green)}
+.profile{margin-left:6px}
+.profile select{background:#faf8f2;border:1px solid #e4dfd0;padding:.4rem .55rem}
+#main{margin-top:24px}
+.hero{background:linear-gradient(108deg,#fff4dc,#ffebc8);border-radius:20px;overflow:hidden;position:relative;padding:1.55rem 2.2rem}
+.hero>div{z-index:1}
+.hero img{width:39%;height:98%;position:absolute;bottom:0;right:2%;object-fit:contain;object-position:center bottom}
+.intro{gap:1.1rem}
+.intro span{color:#71512d;font-size:1.03rem;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin-top:1.35rem;color:#624929;font-size:.96rem}
+.metrics div{min-width:8.1rem;padding:0 1.8rem;border-left:1px solid #e3cda4}
+.metrics div:first-child{padding-left:0;border:0}
+.metrics strong{display:block;color:var(--ink);font-size:1.82rem;line-height:1.18;margin-top:.25rem}
+.metrics small{font-size:1rem;color:#685838;font-weight:500}
+.panel,.board,dialog{background:white;border-radius:18px;box-shadow:0 1px 3px #1343310a,0 0 0 1px #18362712}
+.board,.ledger{margin-top:22px}
+.toolbar,.boardFoot{padding:1.05rem 1.38rem;gap:1rem}
+.toolbar h2{margin-right:.42rem}
+.segment{background:#f2f5f0;border-radius:12px;padding:3px;gap:2px}
+.segment button{min-height:40px;padding:.35rem 1rem;font-size:.94rem;border:0;background:transparent}
+.segment button[aria-pressed=true]{background:white;color:#115b46;box-shadow:0 1px 4px #21453224}
+table{border-collapse:collapse;width:100%;text-align:center}
+th,td{padding:.45rem .3rem;border-block:1px solid var(--border)}
+thead{background:#f4f7f2;color:#425950}
+thead th{font-size:.94rem;padding:.8rem .2rem}
+thead th span{font-weight:500}
+thead b{font-size:.78rem;background:var(--green);color:white;padding:2px 4px;border-radius:5px}
+.roster tbody th{font-size:.95rem}
+.roster td{width:11.3%;height:2.62rem}
+.roster .bot{color:var(--muted);font-weight:500;white-space:nowrap}
+.bot .ico{color:#50826f}
+.roster tr:first-child td,.roster tr:first-child .bot{border-bottom-style:dashed}
+.roster tr:last-child td,.roster tr:last-child .bot{border-top:0}
+.roster .time{white-space:nowrap;padding-inline:.8rem;border-right:1px solid var(--border)}
+.today{background:#eff8f1}
+th.today{background:#def0e5;color:#104c37}
+.me{background:var(--apricot);color:#69380e;border-radius:8px;padding:.26rem .6rem;white-space:nowrap}
+.warn,.metrics .warn{color:#a03413}
+.boardFoot,footer{font-size:.91rem;color:var(--muted)}
+.boardFoot button{padding:.4rem .9rem}
+footer{padding:1rem 0 1.5rem}
+footer button{text-decoration:underline;text-underline-offset:4px}
+.mobile{display:none}
+.title{margin:2rem 0 1.45rem}
+.title span{color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem}
+.wide{grid-template-columns:1.6fr 1fr}
+.panel{padding:1.75rem;min-width:0}
+.panel>h2{margin-bottom:1rem}
+.matrix{table-layout:fixed}
+.matrix th:first-child{width:14%}
+.matrix td{padding:0}
+.matrix label{display:grid;place-items:center;min-height:46px;cursor:pointer}
+.matrix label:has(:checked),.choice:has(:checked){background:var(--soft);border-color:#6f9f89}
+.matrix label:hover{background:#fef2d7}
+input{accent-color:var(--green);width:1.27rem;height:1.27rem;margin:0;flex:none}
+.bottom{margin-top:1.35rem}
+.appointment,.step,.line{padding:1.1rem 0;border-bottom:1px solid var(--border);gap:1rem;line-height:1.7}
+.appointment .ico,.step>b{background:var(--soft);color:var(--green);width:2.7rem;height:2.7rem;padding:.63rem;border-radius:13px}
+.step{align-items:flex-start;flex-wrap:nowrap}
+.step>b{text-align:center;flex:none;line-height:1.4}
+.step:last-child,.line:last-child{border:0}
+.step p{margin:.4rem 0 0}
+fieldset{margin:1.2rem 0;min-width:0;padding:0;border:0}
+legend{padding:0;margin:0 0 .8rem}
+.choice{flex-wrap:nowrap;padding:1rem;border-radius:12px;border:1px solid #b7cbbf;margin-bottom:.72rem;cursor:pointer}
+.passed{padding:1.55rem;background:var(--soft);margin:1.5rem 0;border-radius:16px}
+.passed .ico{background:var(--green);color:white;border-radius:50%;width:2.5rem;height:2.5rem;padding:.52rem;margin-bottom:.8rem}
+.passed p{margin:.7rem 0 0}
+.inline{display:inline-flex;cursor:pointer;min-height:44px;margin-right:.7rem}
+#slot{display:block;width:100%;margin-top:.65rem}
+.hint{font-size:.94rem;margin-bottom:0}
+.dark{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#144e3e;color:white;text-align:center}
+.dark h2{color:#daeee4}
+#timer{font:bold 4.35rem/1.35 Consolas,monospace;letter-spacing:.015em}
+#fee{color:#ffdb9f;font-size:1.36rem;margin:.6rem 0}
+.totals{gap:1rem 2.6rem;padding:1rem 0;border-bottom:1px solid var(--border)}
+.totals strong{font-size:1.28rem;color:var(--green)}
+#msg:not(:empty){margin-top:1rem;padding:.75rem 1rem;border-radius:10px;background:#e0efe4;font-weight:600}
+dialog{width:min(94vw,36rem);color:inherit;border:0;padding:1.6rem}
+dialog::backdrop{background:#08281e77}
+.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.skip:focus{display:inline-block;padding:12px;color:var(--green)}
+:focus-visible{outline:3px solid #b4470d;outline-offset:3px}
+main:focus{outline:none}
+@media(max-width:1150px){
+  nav{width:100%;order:3;justify-content:center}
+  .metrics div{padding:0 1.1rem;min-width:7rem}
+  .hero img{right:0;width:35%}
+}
+.large nav{width:100%;order:3;justify-content:center}
+.large .metrics div{min-width:6.8rem;padding-right:.65rem}
+.large .matrix th{font-size:.94rem}
+@media(max-width:1050px){
+  .large .hero img{display:none}
+  .wide,.large .pair{grid-template-columns:1fr}
+}
+@media(max-width:900px){
+  .pair{grid-template-columns:1fr}
+  .hero img{display:none}
+  .hero>div{width:100%}
+}
+@media(max-width:940px){
+  .large .roster{display:none}
+  .large .mobile{display:block}
+}
+.mobile section{padding:1rem;border-top:1px solid var(--border)}
+.mobile h3{background:var(--soft);padding:.6rem;border-radius:10px}
+.mobile .line{padding:.6rem 0;gap:.3rem}
+@media(max-width:780px){
+  .roster{display:none}
+  .mobile{display:block}
+  .hero,.panel{padding:1.2rem}
+  .bar,.tools{justify-content:center}
+  .bar{gap:6px}
+  .tools{width:100%;gap:3px}
+  nav{display:grid;grid-template-columns:1fr 1fr}
+  .metrics,.large .metrics{grid-template-columns:repeat(2,1fr);row-gap:1rem}
+  .metrics div,.large .metrics div{min-width:0;padding:0 .75rem}
+  .metrics div:nth-child(odd){padding-left:0;border:0}
+  .toolbar,.boardFoot{padding:1rem}
+  .matrix th,.large .matrix th{font-size:.88rem;overflow-wrap:anywhere}
+  #timer{font-size:min(3.8rem,13vw)}
+  .intro{gap:.6rem}
+  h1{font-size:1.65rem}
+  #main{margin-top:1rem}
+  .profile{margin:0}
+  .tools button,nav button{padding:.5rem}
+  .large nav button{padding:.3rem;gap:.24rem}
+  .row{gap:.55rem}
+  .boardFoot .row{gap:.35rem}
+  .title{margin:1rem 0}
+  .line{gap:.38rem}
+}
+@media(max-width:430px){
+  .panel,.hero,.toolbar,.boardFoot{padding:14px}
+  .tools button{padding:.4rem}
+  .tools button,.tools select{font-size:.92rem}
+  .large nav .ico{display:none}
+  .segment button,button{padding:.45rem .58rem}
+  .large .matrix th:first-child{width:16%}
+  .step{gap:.5rem}
+  .mobile section{padding:.7rem}
+  .me{padding:.2rem .28rem}
+  .large .toolbar .row{gap:.3rem}
+}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{scale:1}}
+
+#msg:not(:empty){position:sticky;top:4px;z-index:3;box-shadow:0 1px 4px #163b2822}
+:focus-visible{scroll-margin-block:7rem}
+@media(max-width:540px){
+  .matrix th:not(:first-child){font-size:.86rem}
+  .toolbar .row{gap:.5rem}
+  .large .toolbar button{font-size:.91rem}
+}
+/* Team and shift editing */
+.roster td{padding:0}
+.roster{table-layout:fixed}
+.roster thead th:first-child{width:12%}
+.roster thead th:nth-child(2){width:8%}
+.slotBtn{padding:.1rem;border:none;background:none;min-height:42px;width:100%;font-weight:500;gap:.25rem;line-height:1.3;overflow-wrap:anywhere}
+.slotBtn:hover{background:#e1efe6;text-decoration:underline}
+.slotBtn:focus-visible{outline-offset:-3px}
+.slotBtn span{white-space:normal;max-width:100%}
+.slotBtn small{font-size:.78rem;background:#e1eee5;color:#184936;border-radius:5px;padding:2px 4px}
+.mobile .slotBtn{min-width:3rem;width:auto;max-width:9rem;min-height:44px}
+.mobile .line>span:last-child{max-width:100%}
+.profile select{max-width:10rem}
+.staffRow{display:grid;grid-template-columns:1.2fr repeat(7,1fr) .72fr .88fr;align-items:center;text-align:center;gap:.25rem;border-top:1px solid var(--border);padding:.4rem 1rem;overflow-wrap:anywhere}
+.staffRow strong{color:var(--green)}
+.staffHead{padding-block:1rem;font-weight:600;background:#f3f6f1}
+.dayRanges b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.staffRow button{padding:.38rem .55rem;color:var(--green)}
+.staffRow:hover{background:#f6faf7}
+#editor{width:min(96vw,43rem);max-height:94dvh;padding:1.45rem;overscroll-behavior:contain}
+#editor form{min-width:0}
+#editor input:not([type=checkbox]){height:auto;width:auto;min-width:0;cursor:text;background:white;font:inherit;border-radius:9px;border:1px solid #93ac9f;padding:.44rem .6rem;min-height:44px}
+.nickname,.rangeRow,.editDay{display:flex;gap:.65rem;align-items:center}
+.nickname{margin:1.1rem 0;font-weight:bold;flex-wrap:wrap}
+#editor #nickname{flex:1 1 12rem;font-weight:500}
+.editDay{padding:.38rem 0;border-bottom:1px solid var(--border);justify-content:space-between}
+.editDay strong{min-width:2.1em}
+.ranges{flex:1;min-width:0}
+.ranges:empty:before{content:"休息";color:var(--muted)}
+.rangeRow{flex-wrap:wrap}
+.rangeRow+.rangeRow{margin-top:.45rem}
+#editor button[data-remove]{color:#8b3717;border-color:transparent;font-size:.92rem}
+#editor button[data-add],#editor button[data-fill]{font-size:.92rem;padding:.37rem .65rem}
+#eligible,#changes:not(:empty){color:#164f3e;background:var(--soft);border-radius:11px;padding:.8rem 1rem;margin:1rem 0}
+#changes div{padding:.45rem 0;line-height:1.7;overflow-wrap:anywhere}
+#issue:not(:empty){color:#8d311b;background:#fff0dc;border-radius:10px;padding:.55rem .75rem;margin:.85rem 0}
+.buttons{margin-top:.65rem}
+.pickers{margin:1.25rem 0}
+.pickers label{flex:1 1 auto;min-width:0}
+#manualForm select{display:block;width:100%;margin-top:.5rem}
+#candidates p{overflow-wrap:anywhere}
+#editor .hint{margin-bottom:.55rem}
+h1,h2,h3,.intro span,.appointment,.line,.boardFoot{overflow-wrap:anywhere}
+@media(max-width:1100px){
+  .roster thead th:first-child{width:15%}
+  .roster thead th:nth-child(2){width:10%}
+  .roster .time{padding:0}
+}
+@media(max-width:980px){
+  .staffHead{display:none}
+  section.staffRow{grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem .3rem;padding:.85rem .6rem}
+  .staffRow strong{grid-column:span 2;text-align:left;padding-left:.4rem}
+  .dayRanges b{display:block;position:static;clip-path:none;width:auto;height:auto;font-size:.85rem;color:#4f6659}
+  .dayRanges{background:#f4f7f2;padding:.4rem .12rem;border-radius:7px;align-self:stretch}
+  .staffRow .assigned{grid-column:3;grid-row:1}
+  .staffRow button{grid-column:4;grid-row:1}
+}
+.large .roster .time{padding:0;font-size:.87rem}
+.large .roster thead th:first-child{width:15%}
+.large .roster thead th:nth-child(2){width:10%}
+@media(max-width:690px){
+  #editor{padding:1rem}
+  .editDay{display:grid;grid-template-columns:auto auto}
+  .editDay .ranges{grid-column:1/-1;grid-row:2}
+  .ranges:empty{display:none}
+  .rangeRow{gap:.25rem}
+  #editor .rangeRow input{font-size:.95rem;padding:.3rem}
+  #editor button[data-remove]{padding:.25rem}
+  .profile select{max-width:8rem}
+}
+@media(max-width:430px){
+  .rangeRow{display:grid;grid-template-columns:1fr auto 1fr}
+  .rangeRow button{grid-column:1/-1;justify-self:end}
+  .large .rangeRow{display:flex;flex-direction:column;align-items:stretch}
+  .large .rangeRow span{display:none}
+  .roster .time{padding:0}
+  .dayRanges{font-size:.9rem}
+}
+/* Availability and roster views */
+nav button{padding-inline:.56rem}
+@media(min-width:781px) and (max-width:1310px){
+  nav{order:3;width:100%;justify-content:center}
+}
+@media(max-width:780px){
+  nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .large nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav button{padding:.36rem .1rem}
+}
+@media(max-width:530px){nav .ico{display:none}}
+.vizTitle{margin:1.4rem 0 1.05rem}
+.vizTitle span{color:var(--muted)}
+.vizMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+.stat{padding:1rem 1.4rem;justify-content:flex-start;gap:1rem;border:0;box-shadow:0 0 0 1px #dfe7de;border-radius:16px;background:white;text-align:left;font-weight:500;color:var(--muted);font-size:.93rem}
+.stat i{font-size:1.25rem;display:grid;place-items:center;width:2.65rem;height:2.65rem;background:#e6f3ec;color:#126449;border-radius:13px}
+.stat strong{font-size:1.66rem;display:block;color:var(--ink);line-height:1.3}
+.stat small{font-size:.96rem;font-weight:500}
+.badStat i,.badStat strong{color:#94261c}
+.badStat i{background:#ffe2df}
+.gapStat i{background:#ffedce;color:#854319}
+.vizTools,.vizKey,.keyLine,.keyLine span,.dayStrip,.scale,.problemLine{display:flex;align-items:center}
+.vizTools{padding:1.15rem 1.4rem .65rem}
+.vizKey{padding:.45rem 1.4rem 1rem;color:var(--muted);font-size:.91rem}
+.vizTools .segment{flex-wrap:nowrap}
+.vizPanel{margin-top:1.1rem}
+.keyLine{gap:.4rem 1.05rem;flex-wrap:wrap;font-size:.9rem}
+.keyLine span{gap:.38rem}
+.keyLine i{width:1.24rem;height:.66rem;border-radius:4px}
+.offDuty,.track{background:#e9eeeb}
+.free{background:#9edcc5}
+.booked{background:#096349}
+.collision{background:repeating-linear-gradient(120deg,#aa3225 0 5px,#ce503c 5px 8px)}
+.track{height:10px;border-radius:4px;position:relative;overflow:hidden;isolation:isolate}
+.track span{position:absolute;top:0;height:100%}
+.track:after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),#ffffffb8 calc(25% - 1px) 25%);pointer-events:none}
+.wkRow{display:grid;grid-template-columns:1.1fr repeat(7,minmax(0,1fr));text-align:center}
+.wkHead,.timeHead{position:sticky;top:0;z-index:2;background:#f2f6f1;color:#425950;align-items:center;border-block:1px solid var(--border);font-size:.93rem}
+.wkHead button{border:none;background:none;border-radius:0;font-weight:600;padding:.58rem .12rem}
+.wkHead button:hover,.wkHead .isToday{background:#def0e5;color:#0f5941}
+.wkBody,.timeBody{border-bottom:1px solid var(--border);font-size:.91rem}
+.personLink{border:none;border-radius:0;flex-direction:column;background:transparent;gap:2px;overflow-wrap:anywhere;padding:.6rem .38rem}
+.personLink strong{color:#154438;font-size:1rem}
+.personLink small{font-weight:400;line-height:1.3;font-size:.83rem}
+.wkCell{border-left:1px solid #e8ece6;display:flex;flex-direction:column;justify-content:center;gap:.22rem;line-height:1.35;min-width:0;padding:.4rem .8rem;cursor:pointer;overflow-wrap:anywhere}
+.wkCell .rangeTxt{color:#465e56}
+.wkCell strong{font-weight:500;color:var(--muted);font-size:.88rem;min-height:1.15em}
+.wkCell.hasShift{background:#f1faf4}
+.wkCell.hasShift strong{color:#075e44;font-weight:700}
+.resting{background:#fbfcf9}
+.wkCell.resting .rangeTxt{color:#687973}
+.wkCell:hover,.timeBody:hover{background:#fdf4df}
+.dLabel,.axisTrack .scale{display:none}
+.trouble,.wkCell.trouble,.heatGrid button.trouble,#impact:not(:empty){background:#fff0ec;color:#932a1d}
+.trouble strong,.trouble .personLink strong,.wkCell.trouble strong{color:#932a1d}
+.dayStrip{gap:.55rem;margin:0 1.35rem;display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.dayStrip button{flex-direction:column;gap:0;padding:.4rem 0}
+.dayStrip button small{font-weight:500}
+.dayStrip button[aria-pressed=true]{background:#105e48;color:white}
+.dayStrip button[aria-pressed=true] small{color:#edfaf1}
+.dayInfo{padding:.95rem 1.4rem;color:var(--muted)}
+.axisRow{display:grid;grid-template-columns:10% 18% minmax(0,1fr) 17%;align-items:center;text-align:center;gap:.4rem;padding-inline:1rem}
+.timeHead{padding-block:.8rem}
+.scale{justify-content:space-between;gap:0;font-size:.84rem;color:#49635a}
+.scale b{font-weight:500;flex:1;width:0;text-align:center;white-space:nowrap;line-height:1.8}
+.scale b:first-child,.scale b:last-child{flex:.5}
+.scale b:first-child{text-align:left}
+.scale b:last-child{text-align:right}
+.timeBody{cursor:pointer}
+.longTrack{height:1.8rem;border-radius:6px}
+.longTrack .booked,.longTrack .collision{font-size:.87rem;color:white;font-weight:600;line-height:1.8rem;text-align:center}
+.timesText,.assignedTime{overflow-wrap:anywhere}
+.assignedTime small{font-size:.87rem}
+.inspection{padding:1rem 1.4rem 1.6rem}
+.inspection .row.between{margin:1.5rem 0 .85rem}
+.inspection .row.between span{color:var(--muted);font-size:.93rem}
+.auditNote{border-radius:12px;padding:1.1rem}
+.auditNote:not(.trouble){background:#e7f5eb;color:#104e39}
+.auditNote h2{margin-bottom:.4rem}
+.problemLine{padding:1rem 0;flex-wrap:wrap;justify-content:space-between;gap:.8rem;line-height:1.8;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.gapTxt{color:#884706}
+.heatGrid{display:grid;grid-template-columns:1fr repeat(7,minmax(0,1fr));gap:.45rem;text-align:center;align-items:center}
+.heatGrid strong{font-size:.93rem}
+.heatGrid small{display:block;font-size:.83rem;font-weight:500}
+.heatGrid button{background:#ddf1e6;color:#12523f;border:0;min-height:3.4rem;padding:.15rem}
+.heatGrid button.missing{background:#ffe3b9;color:#813e08}
+.heatGrid button:hover{outline:2px solid var(--green)}
+.detailRow{display:grid;grid-template-columns:3.1rem 1fr 1fr;padding:.66rem 0;gap:.7rem;align-items:center;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+.detailRow .track{margin-top:.4rem}
+.detailRow button{padding:.38rem .5rem;width:100%}
+#impact:not(:empty){padding:.7rem 1rem;border-radius:9px;margin-top:.8rem}
+@media(max-width:1100px){
+  .stat{padding:.8rem;gap:.6rem}
+  .wkCell{padding:.45rem .35rem}
+}
+@media(max-width:900px){
+  .axisRow{grid-template-columns:13% 17% minmax(0,1fr) 19%;padding-inline:.5rem}
+  .vizMetrics{grid-template-columns:1fr 1fr;gap:.7rem}
+}
+@media(max-width:820px){
+  .wkHead{display:none}
+  .wkBody{grid-template-columns:repeat(4,minmax(0,1fr));padding:.5rem;gap:.35rem}
+  .wkCell{border:1px solid #e2e9e3;border-radius:8px;padding:.35rem .26rem;font-size:.84rem}
+  .wkCell strong{font-size:.82rem}
+  .wkBody .personLink{background:#f0f5ee;min-width:0;padding:.22rem;border-radius:8px}
+  .wkBody .personLink small{font-size:.8rem}
+  .dLabel{display:inline;font-weight:600}
+  .axisRow.timeHead{display:none}
+  .timeBody{display:grid;grid-template-columns:1fr 1.7fr;padding:.8rem;gap:.26rem;text-align:left}
+  .axisTrack{grid-column:1/-1;grid-row:3}
+  .axisTrack .scale{display:flex}
+  .timeBody .personLink{grid-row:1/3;padding:0;align-items:flex-start}
+  .timesText,.assignedTime{text-align:right}
+  .timesText .dLabel{font-size:.85rem}
+  .dayStrip{gap:.2rem;margin:0 .65rem}
+  .dayStrip button{font-size:.88rem;min-width:0}
+  .vizTools,.vizKey,.inspection{padding:.8rem}
+  .vizTools .segment{width:100%}
+  .vizTools .segment button{padding:.25rem;flex:1}
+  .vizTools select{width:100%}
+  .keyLine{gap:.35rem .6rem}
+  .keyLine span{gap:.2rem}
+  .keyLine i{width:1rem}
+  .stat{gap:.6rem;padding:.7rem}
+  .stat strong{font-size:1.4rem}
+  .stat i{width:2.1rem;height:2.1rem;font-size:1.08rem}
+  .heatGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:.36rem}
+  .heatGrid>span,.heatGrid>strong{display:none}
+  .heatGrid button{flex-direction:column;gap:.2rem}
+  .heatGrid button:before{content:attr(data-short);font-size:.78rem;font-weight:500}
+}
+@media(max-width:580px){
+  .vizTitle{margin-top:.85rem;gap:.6rem}
+  .vizTitle .row{gap:.5rem}
+  .vizTitle .intro span{font-size:.88rem}
+  .vizTitle button{font-size:.91rem;padding:.3rem .75rem}
+  .vizTools .segment button{font-size:.9rem}
+  .vizKey{font-size:.84rem;padding-top:0}
+  .detailRow{grid-template-columns:2.5rem 1fr}
+  .detailRow>div:last-child{grid-column:2}
+  .dayStrip button small{font-size:.75rem}
+  .large .dayStrip{grid-template-columns:repeat(4,1fr)}
+  .large .wkBody,.large .heatGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .large .vizTools .segment{flex-wrap:wrap}
+  .large .vizTools .segment button{flex:1 1 45%}
+  .large .stat i{display:none}
+  .large .stat{justify-content:center}
+  .large .scale{font-size:.72rem}
+}
+@media(max-width:365px){
+  .wkBody{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat i{display:none}
+}
+
+@media(min-width:821px){.dayName{display:inline;position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}}
+@media(max-width:820px){.heatGrid button{order:var(--seq)}}
+#quickImpact:not(:empty){color:#8b381a;background:#fff1df;border-radius:10px;padding:.7rem 1rem;margin:.7rem 0}
+</style>
+
+
+
+
+</head>
+<body>
+<a class="skip" href="#main">跳至工作区</a>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+<rect width="44" height="44" rx="14" fill="#145744"/>
+<g stroke="white" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M10 18h21v8a8 8 0 0 1-8 8h-5a8 8 0 0 1-8-8ZM31 20h2a4.5 4.5 0 0 1-2 9M16 24v2m9-2v2M20.5 17v-5"/></g>
+<circle cx="20.5" cy="10.5" r="3" fill="#ffb65e"/></svg>
+<div>一席咖啡<small>机器人远程工作台</small></div></div>
+<nav aria-label="工作区"></nav>
+<div class="tools">
+<button id="zoom" aria-pressed="false">大字</button>
+<button id="mic" aria-describedby="micTip">语音操作</button>
+<button id="read">朗读</button>
+<label class="profile"><span class="sr">切换虚构员工</span><select id="user"></select></label>
+</div></div></header>
+<div class="wrap">
+<div id="msg" role="status" aria-live="polite" aria-atomic="true"></div>
+<main tabindex="-1" id="main"></main>
+<footer><span><span id="count">20</span> 位虚构员工 · 数据仅存于当前浏览器</span>
+<button id="help">操作帮助</button></footer>
+</div>
+<dialog id="editor" aria-labelledby="editTitle"></dialog>
+<dialog aria-labelledby="helpTitle" id="guide"><form method="dialog">
+<h2 id="helpTitle">操作帮助</h2>
+<p id="micTip">按语音操作，每次说一条指令。用 start.cmd 打开时，出现“请说话”后再说，Windows 中文识别在本机运行。直接打开网页时，浏览器语音服务可能联网，使用前会询问。</p>
+<p id="commands"></p>
+<p>快捷键 Alt + M 启动语音。计时指令需要确认，可按 Esc 取消。朗读按钮可播放或停止当前页摘要，需系统中文语音。</p>
+<p>按 Tab 或 Shift + Tab 移动，方向键切换下拉选项，空格勾选，回车执行按钮。读屏可按标题、表格导航。大字模式可随时切换。</p>
+<p>排班看板可切换周表、每日时间轴和冲突检查。浅色条表示可用，深色条是实际排班，冲突显示红色斜纹。可按员工筛选，点姓名查看详情。</p>
+<p>从员工管理新增或修改虚构员工，按天填写可工作时段。点击值班表中的姓名或待补，可指定同事或暂留空缺。自动排班只排完整可用时段，每人每天最多一班，保留手动固定和实计岗位，再尽量排满并均衡周班数。</p>
+<button class="primary">知道了</button>
+</form></dialog>
+<script>
+'use strict'
+const seedNames = '青橙 栗子 松果 云朵 南风 星河 小麦 豆苗 橙花 晚晴 谷雨 晨光 闻溪 秋枫 新竹 海盐 叶舟 蓝莓 山茶 月白'.split(' ')
+const days = Array.from('一二三四五六日', c => '周'+c)
+const times = ['08:00–11:00','11:00–14:00','14:00–17:00','17:00–20:00']
+const span = 3*3600000
+const pad = n => String(n).padStart(2,'0')
+const duration = ms => [ms/3600000,ms/60000%60,ms/1000%60].map(x=>pad(Math.floor(x))).join(':')
+const money = cents => '¥'+(cents/100).toFixed(2)
+const cents = ms => Math.round(ms/1000) // 每小时 3600 分
+function monday(ms=Date.now()){
+  const d = new Date(ms)
+  d.setHours(0,0,0,0)
+  d.setDate(d.getDate()-(d.getDay()+6)%7)
+  return +d
+}
+function at(week, day, hour=0){
+  const date = new Date(+week)
+  date.setDate(date.getDate()+day)
+  date.setHours(hour)
+  return +date
+}
+function defaults(){
+  return seedNames.map((_,i)=>days.map((_,d)=>times.map((_,t)=>
+    (i+d)%7<5 && (t===i%4 || t===(i+1)%4))))
+}
+const startMinute = t=>480+180*t
+const hhmm = n=>pad(Math.floor(n/60))+':'+pad(n%60)
+const indexOfSlot = r=>8*r.d+2*r.t+r.bot-1
+const slotAt = k=>({d:Math.floor(k/8),t:Math.floor(k%8/2),bot:k%2+1})
+function mergeRanges(ranges){
+  const result=[]
+  for(const [a,b] of [...ranges].sort((x,y)=>x[0]-y[0])){
+    if(!Number.isInteger(a)||!Number.isInteger(b)||a<0||b>1440||b<=a)
+      throw new Error('请填写有效的起止时间，结束时间须晚于开始时间。')
+    const last=result.at(-1)
+    if(last&&a<=last[1])last[1]=Math.max(last[1],b)
+    else result.push([a,b])
+  }
+  return result
+}
+function toWindows(grid){
+  return grid.map(row=>mergeRanges(row.flatMap((on,t)=>on?[[startMinute(t),startMinute(t)+180]]:[])))
+}
+function toGrid(windows){
+  return windows.map(day=>{
+    const ranges=mergeRanges(day)
+    return times.map((_,t)=>ranges.some(([a,b])=>a<=startMinute(t)&&b>=startMinute(t)+180))
+  })
+}
+// 勾选整班时保留窗口中其余的分钟，例如 09:30–16:00 中的两个零散时段。
+function toggleRange(day,t,on){
+  const a=startMinute(t),b=a+180
+  if(on)return mergeRanges([...day,[a,b]])
+  return day.flatMap(([x,y])=>y<=a||x>=b?[[x,y]]:[
+    ...(x<a?[[x,a]]:[]),...(y>b?[[b,y]]:[])
+  ])
+}
+// 固定项包含实计和手动指定，-1 表示明确留空。多段实计可指向同一员工同一岗。
+function locksFor(grid, fixed){
+  const locks=new Map(), used=new Set()
+  for(const r of fixed){
+    const k=indexOfSlot(r),who=r.id+':'+r.d
+    if(locks.has(k)){
+      if(locks.get(k)!==r.id)throw new Error('同一机器人岗位已有固定安排。')
+      continue
+    }
+    if(r.id!==-1){
+      if(!grid[r.id]?.[r.d]?.[r.t])throw new Error(days[r.d]+' '+times[r.t]+' 有固定班次，请保留完整时段或先解除手动指定。')
+      if(used.has(who))throw new Error('同一天已有固定班次，请先解除原安排。')
+      used.add(who)
+    }
+    locks.set(k,r.id)
+  }
+  return locks
+}
+// 整周最小费用最大流。源 → 员工 → 员工日 → 机器人岗位 → 汇。
+// 最大化人数可覆盖的岗位数，再最小化周班数平方和，最后尽量保留原表。
+function plan(grid, fixed=[], previous=[]){
+  const locks=locksFor(grid,fixed)
+  const load=grid.map(()=>0), busy=grid.map(()=>new Set())
+  const rows=Array.from({length:56},(_,k)=>({...slotAt(k),id:locks.get(k)??-1}))
+  for(const {d,id} of rows)if(id>=0){load[id]++;busy[id].add(d)}
+  const graph=[]
+  function node(){graph.push([]);return graph.length-1}
+  const source=node(),sink=node()
+  function edge(from,to,cost){
+    const e={to,cost,cap:1,rev:graph[to].length}
+    graph[to].push({to:from,cost:-cost,cap:0,rev:graph[from].length})
+    graph[from].push(e)
+    return e
+  }
+  const slots=rows.map((_,k)=>{
+    if(locks.has(k))return null
+    const n=node()
+    edge(n,sink,0)
+    return n
+  })
+  const assignments=[]
+  grid.forEach((weekGrid,id)=>{
+    const person=node()
+    // 1+3+5+...+(2n-1)=n²。57 大于全周最多 56 项保留偏好之和。
+    for(let n=load[id]+1;n<=7;n++)edge(source,person,(2*n-1)*57)
+    weekGrid.forEach((day,d)=>{
+      if(busy[id].has(d)||!day.some(Boolean))return
+      const oneDay=node()
+      edge(person,oneDay,0)
+      day.forEach((ok,t)=>{
+        if(!ok)return
+        for(const k of [8*d+2*t,8*d+2*t+1]){
+          if(slots[k]===null)continue
+          const e=edge(oneDay,slots[k],previous[k]?.id===id?0:1)
+          assignments.push({e,k,id})
+        }
+      })
+    })
+  })
+  // 反向边允许撤回先前的选择，给只有一个可用窗口的同事腾出位置。
+  while(true){
+    const dist=graph.map(()=>Infinity),prev=[],queued=new Set([source]),queue=[source]
+    dist[source]=0
+    for(let i=0;i<queue.length;i++){
+      const v=queue[i]
+      queued.delete(v)
+      for(const e of graph[v]){
+        if(!e.cap||dist[e.to]<=dist[v]+e.cost)continue
+        dist[e.to]=dist[v]+e.cost
+        prev[e.to]={v,e}
+        if(!queued.has(e.to)){queued.add(e.to);queue.push(e.to)}
+      }
+    }
+    if(!prev[sink])break
+    for(let n=sink;n!==source;){
+      const {v,e}=prev[n]
+      e.cap=0
+      graph[n][e.rev].cap=1
+      n=v
+    }
+  }
+  for(const {e,k,id} of assignments)if(!e.cap)rows[k].id=id
+  return rows
+}
+function elapsed(a,now=Date.now()){
+  const running = a.start===null ? 0 : Math.max(0,Math.min(a.end,now)-a.start)
+  return Math.min(span,a.ms+running)
+}
+function settle(a,now=Date.now()){
+  const ms=elapsed(a,now)
+  return {...a,closed:Math.min(a.end,now),ms,fee:cents(ms)}
+}
+
+// Inspect the saved assignments against the original minute ranges, independently
+// of the solver, its boolean availability cache, and the order of roster entries.
+function inspectWeek(w, actual=[]){
+  const cells=Array.from({length:56},(_,k)=>({...slotAt(k),k,ids:[],reasons:new Set(),pin:false}))
+  const byPerson=w.windows.map(()=>days.map(()=>[]))
+  const availability=w.windows.map(toGrid)
+  for(const r of w.roster){
+    if(r.id<0)continue
+    const c=cells[indexOfSlot(r)]
+    c.ids.push(r.id)
+    if(c.ids.length>1)c.reasons.add('同机同一时段重复排班')
+    if(!byPerson[r.id]){
+      c.reasons.add('找不到该员工')
+      continue
+    }
+    byPerson[r.id][r.d].push(c)
+    if(!availability[r.id][r.d][r.t])c.reasons.add('超出可用时段')
+  }
+  for(const schedule of byPerson){
+    for(const day of schedule){
+      if(day.length<2)continue
+      for(const c of day){
+        c.reasons.add(day.some(other=>other!==c&&other.t===c.t)?'同一时间操作多台机器人':'同日安排多班')
+      }
+    }
+  }
+  for(const r of [...w.pins,...actual]){
+    const c=cells[indexOfSlot(r)]
+    c.pin=true
+    if(r.id<0?c.ids.length>0:!c.ids.includes(r.id))c.reasons.add('与固定安排不符')
+  }
+  const issues=cells.filter(c=>c.reasons.size)
+  const gaps=cells.filter(c=>!c.ids.length)
+  return {cells,byPerson,availability,issues,gaps}
+}
+
+</script>
+<script>
+'use strict'
+const emptyWeek=()=>days.map(()=>[])
+const validNick=value=>/^[\p{L}\p{N}·]{1,10}$/u.test(value)&&value!=='待补'
+const cloneWindows=windows=>windows.map(row=>row.map(pair=>pair.slice()))
+function initStaff(){
+  s.staff??=defaults().map((g,i)=>({nickname:seedNames[i],usual:toWindows(g)}))
+  names=s.staff.map((p,i)=>validNick(p.nickname)?p.nickname:'同事'+pad(i+1))
+  $('user').innerHTML=names.map((n,i)=>`<option value="${i}">${pad(i+1)}　${n}</option>`).join('')
+  $('count').textContent=names.length
+}
+function getWeek(){
+  const w=s.weeks[week]??={grid:s.staff.map(p=>toGrid(p.usual)),windows:s.staff.map(p=>cloneWindows(p.usual))}
+  w.windows??=w.grid.map(toWindows)
+  w.pins??=[]
+  w.roster??=plan(w.grid)
+  return w
+}
+function locked(){
+  return [...fixed(),...current().pins]
+}
+function updateGrid(windows,id){
+  const w=current()
+  const grid=w.grid.slice()
+  grid[id]=toGrid(windows)
+  const next=plan(grid,locked(),w.roster)
+  w.grid=grid
+  w.windows[id]=windows
+  w.roster=next
+}
+function quickUpdate(){
+  const w=current()
+  const checks=document.querySelectorAll('[name=available]')
+  const windows=cloneWindows(w.windows[u])
+  checks.forEach((el,k)=>{
+    const d=Math.floor(k/4),t=k%4
+    if(w.grid[u][d][t]!==el.checked)windows[d]=toggleRange(windows[d],t,el.checked)
+  })
+  updateGrid(windows,u)
+}
+const rangeLabel=([a,b])=>[a,b].map(n=>hhmm(n).replace(':00','')).join('–')
+function team(){
+  const w=current()
+  const weekly=names.map(()=>0)
+  for(const r of w.roster)if(r.id>=0)weekly[r.id]++
+  return `<div class="row between title"><div class="row intro"><h1>员工管理</h1><span>${names.length} 位虚构员工　·　${weekTitle()} ${date(0)} – ${date(6)}</span></div>
+    <div class="row">${button('overview','返回班表')}${button('addStaff','新增员工','primary','person')}</div></div>
+    <section class="board"><div class="toolbar row between"><h2>每人可工作时段</h2><span>时间为 24 小时制，横线表示休息。仅匹配可完整覆盖的班次。</span></div>
+    <div class="staffList"><div class="staffRow staffHead" aria-hidden="true"><span>员工</span>${days.map(d=>`<span>${d}</span>`).join('')}<span>已排</span><span>操作</span></div>
+    ${names.map((n,id)=>`<section class="staffRow" aria-label="${n} 的可工作时段">
+      <strong>${n}</strong>${w.windows[id].map((ranges,d)=>`<span class="dayRanges"><b>${days[d]} </b>${ranges.map(rangeLabel).join('<br>')||'<span class="muted">—<span class="sr">休息</span></span>'}</span>`).join('')}
+      <span class="assigned">${weekly[id]} 班</span>
+      <button data-edit="${id}" aria-label="修改${n}">修改</button></section>`).join('')}</div></section>`
+}
+const modal=()=>$('editor')
+function showEditor(html){
+  modal().innerHTML=html
+  if(!modal().open)modal().showModal()
+  modal().scrollTop=0
+}
+function failEditor(text){
+  $('issue').textContent=text
+  $('issue').focus()
+}
+function editorFoot(title){
+  return `<div id="issue" role="alert" tabindex="-1"></div><div class="row between buttons"><button type="button" data-cancel>取消</button><button class="primary" type="submit">${title}</button></div>`
+}
+function rangeRow(d,a,b){
+  return `<div class="rangeRow"><input type="time" step="60" aria-label="${days[d]}开始时间" required value="${hhmm(a)}"><span>至</span>
+    <input type="time" step="60" aria-label="${days[d]}结束时间" required value="${hhmm(b)}">
+    <button type="button" data-remove aria-label="移除${days[d]}时段">移除</button></div>`
+}
+function renderDay(d,ranges){
+  const day=$('ranges'+d)
+  day.innerHTML=ranges.map(pair=>rangeRow(d,...pair)).join('')
+}
+function readRanges(){
+  return days.map((_,d)=>{
+    const ranges=Array.from($('ranges'+d).querySelectorAll('.rangeRow'),row=>
+      Array.from(row.querySelectorAll('input'),el=>el.valueAsNumber/60000))
+    try{return mergeRanges(ranges)}catch(e){throw new Error(days[d]+'，'+e.message)}
+  })
+}
+function previewHours(){
+  const warning=$('impact')
+  warning.innerHTML=''
+  try{
+    const grid=toGrid(readRanges())
+    const id=Number($('staffForm').dataset.employee)
+    const changed=current().roster.filter(r=>r.id===id&&!grid[r.d][r.t])
+    if(changed.length){
+      warning.innerHTML='<b>保存前检查 · '+changed.length+' 个现有班次超出新时段</b>'+changed.map(r=>{
+        const key=indexOfSlot(r)
+        const note=fixed().some(f=>indexOfSlot(f)===key)?'已有实计，请保留时段':current().pins.some(f=>indexOfSlot(f)===key)?'请先解除固定':'保存后将重新分配'
+        return '<div>'+label(r)+' · '+note+'</div>'
+      }).join('')
+    }
+
+    $('eligible').textContent=`可匹配 ${grid.flat().filter(Boolean).length} 个时段，最多可排 ${grid.filter(day=>day.some(Boolean)).length} 天。`
+    $('issue').textContent=''
+  }catch(e){$('eligible').textContent=e.message}
+}
+function editStaff(id){
+  if(s.active)return msg('请先结束当前计时再修改员工。')
+  const adding=id===names.length
+  const ranges=adding?emptyWeek():current().windows[id]
+  showEditor(`<form id="staffForm" data-employee="${id}">
+    <div class="row between"><h2 id="editTitle">${adding?'新增员工':'修改员工'} · ${weekTitle()} ${date(0)} – ${date(6)}</h2>
+    <button type="button" data-cancel>关闭</button></div>
+    <label class="nickname">虚构昵称<input id="nickname" maxlength="10" required placeholder="例如 榛果" value="${names[id]||''}"></label>
+    <div class="row between"><h3>每周可工作时段</h3><div class="row">
+      <button type="button" data-fill="work">周一至周五 08–17</button><button type="button" data-fill="rest">全部休息</button></div></div>
+    <p class="hint">时段只修改所选周。每天可分多段，留空表示休息，重叠或相接的时段会合并。</p>
+    ${days.map((day,d)=>`<div class="editDay"><strong>${day}</strong><div id="ranges${d}" class="ranges"></div>
+    <button type="button" data-add="${d}" aria-label="添加${day}时段">＋ 时段</button></div>`).join('')}
+    <div id="impact" role="status"></div><div id="eligible" role="status"></div>
+    <label class="choice"><input type="checkbox" id="usual" ${adding?'checked':''}>设为常用时段，仅新建的周沿用</label>
+    ${editorFoot(adding?'添加并排班':'保存并重新排班')}</form>`)
+  ranges.forEach((day,d)=>renderDay(d,day))
+  previewHours()
+  const form=$('staffForm')
+  form.oninput=previewHours
+  form.onclick=e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    if(b.hasAttribute('data-remove'))b.closest('.rangeRow').remove()
+    else if(b.dataset.add!==undefined){
+      const d=+b.dataset.add,day=$('ranges'+d)
+      const end=day.lastElementChild?.querySelectorAll('input')[1].valueAsNumber/60000
+      const start=end>0&&end<=1260?end:480
+      day.insertAdjacentHTML('beforeend',rangeRow(d,start,start+180))
+      day.lastElementChild.querySelector('input').focus()
+    }else if(b.dataset.fill){
+      days.forEach((_,d)=>renderDay(d,b.dataset.fill==='work'&&d<5?[[480,1020]]:[]))
+    }else return
+    previewHours()
+  }
+  form.onsubmit=e=>{
+    e.preventDefault()
+    const nickname=$('nickname').value.trim()
+    if(!validNick(nickname))return failEditor('请使用 1 至 10 个字母、汉字、数字或间隔号，不能使用“待补”。')
+    if(names.some((n,i)=>i!==id&&n.toLowerCase()===nickname.toLowerCase()))return failEditor('这个昵称已有同事使用，请换一个虚构昵称。')
+    try{
+      const windows=readRanges()
+      if(adding&&!windows.some(day=>day.length))return failEditor('请先为新员工添加至少一个可工作时段。')
+      updateGrid(windows,id)
+      if(adding){
+        s.staff.push({nickname,usual:emptyWeek()})
+        for(const [stamp,other] of Object.entries(s.weeks)){
+          if(+stamp===week)continue
+          other.windows??=other.grid.map(toWindows)
+          other.grid.push(toGrid(emptyWeek()))
+          other.windows.push(emptyWeek())
+        }
+      }
+      s.staff[id].nickname=nickname
+      if($('usual').checked)s.staff[id].usual=cloneWindows(windows)
+      initStaff()
+      u=id
+      const count=own().length
+      modal().close()
+      save()
+      draw(`已${adding?'添加':'更新'} ${nickname}，${weekTitle()}已排 ${count} 班。${count?'':'如需指定岗位，请在值班表中手动排班。'}`)
+    }catch(err){failEditor(err.message)}
+  }
+  $('nickname').focus()
+}
+function slotButton(r){
+  const k=indexOfSlot(r)
+  const paid=fixed().some(f=>indexOfSlot(f)===k)
+  const pin=current().pins.some(f=>indexOfSlot(f)===k)
+  const text=r.id<0?'待补':names[r.id]+(r.id===u?' · 我':'')
+  const tag=paid?'实计':pin?'固定':''
+  return `<button class="slotBtn" data-slot="${k}" aria-label="${label(r)} ${text} ${tag} ${paid?'查看':'调班'}">
+  <span class="${r.id<0?'warn':r.id===u?'me':''}">${text}</span>${tag?`<small>${tag}</small>`:''}</button>`
+}
+function manual(k=0){
+  if(s.active)return msg('请先结束当前计时再手动排班。')
+  const w=current()
+  const options=(arr,v)=>arr.map((x,i)=>`<option value="${i}" ${i===v?'selected':''}>${x}</option>`).join('')
+  const start=slotAt(k)
+  showEditor(`<form id="manualForm"><div class="row between"><h2 id="editTitle">手动排班</h2><button type="button" data-cancel>关闭</button></div>
+    <div class="row pickers">
+      <label>日期<select id="manualDay">${options(days.map((d,i)=>d+' '+date(i)),start.d)}</select></label>
+      <label>班次<select id="manualTime">${options(times,start.t)}</select></label>
+      <label>机器人<select id="manualBot">${options(['1 号机','2 号机'],start.bot-1)}</select></label></div>
+    <div id="candidates"></div><div id="changes" role="status"></div>
+    ${editorFoot('保存调整')}</form>`)
+  const form=$('manualForm')
+  const submit=form.querySelector('[type=submit]')
+  let next
+  function preview(){
+    next=null
+    $('issue').textContent=''
+    submit.disabled=true
+    const value=$('candidate').value
+    if(value===''){$('changes').textContent='请选择同事，或将岗位留空。';return}
+    const pins=w.pins.filter(r=>indexOfSlot(r)!==k)
+    if(value!=='auto')pins.push({...slotAt(k),id:Number(value)})
+    try{
+      const roster=plan(w.grid,[...fixed(),...pins],w.roster)
+      const diff=roster.filter((r,j)=>r.id!==w.roster[j].id)
+      const who=id=>names[id]||'待补'
+      $('changes').innerHTML=`<strong>调整预览 · ${diff.length} 处变动，${roster.filter(r=>r.id<0).length} 岗待补</strong>
+      ${diff.map(r=>`<div>${label(r)}　${who(w.roster[indexOfSlot(r)].id)} → ${who(r.id)}</div>`).join('')}`
+      next={pins,roster}
+      submit.disabled=false
+    }catch(e){$('changes').textContent=e.message}
+  }
+  function refresh(){
+    k=8*Number($('manualDay').value)+2*Number($('manualTime').value)+Number($('manualBot').value)
+    const {id,d,t}=w.roster[k]
+    const pinned=w.pins.some(r=>indexOfSlot(r)===k)
+    $('issue').textContent=''
+    $('changes').textContent=''
+    next=null
+    submit.disabled=true
+    if(fixed().some(r=>indexOfSlot(r)===k)){
+      $('candidates').textContent=names[id]+' 已有实计记录，此岗位不能修改。'
+      return
+    }
+    const blocked=new Set(locked().filter(r=>r.d===d&&indexOfSlot(r)!==k).map(r=>r.id))
+    const eligible=names.map((n,i)=>{
+      if(!w.grid[i][d][t]||blocked.has(i))return ''
+      const from=w.roster.find(r=>r.id===i&&r.d===d)
+      const suffix=from?(i===id?'（当前值班）':'（调自 '+times[from.t]+' '+from.bot+' 号机）'):''
+      return `<option value="${i}">${n}${suffix}</option>`
+    }).filter(Boolean)
+    $('candidates').innerHTML=`<p>当前安排　<strong>${names[id]||'待补'}</strong> · ${pinned?'手动固定':'自动排班'}</p>
+      <label>指定员工 · ${eligible.length} 人可排<select id="candidate">
+      <option value="">请选择</option>${eligible.join('')}
+      <option value="-1">暂留空缺</option>${pinned?'<option value="auto">解除固定，恢复自动排班</option>':''}</select></label>
+      <p class="hint">只列出完整可用且当天没有其他固定班次的同事。指定后将保留此安排，其他自动班次可能调整。</p>`
+    preview()
+  }
+  form.onchange=e=>e.target.id==='candidate'?preview():refresh()
+  form.onsubmit=e=>{
+    e.preventDefault()
+    if(!next)return
+    Object.assign(w,next)
+    filter=false
+    modal().close()
+    save()
+    draw(label(w.roster[k])+' 已更新为 '+(names[w.roster[k].id]||'待补')+'。')
+  }
+  refresh()
+}
+
+
+</script>
+<script>
+'use strict'
+const boardHashes=['#week','#day','#check']
+let viewMode=Math.max(0,boardHashes.indexOf(location.hash))
+let viewDay=(new Date().getDay()+6)%7
+let viewPerson=-1
+const briefTime=t=>rangeLabel([startMinute(t),startMinute(t)+180])
+const hoursOf=day=>day.map(rangeLabel).join(' / ')||'休息'
+const longHours=day=>day.map(([a,b])=>hhmm(a)+'–'+hhmm(b)).join('、')||'休息'
+const hasIssue=list=>list.some(c=>c.reasons.size)
+const totalSlots=schedule=>schedule.reduce((sum,day)=>sum+day.length,0)
+const modeNames=['全员周表','每日时间轴','冲突与空缺']
+function setViewHash(){
+  const dest=page===5?boardHashes[viewMode]:''
+  if(location.hash!==dest&&(dest||boardHashes.includes(location.hash))){
+    try{history.replaceState(null,'',dest||location.href.split('#')[0])}catch{}
+  }
+}
+function timeline(ranges,entries,big=false){
+  const bar=(a,b,cls,txt)=>{
+    const start=Math.max(480,a),end=Math.min(1200,b)
+    if(end<=start)return ''
+    return `<span class="${cls}" style="left:${(start-480)/7.2}%;width:${(end-start)/7.2}%">${txt}</span>`
+  }
+  return `<div class="track ${big?'longTrack':''}" aria-hidden="true">
+    ${ranges.map(([a,b])=>bar(a,b,'free','')).join('')}
+    ${entries.map(c=>bar(startMinute(c.t),startMinute(c.t)+180,c.reasons.size?'collision':'booked',big?c.bot+' 号机':'')).join('')}
+  </div>`
+}
+function viewLegend(){
+  return `<div class="keyLine"><span><i class="free"></i>可用</span><span><i class="booked"></i>已排</span><span><i class="collision"></i>冲突</span><span><i class="offDuty"></i>不可用</span></div>`
+}
+function personLink(id,stats){
+  const list=stats.byPerson[id]
+  const n=totalSlots(list)
+  return `<button class="personLink" data-person="${id}" aria-label="查看${names[id]}的整周详情，共${n}班">
+  <strong>${names[id]}</strong><small>${viewMode===1?'本周 ':''}${n} 班 · ${n*3} 小时</small></button>`
+}
+function weekGrid(w,stats,ids){
+  return `<div class="weekGrid">
+  <div class="wkRow wkHead"><strong>员工 / 周工时</strong>${days.map((d,i)=>`<button data-daypick="${i}" class="${today(i)?'isToday':''}" aria-label="查看${d}时间轴">${d}　${date(i)}</button>`).join('')}</div>
+  ${ids.map(id=>`<section class="wkRow wkBody" aria-label="${names[id]} 的周班表">
+  ${personLink(id,stats)}
+  ${w.windows[id].map((ranges,d)=>{
+    const list=stats.byPerson[id][d]
+    const error=hasIssue(list)
+    const subtitle=list.map(c=>briefTime(c.t)).join('、')
+    return `<div class="wkCell ${error?'trouble':list.length?'hasShift':!ranges.length?'resting':''}" data-detail="${id}" title="${names[id]} · ${days[d]}　可用 ${longHours(ranges)}　${list.map(c=>times[c.t]+' '+c.bot+' 号机').join('、')||'未排班'}">
+      <span class="dLabel dayName">${days[d]}</span>
+      <span class="rangeTxt">${ranges.length?'可 '+hoursOf(ranges):'休息'}</span>
+      ${timeline(ranges,list)}
+      <strong>${error?'冲突 ':list.length?'班 ':''}${subtitle||(!ranges.length?'':'未排')}</strong>
+    </div>`
+  }).join('')}</section>`).join('')}</div>`
+}
+function dayGrid(w,stats,ids){
+  const d=viewDay
+  const count=ids.filter(id=>stats.byPerson[id][d].length).length
+  const available=ids.filter(id=>stats.availability[id][d].some(Boolean)).length
+  const marks=`<div class="scale" aria-hidden="true">${['08','11','14','17','20'].map(x=>`<b>${x}:00</b>`).join('')}</div>`
+  return `<div class="dayStrip">${days.map((day,i)=>`<button data-daypick="${i}" aria-pressed="${d===i}">${day}<small>${date(i)}</small></button>`).join('')}</div>
+    <div class="dayInfo">${days[d]}　可覆盖整班 ${available} 人　·　已排 ${count} 人</div>
+    <div class="dayList"><div class="axisRow timeHead"><span>员工</span><span>可用时间</span>${marks}<span>已排时间</span></div>
+    ${ids.map(id=>{
+      const ranges=w.windows[id][d],list=stats.byPerson[id][d]
+      return `<section aria-label="${names[id]} ${days[d]}" class="axisRow timeBody ${hasIssue(list)?'trouble':''}" data-detail="${id}">
+        ${personLink(id,stats)}
+        <div class="timesText"><span class="dLabel">可用 </span>${longHours(ranges)}</div>
+        <div class="axisTrack">${marks}${timeline(ranges,list,true)}</div>
+        <div class="assignedTime">${list.map(c=>`<strong>${c.reasons.size?'冲突 ':''}${times[c.t]}</strong> <small>${c.bot} 号机</small>`).join('<br>')||(ranges.length&&!stats.availability[id][d].some(Boolean)?'不足完整班次':'未排班')}</div>
+      </section>`
+    }).join('')}</div>`
+}
+function auditGrid(w,stats){
+  const {issues,gaps,cells}=stats
+  function notices(c){
+    const extra=c.ids.map(i=>names[i]?names[i]+' 可用 '+longHours(w.windows[i][c.d]):'未登记员工').join('，')
+    const eligible=stats.availability.filter((g,id)=>g[c.d][c.t]&&!stats.byPerson[id][c.d].length).length
+    const reason=c.reasons.size?[...c.reasons].join('、'):c.pin?'手动留空':'缺少值班员工'
+    const info=c.reasons.size?extra:(eligible?'当天还有 '+eligible+' 位可用且未排班的同事。':'当天没有可直接补班的空闲同事，可调整时段或新增员工。')
+    return `<div class="problemLine"><div><strong>${label(c)}</strong>　<b class="${c.reasons.size?'warn':'gapTxt'}">${reason}</b>
+      <div>${info}</div></div><div class="row">${c.ids.filter(i=>names[i]).map(i=>`<button data-edit="${i}">修改${names[i]}</button>`).join('')}
+      <button data-slot="${c.k}">${c.ids.length?'调整班次':'补班'}</button></div></div>`
+  }
+  return `<div class="inspection">
+    <div class="auditNote ${issues.length?'trouble':''}"><h2>${issues.length?'发现 '+issues.length+' 个冲突岗位':icon('tick')+' 未发现排班冲突'}</h2>
+    <div>已核对个人可用时段、每天最多一班、机器人占用及固定安排。${gaps.length?'另有 '+gaps.length+' 个岗位待补。':'全周 56 个岗位均有人值班。'}</div></div>
+    ${issues.map(notices).join('')}${gaps.filter(c=>!c.reasons.size).map(notices).join('')}
+    <div class="row between"><h2>各时段岗位覆盖</h2><span>每个时段需要 2 人，点格子查看详情</span></div>
+    <div class="heatGrid"><span></span>${days.map((day,d)=>`<strong>${day} <small>${date(d)}</small></strong>`).join('')}
+    ${times.map((t,i)=>`<strong>${briefTime(i)} 时</strong>`+days.map((day,d)=>{
+      const n=8*d+2*i,pair=cells.slice(n,n+2)
+      const total=pair.filter(c=>c.ids.length).length
+      const bad=hasIssue(pair)
+      const text=bad?'冲突':total<2?'缺'+(2-total):'2/2'
+      return `<button class="${bad?'trouble':total<2?'missing':''}" style="--seq:${d*4+i}" data-short="${day} ${briefTime(i)}" data-pair="${n}" aria-label="${day} ${t} ${text}">${text}</button>`
+    }).join('')).join('')}</div></div>`
+}
+function dashboard(){
+  const w=current(),stats=inspectWeek(w,fixed())
+  if(viewPerson>=names.length)viewPerson=-1
+  const ids=names.map((_,i)=>i).filter(i=>viewPerson<0||viewPerson===i)
+  const n=stats.byPerson.filter(schedule=>totalSlots(schedule)).length
+  const metrics=[
+    ['已排岗位',56-stats.gaps.length,'/ 56','calendar',0],
+    ['已排员工',n,'/ '+names.length,'person',0],
+    ['冲突岗位',stats.issues.length,'个','alert',2],
+    ['待补岗位',stats.gaps.length,'个','vacancy',2]
+  ]
+  return `<div class="row between vizTitle"><div class="row intro"><h1>排班看板</h1><span>${weekTitle()}　${date(0)} – ${date(6)}</span></div>
+    <div class="row">${week>=monday()?button('prev','上一周'):''}${week!==monday()?button('this','回本周'):''}${week<=monday()?button('next','下一周'):''}</div></div>
+    <div class="vizMetrics">${metrics.map(([txt,val,unit,sym,to],i)=>`<button data-visual="${to}" class="stat ${i>1&&val?(i===2?'badStat':'gapStat'):''}"><i>${icon(sym)}</i><span>${txt}<strong>${val} <small>${unit}</small></strong></span></button>`).join('')}</div>
+    <section class="board vizPanel"><div class="row between vizTools">
+    <div class="segment">${modeNames.map((txt,i)=>`<button aria-pressed="${i===viewMode}" data-visual="${i}">${txt}</button>`).join('')}</div>
+    ${viewMode===2?button('plan','重新排班','primary','magic'):`<select id="viewPerson" aria-label="筛选员工"><option value="-1">全部员工（${names.length}）</option>${names.map((n,i)=>`<option value="${i}" ${i===viewPerson?'selected':''}>${n}</option>`).join('')}</select>`}
+    </div>
+    ${viewMode===2?auditGrid(w,stats):`<div class="row between vizKey">${viewLegend()}<span>时间条显示 08–20 时，点姓名可查看详情或修改</span></div>${viewMode===0?weekGrid(w,stats,ids):dayGrid(w,stats,ids)}`}</section>`
+}
+function personDetails(id){
+  const w=current(),stats=inspectWeek(w,fixed())
+  const list=stats.byPerson[id],n=totalSlots(list)
+  showEditor(`<div class="row between"><h2 id="editTitle">${names[id]} · ${n} 班 / ${n*3} 小时</h2><button data-cancel>关闭</button></div>
+    <p>${date(0)} – ${date(6)}　点班次可以查看或调班。</p>
+    ${viewLegend()}
+    ${list.map((entries,d)=>`<div class="detailRow ${hasIssue(entries)?'trouble':''}">
+      <b>${days[d]}</b><div><div>可用　${longHours(w.windows[id][d])}</div>
+      ${timeline(w.windows[id][d],entries)}</div>
+      <div>${entries.map(c=>`<button data-slot="${c.k}">${times[c.t]} · ${c.bot} 号机${c.pin?' · 固定':''}</button>${c.reasons.size?`<strong class="warn">${[...c.reasons].join('、')}</strong>`:''}`).join('')||'未排班'}</div></div>`).join('')}
+      <div class="buttons row between">${button('manual','手动排班')}<button class="primary" data-edit="${id}">修改可用时间</button></div>`)
+}
+function pairDetails(k){
+  const stats=inspectWeek(current(),fixed())
+  const {d,t}=stats.cells[k]
+  const candidates=names.filter((_,i)=>stats.availability[i][d][t]&&!stats.byPerson[i][d].length)
+  showEditor(`<div class="row between"><h2 id="editTitle">${days[d]} ${date(d)}　${times[t]}</h2><button data-cancel>关闭</button></div>
+    ${stats.cells.slice(k,k+2).map(c=>`<div class="detailRow">
+    <b>${c.bot} 号</b><div>${c.ids.map(i=>names[i]||'未登记').join('、')||'待补'}${c.pin?' · 固定':''}
+    <div class="warn">${[...c.reasons].join('、')}</div></div><button data-slot="${c.k}">${c.ids.length?'查看或调班':'安排补班'}</button></div>`).join('')}
+    <p>当天未排班且时段可用的同事　${candidates.join('、')||'暂无'}</p>`)
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='viewPerson'){
+    viewPerson=Number(e.target.value)
+    draw('','init')
+    $('viewPerson').focus({preventScroll:true})
+  }
+})
+document.addEventListener('click',e=>{
+  const item=e.target.closest('[data-visual],[data-daypick],[data-person],[data-detail],[data-pair]')
+  if(!item)return
+  const {visual,daypick,person,detail,pair}=item.dataset
+  if(person!==undefined||detail!==undefined)return personDetails(Number(person??detail))
+  if(pair!==undefined)return pairDetails(Number(pair))
+  if(daypick!==undefined){viewDay=Number(daypick);viewMode=1}
+  else{
+    viewMode=Number(visual)
+    if(item.classList.contains('stat'))viewPerson=-1
+  }
+  draw('','init')
+  const focus=daypick===undefined?document.querySelector('.vizTools [aria-pressed=true]'):document.querySelector('.dayStrip [aria-pressed=true]')
+  focus.focus({preventScroll:true})
+})
+
+
+
+window.addEventListener('hashchange',()=>{
+  const target=boardHashes.indexOf(location.hash)
+  if(target<0)return
+  if(modal().open)modal().close()
+  viewMode=target
+  page=5
+  draw()
+})
+
+</script>
+<script>
+'use strict'
+const $ = id=>document.getElementById(id)
+const icons={
+  chart:'M4 3v17h17M8 15V9m5 6V5m5 10v-4',
+  alert:'M10 4q2-3 4 0l8 14q1 3-2 3H4q-3 0-2-3ZM12 9v5m0 3v.1',
+  vacancy:'M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21v-2q0-5 7-5 3 0 4 1m5-2v7m-3.5-3.5h7',
+  team:'M12 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM1 20q0-5 7-5t7 5M16 4a4 4 0 0 1 0 8m1 3q5 0 5 5',
+  calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2ZM7 3v4m10-4v4M3 10h18M8 15h2m4 0h2',
+  person:'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 6 0 0 1 16 0v2',
+  book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
+  mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6',
+  audio:'M3 9h4l6-5v16l-6-5H3ZM17 9q3 3 0 6m3-9q5 6 0 12',
+  magic:'m3 20 12-12 2 2L5 22Zm2-12V2M2 5h6m11 10v6m-3-3h6M20 2v4m-2-2h4',
+  save:'M12 3v12m-5-5 5 5 5-5M3 16v4h18v-4',
+  tick:'m4 12 5 5L20 6',
+  arrow:'M4 12h16m-6-6 6 6-6 6',
+  play:'M6 3v18l14-9Z',
+  bot:'M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM12 3v4m-1-4h2M8 12v3m8-3v3'
+}
+const icon = k=>`<svg aria-hidden="true" class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]}"/></svg>`
+const button = (a,label,kind='',symbol='')=>`<button data-a="${a}" class="${kind}">${symbol?icon(symbol):''}${label}</button>`
+const tabs=['一周排班','我的班次','在线培训','计时结算','员工管理','排班看板']
+const commands=['查看排班','我的班次','学习培训','开始上岗','暂停工作','继续工作','结束上岗','查看结算','打开大字','关闭大字','朗读页面','自动排班']
+const key='one-seat.34.v2'
+let storageOK=true
+function load(){
+  try{return JSON.parse(localStorage.getItem(key))}
+  catch{storageOK=false;return null}
+}
+let s=load()||{weeks:{},trained:{},ledger:[],active:null,large:false}
+let week=s.active?.week||monday(), u=s.active?.id||0, page=boardHashes.includes(location.hash)?5:s.active?3:0, filter=false
+const name=()=>names[u]
+const logs=()=>s.ledger.filter(r=>r.week===week)
+const fixed=()=>logs().filter(r=>!r.demo)
+let names=[]
+const current=getWeek
+const own=()=>current().roster.filter(r=>r.id===u)
+const date=d=>{const x=new Date(at(week,d));return (x.getMonth()+1)+'/'+x.getDate()}
+const today=d=>at(week,d)<=Date.now()&&Date.now()<at(week,d+1)
+const label=r=>`${days[r.d]} ${date(r.d)}　${times[r.t]}　${r.bot} 号机`
+const stamp=ms=>new Date(ms).toLocaleString('zh-CN',{hour12:false})
+const weekTitle=()=>week===monday()?'本周':week===at(monday(),7)?'下周':week===at(monday(),-7)?'上周':'历史'
+function save(){
+  try{localStorage.setItem(key,JSON.stringify(s))}
+  catch{storageOK=false}
+}
+function msg(text){
+  $('msg').textContent=text+(storageOK?'':' 存储不可用，刷新后可能丢失更改。')
+}
+function summary(){
+  const roster=current().roster, filled=roster.filter(x=>x.id>=0)
+  const gap=56-filled.length
+  const count=new Set(filled.map(r=>r.id)).size
+  const mine=own().length
+  return `<div class="hero"><div>
+  <div class="row intro"><h1>${weekTitle()}排班</h1><span>${new Date(week).getFullYear()} 年　${date(0)} – ${date(6)}</span></div>
+  <div class="metrics">
+  <div>已排岗位<strong>${filled.length} <small>/ 56</small></strong></div>
+  <div>参与员工<strong>${count} <small>人</small></strong></div>
+  <div>待补岗位<strong class="${gap?'warn':''}">${gap} <small>个</small></strong></div>
+  <div>我的班次<strong>${mine} <small>班</small></strong></div>
+  </div></div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0NjAgMTkwIiBmaWxsPSJub25lIj4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iY3JlYW0iIHgyPSIwLjc1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZkZTZiZSIvPjwvbGluZWFyR3JhZGllbnQ+CjxsaW5lYXJHcmFkaWVudCBpZD0iZ2xhc3MiIHgyPSIuNCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiMzNDYyNTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjNkMzUiLz48L2xpbmVhckdyYWRpZW50Pgo8L2RlZnM+CjxjaXJjbGUgY3g9IjI1MSIgY3k9IjEzOCIgcj0iMTMwIiBmaWxsPSIjZjdkNzllIi8+CjxwYXRoIGQ9Ik0zOCAxNzNoMzk1IiBzdHJva2U9IiNkNDlhNjgiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxnIHN0cm9rZT0iIzMzNTc0OSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjMiPgo8cGF0aCBkPSJNODggMTI3UTU0IDk2IDYzIDY2UTg3IDYzIDg4IDEyN004OSAxMjVROTAgNjAgMTIzIDU1UTEzMCA4OSA4OSAxMjUiIGZpbGw9IiM2NDk2NzciLz4KPHBhdGggZD0iTTg5IDEzMVE5OCA4OSAxMzcgOTNRMTI4IDEyMCA4OSAxMzFNODUgMTMyUTQzIDEyNiAzNyA5NVE2OCA5NCA4NSAxMzIiIGZpbGw9IiNhNmJmODMiLz4KPHBhdGggZD0iTTU3IDEyNmg1OWwtNyAzOXEtMSA3LTEwIDdINzZxLTkgMC0xMS03WiIgZmlsbD0iI2Q5N2E0NSIvPgo8cmVjdCB4PSI1MiIgeT0iMTIzIiB3aWR0aD0iNjkiIGhlaWdodD0iMTIiIHJ4PSI1IiBmaWxsPSIjZmZiMDY0Ii8+CjxwYXRoIGQ9Ik0zNzQgMTU4cTI4LTM0IDQ4LTM2LTEgMjYtNDggMzZNMzc5IDE1NnEtMy00MSAyOS01NyA0IDM0LTI5IDU3IiBmaWxsPSIjODhhODc1Ii8+CjxwYXRoIGQ9Ik0yNTQgMTU5cTM5IDI5IDQwLTE0bDktMTciIHN0cm9rZS13aWR0aD0iMjQiLz4KPHBhdGggZD0iTTI1NCAxNTlxMzkgMjkgNDAtMTRsOS0xNyIgc3Ryb2tlPSIjZjhjODhhIiBzdHJva2Utd2lkdGg9IjE2Ii8+CjxwYXRoIGQ9Ik0xODMgMTcydi0yNnEwLTM2IDM5LTM2aDExcTM5IDAgMzkgMzZ2MjYiIGZpbGw9InVybCgjY3JlYW0pIi8+CjxwYXRoIGQ9Ik0yMDIgMTE5djIzaDUxdi0yM2w5IDR2MjJsOCAyN2gtODVsNy0yN3YtMjJaIiBmaWxsPSIjMjY3NjVkIi8+CjxjaXJjbGUgY3g9IjIwMiIgY3k9IjE0NSIgcj0iMyIgZmlsbD0iI2ZmZDE4YiIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9IjI1MyIgY3k9IjE0NSIgcj0iMyIgZmlsbD0iI2ZmZDE4YiIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik0yMTYgMTU2aDE3djVxMCA3LTkgN3QtOC03Wm0xNyAxcTkgMCAxIDYiIHN0cm9rZT0iI2Y0ZTRiZCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0xOTcgMTM0cS0zMSA2LTMwIDM4aDIwcS0xLTE0IDE2LTIwWiIgZmlsbD0idXJsKCNjcmVhbSkiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTYgMjI0IDgwKSI+CjxwYXRoIGQ9Ik0yMjUgMzhWMTgiLz48Y2lyY2xlIGN4PSIyMjUiIGN5PSIxNSIgcj0iOCIgZmlsbD0iI2Y1OTA0NCIvPgo8cmVjdCB4PSIxNDUiIHk9IjY1IiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjM2IiByeD0iMTMiIGZpbGw9IiNlZDg5NDIiLz4KPHJlY3QgeD0iMTU3IiB5PSIzNCIgd2lkdGg9IjEzNiIgaGVpZ2h0PSI4NyIgcng9IjM5IiBmaWxsPSJ1cmwoI2NyZWFtKSIvPgo8cmVjdCB4PSIxNjgiIHk9IjQ5IiB3aWR0aD0iMTEzIiBoZWlnaHQ9IjU5IiByeD0iMjgiIGZpbGw9InVybCgjZ2xhc3MpIi8+CjxwYXRoIGQ9Ik0xOTUgNTZxLTE0IDEtMTkgMTUiIHN0cm9rZT0iIzZjOGE3NiIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxwYXRoIGQ9Ik0yMDEgNzl2NW00Ni01djUiIHN0cm9rZT0iI2ZjZjhkYyIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik0yMTggODhxNiA3IDEzIDAiIHN0cm9rZT0iI2ZmZjJjYyIvPgo8cGF0aCBkPSJNMTg5IDkwaDZtNTggMGg2IiBzdHJva2U9IiNmZmEzNzAiIHN0cm9rZS13aWR0aD0iNCIvPgo8L2c+CjxwYXRoIGQ9Ik0yODIgMTI2aDEwOXEwIDktOSA5aC05MXEtOSAwLTktOVoiIGZpbGw9IiNmNmEwNDQiLz4KPHBhdGggZD0iTTM1NCA5MnEyNi01IDE5IDEyLTMgNy0yMSA4IiBzdHJva2Utd2lkdGg9IjgiLz4KPHBhdGggZD0iTTM1NCA5MnEyNi01IDE5IDEyLTMgNy0yMSA4IiBzdHJva2U9IiNmZmYwZDAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJNMzA3IDg2aDUxcTAgMzgtMjYgMzh0LTI1LTM4WiIgZmlsbD0iI2ZmZjVlMyIvPgo8ZWxsaXBzZSBjeD0iMzMyLjUiIGN5PSI4NiIgcng9IjI1LjUiIHJ5PSI1IiBmaWxsPSIjYWQ2NzM3Ii8+CjxwYXRoIGQ9Ik0zMjggNzRjLTEyLTE3IDEyLTE2IDAtMzNtMTQgMzJjLTgtMTAgMTAtMTQgMi0yMyIgc3Ryb2tlPSIjYjE3NDQ4Ii8+CjxwYXRoIGQ9Ik0xMzkgMjV2MTZtLTgtOGgxNm0yNDQgMjF2MTZtLTgtOGgxNk00MSAxNTN2OG0tNC00aDgiIHN0cm9rZT0iI2MxN2IyOCIvPgo8cGF0aCBkPSJNMTI0IDE3MHExMC0xNiAyNC02bC01IDhoLTIwWm0yMS01IDUtNG0xOTYgMTBxMTItMTggMjYtN2wtNSA4aC0yMFoiIGZpbGw9IiNiMzZkNDEiLz4KPC9nPjwvc3ZnPg0K" width="460" height="190" alt=""></div>`
+}
+function overview(){
+  const roster=current().roster
+  function cell(r){
+    if(filter&&r.id!==u)return '<span class="muted">—</span>'
+    return slotButton(r)
+  }
+  const head=days.map((d,i)=>`<th scope="col" class="${today(i)?'today':''}">${d} <span>${date(i)}</span>${today(i)?' <b>今</b>':''}</th>`).join('')
+  const rows=times.map((t,i)=>`<tbody>${[1,2].map(bot=>`<tr>${bot===1?`<th scope="rowgroup" rowspan="2" class="time">${t}</th>`:''}
+    <th scope="row" class="bot">${icon('bot')} ${bot} 号</th>${days.map((d,j)=>`<td class="${today(j)?'today':''}">${cell(roster[8*j+2*i+bot-1])}</td>`).join('')}</tr>`).join('')}</tbody>`).join('')
+  const mobile=days.map((d,j)=>{
+    const slots=roster.filter(r=>r.d===j&&(!filter||r.id===u))
+    return slots.length?`<section><h3>${d} · ${date(j)} ${today(j)?'今天':''}</h3>${slots.map(r=>`<div class="line"><span>${times[r.t]}</span><span>${r.bot} 号</span><span>${cell(r)}</span></div>`).join('')}</section>`:''
+  }).join('')
+  return summary()+`<section class="board">
+    <div class="row between toolbar"><div class="row">
+    <h2>值班表</h2><div class="segment">${['全员','只看我的'].map((x,i)=>`<button aria-pressed="${filter===!!i}" data-a="${i?'mine':'all'}">${x}</button>`).join('')}</div>
+    </div><div class="row">${button('team','员工管理','','person')}${button('manual','手动排班')}${button('export','导出班表','','save')}${button('plan','自动排班','primary','magic')}</div></div>
+    <a class="skip" href="#weekControls">跳过值班表</a>
+    <table class="roster" aria-label="一周双机值班表"><thead><tr><th scope="col">时段</th><th scope="col">机器人</th>${head}</tr></thead>${rows}</table>
+    <div class="mobile">${mobile||'所选周暂无您的班次'}</div>
+    <div class="row between boardFoot" id="weekControls" tabindex="-1"><span>点姓名或待补可调班。每人每天最多一班，手动固定和实计岗位优先保留。</span><div class="row">
+    ${week!==monday()?button('this','回到本周'):''}${week>=monday()?button('prev','上一周'):''}${week<=monday()?button('next','下一周'):''}</div></div>
+    </section>`
+}
+const heading=title=>`<div class="row intro title"><h1>${title}</h1><span>${name()}　·　${weekTitle()} ${date(0)} – ${date(6)}</span></div>`
+function mine(){
+  const grid=current().grid[u]
+  const locks=locked().filter(r=>r.id===u)
+  return heading('我的班次')+`<div class="pair wide"><section class="panel">
+  <div class="row between"><h2>可工作时段</h2><button data-edit="${u}">修改起止时间</button></div><p>逐日勾选可以完整值班的时段，留空表示当天休息。${locks.length?'实计及手动固定的时段已锁定。':''}</p>
+  <table class="matrix" aria-label="个人可工作时段"><thead><tr><th scope="col">日期</th>${times.map(t=>`<th scope="col">${t.replace('–','<wbr>–<wbr>')}</th>`).join('')}</tr></thead>
+  <tbody>${grid.map((row,d)=>`<tr><th scope="row">${days[d]}</th>${row.map((v,t)=>`<td><label>
+  <input name="available" type="checkbox" aria-label="${days[d]} ${times[t]}" ${v?'checked':''} ${locks.some(r=>r.t===t&&r.d===d)?'disabled':''}></label></td>`).join('')}</tr>`).join('')}</tbody></table>
+  <div id="quickImpact" role="status"></div><div class="row between bottom">${button('clear','取消可选班次')}${button('save','保存并重新排班','primary','magic')}</div>
+  </section><section class="panel"><h2>已排班次 · ${own().length}</h2>
+  ${own().map(r=>`<div class="appointment">${icon('calendar')} <div><strong>${days[r.d]}　${date(r.d)}</strong><br>${times[r.t]}　·　${r.bot} 号机</div></div>`).join('')||'<p>暂无排班，可以按需修改可工作时段。</p>'}
+  <p>上岗培训　${s.trained[u]?'已通过':'待完成'}</p>
+  ${s.trained[u]?button('clock','前往计时','primary','clock'):button('learn','去培训','primary','book')}</section></div>`
+}
+function learn(){
+  const steps=[['核对班次','确认日期、时段和机器人编号，与现场同事确认画面和网络状态。'],['保持联系','如画面中断或有人靠近操作区域，立即停止操作，并联系现场同事。'],['完成交班','与现场同事确认设备已停稳，记录异常，结束计时并核对本班金额。']]
+  return heading('在线培训')+`<div class="pair"><section class="panel">
+  <h2>远程值班的三次确认</h2>${steps.map(([title,body],i)=>`<div class="step"><b>${i+1}</b><div><h3>${title}</h3><p>${body}</p></div></div>`).join('')}
+  </section><section class="panel"><h2>培训打卡</h2>
+  ${s.trained[u]?`<div class="passed">${icon('tick')}<h3>${name()}，培训已通过</h3><p>打卡时间　${stamp(s.trained[u])}</p></div>${button('clock','前往计时','primary','clock')}`:`<fieldset><legend>操作时画面突然中断，应该怎么做？</legend>
+  <label class="choice"><input type="radio" name="answer" value="go">继续原动作，等待画面恢复</label>
+  <label class="choice"><input type="radio" name="answer" value="stop">停止操作并联系现场同事</label></fieldset>
+  ${button('pass','提交答案并打卡','primary','tick')}`}
+  </section></div>`
+}
+function clock(){
+  const a=s.active, list=logs().filter(r=>r.id===u), me=a?.id===u
+  function picker(){
+    if(a&&!me)return `<p>${names[a.id]} 有未结束的计时。</p>${button('back','返回该员工','primary')}`
+    if(a)return `<p>${label(a)}</p><div class="row">${a.start===null?button('resume','继续工作','primary','play'):button('pause','暂停工作')}
+    ${a.demo&&a.start!==null?button('advance','演练加 15 分钟'):''}${button('finish','结束上岗','end')}</div>`
+    if(!s.trained[u])return `<p>完成在线培训打卡后即可计时。</p>${button('learn','去培训','primary','book')}`
+    if(!own().length)return '<p>本页所选周暂无排班，暂不可上岗。</p>'+button('prefs','设置时段')
+    return `<label>选择已排班次<select id="slot">${own().map((r,i)=>`<option value="${i}" ${today(r.d)?'selected':''}>${label(r)}</option>`).join('')}</select></label>
+    <fieldset><legend class="sr">计时方式</legend>
+    <label class="inline"><input type="radio" name="mode" value="demo" checked> 演练 · 随时体验</label>
+    <label class="inline"><input type="radio" name="mode" value="live"> 实计 · 仅限班内</label></fieldset>
+    ${button('start','开始上岗','primary','play')}`
+  }
+  const total=demo=>money(list.filter(r=>r.demo===demo).reduce((n,r)=>n+r.fee,0))
+  return heading('计时结算')+`<div class="pair">
+    <section class="panel"><h2>${me?'当班操作':'上岗登记'}</h2>${picker()}<p class="hint">每小时 36 元，暂停不计费。每次上岗最长 3 小时，到时自动结算。演练单独记录。</p></section>
+    <section class="panel dark"><h2>${icon('clock')} ${me?(a.demo?'演练':'实计')+(a.start===null?' · 已暂停':' · 工作中'):'未开始计时'}</h2>
+    <div role="timer" aria-label="有效工时" id="timer">00:00:00</div><div id="fee">预计金额　¥0.00</div></section></div>
+    <section class="panel ledger"><div class="row between"><h2>${weekTitle()}结算明细</h2>${list.length?button('bill','导出个人明细','','save'):''}</div>
+    <div class="row totals"><span>实计合计　<strong>${total(false)}</strong></span><span>演练合计　<strong>${total(true)}</strong></span></div>
+    ${list.map(r=>`<div class="line"><span>${r.demo?'演练':'实计'}　${label(r)}</span><span>${duration(r.ms)}　<b>${money(r.fee)}</b></span></div>`).join('')||'<p>暂无结算记录。结束上岗后，在这里核对有效工时和金额。</p>'}</section>`
+}
+function updateZoom(){
+  document.documentElement.classList.toggle('large',s.large)
+  $('zoom').setAttribute('aria-pressed',s.large)
+}
+function draw(text='',target){
+  if(window.speechSynthesis?.speaking) speechSynthesis.cancel()
+  $('user').value=u
+  updateZoom()
+  document.querySelectorAll('nav button').forEach((b,i)=>{
+    if(+b.dataset.page===page)b.setAttribute('aria-current','page')
+    else b.removeAttribute('aria-current')
+  })
+  setViewHash()
+  $('main').innerHTML=[overview,mine,learn,clock,team,dashboard][page]()
+  msg(text)
+  const focus=target&&document.querySelector('[data-a="'+target+'"]')
+  if(focus) focus.focus({preventScroll:true})
+  else if(target!=='init') $('main').focus()
+  tick()
+}
+function finish(auto=false){
+  const a=s.active
+  if(!a)return
+  const item=settle(a)
+  s.ledger.unshift(item)
+  s.active=null
+  save()
+  draw(names[a.id]+(auto?' 已到时自动结算':' 已结算')+'　'+duration(item.ms)+'　'+money(item.fee))
+}
+function tick(){
+  const a=s.active
+  if(!a)return
+  const ms=elapsed(a)
+  if(Date.now()>=a.end||ms>=span)return finish(true)
+  if(a.id===u&&$('timer')){
+    $('timer').textContent=duration(ms)
+    $('fee').textContent='预计金额　'+money(cents(ms))
+  }
+}
+function exportFile(bill){
+  const rows=bill?[['员工','日期','时段','机器人','方式','开始','结束','有效毫秒','时薪(元)','金额(元)'],
+    ...logs().filter(r=>r.id===u).map(r=>[name(),date(r.d),times[r.t],r.bot,r.demo?'演练':'实计',stamp(r.opened),stamp(r.closed),r.ms,36,(r.fee/100).toFixed(2)])]:
+    [['日期','星期','时段','机器人','员工'],...current().roster.map(r=>[date(r.d),days[r.d],times[r.t],r.bot,names[r.id]||'待补'])]
+  const csv=rows.map(row=>row.map(x=>'"'+x+'"').join(',')).join('\r\n')
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}))
+  link.download=(bill?name()+'结算':'一席排班')+'-'+new Date(week).getFullYear()+'-'+date(0).replace('/','-')+'.csv'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+}
+function act(action){
+  const a=s.active, now=Date.now()
+  let note='',focus
+  if(action==='export'||action==='bill')return exportFile(action==='bill')
+  if(action==='addStaff')return editStaff(names.length)
+  if(action==='team'){page=4;return draw()}
+  if(action==='manual')return manual()
+  if(action==='overview'){page=0;filter=false;return draw()}
+  if(action==='clear'){
+    document.querySelectorAll('[name=available]:enabled').forEach(el=>el.checked=false)
+    previewQuick()
+    return msg('已取消可编辑的时段，保存后生效。')
+  }
+  if(['prev','next','this'].includes(action)){
+    if(a)return msg('请先结束当前计时再切换周。')
+    week=action==='this'?monday():at(week,action==='prev'?-7:7)
+    note='已切换到'+weekTitle()
+  }else if(['all','mine'].includes(action)){
+    filter=action==='mine'
+    focus=action
+  }else if(['plan','save'].includes(action)){
+    if(a)return msg('请先结束当前计时再调整排班。')
+    const w=current()
+    try{
+      if(action==='save')quickUpdate()
+      else w.roster=plan(w.grid,locked(),w.roster)
+    }catch(e){return msg(e.message)}
+    note=`排班已更新，${name()}有 ${own().length} 班，全周待补 ${w.roster.filter(r=>r.id<0).length} 个岗位。`
+    focus=action
+  }else if(action==='back')u=a.id
+  else if(action==='prefs')page=1
+  else if(action==='learn')page=2
+  else if(action==='clock')page=3
+  else if(action==='pass'){
+    const answer=document.querySelector('[name=answer]:checked')
+    if(answer?.value!=='stop')return msg(answer?'请再看第二项，遇到画面中断时要先停止操作。':'请先选择一个答案。')
+    s.trained[u]=now
+    note='培训打卡成功，可以前往计时。'
+  }else if(action==='start'){
+    if(a||!s.trained[u]||!$('slot'))return msg('请先完成培训，在计时结算页选择已排班次。')
+    const r=own()[+$('slot').value],demo=document.querySelector('[name=mode]:checked').value==='demo'
+    const begin=at(week,r.d,8+3*r.t),end=begin+span
+    if(!demo&&(now<begin||now>=end))return msg('当前不在所选班次内。可选择演练，或在排定时段实计。')
+    s.active={...r,week,demo,opened:now,start:now,ms:0,end:demo?now+span:end}
+    note=demo?'演练计时已开始':'班内计时已开始'
+    focus='pause'
+  }else{
+    if(!a||a.id!==u)return msg('当前员工未上岗。')
+    if(now>=a.end)return finish(true)
+    if(action==='pause'&&a.start!==null){
+      a.ms=elapsed(a,now);a.start=null;note='已暂停，不计时。';focus='resume'
+    }else if(action==='resume'&&a.start===null){
+      a.start=now;note='已继续计时。';focus='pause'
+    }else if(action==='advance'&&a.demo&&a.start!==null){
+      a.ms+=900000;note='演练增加 15 分钟。';focus='advance'
+    }else if(action==='finish')return finish()
+    else return msg('当前状态无法执行该操作。')
+  }
+  save()
+  draw(note,focus)
+}
+function read(){
+  if(!('speechSynthesis' in window))return msg('朗读组件不可用，请使用系统读屏功能。')
+  if(speechSynthesis.speaking)return speechSynthesis.cancel()
+  const text=page===0 ? $('main').querySelector('.hero').innerText+'。我的班次。'+(own().map(label).join('。')||'暂无排班'):$('main').innerText
+  const utterance=new SpeechSynthesisUtterance(name()+'。'+text.replace(/\n/g,'，'))
+  utterance.lang='zh-CN'
+  const done=()=>$('read').innerHTML=icon('audio')+'朗读'
+  utterance.onend=done
+  utterance.onerror=e=>{
+    done()
+    if(!['canceled','interrupted'].includes(e.error))msg('无法朗读，请检查中文语音组件或使用系统读屏。')
+  }
+  $('read').innerHTML=icon('audio')+'停止'
+  speechSynthesis.speak(utterance)
+}
+function voice(i){
+  if(modal().open)return
+  if(!Number.isInteger(i)||i<0||i>=commands.length)return msg(i===-2?'请检查麦克风权限和 Windows 简体中文语音组件。':'未听清，请再试一次。')
+  if([0,1,2,7].includes(i)){
+    page=i===7?3:i
+    draw('已打开'+tabs[page])
+  }else if(i===8||i===9){
+    s.large=i===8
+    updateZoom()
+    save()
+    msg(s.large?'大字模式已开启':'已恢复标准字号')
+  }else if(i===10)read()
+  else if(confirm('确定要'+commands[i]+'吗？'))act(i===11?'plan':['start','pause','resume','finish'][i-3])
+}
+function browserVoice(){
+  const Speech=window.SpeechRecognition||window.webkitSpeechRecognition
+  if(!Speech)return msg('浏览器不支持语音识别，可用 start.cmd 打开 Windows 本机版。')
+  if(!confirm('浏览器语音识别可能发送音频到服务商。是否继续本次识别？'))return
+  const sr=new Speech()
+  sr.lang='zh-CN'
+  sr.maxAlternatives=3
+  sr.onresult=e=>voice(Array.from(e.results[0],r=>commands.indexOf(r.transcript.replace(/[，。！？\s]/g,''))).find(i=>i>=0)??-1)
+  sr.onerror=()=>msg('识别失败，请检查网络和麦克风权限，或用 start.cmd 启动本机版。')
+  sr.onend=()=>$('mic').disabled=false
+  try{sr.start();$('mic').disabled=true;msg('请说出一条指令，例如“打开大字”。')}
+  catch{msg('无法启动语音识别，请检查浏览器权限。')}
+}
+async function listen(){
+  if($('mic').disabled)return
+  window.speechSynthesis?.cancel()
+  if(location.hostname!=='127.0.0.1'||location.protocol!=='http:')return browserVoice()
+  $('mic').disabled=true
+  msg('正在启动本机识别，请等待“请说话”的提示。')
+  try{
+    const res=await fetch('/listen',{method:'POST',headers:{'X-Speech':'once'}})
+    if(!res.ok)throw new Error()
+    const reader=res.body.getReader(),decoder=new TextDecoder()
+    let reply=''
+    while(true){
+      const {value,done}=await reader.read()
+      if(done)break
+      reply+=decoder.decode(value)
+      if(reply.startsWith('READY\n')){
+        msg('请说话，例如“我的班次”。')
+        reply=reply.slice(6)
+      }
+    }
+    voice(/^-?\d+$/.test(reply)?Number(reply):-2)
+  }catch{msg('本机语音暂不可用，请用 start.cmd 启动服务。')}
+  finally{$('mic').disabled=false}
+}
+document.querySelector('nav').innerHTML=[0,5,4,1,2,3].map(i=>`<button data-page="${i}">${icon(['calendar','person','book','clock','team','chart'][i])}${tabs[i]}</button>`).join('')
+$('commands').textContent=commands.join('　·　')
+$('help').onclick=()=>$('guide').showModal()
+$('mic').innerHTML=icon('mic')+'语音操作'
+$('mic').onclick=listen
+$('read').innerHTML=icon('audio')+'朗读'
+$('read').onclick=read
+$('zoom').onclick=()=>voice(s.large?9:8)
+initStaff()
+$('user').onchange=e=>{u=+e.target.value;draw('已切换至'+name(),'init')}
+document.addEventListener('keydown',e=>{
+  if(e.altKey&&e.code==='KeyM'&&!e.repeat&&!$('guide').open&&!modal().open){e.preventDefault();listen()}
+})
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button')
+  if(!b)return
+  if(b.hasAttribute('data-cancel'))return modal().close()
+  if(modal().open&&(b.dataset.edit!==undefined||b.dataset.slot!==undefined||b.dataset.a==='manual'))modal().close()
+  if(b.dataset.edit!==undefined)return editStaff(+b.dataset.edit)
+  if(b.dataset.slot!==undefined)return manual(+b.dataset.slot)
+  if(b.dataset.page!==undefined){page=+b.dataset.page;draw()}
+  if(b.dataset.a)act(b.dataset.a)
+})
+window.addEventListener('storage',e=>{
+  if(e.key===key&&e.newValue){
+    if(modal().open)modal().close()
+    s=load()||s
+    initStaff()
+    if(u>=names.length)u=0
+    if(s.active)week=s.active.week
+    draw('其他窗口的数据已更新。')
+  }
+})
+draw('','init')
+save()
+setInterval(tick,500)
+
+function previewQuick(){
+  const boxes=document.getElementsByName('available')
+  const impacted=own().filter(r=>!boxes[4*r.d+r.t].checked)
+  $('quickImpact').textContent=impacted.length?'有 '+impacted.length+' 班超出新时段，保存后将重新分配。'+impacted.map(label).join('、'):''
+}
+document.addEventListener('change',e=>{
+  if(e.target.name==='available')previewQuick()
+})
+
+</script>
+</body></html>

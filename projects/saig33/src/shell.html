@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https:; form-action 'none'; base-uri 'none'">
+<title>Mark印 · 写给十年后的自己</title>
+<style>/*STYLE*/
+/*EXTRA*/
+/*LETTERSTYLE*/</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 9h34v23H3z" fill="currentColor"/><path d="M2 9l18 14L38 9M3 32l13-12m8 0 13 12" fill="none" stroke="var(--paper)" stroke-width="1.8"/><path d="M30 0Q31 8 40 9Q31 10 30 18Q29 10 20 9Q29 8 30 0Z" fill="currentColor" stroke="var(--paper)" stroke-width="1.6"/></svg><b>Mark<span>印</span></b><i></i>时间胶囊</div>
+  <nav id="navigation" aria-label="页面导航">
+    <a id="writeLink" href="./">写信</a>
+    <button id="sampleLink">案例</button>
+    <button id="historyLink">历史</button>
+    <a id="demoLink" href="?nfc=1">NFC 自测</a>
+    <span id="readLink" hidden>读信</span>
+  </nav>
+  <div class="tools">
+    <button id="phone" aria-label="手机扫码"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 11v4h3v3h4M18 11v3M11 18h2"/></svg><span>手机扫码</span></button>
+    <button id="help" aria-label="使用说明"><span>使用说明</span></button>
+    <div id="modes" role="group" aria-label="切换明暗主题"></div>
+  </div>
+</header>
+<main>
+  <aside>
+    <canvas id="print" role="img"></canvas>
+    <div class="cover">
+      <div class="years"><span id="from"></span><svg viewBox="0 0 110 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 12H40M70 12H109" stroke-dasharray="3 4"/><path d="M43 11L65 3L58 21L53 14ZM53 14L65 3M53 14V20L56 17"/></svg><span id="to"></span></div>
+      <h1>写给十年后的自己</h1>
+      <p id="tagline">三分钟，留几句你平时会说的话。</p>
+    </div>
+    <div class="selector">
+      <div><span id="number"></span><span id="scene"></span></div>
+      <div class="switches"><button id="prev" aria-label="上一张封面"></button><button id="next" aria-label="下一张封面"></button></div>
+    </div>
+  </aside>
+  <div class="desk">
+    <div class="sheet">
+      <ol aria-label="写信进度" id="stages"></ol>
+      <section id="screen"></section>
+      <div id="privacy"></div>
+    </div>
+  </div>
+</main>
+<dialog id="postDialog" aria-labelledby="postTitle">
+  <div class="row"><h2 id="postTitle"></h2><button aria-label="关闭明信片" id="postClose">✕</button></div>
+  <div id="postContent"></div>
+</dialog>
+<dialog id="qr" aria-label="手机扫码">
+  <div class="row"><h2>手机扫码写信</h2><button aria-label="关闭二维码" id="closeQr"></button></div>
+  <img alt="Mark印时间胶囊空白入口二维码" id="qrImg" src="data:image/png;base64,%%QR%%">
+  <p>扫码打开空白工具，不会传输当前的对话和信件。</p>
+  <a download="Mark印-手机扫码.png" id="saveQr">下载二维码</a>
+</dialog>
+<dialog id="picture" aria-label="纪念图">
+  <div class="row"><h2>你的纪念图</h2><button aria-label="关闭图片" id="closePicture"></button></div>
+  <div class="artPreview">
+    <canvas id="poster" width="1080" height="1440" role="img" aria-label="已选中的纪念图"></canvas>
+    <p class="hint" id="picNote"></p>
+    <div id="choices" role="group" aria-label="选择纪念图"></div>
+    <div class="actions">
+      <button id="uploadArt">换成我的图片</button>
+      <input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+      <button class="primary" id="useArt">用这张图</button>
+      <button class="primary" id="savePic" hidden>保存 PNG</button>
+    </div>
+    <p class="hint" id="fileNote" hidden></p>
+    <details id="newFile" hidden><summary>用这张图重新封存</summary>
+      <p>重新下载一份加密信，正文和原口令不变。已下载的文件不会更新。</p>
+      <label>原封存口令<input id="verifyPass" type="password" autocomplete="off"></label>
+      <label class="confirm"><input type="checkbox" id="replaceOk">我确认把选中图片放进新版加密信。</label>
+      <div class="actions"><button id="newDownload" class="primary">确认并下载新版</button></div>
+      <p role="status" id="revisionStatus"></p>
+    </details>
+  </div>
+  <section id="artForm" hidden>
+    <div class="row"><label for="artText">想画什么？</label><div><button id="artReset">恢复模型描述</button><button id="clearBrief">清空重写</button></div></div>
+    <textarea maxlength="240" autocomplete="off" spellcheck="false" id="artText" placeholder="例如，十年后我和爸妈并肩走在海边，远处有一座灯塔。"></textarea>
+
+    <div id="cloudArt">
+      <label>AI 画风<select id="artStyle"><option value="ink">水墨小品</option><option value="print">木刻版画</option><option value="film">黑白胶片</option></select></label>
+      <p class="hint">仅将画面描述和画风经本站发至比赛模型网关 llm.markyin.com。照片不会上传。请删去隐私，第三方可能留存请求。</p>
+      <label class="confirm"><input type="checkbox" id="allowImage">同意仅本次发送描述和画风</label>
+      <div class="actions"><button class="primary" id="paintAI" disabled>按描述生成 AI 图</button><button id="cancelDraw" hidden>停止等待</button></div>
+    </div>
+    <p id="offlineArt" hidden>离线可选用自己的图片。AI 绘图请使用线上版。</p>
+    <div id="artStatus" role="status"></div>
+    <button id="localToggle" hidden>选回原图</button>
+    <p class="hint">点缩略图可切换，最多保留 6 张。封存时只保留所选图片。</p>
+  </section>
+</dialog>
+<dialog id="letterExample" aria-labelledby="sampleTitle">
+  <div class="row"><h2 id="sampleTitle">六句短答，一封信</h2><button id="closeExample" aria-label="关闭示例"></button></div>
+  <p class="hint">虚构示例 · 只用回答里的话，补上必要的衔接。</p>
+  <div class="sampleColumns">
+    <article><h3>整理后</h3><div id="sampleBody"></div></article>
+    <section><h3>原来的 6 轮对话</h3><dl id="sampleQA"></dl></section>
+  </div>
+  <div class="actions"><button class="primary" id="returnToDraft">开始写我的信</button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <div class="row"><h2 id="guideTitle">使用说明</h2><button id="close" aria-label="关闭说明"></button></div>
+  <button id="cloudAccess" hidden></button><div id="guideText"></div>
+</dialog>
+<script type="application/json" id="payload">null</script>
+<script id="artPlanner">
+/*MODELEXAMPLE*/
+/*QRCODE*/
+</script>
+<script>
+/*PAINT*/
+/*GALLERY*/
+/*STUDIO*/
+/*CARD*/
+/*EXAMPLE*/
+/*POSTCARD*/
+/*FAST*/
+/*CHAT*/
+/*APP*/
+</script>
+</body>
+</html>

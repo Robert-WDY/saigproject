@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>巴公房子 · Bagong House — Guest Assistant</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/house.js"></script><script defer src="/chat.js"></script>
+</head><body>
+<aside>
+ <div class="brand"><span class="seal">巴<br>公</span><div>巴公房子<small>BAGONG HOUSE</small></div></div>
+ <div class="intro"><div class="eyebrow">HANKOU &nbsp; / &nbsp; WUHAN</div>
+ <h1 id="title"></h1><span id="tagline"></span></div>
+ <svg id="house" preserveAspectRatio="xMidYMin slice" viewBox="0 0 560 463" aria-hidden="true"></svg>
+ <a class="address" href="https://www.amap.com/place/B0JU3C3BHI" target="_blank" rel="noreferrer"></a>
+</aside>
+<main>
+ <header><div class="assistant"><i></i><span id="assistant"></span></div>
+ <div class="tools"><button id="clear"></button><button id="switch"></button></div></header>
+ <div id="scroll">
+ <section id="home">
+ <span id="bell"></span>
+ <h2></h2><p id="sub"></p>
+ <div id="tiles"></div>
+ </section>
+ <section id="history" role="log" aria-live="polite"></section>
+ </div>
+ <footer>
+ <div id="contact"><a class="dial" href="tel:+862759325588"></a><button id="number"></button></div>
+ <form><input maxlength="300" autocomplete="off" required><button id="send"></button></form>
+ <div id="notice"></div>
+ </footer>
+</main>
+<dialog><button id="close" aria-label="关闭 / Close">×</button><h2 id="desk"></h2>
+ <img width="156" height="156" src="/call.png" alt="QR · tel:+862759325588">
+ <p id="scan"></p><a class="dial" href="tel:+862759325588">+86 27 5932 5588</a>
+ <p id="explain"></p><a id="phoneSource" href="https://www.amap.com/place/B0JU3C3BHI" target="_blank" rel="noreferrer"></a>
+</dialog>
+</body></html>

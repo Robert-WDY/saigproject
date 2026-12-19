@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问策 · 五分钟现场演示</title><link rel="stylesheet" href="style.css">
+<style>
+main{width:min(920px,92%);margin:32px auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:36px}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.intro img{width:150px}.intro h1{font-size:30px;margin:5px 0 10px}.intro p{font-size:15px}
+article{display:grid;grid-template-columns:130px 1fr;border-top:1px solid var(--line);padding:16px 0;gap:12px}
+article b{color:var(--ink);font-variant-numeric:tabular-nums}
+article p{margin-top:5px;font-size:15px}article a,.foot a{color:var(--ink);text-decoration:underline}
+.foot{padding:15px;background:var(--light);font-size:14px;border-radius:12px}
+header{position:sticky;top:0;background:var(--surface)}time{font:700 21px monospace;color:var(--ink)}
+@media(max-width:680px){main{padding:18px;margin-top:15px}article{display:block}.intro{display:block}.intro h1{font-size:23px}.intro img{width:124px}.brand{font-size:17px}nav{gap:10px}nav button{font-size:13px}nav .primary{padding:8px 12px}}
+@media print{main{padding:0;width:100%;margin:0;border:0}article{grid-template-columns:111px 1fr;padding:12px 0;break-inside:avoid}article p,.intro p,.foot{font-size:14px}.intro h1{font-size:27px}.intro img{width:135px}}
+@media(max-width:470px){nav{gap:7px;width:95%}nav .primary{padding:8px}nav .brand{font-size:14px}time{font-size:16px}header{z-index:2}}</style><link rel="stylesheet" href="theme.css"><script src="theme.js"></script></head><body class="guide">
+<header><nav><a class="brand" href="index.html" target="_blank">打开问策</a><div class="spacer"></div><time>05:00</time><button class="primary" id="start">开始计时</button><button id="reset">重置</button><div class="appearance"></div></nav></header>
+<main>
+<div class="intro"><div><strong>第 31 题　 /　 T06 社区与本地服务</strong><h1>问策 · 企业 AI 转型快速诊断</h1>
+<p>五分钟现场演示　·　扫码或访问 <a href="https://projects.wuduoyi.cn/saig31/" target="_blank">projects.wuduoyi.cn/saig31/</a><br>
+企业来电问“我们怎么用 AI？” <a href="help.html" target="_blank">查看使用说明</a>，用一次简短访谈，确定第一个值得试的流程。</p></div><img src="qr.png" alt="扫码打开问策"></div>
+<article><b>00:00 – 00:40</b><div><b>先让老板讲一笔失误</b><p>以虚构的家电批发商演示。打开「对话诊断」，输入“最近老有客户催发货。两个仓库各记一张表，最后一件货会被两边同时卖掉。”观察顾问判断优先问题的理由。</p></div></article>
+<article><b>00:40 – 01:50</b><div><b>补充真正的约束</b><p>根据现场追问补充“确认订单时看不到对方刚卖的货。现有表格能导出，暂时不买系统，试错预算三千元。”核对已知条件，再点「联网调研并出报告」。</p><p>等待时说明检索目标由 AI 动态制定，检索和筛选有 28 秒上限。若没有足够资料，展示检索缺口，再打开 <a href="index.html?sample=1" target="_blank">已保存的调研样例</a>，说明它是一次历史快照。</p></div></article>
+<article><b>01:50 – 03:00</b><div><b>用业务现场验方案</b><p>在聊天里读首要问题和低成本验证。展开实施方案，检查能否用两张表重演两个店员同时接单，谁负责核对，冲突怎样转交。追问“如果表格每天只导一次，这个方案还有效吗？”</p></div></article>
+<article><b>03:00 – 04:05</b><div><b>查证据、拆费用</b><p>从一条建议点到来源，查看发布者、原文摘录、检索词、停止原因。明确哪些是类比。展开「工期与费用怎么算」，核对任务、人日、预留、费率出处和不含项。对照试错预算，讨论哪些暂缓。</p></div></article>
+<article><b>04:05 – 05:00</b><div><b>导出与复查</b><p>导出 PDF 和带摘录的 HTML。在历史记录中重开版本，核对原始描述。最后对比 <a href="index.html?sample=2" target="_blank">样例二</a>、<a href="index.html?sample=3" target="_blank">样例三</a>，看不同业务如何改变调查目标和优先行动。</p></div></article>
+<div class="foot">仅用脱敏信息。对话与调研会使用云端 AI。演示企业均为虚构，外部案例以发布者原文为准。价格为人力估算，不作收益承诺。</div>
+</main>
+<script>
+let left=300000,end=0;
+const button=document.querySelector('#start');
+function update(){
+ if(end)left=Math.max(0,end-Date.now());
+ const s=Math.ceil(left/1000);
+ document.querySelector('time').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+ if(!s){end=0;button.textContent='重新计时'}
+}
+button.onclick=()=>{if(end){update();end=0;button.textContent='继续'}else{if(!left)left=300000;end=Date.now()+left;button.textContent='暂停'}update()};
+document.querySelector('#reset').onclick=()=>{left=300000;end=0;button.textContent='开始计时';update()};
+setInterval(update,200);
+</script></body></html>

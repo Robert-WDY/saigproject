@@ -1,0 +1,22 @@
+:root{color-scheme:light;--paper:#fafafa;--surface:#fff;--light:#f3f3f3;--ink:#151515;--ink-hover:#353535;--muted:#595959;--soft:#686868;--line:#dedede;--edge:#cbcbcb;--inverse:#fff;--hover:#eaeaea;--shadow:0 14px 44px -25px #0002,0 2px 6px #00000004;--invert:0}
+@media screen {
+ :root[data-theme="dark"]{color-scheme:dark;--paper:#101010;--surface:#191919;--light:#242424;--ink:#f4f4f4;--ink-hover:#d3d3d3;--muted:#b7b7b7;--soft:#aaa;--line:#363636;--edge:#494949;--inverse:#111;--hover:#303030;--shadow:0 18px 44px -26px #000a;--invert:1}
+}
+.appearance{position:relative;display:flex;align-items:center;z-index:8;font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.5}
+.appearance button{display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0;border:0;width:36px;height:34px;background:transparent;color:var(--muted);border-radius:7px}
+.appearance button:hover{background:var(--hover);color:var(--ink)}
+.appearance svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#themeMenu{display:flex;align-items:center;gap:2px;background:var(--light);border:1px solid var(--line);border-radius:11px;padding:3px}
+#themeMenu button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 4px #0002;color:var(--ink)}
+.appearance button.themeOpener,#themeMenu span{display:none}
+@media(max-width:820px){
+ .appearance button.themeOpener{display:flex;color:var(--ink);width:40px;height:40px}
+ .themeOpener svg{width:20px;height:20px}
+ #themeMenu{display:none;position:absolute;top:calc(100% + 5px);right:0;background:var(--surface);box-shadow:0 8px 32px #0002;min-width:152px;padding:6px}
+ .expanded #themeMenu{display:grid}
+ #themeMenu span{display:inline;font-weight:500;font-size:14px}
+ #themeMenu button{justify-content:flex-start;width:100%;height:44px;padding:0 12px;gap:12px}
+ #themeMenu button[aria-pressed=true]{background:var(--light);box-shadow:none}
+ #themeMenu button[aria-pressed=true]:after{content:'✓';margin-left:auto}
+}
+@media print{.appearance{display:none}}
