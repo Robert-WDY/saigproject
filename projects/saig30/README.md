@@ -1,5 +1,31 @@
 # 巷口开张
 
+**T06-30 · 市集摊主一句话开店**　[查看演示视频（MP4，4 分 20 秒）](https://raw.githubusercontent.com/Robert-WDY/saigproject/main/projects/saig30/demo/demo.mp4) · [分章讲解稿](demo/script.txt) · [中文字幕](demo/captions.srt)
+
+[![巷口开张演示封面](demo/cover.jpg)](https://raw.githubusercontent.com/Robert-WDY/saigproject/main/projects/saig30/demo/demo.mp4)
+
+| 时间 | 演示内容 |
+| --- | --- |
+| 00:22 | 摊主用三句话创建草稿，补充摊位、电话、商品规格后发布 |
+| 01:07 | 解码店铺二维码，用独立手机视口打开商品详情、发起咨询 |
+| 01:30 | 商家将书签从 12 元改到 15 元并下架手账本，顾客用原链接重新问价 |
+| 01:54 | 历史样店问答，预算从 20 元改到 36 元、提问回顾和另一段英文追问 |
+| 02:50 | 对照 SQLite 两次查询结果，检查价格和上下架状态 |
+| 03:13 | 前后端如何传递版本、校验权限并核算商品组合 |
+| 03:46 | [演示所用源码版本](https://github.com/Robert-WDY/saigproject/tree/f5064ad4917681a14b3de4b384cf46aa385c7e96/projects/saig30)、配图缓存与 AI 辅助开发说明 |
+
+开店和改价在本地临时库中实录。商家与顾客使用隔离的 Chromium 浏览器环境，手机画面为模拟视口。视频中途的店铺码只用于本地测试，片头和片尾的二维码可访问本项目。对话示例与配图进度来自先前保存的测试截图。旁白经本人授权在本地合成，使用虚构店铺资料。
+
+录制时原公网服务返回 HTTP 410。可在本目录运行下列命令复核本地流程。最后一条命令自动创建临时店铺并验证后台权限、改价和商品下架，无需模型密钥。
+
+~~~sh
+python -m pip install Pillow qrcode playwright zxing-cpp
+python -m playwright install chromium
+python check_merchant.py
+~~~
+
+## 项目说明
+
 第 30 题的独立在线版。旧版 SAIG1218/30 未改动。交付入口和样店见《演示入口.txt》。使用说明在 www/help.html。五分钟现场脚本和倒计时在 www/guide.html，线上可打印为一页。
 
 ## 店铺前台与管理

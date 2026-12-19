@@ -39,7 +39,7 @@
 | 23–25 | [听见江岸](projects/saig23/) · [沿江会客厅](projects/saig24/) · [墨检 · 标识自查](projects/SAIG1218/25/作品/) | |
 | 26–27 | [场地提案](projects/saig26/) · [核价台](projects/saig27/) | [场地演示版](projects/saig26-live/) · T05 |
 | 28–29 | [蜂鸟搭建](projects/SAIG1218/28/作品/) · [江岸印务](projects/SAIG1218/29/saig29/) | T05 |
-| 30–31 | [巷口开张](projects/saig30/) · [问策](projects/saig31/) | |
+| 30–31 | [巷口开张](projects/saig30/)（[演示视频](projects/saig30/demo/demo.mp4)） · [问策](projects/saig31/) | |
 | 32 | [巴公房子 · 独立版](projects/saig32/) | [原站说明](BAGONG.md) · [Pages 前端](docs/) · [Worker](worker/) |
 | 33–34 | [Mark印 · 十年后的信](projects/saig33/) · [一席咖啡 · 无障碍排班](projects/saig34/) | |
 
