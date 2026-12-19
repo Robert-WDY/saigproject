@@ -1,0 +1,158 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>场记 · 空间提案室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#192f2d;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1170px;margin:auto;padding:0 24px}header{background:#123632;color:white;padding:18px 0}header>div,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header b{letter-spacing:.1em;font-size:21px}header small{color:#bed3c9}header button{margin-left:auto;background:#f7c177;color:#233a35;border:none}button,select,input{font:inherit;color:inherit;border-radius:8px;border:1px solid #c3cec8;background:white;padding:9px 14px;min-width:0;max-width:100%;min-height:44px}button{cursor:pointer;font-weight:bold;transition:background-color .15s,scale .15s}button:hover{background:#d7eddd;color:#183f39}button:active{scale:.96}:focus-visible{outline:3px solid #db8734;outline-offset:2px}nav{margin:22px 0 20px;gap:6px}nav button{background:none;border:none;color:#526965}button[aria-current=true],.primary{background:#185447;color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panes{grid-template-columns:1.6fr 1fr}article{background:white;border:1px solid #e1e5dd;border-radius:18px;padding:24px;min-width:0;overflow-wrap:anywhere;margin-bottom:14px}h1,h2,h3,p{margin:0 0 14px}h1{letter-spacing:-.025em;font-size:clamp(24px,3vw,33px)}h2{font-size:21px}small,label,footer{color:#4a6661;font-size:14px}label{display:block;font-weight:bold}label input,select{display:block;width:100%;margin-top:5px;color:#192f2d;font-weight:400}form{display:grid;gap:13px}img,svg{display:block;width:100%;border-radius:12px}img{height:268px;object-fit:contain;background:#152b29;margin:12px 0}strong{color:#a14515}footer{padding:0 0 24px}.stat{background:#e5f0ea;padding:15px 20px;border-radius:12px;margin:12px 0}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}td,th{border-bottom:1px solid #e2e6df;padding:11px 12px}th{color:#43625b;background:#f4f6f2;font-size:14px}td input{width:125px}.scroll{overflow:auto}.tag{color:#9d491c;font:bold 14px/2 system-ui;letter-spacing:.1em}a{color:#265f57}#msg{color:#9d3614;font-weight:bold}#msg:not(:empty){margin-bottom:15px}.sum{font-size:27px;font-weight:bold}#panel{min-width:0}ul{padding-left:20px}li{margin-bottom:8px}
+@media(max-width:780px){main,header>div{padding:0 12px}.grid{grid-template-columns:1fr;gap:10px}article{padding:16px}nav{gap:3px;margin:12px 0}nav button{font-size:14px;padding:7px 9px}header small{display:none}header b{font-size:16px}img{height:auto}td,th{padding:9px}}
+@media print{body{background:white;font-size:12px}.grid{display:block}article{break-inside:avoid;border:none;padding:8px}svg{max-height:140mm}img{height:85mm}td,th{padding:5px}button,nav,header{display:none}.scroll{overflow:visible}h1{font-size:22px}}
+</style>
+<body><header><div><b>场记　/　空间提案室</b><small>STUDIO　26</small><button id="download">下载完整提案 ↓</button></div></header>
+<main><nav id="nav"></nav><div role="alert" id="msg"></div><div id="panel"></div><footer>本机规则排布 · 照片仅作参考，效果图为 AI 辅助设计示意。尺寸、通道和现场条件请由场地方及设计师复核。无网络上传。</footer></main>
+<script>
+const $=id=>document.getElementById(id), esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const labels=['活动需求','布置与点位','效果示意','物料清单','价格与报价']
+const samples=[
+ {title:'江城创意发布日',mode:'发布会',w:16,d:12,n:48,color:'#11685f',memo:'舞台居中、分区落座、入口签到',photo:'0.jpg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Empty_convention_center.jpg">Empty convention center · Erik Drost</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>'},
+ {title:'沿江手作市集',mode:'市集',w:20,d:14,n:12,color:'#a14432',memo:'双列摊位、开场合影、保留中轴参观动线',photo:'1.jpg',credit:'<a href="https://commons.wikimedia.org/wiki/File:Empty_exhibits_hall,_ALA_Liblearnx,_convention_center,_warehouse_district,_New_Orleans,_Louisiana,_USA.jpg">Empty exhibits hall · Cory Doctorow</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>'}
+]
+const catalog={
+ A:['主题背板','铝架绷布',6,.4,2.8,168000],B:['演讲台面','覆毯拼装板',6,2,.3,216000],
+ C:['观众椅','钢架软垫',.5,.5,.85,2850],D:['展售台','木纹板',1.8,.75,.9,29500],
+ E:['接待台','贴膜木作',1.6,.6,1,46000],F:['导视牌','配重底座写真板',.7,.4,1.8,15500]}
+let prices=Object.fromEntries(Object.entries(catalog).map(([k,v])=>[k,v[5]]))
+let job={...samples[0]},points=[],current=0,dirty=false,loading=false
+const money=c=>'¥'+(c/100).toFixed(2),num=x=>+x.toFixed(3)
+function layout(j){
+ const list=[],w=j.w,d=j.d,mid=w/2,market=j.mode==='市集'
+ function place(k,x,y){
+  const [title,material,a,b,h]=catalog[k],id=k+String(1+list.filter(r=>r.k===k).length).padStart(2,'0')
+  const r={k,id,x:num(x),y:num(y),a,b,h,title,material}
+  if(x<0||y<0||x+a>w||y+b>d||list.some(t=>x<t.x+t.a&&t.x<x+a&&y<t.y+t.b&&t.y<y+b))throw Error('点位重叠或越界，请调整场地。')
+  list.push(r)
+ }
+ place('A',mid-3,.4)
+ if(!market)place('B',mid-3,1)
+ const step=market?2.35:.72, pitch=market?2.3:1, start=market?3:4.2
+ const cols=Math.floor((mid-1.65)/step),rows=Math.floor((d-2.1-start-(market?.75:.5))/pitch)+1
+ if(j.n>2*cols*rows)throw Error('当前布置最多容纳 '+2*cols*rows+' 个'+(market?'摊位':'座位')+'。请扩大场地或减少数量。')
+ for(let i=0;i<j.n;i++){
+  const k=market?'D':'C',offset=1+Math.floor(i/2)%cols*step
+  place(k,i%2?mid+offset:mid-offset-catalog[k][2],start+Math.floor(i/(cols*2))*pitch)
+ }
+ place('E',1,d-1.5);place('F',w-1.7,d-1.4)
+ return list
+}
+function items(){
+ return Object.keys(catalog).map(k=>{const rows=points.filter(p=>p.k===k)
+ return {...rows[0],qty:rows.length,last:rows.at(-1)?.id,cost:prices[k]*rows.length}}).filter(r=>r.qty)
+}
+function total(){return items().reduce((s,r)=>s+r.cost,0)}
+const table=(heads,rows)=>'<div class="scroll"><table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+const card=(title,html)=>'<article><h2>'+title+'</h2>'+html+'</article>'
+function title(){return '<div class="tag">'+job.mode+'　/　'+job.w+' × '+job.d+' m　/　'+points.length+' 个点位</div><h1>'+esc(job.title)+'</h1>'}
+function photo(){return '<img alt="场地参考" src="'+job.photo+'"><small>'+job.credit+'<br>仅作氛围参考。示例区域尺寸均为自拟，平面以填写的可用矩形为准。</small>'}
+function form(){
+ const field=(l,k,extra='')=>'<label>'+l+'<input required id="'+k+'" value="'+esc(job[k])+'" '+extra+'></label>'
+ return '<div class="grid">'+card('01　/　确定活动范围','<form id="brief">'+field('活动名称','title','maxlength="24"')+'<div class="grid"><label>布置类型<select id="mode">'+['发布会','市集'].map(m=>'<option '+(job.mode===m?'selected':'')+'>'+m+'</option>').join('')+'</select></label>'+field('<span id="unit">'+(job.mode==='市集'?'摊位数':'座位数')+'</span>','n','type="number" min="1" max="300"')+'</div><div class="grid">'+field('净宽（米）','w','type="number" min="10" max="40" step=".1"')+field('净深（米）','d','type="number" min="9" max="30" step=".1"')+'</div>'+field('设计要求 · 随方案交给设计师复核','memo','maxlength="80"')+field('主色','color','type="color"')+'<button class="primary">生成四项交付物 →</button></form>')+
+ card('02　/　场地资料','<div class="row"><button onclick="sample(0)">A　发布会</button><button onclick="sample(1)">B　手作市集</button></div>'+photo()+'<label>更换场地照片<input type="file" accept="image/png,image/jpeg" id="photo"></label><label>叠加平面底图 · 请裁到净区全幅，入口朝下<input type="file" accept="image/png,image/jpeg" id="base"></label><small>限 8 MB 的 PNG / JPEG。无底图时按净宽、净深自绘。'+(job.base?'已载入底图。<button onclick="delete job.base;dirty=true;this.remove();warn(&quot;已移除底图，请生成方案。&quot;)">移除底图</button>':'')+'</small>')+'</div>'
+}
+function draw(iso){
+ const {w,d,color}=job
+ const pt=(x,y,z=0)=>iso?[80+x*36+(d-y)*21,170+x*8+y*19-z*40]:[68+x*46,56+y*46]
+ const width=iso?160+w*36+d*21:136+w*46,height=iso?256+w*8+d*19:125+d*46
+ const poly=(pts,fill,stroke='none')=>'<polygon points="'+pts.map(p=>pt(...p).join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'"/>'
+ const text=(x,y,t,size=18,c='#27423f')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" fill="'+c+'" font-weight="bold">'+t+'</text>'
+ const rect=(x,y,a,b,z=0)=>[[x,y,z],[x+a,y,z],[x+a,y+b,z],[x,y+b,z]]
+ let s='<svg role="img" aria-label="'+(iso?'空间效果示意':'按比例点位图')+'" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+width+' '+height+'" style="background:#f3f1e9">'
+ s+=poly(rect(0,0,w,d),'#fffdf7','#9aada7')
+ if(!iso&&job.base)s+='<image href="'+job.base+'" x="68" y="56" width="'+w*46+'" height="'+d*46+'" opacity=".5" preserveAspectRatio="none"/>'
+ for(let i=1;i<w;i++)s+=poly([[i,0],[i,d]],'none','#e7e6dd')
+ for(let i=1;i<d;i++)s+=poly([[0,i],[w,i]],'none','#e7e6dd')
+ s+=poly(rect(w/2-1,3.1,2,d-3.1),'#cfdfd579')
+ function block(x,y,a,b,z,h,c){
+  s+=poly([[x,y+b,z],[x+a,y+b,z],[x+a,y+b,h],[x,y+b,h]],c)
+  s+=poly([[x,y,z],[x,y+b,z],[x,y+b,h],[x,y,h]],'#254a43')
+  s+=poly(rect(x,y,a,b,h),c,'#ffffffaa')
+  s+=poly(rect(x,y,a,b,h),'#ffffff35')
+ }
+ for(const p of [...points].sort((a,b)=>a.y-b.y||a.x-b.x)){
+  const {x,y,a,b,h,k,id}=p, fill=['D','E','F'].includes(k)?'#c4773c':color
+  if(!iso){s+=poly(rect(x,y,a,b),fill,'#fff');s+=text(...pt(x+a/2,y+b/2),id,k==='C'?(id.length>3?8:10):13,'white');continue}
+  s+=poly(rect(x-.13,y+.1,a+.1,b),'#163b3022')
+  if(k==='C'){
+   for(const dx of [.02,.43])block(x+dx,y,.05,.5,0,.44,'#455953')
+   block(x,y,a,b,.4,.48,color);block(x,y+.42,a,.08,.48,h,color)
+  }else{
+   block(x,y,a,b,0,h,fill)
+   if(k==='A'){
+    const [u,v]=pt(x,y+b,h)
+    s+='<g transform="matrix(1 .222 0 1 '+u+' '+v+')"><circle cx="174" cy="44" r="30" fill="#f6c375"/><path d="M0 92 Q45 50 110 82 T216 65 V110 H0" fill="#ffffff28"/><text x="14" y="27" font-size="9" fill="#fff">JIANG AN　/　26</text><text x="14" y="60" fill="white" font-size="16" font-weight="bold" textLength="150" lengthAdjust="spacingAndGlyphs">'+esc(job.title)+'</text></g>'
+   }
+   if(k==='D'){for(let i=0;i<3;i++)block(x+.2+i*.45,y+.16,.3,.32,h,h+.2+i*.1,i===1?'#e5c37a':color)}
+   if(k==='F')s+=text(...pt(x+.35,y+b,1),'↑',17,'white')
+   if(k==='E')s+=text(...pt(x+.8,y+b,.4),'签到',12,'white')
+  }
+ }
+ if(!iso)s+=text(width/2,36,w+' m')+text(32,height/2,d+' m',14)+text(width/2,height-26,'↑　入口　/　2 m 中轴')
+ else s+=text(width/2,42,'空间效果示意　/　AI 辅助设计',22,color)+text(width/2,height-24,'主入口视角　·　示意，非实景',16)
+ return s+'</svg>'
+}
+function plan(){
+ return '<div class="grid panes">'+card('点位平面图　·　每格 1 m',draw(false))+
+ card('从入口到主视觉','<p>'+esc(job.memo)+'</p><div class="stat">'+(job.mode==='市集'?'沿中轴分列 '+job.n+' 个摊位。先在左侧签到，循右侧导视逛展，背板前集中合影。':'入口左侧签到，沿中轴分两区入座，共 '+job.n+' 席。主讲区位于正前方，台后设置主题背板。')+'</div><ul>'+items().map(r=>'<li>'+r.k+'　'+r.title+' × '+r.qty+'</li>').join('')+'</ul><p>搭建顺序依次为复尺放线、背板与台面、家具与导视、逐点验收。撤场反向执行。</p><small>按无柱净矩形排布。已检查边界与占地重叠。障碍、门位、承重和通行条件须现场复核。</small>')+'</div>'+
+ card('放样坐标 · 原点在左上角，向右为 X，向下为 Y（米）',table(['点位','名称','X','Y','宽','深','高'],points.map(p=>[p.id,p.title,p.x,p.y,p.a,p.b,p.h])))
+}
+function effect(){return '<div class="grid panes">'+card('空间效果图 · 示意',draw(true))+card('参考场地',photo()+'<div class="stat">主色 '+job.color+'　/　暖木色接待与导视</div><p>'+esc(job.memo)+'</p>')+'</div>'}
+function list(){return card('物料清单',table(['图上编号','品名','规格 · 宽 × 深 × 高（米）','材质','数量'],items().map(r=>[r.id+(r.qty>1?' – '+r.last:''),r.title,[r.a,r.b,r.h].join(' × '),r.material,r.qty]))+'<p class="stat">每个点位对应一件成品，按编号定位。布展前请核实实际数量与安装所需辅材。</p>')}
+function quote(edit=true){
+ return card('单场物料报价 · 人民币',table(['编号','项目','数量','单价（元）','小计'],items().map(r=>[r.k,r.title,r.qty,edit?'<input type="number" min="0" step=".01" max="999999.99" aria-label="'+r.title+'单价" id="rate'+r.k+'" value="'+(prices[r.k]/100).toFixed(2)+'">':money(prices[r.k]),money(r.cost)]))+
+ '<div class="stat row"><span class="sum">合计　'+money(total())+'</span>'+(edit?'<button class="primary" onclick="reprice()">应用单价并重算</button><button onclick="csv()">导出报价 CSV</button>':'')+'</div>自拟价格表，按件数 × 单场单价计算，以分为单位求和。未含税费、场租、运输和安装。'+(edit?'单价本次会话通用。':''))}
+function reprice(){
+ const patch={}
+ for(const r of items()){
+  const raw=$('rate'+r.k).value
+  if(!/^\d{1,6}(\.\d{1,2})?$/.test(raw))return warn('请输入 0 到 999999.99 之间的单价，最多两位小数。')
+  patch[r.k]=Math.round(Number(raw)*100)
+ }
+ Object.assign(prices,patch);dirty=false;render(4)
+}
+function warn(msg){$('msg').textContent=msg;$('msg').scrollIntoView({block:'nearest'})}
+function sample(i){if(loading)return;job={...samples[i]};points=layout(job);dirty=false;render(0)}
+function upload(el){
+ const f=el.files[0];if(!f)return
+ if(!['image/jpeg','image/png'].includes(f.type)||f.size>8388608){el.value='';return warn('请提供 8 MB 以内 PNG 或 JPEG。')}
+ loading=true
+ const read=new FileReader(),img=new Image()
+ read.onerror=img.onerror=()=>{loading=false;el.value='';warn('图片无法读取，请重新选择。')}
+ read.onload=()=>img.src=read.result
+ img.onload=()=>{loading=false;job[el.id]=read.result;if(el.id==='photo'){job.credit='用户导入的场地参考图';$('panel').querySelector('img').src=job.photo;$('panel').querySelector('img + small').textContent=job.credit}warn('已载入图片，请生成方案核对。');dirty=true}
+ read.readAsDataURL(f)
+}
+function render(i){
+ if(loading)return warn('图片读取中。')
+ if(dirty&&i!==current)return warn(current===0?'请先生成方案。':'请先应用单价。')
+ if(dirty)return
+ current=i;$('msg').textContent=''
+ $('nav').innerHTML=labels.map((l,j)=>'<button data-view="'+(j+1)+'" aria-current="'+(i===j)+'" onclick="render('+j+')">'+(j+1)+'　'+l+'</button>').join('')
+ $('panel').innerHTML=(i?title():'')+[form,plan,effect,list,quote][i]()
+ $('panel').oninput=e=>{if(e.target.type!=='file')dirty=true}
+ if(i===0){
+  $('mode').onchange=()=>$('unit').textContent=$('mode').value==='市集'?'摊位数':'座位数'
+  for(const id of ['base','photo'])$(id).onchange=()=>upload($(id))
+  $('brief').onsubmit=e=>{
+   e.preventDefault()
+   const j={...job}
+   for(const k of ['title','memo','mode','color','w','d','n'])j[k]=['w','d','n'].includes(k)?+$(k).value:$(k).value.trim()
+   if(!j.title||!j.memo)return warn('请填写活动名称和要求。')
+   try{points=layout(j);job=j;dirty=false;render(1);window.scrollTo(0,0)}catch(ex){warn(ex.message)}
+  }
+ }
+}
+function save(name,s,mime){
+ if(dirty||loading)return warn('请先生成方案或应用价格。')
+ const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([s],{type:mime}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+function csv(){save('单场报价.csv','\ufeff编号,项目,数量,单价,小计\r\n'+items().map(r=>[r.k,r.title,r.qty,(prices[r.k]/100).toFixed(2),(r.cost/100).toFixed(2)].join(',')).join('\r\n')+'\r\n合计,,,,'+(total()/100).toFixed(2),'text/csv')}
+$('download').onclick=()=>save(job.title+'-提案.html','<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>'+esc(job.title)+'</title><style>'+document.querySelector('style').textContent+'</style><main>'+title()+effect()+list()+quote(false)+plan()+'</main>','text/html')
+sample(0)
+</script></body></html>

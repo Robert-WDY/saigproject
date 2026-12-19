@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>墨检 · AIGC 作品标识与版权自查</title>
+  <link rel="stylesheet" href="style.css?v=gallery4">
+  <script defer src="app.js?v=gallery4"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<button id="home" aria-label="墨检首页"><b>墨</b><strong>墨检</strong><span>AIGC 作品自查</span></button>
+<nav><button id="history"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3.6 9A9 9 0 1 1 4 16M12 7v5l3 2"/></svg>检测历史</button><button id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM21 14v4M18 21h3M14 21h.2"/></svg>手机扫码</button><button id="guide">演示指引</button></nav>
+</div></header>
+<input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<div id="statusBanner" class="banner" hidden role="status"></div>
+<main class="wrap">
+<div id="storageWarning" hidden role="alert">此浏览器无法保存当前进度。请在离开前下载副本和结果。</div>
+<section id="landing">
+<div id="resume" class="row" hidden><div><b>当前批次</b>　<span id="resumeInfo"></span></div><button class="outline" id="resumeBtn">返回工作台 →</button></div>
+<div class="hero" id="dropzone">
+<div class="overline">墨检　 /　作品发布前检查</div>
+<h1>检查 AI 标识，<br>为作品<span>留下出处。</span></h1>
+<p>检查画面角标和隐式标识。<br>可补标、登记来源并导出。</p>
+<div class="heroButtons"><button disabled id="btnUpload" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>选择图片</button><div><b>或拖入图片到这里</b><small>PNG / JPEG / WebP · 每张 ≤ 20 MB</small></div></div>
+</div>
+<section id="library">
+<div class="sectionTitle"><h2>样图库</h2><span>点击选图，或拖到上方</span><a href="scenes.zip" download="墨检-32张场景与来源.zip">下载 32 张场景图 ↓</a></div>
+<div class="row galleryNav">
+<div id="groups"><button data-group="B" aria-pressed="true">复杂场景</button><button data-group="A">快速体验</button><button data-group="C">补标前后</button><button data-group="E" id="btnDemo20">标准自测</button></div>
+<button id="pickGroup" class="outline"></button></div>
+<div id="cards"></div>
+<div class="row libraryBottom"><button id="moreScenes"></button><a href="CDLA-Permissive-2.0.txt" target="_blank" rel="noopener">Rapidata 数据许可</a></div>
+</section>
+<div id="tray" hidden>
+<div class="row"><b id="draftInfo" role="status"></b><button id="resetDraft">清空待检</button><button class="primary" id="startCheck">开始检测</button></div>
+<div id="drafts"></div><small id="trayHint"></small>
+</div>
+</section>
+<div id="desk" hidden>
+<div class="row toolbar"><h2>作品自查 <span id="batchHint"></span></h2>
+<div class="actions"><button id="addMore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5"/></svg>添加图片</button><button id="btnClear">清空批次</button><button class="primary" id="exportOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>导出结果</button></div></div>
+<div class="summary-bar" id="summaryBar">
+<button class="kpi active" data-filter="all"><small>已检 / 全部</small><b id="kpiTotal"></b></button>
+<button class="kpi warn" data-filter="no_vis"><small>未见显式</small><b id="kpiNoVis"></b></button>
+<button class="kpi warn" data-filter="no_imp"><small>未见隐式</small><b id="kpiNoImp"></b></button>
+<button class="kpi" data-filter="no_reg"><small>待登记</small><b id="kpiNoReg"></b></button>
+<button class="kpi good" data-filter="ready"><small>自查完成</small><b id="kpiReady"></b></button>
+</div>
+<div class="progress"><div id="progressFill"></div></div>
+<button id="continueCheck" class="primary" hidden>继续检测剩余图片</button><section id="tour" hidden><div><b id="tourTitle"></b><span id="tourCopy"></span></div><button id="tourNext" class="primary"></button></section>
+<div class="workspace">
+<aside><div class="row queueHead"><b>作品列表</b><small id="queueCount"></small></div>
+<div id="queueList"></div>
+<details id="batchBox"><summary>批量登记来源</summary><input id="batchSource" placeholder="仅填写空白来源" maxlength="160" aria-label="统一来源"><button id="btnBatchApply">应用到空白项</button></details>
+</aside>
+<section id="detailPane"><div id="emptyState" class="empty-state">此分类下暂无作品，可切换到“全部”查看。</div>
+      <div id="loadingState" class="empty-state" hidden>
+        <h2 id="loadingTitle">正在分析图片…</h2>
+        <p id="loadingSub">正在执行全图及四角增强 OCR 与元数据字节解析。</p>
+      </div>
+
+      <div id="recordPane" hidden>
+        <div class="rec-header">
+          <div>
+            <h2 id="recName">-</h2>
+            <p class="meta-line" id="recMeta">-</p>
+          </div>
+          <div class="rec-badges">
+            <span id="badgeOverall" class="pill">-</span>
+            <span id="badgeExpected" class="pill neutral" hidden></span>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <!-- 左列：可视化预览 + 显式定位放大 + 隐式国标 -->
+          <div class="col">
+            <div class="card previewCard">
+              <div class="card-head">
+                <h3>作品预览</h3>
+                <button id="zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0zm-2 5 6 6M7 10h6M10 7v6"/></svg>放大</button>
+              </div>
+              <div class="preview-wrap">
+                <div class="img-stage" id="imgStage">
+                  <img id="previewImg" alt="作品预览">
+                  <div id="visBox" class="vis-box" hidden></div>
+                </div>
+              </div>
+              <div class="row" id="switchPair" hidden><button id="viewOriginal">查看原图</button><button id="viewCopy">查看复验副本</button></div>
+              <p id="originInfo"></p>
+            </div>
+          </div>
+          <div class="right">
+            <div class="tabs"><button data-tab="0">标识核验</button><button data-tab="1">补标复验</button><button data-tab="2">来源登记</button></div>
+            <div id="inspectTab" class="tabBody">
+              <div class="row"><h3>显式标识</h3><span id="visTag" class="pill"></span></div>
+                <div class="crop-panel" id="cropPanel" hidden>
+                  <small>角标局部放大核验</small>
+                  <canvas id="cropCanvas" width="320" height="120"></canvas>
+                </div>
+              <p class="note-line" id="visNote">-</p>
+              <details class="fold">
+                <summary>查看识别原文</summary>
+                <pre id="ocrRaw"></pre>
+              </details><hr>
+              <div class="card-head">
+                <h3>隐式标识</h3>
+                <span id="impTag" class="pill">-</span>
+              </div>
+              <p id="producer"></p><details class="fold" id="metaFold"><summary>查看文件元数据</summary><div id="gbTable" class="gb-table"></div>
+              <div id="clueList" class="clue-list"></div></details>
+              <button id="inspectNext" class="primary"></button>
+            </div>
+            <div id="markTab" class="tabBody" hidden>
+              <div class="card-head">
+                <h3>写入隐式标识</h3>
+                <span id="writeModeTag" class="pill neutral">-</span>
+              </div>
+              <p class="guard-tip" id="writeGuardTip">-</p>
+              <div class="form-grid">
+                <label>
+                  <span>机构 / 生成服务名称（必填）</span>
+                  <input id="markActor" type="text" maxlength="60" placeholder="如：江岸区墨以文化 / 即梦AI">
+                </label>
+                <label>
+                  <span>标识类型</span>
+                  <select id="markLabel">
+                    <option value="1">1 · 明确为 AI 生成合成内容</option>
+                    <option value="3">3 · AI 辅助编辑 / 局部合成</option>
+                    <option value="2">2 · 疑似 AI 生成合成</option>
+                  </select>
+                </label>
+              </div>
+              <label class="check-row">
+                <input id="chkAddVisible" type="checkbox">
+                <span>添加可见的 AI 角标，请避开已有标识</span>
+              </label>
+              <div class="form-grid" id="visMarkOpts" hidden>
+                <label>
+                  <span>显式标识文字</span>
+                  <input id="markVisText" type="text" maxlength="24" value="AI生成">
+                </label>
+                <label>
+                  <span>角标位置</span>
+                  <select id="markVisPos">
+                    <option value="br">右下角（推荐）</option>
+                    <option value="bl">左下角</option>
+                    <option value="tr">右上角</option>
+                    <option value="tl">左上角</option>
+                  </select>
+                </label>
+              </div>
+              <div class="btn-row">
+                <button id="btnWriteCopy" class="btn primary">生成副本并回读</button>
+              </div>
+              <div id="copyResult" class="copy-result" hidden>
+                <p id="copySummary"></p>
+                <details><summary>查看回读字段</summary><pre id="copyReadback"></pre></details>
+                <div class="btn-row">
+                  <a id="btnDownloadCopy" class="btn small primary" download>下载副本</a>
+                  <button id="btnReimportCopy" class="btn small">重新导入副本复验</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="regTab" class="tabBody" hidden>
+              <div class="card-head">
+                <h3>素材来源与版权</h3>
+                <span id="regTag" class="pill">-</span>
+              </div>
+              <div class="form-grid">
+                <label class="span-2">
+                  <span>素材来源说明（底图 / 采风照片 / 公开库）</span>
+                  <input id="regSource" type="text" maxlength="160" placeholder="如：自拍巴公房子原图 + 本地文创风格化">
+                </label>
+                <label>
+                  <span>版权授权状态</span>
+                  <select id="regRights">
+                    <option value="待核实">待核实</option>
+                    <option value="原创自有">原创自有</option>
+                    <option value="已获许可">已获许可</option>
+                    <option value="公有领域">公有领域</option>
+                  </select>
+                </label>
+                <label>
+                  <span>生成工具 / 经手设计师</span>
+                  <input id="regAuthor" type="text" maxlength="80" placeholder="如：nanobanana / 墨以设计组">
+                </label>
+                <label class="span-2">
+                  <span>授权凭证 / 原稿或来源链接</span>
+                  <input id="regProof" type="text" maxlength="240" placeholder="如：内部原稿编号、公有领域网址或合同号">
+                </label>
+              </div>
+              <div class="checklist">
+                <small>逐项核实后勾选</small>
+                <label class="check-row"><input id="ckFont" type="checkbox"><span>已核实无未授权商用字体</span></label>
+                <label class="check-row"><input id="ckPortrait" type="checkbox"><span>不含未经授权的他人肖像或明星形象</span></label>
+                <label class="check-row"><input id="ckOriginal" type="checkbox"><span>底图及历史建筑表现尊重原貌、未直搬他人作品</span></label>
+                <label class="check-row"><input id="ckArchive" type="checkbox"><span>已留存原图、提示词与授权记录备查</span></label>
+              </div>
+              <p class="saved-hint" id="savedHint">登记信息自动保存在此浏览器。</p><button id="finish" class="primary">导出登记与自查结果 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+</div></div>
+<footer><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8 11l3 3 5-5"/></svg><span>图片上传至本站服务器处理，请确认已获授权。<br class="mobile">仅检查标识与登记情况，不能据此判断图片真伪或权属。</span></footer>
+</main>
+<dialog id="qrDialog"><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2>手机扫码打开墨检</h2><img src="mobile.png" alt="手机入口二维码"><p>手机可从相册多选图片。历史记录按浏览器分别保存。</p><a href="mobile.png" download="墨检二维码.png">下载二维码</a></dialog>
+<dialog id="help"><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2>五分钟演示指引</h2>
+<ol><li><b>导入样图</b>　进入「标准自测」，全选 20 张后点击「开始检测」。</li>
+<li><b>核验标识</b>　看第 1 张的画面角标和生产者，选择「找一张未标图」。</li>
+<li><b>补标复验</b>　核对机构和角标位置，生成副本，重新导入并对比原图。</li>
+<li><b>登记与导出</b>　核对来源、授权和凭证，逐项自查，导出 CSV 或打印自查单。</li>
+<li><b>手机体验</b>　点击顶部「手机扫码」，邀请观众体验。</li></ol>
+<button id="tryDemo" class="primary">浏览标准自测图</button></dialog>
+<dialog id="exportPanel"><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2>导出本批结果</h2><p id="exportNote"></p><button id="btnExportCsv" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载登记表 CSV</button><button id="btnPrintReport" class="outline"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6m-6 4h6m-6 4h4"/></svg>打印 / 保存为 PDF</button></dialog>
+<dialog id="past"><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><h2>检测历史</h2><p>最近 100 条摘要保存在本浏览器。待检图片和当前批次可恢复，清空对应列表后仅保留历史摘要和登记信息。</p><button id="historyBack" class="primary" hidden></button><button id="draftBack" class="outline" hidden></button><input type="search" id="query" placeholder="搜索文件名或来源" aria-label="搜索历史"><div class="row"><button id="logExport">导出搜索结果</button><button id="erase">清空历史</button></div><div id="logs"></div></dialog>
+<dialog id="enlarge"><button class="close" aria-label="关闭"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button><img id="full" alt="完整作品"></dialog>
+<div id="dropHint" hidden>松开加入待检</div>
+
+  <section id="printSheet" class="print-sheet"></section>
+</body>
+</html>

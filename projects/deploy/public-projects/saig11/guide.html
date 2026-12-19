@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>豚豚带饭 · 五分钟现场讲解</title>
+<style>
+*{box-sizing:border-box}body{max-width:930px;margin:auto;background:#f7f6ef;color:#173e35;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;padding:30px 5% 65px}a{color:#185e4b}header{background:#134f42;color:#fff;padding:28px;border-radius:20px}header a{color:#ffe8b3}h1{font-size:clamp(24px,4vw,36px);margin:7px 0}h2{font-size:21px;margin:0 0 6px}h3{margin:22px 0 0}p{margin:8px 0}section,article{background:white;border:1px solid #e0e5db;border-radius:16px;padding:20px;margin:14px 0}time{font-size:14px;font-weight:700;color:#95612a}small{display:block;color:#536d62;font-size:14px}blockquote{background:#e9f3eb;border-radius:12px;margin:12px 0;padding:12px 17px}b{color:#185e4b}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{display:block;border:1px solid #bcd2c3;border-radius:10px;padding:6px 12px;text-decoration:none}
+</style>
+<header>SAIG　11　/　A2A 互助单<h1>谁能帮我带份饭？</h1>五分钟现场讲解　·　<a href="./" target="_blank" rel="noopener">打开一场新演示 ↗</a></header>
+<article><b>开场前</b><p>只有一台电脑时，在页面顶部切换小禾、橘子、阿栗即可。多人演示时，由小禾先点“复制房间链接”，另两台设备打开它后切换到橘子和阿栗。打开项目首页会另起一场。房间链接只分享给同场伙伴，持有链接的人可以切换所有视角。</p><small>以下每段先看操作，再讲引号内的话。所有人物都是虚构的，积分没有现金价值。模拟时间固定在 11:30。</small></article>
+<section><time>0:00 – 0:45</time><h2>小禾发起请求</h2><small>用小禾视角，分两次发送下面两句，先停一下给评委看追问。</small>
+<blockquote>谁能帮我带份饭啊，课还没下🥲</blockquote><blockquote>想吃鸡腿饭，不要辣。三栋楼下等，12点半前，跑腿给4积分吧</blockquote>
+<p>“我在上课，没法挨个问谁顺路。先跟自己的豚豚说一句，它会追问缺的信息。现在这张卡写清了吃什么、在哪儿见、几点前送到、给多少积分。我还能修改，到这一步，其他同学都没收到消息。”</p></section>
+<section><time>0:45 – 1:35</time><h2>点确认需求，展示自动筛选</h2><small>点“确认需求，帮我问问”。看筛选结果，再切到小竹查看他的接单规则。</small>
+<p>“我们模拟了 21 位同学，今天有 4 个豚豚在线。发单人的豚豚只把任务卡发给附近在线的豚豚。每个豚豚按自己主人的时间、距离和最低积分先筛一次。比如小竹最低要 8 分，这单只给 4 分，所以他没被打扰。橘子和阿栗才会收到邀请。”</p></section>
+<section><time>1:35 – 2:30</time><h2>一个人拒绝，另一个人改价</h2><small>切橘子，点“这次不方便”。切阿栗，报价从 4 改为 6，点“确认报价和见面，我愿意带”。</small>
+<p>“规则通过只说明可以问。橘子临时有事，可以拒绝。阿栗愿意绕点路，但想要 6 分。他点这一下，是同意按页面上的时间、地点和报价见面。小禾还没同意，所以还不能出发。”</p></section>
+<section><time>2:30 – 3:25</time><h2>确认约定，再通知到达</h2><small>切小禾，指出原价提醒和“换个人问问”，点“同意见面和 6 积分”。切阿栗，点“我到约定地点了”。</small>
+<p>“看这里，系统把 4 分改成 6 分的变化标了出来。小禾可以换人，也可以同意。现在双方确认的都是三栋楼下、12 点半前、6 积分。阿栗报了到达，大家再看余额，小禾还是 100 分。”</p></section>
+<section><time>3:25 – 4:10</time><h2>拿到餐再结算，双方互评</h2><small>切小禾确认收餐。阿栗给 4 星，小禾给 5 星，各点一次提交。看余额和互助进度。</small>
+<p>“收到餐之后，小禾才确认转出 6 个虚拟积分。小禾剩 94，阿栗有 106，前后总数没变。双方各自评价一次，右边还能回看发生了什么。”</p></section>
+<section><time>4:10 – 5:00</time><h2>展示两只豚豚如何交流</h2><small>回小禾视角，展开底部的 JSON 消息，指出 ask、offer、confirm，以及配对的消息编号。</small>
+<p>“这里是两个代理实际交换的消息。每条有订单号、消息号、版本、收发双方和任务条件，对方会用同一个消息号回执。我们还在本地做了 10 轮抢单和重复收餐测试，每轮只让一人接单、只记一笔账。豚豚负责找人和同步进度，见不见面、付多少分，最终由主人点头。”</p></section>
+<article><h2>评委可能追问</h2>
+<h3>这是大模型吗？</h3><p>当前是 4 个规则型代理，共用一个云端进程，通过 HTTP 交换自定义 JSON 消息。口语输入靠规则解析，识别不准可以手改卡片。没有调用外部大模型，也没有做开放 A2A 标准兼容认证。</p>
+<h3>有人重复点确认怎么办？</h3><p>每次操作都要带当前订单号和版本，服务端检查角色和阶段。第一笔成功后版本已变，旧请求会被拒绝。真实账户、真实支付、断电后恢复都不在演示范围。</p>
+<h3>现场点错或网络不稳怎么办？</h3><p>点“另开一场”可以重来。房间保存在内存，停止访问约一小时后清理，服务重启也会清空。下面是同版本本地浏览器测试截图，断网前可先保存。</p>
+<nav><a href="01-draft.png">1 补全卡片</a><a href="02-invite.png">2 收到邀请</a><a href="03-offer.png">3 改价</a><a href="04-arrive.png">4 等待收餐</a><a href="05-finish.png">5 互评完成</a></nav></article></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>江岸印务 · 操作说明</title>
+<style>@page{size:A4;margin:16mm}body{font:15px/1.75 "Microsoft YaHei";color:#143534;margin:0 auto;max-width:760px}h1{font-size:32px;border-top:7px solid #143534;padding-top:16px;margin:0}h2{margin:21px 0 3px;font-size:20px}p{margin:7px 0}div{padding:12px 18px;background:#edf3e4}a{color:#196356}b{color:#196356}</style>
+<h1>江岸印务　/　十款设计稿一键出稿</h1><p>SAIG　29　·　江岸区蜂鸟创意　·　T05　·　打印前看这里</p>
+<div>解压后双击「一键出稿.cmd」。程序在本机读取「稿件」和「尺寸表.csv」，生成「成品」及预检报告，自动打开 <a href="index.html">index.html</a>。点击卡片可查看单张及 PDF。</div>
+<h2>换成你的设计</h2>
+<p>保留 UTF-8 CSV 的六列表头。编号用字母开头，可带数字、下划线和短横线，勿重名。宽、高为裁切后尺寸 30–1500 mm，每边出血 1–10 mm。材质最多 26 字。源文件放在「稿件」下，填文件全名。</p>
+<p>背景铺满。按成品或含出血比例提交单页纯矢量 PDF 或 RGB、灰度 JPG / PNG。成品比例居中放大裁切补出血，边缘有损失。优先用带出血稿。比例误差限 0.1%，图片须达到最终 300 ppi。不接受透明图层、含位图的 PDF。重要文字距裁切边建议至少 4 mm。</p>
+<h2>五分钟演示</h2>
+<p><b>0–1 分钟</b>　看十款原创江城主题几何稿与尺寸表。示例 JK-01 成品 148 × 210 mm，每边 3 mm 出血，稿件为 154 × 216 mm。</p>
+<p><b>1–2 分钟</b>　双击出稿。检查十个按编号命名的 PDF，切到预检页核对实测值。</p>
+<p><b>2–3 分钟</b>　点 JK-01 查看八条裁切短线、材质和尺寸。整页为 182 × 244 mm，两侧另有各 14 mm 标注区。打印选实际大小，按裁切线裁。</p>
+<p><b>3–4 分钟</b>　备份尺寸表，修改材质后重新出稿。改变尺寸时稿件需匹配成品或含出血比例，否则会提示错误。恢复原表重新运行。</p>
+<p><b>4–5 分钟</b>　在副本试空材质或重号，查看报错。导出会覆盖同编号成品，未列出的旧文件留在目录中，以本轮报告为准。</p>
+<h2>安装、隐私与交印边界</h2>
+<p>Python 3.11+，首次使用先运行 python -m pip install -r requirements.txt。其他平台执行 python main.py。已交付文件可直接查看，无需安装。设计稿与成品仅在本机处理，勿外传。原稿可用 python demo.py 重新生成，执行会覆盖示例和尺寸表。</p>
+<p>示例为矢量 RGB。工具未做印厂专用 CMYK 色彩管理、专色或 PDF/X 认证。需印厂确认色样、纸材和设备要求后打样。自动检查无法判断内容是否被遮挡或留白是否合理。</p></html>

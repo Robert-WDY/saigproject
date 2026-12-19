@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#27 核价台 · 操作与演示</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:850px;padding:35px;color:#193437;font:15px/1.65 "Microsoft YaHei UI",sans-serif}
+header{border-bottom:3px solid #0b725e;padding-bottom:16px}small,b,h2,a{color:#096d59}small{letter-spacing:1px;font-weight:600}
+h1{font-size:29px;margin:6px 0}h2{font-size:18px;margin:20px 0 5px}p{margin:6px 0}header a{float:right;background:#0b725e;color:white;text-decoration:none;padding:8px 18px;border-radius:7px;margin-top:12px}
+.box{background:#eef7f3;border-left:3px solid #0b725e;padding:11px 16px;margin:15px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}td{padding:8px 0;border-bottom:1px solid #dce7e4}td:first-child{white-space:nowrap;padding-right:22px;font-weight:bold;color:#0b725e}
+footer{margin-top:18px;font-size:13px;color:#536b6b}
+@page{size:A4;margin:15mm}@media print{body{padding:0;font-size:13px}header a{display:none}h2{margin-top:14px}td{padding:6px 0}}
+</style>
+<header><a href="核价台.html">打开核价台 →</a><small>SAIG　/　27　　活动与空间布置</small><h1>物料清单和报价自动核算</h1>
+根据点位清单和价格表，核对活动报价里的漏项、数量、单价、税额及人民币大写。</header>
+<h2>第一次使用</h2>
+<p>解压后用新版 Edge 或 Chrome 打开「核价台.html」，无需联网或安装。点击表格行编辑，保存后重算。右侧提示可定位到行，修正前先确认依据。可撤销最近 25 次修改。</p>
+<p><b>核旧单</b>　导入配套 CSV 或 JSON，也可手填三张表。保留旧单的行金额、税额、合计和大写，先修明细，再核对汇总。</p>
+<p><b>做新单</b>　选「空白项目」，先建价格表，再填点位清单。到报价明细点「从点位生成」，再选「编辑汇总 → 填入核算结果 → 保存并核算」。重新生成会替换明细。</p>
+<div class="box"><b>怎么算</b>　面积用宽 × 高，按米只填长度，按件留空尺寸。换算为米后乘数量、场次和单价。行金额先四舍五入到分。未税价乘税率加税，含税价按「行额 × 税率 ÷ (1 + 税率)」拆税。税额逐行取分再汇总。原大写对照原小写，原小写再对照重算合计。</div>
+<h2>5 分钟现场演示</h2>
+<table>
+<tr><td>0–1 分钟</td><td>切换「音乐会 · 公开明细」，点「查看核算过程」。两场未税 18,160.00，税额 181.60，合计 18,341.60 元。另列的 12,000 元为优惠价。</td></tr>
+<tr><td>1–2 分钟</td><td>切到「市集 · 五处错漏」。看喷绘单价、旗帜税率、吊牌数量、导视区漏展架和大写尾数。9 条提示中有 4 条是金额联动。</td></tr>
+<tr><td>2–3 分钟</td><td>按依据修正前三项，点「补入报价」和「按小写修正」。确认提示清零，税额 112.51，合计 1,803.85 元。撤销一次，观察大写提示恢复。</td></tr>
+<tr><td>3–4 分钟</td><td>导入 samples 下的 06 号挑战。入口漏报与出口多报抵消，宽度翻倍与单价减半抵消，大写又错一分。总额一致仍有五处提示。05 号是正确对照。</td></tr>
+<tr><td>4–5 分钟</td><td>让验收人切到市集正确对照，自选 5 处改动，按改动字段和点位计数。目标至少定位 4 处。最后导出 JSON 保存，或打印核对结果。</td></tr>
+</table>
+<h2>适用边界与隐私</h2>
+<p>同名异规格需分名。按点位和物料名称匹配，需有独立可信的基准。税率和示例价格仅用于演示。数据只在本机浏览器内存处理，刷新前请导出，妥善保管本机副本。历史报价不得外传。</p>
+<footer>更多材料见 <a href="docs/数据与测试设计.md">数据依据</a>、<a href="docs/公开错漏证据.md">公开错漏</a>、<a href="验收记录.md">验收记录</a> 和 screens 内的 5 张实测截图。</footer>
+</html>

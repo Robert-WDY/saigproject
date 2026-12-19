@@ -1,0 +1,435 @@
+[
+  {
+    "q": "咱能磨蹭到下午两点再交钥匙么",
+    "required": [],
+    "previous": [],
+    "expected": "checkout",
+    "actual": [
+      "checkout"
+    ],
+    "ok": true,
+    "seconds": 3.05,
+    "lang": "zh",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "checkout",
+        "zh": "请在中午 12 点前退房。想多留一会儿，建议提前问前台能延到几点、是否收费。",
+        "en": "Please check out by noon. If you’d like a little longer, ask the front desk what time you can stay until and whether there’s a fee.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Is there somewhere I can get my shirts pressed?",
+    "required": [],
+    "previous": [],
+    "expected": "laundry",
+    "actual": [
+      "unknown"
+    ],
+    "ok": false,
+    "seconds": 9.0,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "unknown",
+        "zh": "手头的资料没法确认这件事。请致电前台核实，也可以换个说法问我。",
+        "en": "I can’t confirm that from the information I have. Please call reception to check, or try asking me another way.",
+        "refs": [
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ],
+          [
+            "高德 · 地址与电话",
+            "Amap · Address & phone",
+            "https://www.amap.com/place/B0JU3C3BHI"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "这房价里包不包早上那顿呀？",
+    "required": [],
+    "previous": [],
+    "expected": "breakfast",
+    "actual": [
+      "breakfast"
+    ],
+    "ok": true,
+    "seconds": 2.13,
+    "lang": "zh",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "breakfast",
+        "zh": "早餐周一至周五 07:00–10:00，周六、周日 07:00–10:30。中西式都有，按菜单单点。是否含早看订单，另点按菜品计费。",
+        "en": "Breakfast runs from 7 to 10 am on weekdays and from 7 to 10:30 am on weekends. You can order Chinese or Western dishes à la carte. Check your booking to see if breakfast is included. Extras are priced per dish.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Where do I hop off the subway and how far is it on foot?",
+    "required": [],
+    "previous": [],
+    "expected": "metro",
+    "actual": [
+      "metro"
+    ],
+    "ok": true,
+    "seconds": 9.02,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "metro",
+        "zh": "可坐地铁 1 号线或 6 号线到大智路站。从 A 口出来，走到酒店约 1 公里，约 16 分钟。",
+        "en": "Take Metro Line 1 or 6 to Dazhi Road. From Exit A, it’s about a kilometre to the hotel, roughly a 16-minute walk.",
+        "refs": [
+          [
+            "携程 · 大智路步行距离",
+            "Ctrip · Walk from Dazhi Rd",
+            "https://m.ctrip.com/html5/hotel/hoteldetail/124576571.html"
+          ],
+          [
+            "高德 · 武汉地铁线路",
+            "Amap · Wuhan Metro",
+            "https://amap.net/ssr/subway/wuhan-4201"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "当初住这一片楼的都是干啥的？",
+    "required": [],
+    "previous": [],
+    "expected": "history",
+    "actual": [
+      "history"
+    ],
+    "ok": true,
+    "seconds": 3.14,
+    "lang": "zh",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "history",
+        "zh": "“巴公”是人们对俄国茶商巴诺夫兄弟的称呼。兄弟俩合建的这栋公寓 1901 年动工，1910 年落成。最早住在这里的有银行职员和洋行雇员。今天的酒店就开在这座老公寓里。",
+        "en": "“Bagong” was a local nickname for the Panoff brothers, two Russian tea merchants. Work on their apartment building began in 1901 and finished in 1910. Bank clerks and trading firm employees once lived where guests now stay.",
+        "refs": [
+          [
+            "武汉市政府 · 巴公房子复活记",
+            "City of Wuhan · Restoring Bagong House",
+            "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+          ],
+          [
+            "武汉市政府 · 江岸被世界看见",
+            "City of Wuhan · Life in Jiang’an",
+            "https://www.wuhan.gov.cn/sy/kwh/202607/t20260706_2817301.shtml"
+          ],
+          [
+            "武汉市政府 · 百年巴公房子变身酒店",
+            "City of Wuhan · From apartments to hotel",
+            "https://www.wuhan.gov.cn/sy/whyw/202412/t20241206_2494358.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Does the place have anywhere to train before sunrise?",
+    "required": [],
+    "previous": [],
+    "expected": "gym",
+    "actual": [
+      "unknown"
+    ],
+    "ok": false,
+    "seconds": 9.03,
+    "lang": "en",
+    "engine": "local",
+    "parts": [
+      {
+        "id": "unknown",
+        "zh": "手头的资料没法确认这件事。请致电前台核实，也可以换个说法问我。",
+        "en": "I can’t confirm that from the information I have. Please call reception to check, or try asking me another way.",
+        "refs": [
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ],
+          [
+            "高德 · 地址与电话",
+            "Amap · Address & phone",
+            "https://www.amap.com/place/B0JU3C3BHI"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "如果航班延误夜里一点才到，还有人接待吗？",
+    "required": [],
+    "previous": [],
+    "expected": "late_arrival",
+    "actual": [
+      "late_arrival"
+    ],
+    "ok": true,
+    "seconds": 2.47,
+    "lang": "zh",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "late_arrival",
+        "zh": "前台 24 小时有人。若要过了午夜才到，建议提前致电确认保留房间和入住日期。",
+        "en": "The front desk is open around the clock. If you’ll arrive after midnight, call ahead to confirm your booking date and ask them to hold the room.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Can I bring my little pug along for the stay?",
+    "required": [],
+    "previous": [],
+    "expected": "pets",
+    "actual": [
+      "pets"
+    ],
+    "ok": true,
+    "seconds": 3.09,
+    "lang": "en",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "pets",
+        "zh": "携程的酒店政策写明不可携带宠物。",
+        "en": "The hotel’s policy on Ctrip says pets aren’t allowed.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "想出去溜一圈顺便喝杯拿铁，往哪边走？",
+    "required": [],
+    "previous": [],
+    "expected": "nearby",
+    "actual": [
+      "nearby",
+      "food"
+    ],
+    "ok": true,
+    "seconds": 3.45,
+    "lang": "zh",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "nearby",
+        "zh": "出门可以先沿黎黄陂路看老房子、喝杯咖啡。还有时间就逛逛江汉路步行街，傍晚去汉口江滩吹江风。",
+        "en": "Start on Lihuangpi Road for old buildings and coffee. If you have a little longer, explore Jianghan Road pedestrian street and finish with an evening stroll along the Hankou riverfront.",
+        "refs": [
+          [
+            "武汉市商务局 · 江岸美食",
+            "Wuhan Commerce Bureau · Local food",
+            "https://sw.wuhan.gov.cn/xwdt/gzdt/202305/t20230523_2204406.shtml"
+          ],
+          [
+            "武汉市商务局 · 步行街指南",
+            "Wuhan Commerce Bureau · Walking guide",
+            "https://sw.wuhan.gov.cn/xwdt/gzdt/202609/t20260908_2844581.shtml"
+          ],
+          [
+            "武汉市政府 · 巴公房子复活记",
+            "City of Wuhan · Restoring Bagong House",
+            "https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml"
+          ]
+        ]
+      },
+      {
+        "id": "food",
+        "zh": "想尝汉口味道，可以从兰陵路一路逛吃，找老字号去吉庆街，想吃宵夜可以看看蔡锷路。",
+        "en": "Try Lanling Road for a bite, Jiqing Street for old local favourites or Cai’e Road for a late-night snack.",
+        "refs": [
+          [
+            "武汉市商务局 · 江岸美食",
+            "Wuhan Commerce Bureau · Local food",
+            "https://sw.wuhan.gov.cn/xwdt/gzdt/202305/t20230523_2204406.shtml"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "Do I get my security deposit back when I leave?",
+    "required": [],
+    "previous": [],
+    "expected": "deposit",
+    "actual": [
+      "deposit",
+      "checkout"
+    ],
+    "ok": true,
+    "seconds": 2.61,
+    "lang": "en",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "deposit",
+        "zh": "入住要收押金，可用现金、信用卡、借记卡或第三方支付。酒店政策写明退房当天原路退还，金额请向前台确认。",
+        "en": "A deposit is required. You can pay in cash, by card or through a third-party payment service. The policy says it’s refunded to the original payment method on check-out day. Ask the desk for the amount.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ]
+        ]
+      },
+      {
+        "id": "checkout",
+        "zh": "请在中午 12 点前退房。想多留一会儿，建议提前问前台能延到几点、是否收费。",
+        "en": "Please check out by noon. If you’d like a little longer, ask the front desk what time you can stay until and whether there’s a fee.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "前台能不能说 English 啊？",
+    "required": [],
+    "previous": [],
+    "expected": "international",
+    "actual": [
+      "international",
+      "desk"
+    ],
+    "ok": true,
+    "seconds": 4.37,
+    "lang": "zh",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "international",
+        "zh": "酒店接待各国家和地区的住客，办理入住的人需年满 18 岁。前台可用中英文沟通。证件请在现场办理时出示，别在聊天里发送。",
+        "en": "International guests are welcome. The person checking in must be at least 18. Staff speak English and Mandarin. Show your ID in person at reception, never in this chat.",
+        "refs": [
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "Trip.com · 酒店服务",
+            "Trip.com · Services",
+            "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel/?locale=en-US"
+          ]
+        ]
+      },
+      {
+        "id": "desk",
+        "zh": "酒店前台 24 小时服务，可用中文或英文沟通。点“致电前台”拨打酒店公开电话 027-59325588，请接线员转前台。",
+        "en": "The desk is staffed 24/7 in English and Mandarin. Tap “Call reception” to dial +86 27 5932 5588 and ask for the front desk.",
+        "refs": [
+          [
+            "高德 · 地址与电话",
+            "Amap · Address & phone",
+            "https://www.amap.com/place/B0JU3C3BHI"
+          ],
+          [
+            "携程 · 酒店政策",
+            "Ctrip · Hotel policies",
+            "https://hotels.ctrip.com/hotels/124576571.html"
+          ],
+          [
+            "Trip.com · 酒店服务",
+            "Trip.com · Services",
+            "https://www.trip.com/hotels/wuhan-hotel-detail-124576571/hotel/?locale=en-US"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "q": "I’ve locked myself out. Can someone help me get back in?",
+    "required": [],
+    "previous": [],
+    "expected": "request",
+    "actual": [
+      "request"
+    ],
+    "ok": true,
+    "seconds": 3.06,
+    "lang": "en",
+    "engine": "qwen3.8-flash",
+    "parts": [
+      {
+        "id": "request",
+        "zh": "这件事需要工作人员处理。请直接致电前台说明需求，聊天不会自动派单。",
+        "en": "The hotel team can help with that. Please call reception and tell them what you need. This chat doesn’t place service requests.",
+        "refs": [
+          [
+            "自拟住客须知 §1–3",
+            "Guest guide · Demo §§1–3",
+            "/guide.html"
+          ],
+          [
+            "高德 · 地址与电话",
+            "Amap · Address & phone",
+            "https://www.amap.com/place/B0JU3C3BHI"
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>江岸 · 街角档案</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#202e31;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif;--brand:#753f2e}header{background:var(--brand);color:white;padding:25px 5% 44px;position:relative;overflow:hidden}header:after{content:"";position:absolute;right:5%;top:5%;width:280px;height:280px;border-radius:50%;border:35px double #ffffff20;box-shadow:0 0 0 32px #ffffff11,0 0 0 58px #ffffff11;pointer-events:none}h1{font-size:clamp(28px,4vw,45px);letter-spacing:.04em;margin:10px 0}header b{color:#ffe4a9;letter-spacing:.15em}main,nav,footer{max-width:1140px;margin:auto;padding:0 18px}nav{display:flex;position:relative;margin:-23px auto 22px;gap:6px;flex-wrap:wrap}button,select,input,textarea{font:inherit;color:inherit;background:white;padding:10px 15px;border:1px solid #ced7d3;border-radius:10px;max-width:100%;min-width:0}input,select,textarea{width:100%}textarea{min-height:92px}button{cursor:pointer;margin:3px 2px;font-weight:600}button:hover{border-color:var(--brand)}button.active,.primary{background:#ffda82;color:#272418;border-color:#ffda82}nav button{flex:1;min-width:fit-content;box-shadow:0 3px 9px #0001}button:focus-visible,input:focus-visible{outline:4px solid #459bf0}section{background:white;padding:24px;border-radius:18px;margin-bottom:17px;border:1px solid #e0e5e2;overflow-wrap:anywhere}h2,h3,p{margin:0 0 14px}small,footer{color:#55666a}footer{padding-bottom:35px}.cols,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:15px}.stats strong{color:var(--brand);font-size:1.7em;display:block}.line{padding:13px 0;border-bottom:1px solid #e8edeb}.tag,mark{background:#ecf2eb;color:#244b33;padding:4px 9px;border-radius:7px;display:inline-block}label{display:block;margin-bottom:12px}#notice:not(:empty){background:#fff1ce;padding:14px;margin-bottom:15px;border-radius:10px}a{color:var(--brand)}@media(max-width:620px){section{padding:15px}header:after{display:none}nav button{font-size:14px;padding:10px}main,nav{padding:0 10px}}
+</style><header><b>T04　/　汉口街巷步行志</b><h1>江岸 · 街角档案</h1>沿着一条街，找回十栋老建筑的地址与年代。</header><nav id="menu"></nav><main><div id="notice" role="status" aria-live="polite"></div><div id="screen"></div></main><footer>只依据江岸区政府公开名录。年代是名录所列年代，未必是竣工年。地名为档案地址，非实时开放信息。语音识别需受支持浏览器及麦克风授权，可能使用浏览器语音服务。朗读取决于系统语音包。</footer>
+<script>
+const $=s=>document.getElementById(s),v=s=>$(s).value.trim(),e=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),say=x=>$('notice').textContent=x,btn=(label,act,c='')=>'<button class="'+c+'" onclick="'+act+'">'+label+'</button>',box=(title,s)=>'<section><h2>'+title+'</h2>'+s+'</section>',line=s=>'<div class="line">'+s+'</div>',field=(label,id,value='',type='text')=>'<label>'+label+'<input type="'+type+'" id="'+id+'" value="'+e(value)+'"></label>',stats=obj=>'<div class="stats">'+Object.entries(obj).map(([l,n])=>'<section><small>'+l+'</small><strong>'+e(n)+'</strong></section>').join('')+'</div>',tabs=["\u95ee\u4e00\u95ee", "\u5efa\u7b51\u7d22\u5f15", "\u6cbf\u8857\u8d70\u8bfb", "\u5e74\u4ee3\u8f74", "\u51fa\u5904\u4e0e\u53e3\u5f84"];
+let page=1;
+function go(i,msg=''){page=i;$('menu').innerHTML=tabs.map((t,k)=>'<button data-view="'+(k+1)+'" class="'+(i===k+1?'active':'')+'" onclick="go('+(k+1)+')">'+t+'</button>').join('');say(msg);$('screen').innerHTML=view(i)}
+function save(name,body,type='text/plain'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type:type+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const url='https://www.jiangan.gov.cn/jaxxw/zfxxgk/fdzdgk/shgysy_41394/ggwhtyly/ggwhtyfw/202312/t20231215_2320835.shtml',list=[
+[42,'巴公房子','1910','鄱阳街、洞庭街、兰陵路三街围合处','省',2021,'巴公|巴宫|巴公房'],
+[54,'平和打包厂旧址','1905','青岛路10—12号，近鄱阳街','市',2011,'平和打包厂|平和厂'],
+[21,'汉口美国领事馆旧址','1905','车站路1号（沿江大道170号）','省',2008,'美国领事馆|美领馆'],
+[29,'汉口盐业银行大楼','1926','中山大道988号','省',2008,'盐业银行|盐业大楼'],
+[30,'汉口商业银行大楼','1931','南京路64号','省',2008,'汉口商业银行|商业银行大楼'],
+[33,'汉口东正教堂','1892—1895','鄱阳街38号','省',2014,'东正教堂|东正教会'],
+[36,'中国实业银行大楼旧址','1935','江汉路22号','省',2014,'实业银行'],
+[52,'汉口美最时洋行大楼','1896','一元路2号','市',1998,'美最时'],
+[53,'汉口西门子洋行旧址','1920','中山大道1044号','市',1998,'西门子'],
+[61,'武汉剧院','1959','解放大道1102号','市',2011,'武汉剧院']]
+const source=x=>'<a target="_blank" rel="noreferrer" href="'+url+'">区政府名录 · 第 '+x[0]+' 项 ↗</a>',card=x=>box(x[1],'<mark>'+x[2]+' 年</mark>　'+x[4]+'级 · '+x[5]+' 年公布<p>'+x[3]+'</p>'+source(x))
+let last=null,historyRows=[]
+function answer(q,context=null){
+ let found=list.filter(x=>new RegExp(x[6]).test(q)||q.includes(x[1]));let x=found.length===1?found[0]:found.length===0&&/^(那|它|这里|这栋|这座|在哪|几级|什么年代)/.test(q)?context:null
+ if(found.length>1)return ['请一次问一栋建筑。',null]
+ if(x&&x[0]===42&&/故事|讲讲|介绍/.test(q)&&!/拆|传闻|谁|设计|传说/.test(q))return ['在鄱阳街、洞庭街与兰陵路围合的街角，巴公房子的名录年代是1910年。1993年，它成为武汉首批一级优秀历史建筑之一，2021年又列为省级文物保护单位。',x]
+ if(!x||/拆|毁|炸|死亡|去世|出生|翻修|改造|房价|入住|建造者|建材|外墙|建成|开业|票|开放|建筑师|楼层|几层|设计|传说|主人|故事|造价|电话|酒店|风格|产权|营业|面积|高度|身高|几点|谁|创办|原因|多高|怎么去|公交|地铁|路线|用途|施工|竣工|传闻|命名|停车|哪国|最早|曾经|颜色/.test(q))return ['暂无确切资料。可问名录地址、年代、保护级别或公布年份。',x]
+ let key=q.replace(new RegExp(x[6]),'')
+ if(key.length>5&&!/介绍|什么|哪里|哪儿|哪年|哪条|何时|地方|位置|坐落|地址|年代|年|时间|路|保护|级|公布|说说|文保|何处|门牌|历史|在哪|多老|多久/.test(key))return ['暂无确切资料。',x]
+ return [x[1]+'，名录年代为 '+x[2]+' 年。登记地址为'+x[3]+'。属于'+x[4]+'级文物保护单位，公布年份为 '+x[5]+' 年。',x]
+}
+function ask(q){if(!q)return say('请输入问题');let [a,x]=answer(q,last);last=x;historyRows.unshift({q,a,x});go(1)}
+function speak(){if(!window.speechSynthesis)return say('当前浏览器不支持朗读');speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(historyRows[0]?.a||answer('巴公房子')[0]);u.lang='zh-CN';speechSynthesis.speak(u)}
+function listen(){let R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R)return say('请换用支持语音的 Chrome 或 Edge，也可直接打字');let r=new R();r.lang='zh-CN';r.onerror=()=>say('未识别，请检查权限和网络或打字');r.onresult=t=>ask(t.results[0][0].transcript);r.start();say('请说出建筑名和问题')}
+function view(i){
+if(i===1)return '<div class="cols">'+box('您想去哪里？','<form onsubmit="event.preventDefault();ask(v(\'q\'))">'+field('建筑与问题','q','巴公房子在哪条街？')+'<button class="primary">查询</button></form>'+btn('语音提问','listen()')+btn('朗读答案','speak()')+'<hr>'+list.map((x,j)=>btn(x[1].replace('汉口',''),"ask(list["+j+"][1])")).join(''))+box('街巷回答',(historyRows.length?historyRows:[{q:'示例 · 巴公房子的年代？',a:answer('巴公房子')[0],x:list[0]}]).map(t=>line('<b>'+e(t.q)+'</b><p>'+e(t.a)+'</p>'+(t.x?source(t.x):'')+(t.a.includes('1993')?'　<a href="https://www.wuhan.gov.cn/sy/whyw/202205/t20220525_1976737.shtml" target="_blank" rel="noreferrer">市政府 · 巴公房子复活记</a>':''))).join(''))+'</div>'
+if(i===2)return '<div class="cols">'+list.map(card).join('')+'</div>'
+if(i===3)return box('按路名找建筑',['鄱阳街','中山大道','青岛路','南京路','一元路','车站路','解放大道','江汉路'].map(s=>line('<b>'+s+'　</b>'+list.filter(x=>x[3].includes(s)).map(x=>btn(x[1],"ask('"+x[1]+"在哪');")).join(''))).join(''))
+if(i===4)return box('名录年代 · 从早到晚',[...list].sort((a,b)=>a[2].localeCompare(b[2])).map(x=>line('<mark>'+x[2]+'</mark>　'+x[1]+'　'+source(x))).join(''))
+return box('江岸区文物保护单位名录','<p>武汉市江岸区政府公开资料。地址按名录转述，年代与公布年份分列，不把年代当作确切竣工时间。</p>'+list.map(x=>line(x[1]+'　'+source(x))).join(''))}
+window.core={answer}
+
+go(1)
+</script></html>

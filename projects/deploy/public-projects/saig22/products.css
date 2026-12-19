@@ -1,0 +1,55 @@
+#art.bag{padding:0;overflow:hidden;background:#e9e2d6}
+#art.bag:before,#art.bag:after{display:none}
+#art.bag canvas{width:100%;height:auto;max-width:510px;margin:0;outline:none;box-shadow:none}
+#art.magnet{padding:10% 6%;background:linear-gradient(124deg,#e3e5e1,#c2c6c2 50%,#d4d6d1)}
+#art.magnet canvas{width:67%;transform:rotate(-4deg);box-shadow:none;filter:drop-shadow(1px 2px 0 #5e574b) drop-shadow(1px 2px 0 #36342f) drop-shadow(6px 12px 9px #19171244)}
+#dieOptions{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}
+#dieOptions button{font-size:14px;padding:12px 0;display:grid;justify-items:center;gap:6px}
+#dieOptions [aria-pressed=true]{background:#143d36;color:white}
+#pan{width:100%;display:block;min-width:10px;accent-color:#153e35;padding:0;margin:12px 0 20px}
+#panLabel{font-size:14px}
+#pdf,#proof,#knife{margin:3px 6px 3px 0;padding:10px 14px}
+#pdf{display:block}
+#measure{font-size:13px}
+[hidden]{display:none!important}
+.card .media canvas{aspect-ratio:1.48}
+#art canvas{height:auto}
+
+#art,#art.bag,#art.magnet{padding:0;background:#ede7d9;border-radius:8px;overflow:hidden}
+#art canvas,#art.bag canvas,#art.magnet canvas{width:100%;margin:0;max-width:none;box-shadow:none;filter:none;transform:none;outline:none}
+#art.bag,#art.magnet{width:min(100%,610px);justify-self:center}
+#art{align-self:start}
+#studio{margin:8px 0 15px}
+#inks span{order:1;color:#61665b;font-size:12px}
+.card .body .see{float:right;color:#14483e;font-weight:bold;font-size:13px;padding:2px 0 4px 10px;background:none;border:none}
+.setting,#surfaces{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.setting{margin:14px 0}
+#surfaces{gap:5px}
+.setting strong{margin-right:5px;font-size:14px}
+#surfaces button{padding:7px 11px;font-size:13px}
+#surfaces button[aria-pressed=true]{background:#183d35;color:white}
+#studio .spot,#backgroundPicker{width:27px;height:27px;border-radius:50%;padding:0;flex:none;min-width:0;border:1px solid #19150422}
+#backgroundPicker{order:1;overflow:hidden;cursor:pointer}
+#backgroundPicker::-webkit-color-swatch-wrapper{padding:0}
+#backgroundPicker::-webkit-color-swatch{border:none;border-radius:50%}
+#studio .spot[aria-pressed=true]{outline:1.8px solid #163e35;outline-offset:2px}
+#transparent{padding:10px 12px}
+#proof{font-size:14px;color:#153d33;border:1px solid #86a197;background:#fffdf6}
+@media(min-width:901px){#art{position:sticky;top:16px}}
+@media(max-width:460px){.setting{gap:8px}#surfaces button{padding:7px 8px}#studio .spot,#backgroundPicker{width:25px;height:25px}}
+
+
+#framing label{display:grid;grid-template-columns:4.5em 1fr 3.6em;align-items:center;gap:8px;font-size:14px}
+#framing input[type=range]{padding:0;accent-color:#153e35;min-width:0;width:100%;margin:4px 0;height:28px}
+#framing output{text-align:right;font-size:13px;font-variant-numeric:tabular-nums}
+#framing small{font:12px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:0;color:#5c6862}
+#centerCrop{padding:3px 10px;font-size:13px}
+
+
+#lettering{margin:4px 0 14px;gap:7px}
+#lettering button{padding:6px 17px;font-size:15px}
+#lettering button[aria-pressed=true]{background:#173e36;color:#fff}
+#typeStatus{color:#806249;font-size:12px}
+
+#inks button[value=none]{padding:5px 9px;font-size:13px}
+#inks button[value=none][aria-pressed=true]{background:#153e35;color:white}

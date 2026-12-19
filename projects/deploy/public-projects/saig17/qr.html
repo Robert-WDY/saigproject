@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陶仙居 · 手机扫码入口</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fbf7ed;color:#153d33;font:18px/1.5 "Microsoft YaHei",system-ui,sans-serif;text-align:center}
+body:before{display:block;content:'';height:20px;background:repeating-linear-gradient(90deg,#174d40 0 34px,#ffd98d 34px 68px)}
+main{max-width:1360px;margin:auto;padding:clamp(18px,6vh,66px) 3vw}
+h1{font-size:clamp(26px,3vw,42px);margin:0 0 6px}p{color:#525f56;margin:0 0 30px}
+section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+a{color:inherit;text-decoration:none}
+.card{display:grid;justify-items:center;align-content:start;padding:clamp(12px,1.5vw,24px);background:#fff;border-radius:22px;border:1px solid #e0d9ca;box-shadow:0 4px 14px #79602909}
+.card:focus-visible{outline:3px solid #b83a20}
+h2{margin:0 0 4px;font-size:clamp(23px,2vw,30px)}
+span{font-size:clamp(15px,1.2vw,18px);color:#5d615b}
+img{width:100%;max-width:310px;aspect-ratio:1;display:block;margin:10px 0}
+b{border-radius:12px;background:#125443;color:white;width:100%;padding:12px}
+.card:first-child b{background:#b83a20}
+footer{margin:28px 0 0;font-size:16px;color:#695038}
+@media(max-width:960px){section{grid-template-columns:repeat(2,minmax(0,1fr));max-width:660px;margin:auto}main{padding-top:22px}p{margin-bottom:18px}}
+@media(max-width:560px){body:before{height:12px}section{gap:10px}.card{padding:12px 6px 7px;border-radius:16px}h2{font-size:20px}span{font-size:13px}img{margin:3px 0}b,p{font-size:15px}footer{font-size:14px;margin-top:18px}}
+@media print{body:before{height:0}section{grid-template-columns:1fr 1fr}main{padding:0}.card{padding:10px}img{max-width:54mm;margin:0}b{color:#113b31;background:white!important}}
+</style>
+<main><h1>陶仙居鱼籽炸酱面</h1><p>微信扫一扫，或点击下方卡片直接进入</p>
+<section aria-label="手机扫码入口">
+<a class="card" href="./?table=8"><h2>顾客点单</h2><span>看图选菜 · 可换桌</span><img src="qr.png" alt="桌8点单二维码"><b>打开菜单</b></a>
+<a class="card" href="./?table=8&amp;large=1"><h2>简洁大字版</h2><span>大字菜单 · 一键加菜</span><img src="qr-large.png" alt="桌8大字版二维码"><b>打开大字版</b></a>
+<a class="card" href="./store"><h2>店主后台</h2><span>管理菜品 · 生成桌码</span><img src="qr-store.png" alt="店主后台二维码"><b>管理菜单</b></a>
+<a class="card" href="./kitchen"><h2>后厨接单</h2><span>查看新单 · 通知取餐</span><img src="qr-kitchen.png" alt="后厨接单二维码"><b>查看订单</b></a>
+</section>
+<footer>点单默认桌8，可换桌。公开演示，不收款、不出餐，请勿填写个人信息。</footer></main></html>

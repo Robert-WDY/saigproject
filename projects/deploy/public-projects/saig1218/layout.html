@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAIG · 作品目录</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5vw 60px;max-width:1230px;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif;background:#f7f6f1;color:#172f2c}header,nav,h2,aside{display:flex;align-items:center}header{justify-content:space-between;padding:40px 0 28px}strong,small,span{font:600 14px ui-monospace,monospace;color:#106e60;letter-spacing:.06em}h1{margin:12px 0 8px;font:700 clamp(32px,4vw,54px)/1.25 Georgia,SimSun,serif}header p{margin:0;color:#516560}aside{flex-direction:column;color:#52605b;font-size:13px}img{width:118px;height:118px}nav{gap:6px;flex-wrap:wrap;padding:14px 0;border-block:1px solid #c8d5cc}button,input{font:inherit;border-radius:9px;padding:8px 13px;border:none;color:inherit;background:none;cursor:pointer;font-size:15px}button:hover{background:#e1ebe4}button[aria-pressed=true]{background:#10594f;color:white}input{margin-left:auto;width:205px;cursor:text;border:1px solid #ccd6cd;background:white}h2{font-size:21px;gap:12px;margin:32px 0 12px}small{border-right:1px solid #b3c9c1;padding-right:12px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}a{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:baseline;text-decoration:none;color:inherit;background:white;border:1px solid #dce2da;border-radius:14px;padding:20px}a:hover,a:focus-visible{border-color:#106e60;background:#f3fcf8}b{font-size:18px}i{font:20px system-ui;color:#176252;grid-area:1/3}a p{grid-column:2/4;margin:0;color:#516560;font-size:14px}footer{margin-top:40px;color:#516560;font-size:14px}[hidden]{display:none!important}
+@media(max-width:990px){.grid{grid-template-columns:repeat(2,1fr)}input{width:100%}}
+@media(max-width:660px){header{padding:26px 0 20px}aside{display:none}header p{font-size:14px}nav{display:grid;grid-template-columns:repeat(3,1fr)}button{padding:9px 0;font-size:14px}input{grid-column:1/-1;font-size:16px}.grid{grid-template-columns:1fr;gap:9px}a{padding:15px;gap:3px 10px}h2{margin:24px 0 10px}b{font-size:17px}}
+</style>
+<header><div><strong>SAIG　/　2026.12.18</strong><h1>江岸作品目录</h1><p>22 个互动作品，选题后在新窗口体验。</p></div><aside><img src="qr.png" alt="本页二维码">扫码用手机打开</aside></header>
+<nav aria-label="作品筛选">@@nav<input type="search" aria-label="搜索题号或关键词" placeholder="搜索题号或关键词"></nav>
+<main>@@content</main><p id="none" hidden>没有找到作品，试试题号或更短的关键词。</p>
+<footer>现场演示请使用虚构信息和授权素材。模拟支付及模拟发送仅供体验。</footer>
+<script>
+const input=document.querySelector('input'), buttons=[...document.querySelectorAll('button')];
+function show(group){
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===group));
+ let count=0;
+ document.querySelectorAll('section').forEach(s=>{
+  let n=0;
+  s.querySelectorAll('a').forEach(a=>{
+   a.hidden=(group!=='0'&&group!==s.dataset.id)||!a.textContent.toLowerCase().includes(input.value.toLowerCase().trim());
+   if(!a.hidden)n++;
+  });
+  s.hidden=!n;count+=n;
+ });
+ document.querySelector('#none').hidden=!!count;
+}
+buttons.forEach(b=>b.onclick=()=>{input.value='';show(b.dataset.id)});
+input.oninput=()=>show('0')
+</script></html>

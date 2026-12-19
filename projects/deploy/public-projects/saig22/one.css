@@ -1,0 +1,88 @@
+body:has(#free[open]){overflow:hidden}
+#free{inset:0;margin:0;width:100vw;height:100dvh;max-width:100%;max-height:100dvh;padding:0;border-radius:0;background:#f6f5ef;color:#213e38;font-size:14px}
+#free .studioTop,#free .studioBrand,#free .deliver,#free #views,#free .toolsA,#free .underCanvas{display:flex;align-items:center;gap:6px}
+#free .studioTop{position:sticky;top:0;z-index:6;justify-content:space-between;padding:12px 24px;background:#fffef9;border-bottom:1px solid #dedfd6}
+#free .studioBrand,#free .deliver{min-width:155px}
+#free .deliver{justify-content:flex-end;gap:1px}
+#free h2{font-size:21px}
+#free h3{font:600 16px/1.5 "Microsoft YaHei",sans-serif}
+#free button,#free .import,#free summary{font-size:14px;border:0;border-radius:7px;padding:8px 12px;line-height:1.5;cursor:pointer}
+#free button:not(.primary){background:transparent;color:#29483e}
+#free button:hover:not(:disabled),#free summary:hover{background:#e6ece4;color:#1b392b}
+#free #leaveFree,#free #undoFree,#free #redoFree{font:24px/1 Arial;padding:6px 9px}
+#free #leaveFree{font-size:30px}
+#free #modes,#free #views,#free #filters{margin:0;border-radius:10px;display:flex;gap:3px;padding:4px;background:#eeefe9}
+#free #modes button{padding:7px 20px}
+#free #modes [aria-pressed=true],#free #views [aria-pressed=true],#free #filters [aria-pressed=true]{background:white;color:#133e33;box-shadow:0 1px 4px #19382e1f;font-weight:bold}
+#free #exportPDF,#free #moreExports summary{background:#17473c;color:#fff;padding:10px 15px}
+#free #exportPDF{border-radius:7px 0 0 7px}
+#free #moreExports{position:relative}
+#free #moreExports summary{border-radius:0 7px 7px 0;list-style:none;padding:10px}
+#moreExports>div{position:absolute;right:0;top:46px;background:#fff;border-radius:10px;padding:6px;width:182px;box-shadow:0 5px 22px #1d422427}
+#moreExports button{width:100%;text-align:left}
+#free .freeLayout{display:grid;grid-template-columns:clamp(245px,23vw,360px) minmax(0,1fr) clamp(266px,24vw,350px);gap:0;margin:0;min-height:calc(100dvh - 74px)}
+#free .pool,#free #properties{background:#fffef9;padding:22px;border-right:1px solid #dfdfd7}
+#free #properties{border-left:1px solid #dfdfd7;border-right:0}
+#free .import{background:#eaf0e9;color:#164236;font-size:13px}
+#free input:not([type=range]),#free textarea,#free select{background:#fafaf7;border:1px solid #dadfd4;border-radius:7px;font-size:14px;padding:9px 10px;width:100%;margin:6px 0 12px}
+#free #assetQuery{margin:14px 0}
+#free #shelf{max-height:calc(100dvh - 220px)}
+#free #shelf h4{font-size:13px;color:#6e796e;margin:12px 0 8px;font-weight:500}
+#free #shelf button:not(.removeAsset){padding:0 0 6px;font-size:13px;text-align:left;cursor:grab}
+#free #shelf img{margin:0 0 5px;aspect-ratio:1.45;height:auto;object-fit:cover;border-radius:6px}
+#free #shelf .userAsset img{object-fit:contain}
+#free .desk{padding:20px 3vw;display:flex;flex-direction:column;align-items:stretch}
+#free #workpad{margin:auto 0;padding:6%;min-height:300px;background:none}
+#free #surface{max-width:100%;max-height:calc(100dvh - 325px);box-shadow:0 10px 38px #30372c12;filter:none;outline:1px solid #d8d9cf;background:repeating-conic-gradient(#fff 0% 25%,#f5f5f3 0% 50%) 0 0 / 22px 22px}
+#free #workpad.scene #surface{cursor:default;max-height:calc(100dvh - 250px);background:#fff}
+#free #workpad.drop #surface{outline:3px dashed #45826e}
+#free #hint{background:transparent;color:#65786e;font-size:15px}
+#hint:before{content:'＋';display:block;font-size:32px}
+#free .underCanvas{justify-content:center;color:#67756d;gap:15px}
+#free #exportPhoto,#free #addText{background:#fff;border:1px solid #dce1d8}
+#free #freeInfo{text-align:center;font-size:13px}
+#free #freeShapes{justify-content:center}
+#free #freeShapes [aria-pressed=true],#free #freeFields [aria-pressed=true],#free .layerRow [aria-pressed=true]{background:#e1eee5;color:#153b2e}
+#free #delLayer,#free #emptyBoard{color:#a33d28;font-size:13px}
+#free #layerList:empty:after{content:"选择图片或添加文字后，可在这里调整大小和旋转角度。";display:block;font-size:14px;color:#758074;margin:15px 0 24px}
+#free #freeFields label{margin:9px 0}
+#free #moreLayers,#free #freeFields details{margin-top:16px;border-top:1px solid #deded6;padding-top:8px}
+#free #moreLayers summary,#free #freeFields summary{padding-left:0;color:#527163}
+#free #layerOps{margin:8px 0 15px}
+#free #layerOps button{background:#efefeb}
+#free #filters button{flex:1}
+#free #postFields label,#free #sceneFields label{display:block;margin-top:9px}
+@media(max-width:940px){
+ #free .freeLayout{display:flex;flex-direction:column}
+ #free .studioTop{padding:8px 12px;flex-wrap:wrap}
+ #free #modes{order:3;flex-basis:100%;justify-content:center}
+ #free #modes button{flex:1;padding:5px}
+ #free .studioBrand,#free .deliver{min-width:0}
+ #free #exportPDF,#free #moreExports summary{padding:7px 10px}
+ #free .pool,#free #properties,#free .desk{padding:12px 16px}
+ #free #shelf{max-height:125px}
+ #free #shelf .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #free #shelf h4{margin:0 0 4px}
+ #free .pool{display:grid;grid-template-columns:1fr 42%;gap:6px 10px;align-items:center}
+ #free #assetQuery{margin:0}
+ #free #shelf{grid-column:1/-1}
+ #free #workpad{min-height:185px;padding:4%}
+ #free #surface,#free #workpad.scene #surface{max-height:34dvh}
+ #free .toolsOne{gap:5px}
+ #free #views button,#free #addText{padding:6px 8px;font-size:13px}
+ #free #undoFree,#free #redoFree{padding:5px;font-size:21px}
+ #free #properties{padding-bottom:40px}
+ #free #freeInfo{margin:0}
+ #free .desk{gap:7px}
+ #free #moreExports>div{z-index:10}
+}
+
+#free img.floatingPic{position:fixed;pointer-events:none;z-index:99;transform:translate(-50%,-50%);width:82px;height:auto;opacity:.8;margin:0}
+#free #shelf button,#free #shelf img{user-select:none;-webkit-touch-callout:none}
+#free #freeFields input[type=range]{min-width:0;width:100%}
+#free #freeFields input[type=color]{height:38px;padding:5px}
+#free #surface{cursor:grab}
+#free #surface:active{cursor:grabbing}
+#free #workpad.scene #surface{cursor:default}
+#free #moreExports summary::-webkit-details-marker{display:none}
+#free #postAlert{color:#ae3926}#free #postAlert:empty{display:none}#free #workpad:has(#hint:not([hidden])) #surface{cursor:pointer}

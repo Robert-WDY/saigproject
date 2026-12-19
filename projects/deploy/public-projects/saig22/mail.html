@@ -1,0 +1,11 @@
+<section id="mail">
+<div class="row"><h3>收件信息</h3><button type="button" id="clearMail">清空收件信息</button></div>
+<p>可全部留白手写。每张单独填写，仅在本页保留，下载后会印在背面。</p>
+<div class="mailPair">
+<label>收件人<input id="recipient" autocomplete="off" maxlength="16" placeholder="姓名" aria-describedby="mailError"></label>
+<label>邮政编码<input id="postcode" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{6}" placeholder="6 位数字" aria-describedby="mailError"></label>
+</div>
+<label>收件地址<textarea id="address" rows="2" maxlength="48" autocomplete="off" placeholder="省市区、街道、门牌号，最多 48 字" aria-describedby="mailError"></textarea></label>
+<div id="mailError" role="alert"></div>
+<label for="words">给收件人的话</label><textarea id="words" rows="3" maxlength="75" autocomplete="off" placeholder="可留白手写。每行 15 字，最多 5 行。"></textarea>
+</section>

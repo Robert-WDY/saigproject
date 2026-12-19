@@ -1,0 +1,129 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; base-uri 'none';form-action 'none'">
+<title>蜂鸟 · 搭建进度</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#172b44;font:15px/1.55 'Microsoft YaHei',sans-serif}button,select,label.btn{font:inherit;cursor:pointer;border:0;background:#134aba;color:white;border-radius:10px;padding:10px 14px;font-weight:600;text-align:center;display:inline-block}button:hover,.btn:hover{filter:brightness(.93)}button,select,label.btn{min-height:42px}header{background:#122945;color:white;padding:17px max(16px,calc((100vw - 1150px)/2))}header b{font-size:21px;letter-spacing:1px}header b span{color:#ffca4b}select{background:#25415e;font-size:14px}main{max-width:1182px;margin:auto;padding:19px 16px}h1,h2,p{margin:0}h1{font-size:26px;letter-spacing:.03em}h2{font-size:19px}.row,.tools{display:flex;align-items:center;justify-content:space-between;gap:8px}.tools{justify-content:flex-start;flex-wrap:wrap;margin:16px 0}small,.note{font-size:13px;color:#5b7085}.summary{padding:18px 22px;background:white;border:1px solid #e0e6ef;border-radius:16px;margin:16px 0 8px}.summary b{display:block;font:700 28px/1.25 Arial}.summary .row>div{flex:1}.track{display:flex;margin:14px 0 0;overflow:hidden;border-radius:6px;background:#d9e2ed;height:9px}.track i{display:block}.ok{color:#0a765c;background:#dcf4ed}.bad{color:#a73d15;background:#ffe9d7}.miss{background:#ecf0f5;color:#41566c}.tools button{background:white;color:#475a73;border:1px solid #dbe4eb}.tools button.active{background:#142d4e;color:white}.tools input{margin-left:auto;border:1px solid #dbe4eb;font:inherit;border-radius:8px;padding:10px;width:220px}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:white;border-radius:15px;border:1px solid #dce5ed;padding:15px;min-width:0}.card b{font-size:16px}.badge{padding:3px 8px;border-radius:6px;font-size:13px;font-weight:bold}.visuals{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:11px 0}.pic{background:#eef2f6;aspect-ratio:1.6;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border-radius:8px;color:#657b91}.pic img{width:100%;height:100%;object-fit:cover;position:absolute}.pic span{position:absolute;bottom:4px;left:4px;color:white;background:#172940ba;padding:1px 6px;border-radius:4px;font-size:12px}.actions{display:flex;gap:8px;margin-top:12px}.actions>*{flex:1}.sub{background:#eaf0fa;color:#284c83}input[type=file]{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}dialog{width:min(640px,94vw);border:none;border-radius:16px;padding:18px;color:inherit}dialog::backdrop{background:#0f284499;backdrop-filter:blur(4px)}.close{padding:4px 13px;background:#edf1f6;color:#20324b}dialog .visuals{grid-template-columns:1fr 1fr}dialog .pic img{object-fit:contain}.line{padding:12px 0;border-bottom:1px solid #dde5eb}.tip{padding:10px;background:#fff4dc;color:#784e1d;font-size:13px;border-radius:7px;margin-top:10px}#msg{color:#914411}footer{text-align:center;padding:20px;color:#607589}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#162c49;color:white;padding:11px 17px;border-radius:11px;z-index:5;width:max-content;max-width:92vw}
+@media(max-width:940px){#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#cards{grid-template-columns:1fr}.summary{padding:13px}.summary b{font-size:23px}main{padding:14px 12px}h1{font-size:21px}header b{font-size:18px}.tools{gap:5px}.tools button{font-size:14px;padding:8px 10px}.tools input{width:100%}.card{padding:14px}dialog .visuals{grid-template-columns:1fr}dialog .pic{max-height:25vh;aspect-ratio:auto;height:24vh}dialog .actions{flex-wrap:wrap}dialog .actions>*{flex:auto}header{padding:12px}select{padding:9px}}
+</style>
+<header class=row><b><span>◢</span> 蜂鸟搭建</b><select id=mode aria-label="项目模式"><option value=demo>样例项目 · 演练</option><option value=field>现场项目 · 本机</option></select></header>
+<main><div class=row><div><h1>江岸创意市集</h1><small>4 个区域 · 24 个点位 · 仅本机保存</small></div><button id=export>导出进度表</button></div>
+<div id=msg role=status></div><div id=summary class=summary></div><div class=tools id=tools></div>
+<div id=cards></div><footer>照片仅用于本项目 · 表格只含进度，无照片</footer></main>
+<dialog id=detail></dialog><div id=toast hidden role=status></div>
+<script>
+const $=id=>document.getElementById(id),statusNames=['缺项','已完成','不符待核'],classes=['miss','ok','bad']
+const colors=['#0c7680','#ce4628','#684da6','#2471cd','#b94270','#197b4d']
+const points=Array.from({length:24},(_,i)=>({i,id:'ABCD'[Math.floor(i/6)]+'0'+(i%6+1),area:['入口广场','主舞台','文创展区','服务街区'][Math.floor(i/6)],name:['迎宾门头','签到台','导向墙','灯箱装置','合影背景','咨询台'][i%6]}))
+function canvas(w=800,h=500){let c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function design(i,variant='normal'){
+ let c=canvas(),g=c.getContext('2d'),color=colors[(i+(variant==='wrong'?3:0))%6]
+ function rect(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
+ function type(s,x,y,size,col='white'){g.fillStyle=col;g.font='bold '+size+'px Arial,"Microsoft YaHei"';g.fillText(s,x,y)}
+ rect(0,0,800,500,'#dfe7ec');rect(0,395,800,105,'#b8babe')
+ for(let x=0;x<800;x+=100)rect(x,0,2,395,'#ced5d9')
+ rect(96,420,620,19,'#999ea7')
+ if(variant!=='absent'){
+  rect(110,55,590,367,color);rect(122,68,565,342,color)
+  rect(130,74,525,4,'#ffffff88')
+  type(points[i].id,150,192,94);type(points[i].area+'   /   '+points[i].name,154,248,34)
+  g.fillStyle='#ffcd52';g.beginPath();g.arc(572,160,65,0,Math.PI*2);g.fill()
+  if(i%6===0){rect(227,273,335,150,'#dfe7ec')}
+  else if(i%3===1){rect(240,308,350,123,'white');rect(240,307,350,14,'#ffcb4c');type('JIANGAN',293,388,49,color)}
+  else {for(let x=144;x<640;x+=111)rect(x,302,79,67,'#ffffff90')}
+ }
+ g.fillStyle='#395544';for(let x of [48,755]){g.beginPath();g.ellipse(x,325,39,68,0,0,7);g.fill();rect(x-27,371,54,56,'#936954')}
+ return c
+}
+function grid(img){
+ let c=canvas(16,10),g=c.getContext('2d')
+ g.fillStyle='white';g.fillRect(0,0,16,10);g.imageSmoothingQuality='high';g.drawImage(img,0,0,16,10)
+ return [...g.getImageData(0,0,16,10).data].filter((v,k)=>k%4!==3)
+}
+function compare(a,b){
+ let x=grid(a),y=grid(b),sum=0,n=0
+ for(let j=0;j<x.length;j+=3){
+   const d=(Math.abs(x[j]-y[j])+Math.abs(x[j+1]-y[j+1])+Math.abs(x[j+2]-y[j+2]))/3
+   const delta=[0,1,2].map(k=>x[j+k]-y[j+k]);sum+=d;if(d>48||Math.max(...delta)-Math.min(...delta)>42)n++
+ }
+ let diff=sum/160,area=n/160
+ return {s:diff>29||area>.17?2:1,diff:+diff.toFixed(1),areaDiff:+(area*100).toFixed(1)}
+}
+const jpeg=c=>c.toDataURL('image/jpeg',.88)
+const loadImg=src=>new Promise((ok,no)=>{const img=new Image;img.onload=()=>ok(img);img.onerror=()=>no(Error('图片无法解码，请用 JPEG 或 PNG。'));img.src=src})
+async function compress(f){
+ if(!f||!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>20*1024*1024)throw Error('请使用 20 MB 以内 JPEG、PNG 或 WebP。')
+ let u=URL.createObjectURL(f)
+ try{let img=await loadImg(u),s=Math.min(1,1200/Math.max(img.width,img.height));if(img.width<80||img.height<80)throw Error('图片过小，请重拍。')
+ let c=canvas(Math.round(img.width*s),Math.round(img.height*s)),g=c.getContext('2d')
+ g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);return jpeg(c)
+ }finally{URL.revokeObjectURL(u)}
+}
+let db,rows=[],mode='demo',q='',filter=-1,timer,writing=false
+function notify(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3400)}
+function openDB(){return new Promise(resolve=>{
+ try{let r=indexedDB.open('humming28.v1',1)
+ r.onupgradeneeded=()=>r.result.createObjectStore('records')
+ r.onsuccess=()=>{db=r.result;resolve()};r.onerror=()=>resolve()}catch{resolve()}
+})}
+function data(key,value){
+ return new Promise((resolve,reject)=>{
+ if(!db)return reject(Error('无法访问本机存储'))
+ let tx=db.transaction('records',value?'readwrite':'readonly'),table=tx.objectStore('records')
+ let req=value?table.put(value,key):table.get(key)
+ tx.oncomplete=()=>resolve(req.result);tx.onabort=()=>reject(Error('本机存储失败，请检查空间和权限。'))
+ })
+}
+async function init(){
+ $('mode').disabled=true;$('export').disabled=true;mode=$('mode').value;filter=-1;q='';$('cards').innerHTML=''
+ rows=await Promise.all(points.map(async p=>{
+  let r=db?await data(mode+p.id):null
+  if(r)return r
+  let ref=design(p.i),sample=mode==='demo'&&p.i>1&&p.i<18,photo=sample?design(p.i,p.i%5===2?'wrong':'normal'):null
+  return {...p,ref:jpeg(ref),pic:photo?jpeg(photo):'',when:photo?'样例记录':'',...(photo?compare(ref,photo):{s:0})}
+ }))
+ $('mode').disabled=false;$('export').disabled=false
+ $('msg').textContent=db?'':'浏览器不支持存储，仅可临时预览。'
+ draw()
+}
+function imgs(r){return '<div class=visuals><div class=pic><img src="'+r.ref+'"><span>效果图</span></div><div class=pic>'+(r.pic?'<img src="'+r.pic+'"><span>'+(r.when==='样例记录'?'模拟现场':'打卡照片')+'</span>':'等待打卡')+'</div></div>'}
+function input(i,kind,text,cls=''){return '<label class="btn '+cls+'">'+text+'<input type=file data-i="'+i+'" data-kind="'+kind+'" accept="image/*" '+(kind==='camera'?'capture="environment"':'')+'></label>'}
+function cards(){
+ $('cards').innerHTML=rows.filter(r=>(filter===-1||filter===r.s)&&(r.id+r.name+r.area).includes(q.toUpperCase().trim())).map(r=>'<section class=card data-id="'+r.id+'"><div class=row><b>'+r.id+'　'+r.name+'</b><span class="badge '+classes[r.s]+'">'+statusNames[r.s]+'</span></div><small>'+r.area+'　·　'+(r.when||'暂无照片')+'</small>'+imgs(r)+'<div class=actions>'+input(r.i,'camera',r.pic?'重拍打卡':'拍照打卡')+'<button class=sub onclick="detailOf('+r.i+')">详情 / 相册</button></div></section>').join('')||'<p>没有符合条件的点位。</p>'
+}
+function draw(){
+ let count=[0,1,2].map(s=>rows.filter(r=>r.s===s).length),rate=(100*count[1]/rows.length).toFixed(1)
+ $('summary').innerHTML='<div class=row>'+[rate+'%',count[1],count[0],count[2]].map((v,i)=>'<div><small>'+['完成率','已完成','缺项','不符待核'][i]+'</small><b>'+v+'</b></div>').join('')+'</div><div class=track><i style="background:#159378;width:'+rate+'%"></i><i style="background:#ef8846;width:'+100*count[2]/24+'%"></i></div>'
+ $('tools').innerHTML=[-1,1,0,2].map(s=>'<button class="'+(filter===s?'active':'')+'" onclick="filter='+s+';draw()">'+(s<0?'全部':statusNames[s])+'</button>').join('')+'<input id=search placeholder="查区域、名称或编号">'
+ $('search').value=q;$('search').oninput=e=>{q=e.target.value;cards()};cards()
+}
+function detailOf(i){
+ const r=rows[i],d=$('detail')
+ d.innerHTML='<div class=row><h2>'+r.id+'　'+r.name+'</h2><button class=close onclick="this.closest(\'dialog\').close()">×</button></div>'+imgs(r)+'<div class="line row"><b>'+statusNames[r.s]+'</b><small>'+r.area+'　'+(r.when||'尚无打卡')+'</small></div><p class=line>'+(r.pic?'平均色差 '+r.diff+' / 255　·　明显变化区域 '+r.areaDiff+'%':'请正对主体，参照效果图构图后横屏拍摄。')+'</p><div class=tip>平均通道差大于 29 或变化区域超过 17% 标为不符。仅供初筛，请人工核对。更新效果图会重新比较已有照片。</div><div class=actions>'+input(i,'camera','拍照打卡')+input(i,'album','相册打卡','sub')+input(i,'reference','换效果图','sub')+'</div>'
+ if(!d.open)d.showModal()
+}
+document.addEventListener('change',async e=>{
+ let el=e.target
+ if(el.type!=='file'||!el.files[0]||writing)return
+ let r={...rows[+el.dataset.i]},ref=el.dataset.kind==='reference',d=$('detail')
+ writing=true;$('mode').disabled=true;$('export').disabled=true
+ try{
+ let url=await compress(el.files[0])
+ if(ref)r.ref=url;else{r.pic=url;r.when=new Date().toLocaleString('zh-CN',{hour12:false})}
+ if(r.pic)Object.assign(r,compare(await loadImg(r.ref),await loadImg(r.pic)))
+ if(db)await data(mode+r.id,r)
+ rows[r.i]=r;draw()
+ if(d.open)d.close()
+ notify(r.id+' · '+(ref?'效果图已更新':statusNames[r.s])+(db?'':' · 仅临时预览'))
+ }catch(ex){if(d.open)d.close();notify(ex.message)}
+ finally{el.value='';writing=false;$('mode').disabled=false;$('export').disabled=false}
+})
+$('mode').onchange=init
+$('export').onclick=()=>{
+ const lines=[['项目','编号','区域','名称','状态','记录时间','平均通道差','明显变化百分比'],...rows.map(r=>[mode==='demo'?'演练':'现场',r.id,r.area,r.name,statusNames[r.s],r.when,r.diff??'',r.areaDiff??''])]
+ const csv=lines.map(a=>a.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='江岸市集-'+(mode==='demo'?'演练':'现场')+'-进度.csv';a.click()
+}
+openDB().then(init)
+</script></html>
+

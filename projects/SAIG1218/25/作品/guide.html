@@ -1,0 +1,15 @@
+<!doctype html><html lang=zh><meta charset=utf-8><title>墨检　/　AI 图片鉴别与标识自查　#25</title><style>@page{size:A4;margin:17mm 18mm}body{font:15px/1.64 "Microsoft YaHei";color:#213939;margin:0}h1,h2{color:#154e47}h1{font-size:30px;border-bottom:3px solid;padding:8px 0 16px}h2{font-size:19px;margin:19px 0 5px}p{margin:6px 0}aside{background:#f1f4ed;padding:14px 16px;margin:15px 0}b{color:#154e47}</style>
+<h1>墨检　/　AI 图片鉴别与标识自查　#25</h1>
+<aside><b>现场入口　</b><a href="https://projects.wuduoyi.cn/saig/25/">https://projects.wuduoyi.cn/saig/25/</a>　　<a href="https://projects.wuduoyi.cn/saig/25/demo/test-20.zip">基础包</a>　<a href="https://projects.wuduoyi.cn/saig/25/mixed/mixed-20.zip">实拍与 AI 对照包</a><br>网页会上传图片到服务器。涉及未公开作品时请先确认授权，或使用离线版。</aside>
+<h2>01　上传陌生图片，先看像素模型</h2>
+<p>批量上传 PNG 或 JPEG，无需登记。网页版单张限 8 MB、1200 万像素。CommFor v13 只分析画面像素。AI 特征分达到 65 为疑似 AI 生成，20 及以下偏向非 AI，其余为证据不足。分数不代表准确率，需结合原图和文件凭证复核。</p>
+<h2>02　对比两组图片，分清画面声明和来源</h2>
+<p><b>实拍与 AI 对照组</b>　点击「载入 20 张对照图」。前两张都是猫，第一张来自 Seedream 评测集，第二张有摄影师记录。两张都没有 AI 文字声明。第 3 张保留了 ChatGPT 的 C2PA 线索。来源按清单和文件指纹匹配，凭证未验签。</p>
+<p><b>基础组</b>　01.jpg 只有画面声明，02.jpg 两者均无，03.png 两者都有，04.jpg 只有隐式标识。四种组合各 5 张。演示来源与标识由程序模拟。</p>
+<h2>03　登记来源，导出核对</h2>
+<p>点击「查看来源」核对原始记录。普通作品请填写作者或平台、原始链接或凭证，逐张核实授权。同来源图片可使用「仅补空白」，保留已填来源和授权。点击「下一张待登记」检查遗漏，再导出 CSV。登记信息保存在当前浏览器。</p>
+<h2>04　下载标识副本并重新上传</h2>
+<p>用 01.jpg 模拟自有生成作品，登记来源、权利状态和模拟服务名称。写入后下载新副本，再次导入核对 Label、ContentProducer 和 ProduceID。保留原文件，已有标识不可覆盖。实际操作仅限有权处理的生成作品。</p>
+<h2>Windows 离线演示</h2>
+<p>准备中英文 OCR 和 Python 3.11–3.14，解压后在目录内运行 python -m pip install -r requirements.txt，再双击「启动.cmd」。模型随包提供。单张限 16 MB、2400 万像素。</p>
+<aside>20 张未登记图片盲测中，模型判断正确 12 张，误判 4 张，另有 4 张证据不足。工具只辅助复核，不证明图片真伪或版权归属，不提供移除标识功能。</aside></html>
