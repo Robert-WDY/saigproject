@@ -9,6 +9,10 @@
 扫码和手动选桌进入同一张餐单。两人修改份数、合并支付，后厨收到一张带备注的单。原单加菜只计新增金额。  
 [前端](static/cart.js) · [后端](commerce.py)
 
+**[T03-18 店主语音记账与备料建议 · 播放演示](https://projects.wuduoyi.cn/t03-video/#18)**  
+先核对自动入账的 18 元，再用测试录音一次补记售面与进货。对照收支图、配方克重和库存，复核次日采购量。  
+[前端](static/book.js) · [后端](book.py)
+
 [顾客和店主同屏体验](https://projects.wuduoyi.cn/t03/try.html) ｜ [店主工作台](https://projects.wuduoyi.cn/t03/) ｜ [一页操作说明](https://projects.wuduoyi.cn/t03/guide.html)
 
 [双手机模拟工作台](https://projects.wuduoyi.cn/t03/try.html?view=platforms) 同时展示两部独立手机。每部手机切换小程序、美团和饿了么时使用自己的券包。小红书和大众点评展示商家图文，可以阅读、点赞、取消赞。店主能看到模拟顾客昵称和互动记录。
