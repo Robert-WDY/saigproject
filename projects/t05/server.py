@@ -246,6 +246,14 @@ class Handler(BaseHTTPRequestHandler):
             parsed=urlsplit(self.path)
             path=parsed.path
             query={k:v[0] for k,v in parse_qs(parsed.query,keep_blank_values=True,max_num_fields=25).items()}
+            if path.startswith("/site-sync/"):
+                import site_inbox
+                require(post and self.server.local and self.headers.get("X-Requested-With")=="Changji" and self.headers.get_content_type()=="application/json" and not self.headers.get("Transfer-Encoding"),"请从任务页提交",403)
+                size=int(self.headers.get("Content-Length",0))
+                require(0<size<=1700000,"请缩小照片",413)
+                data=json.loads(self.rfile.read(size))
+                require(type(data) is dict,"无效请求")
+                return self.respond(site_inbox.handle(path.split("/")[-1],self.headers.get("Authorization","").removeprefix("Bearer "),data))
             if path.startswith("/api/"):
                 require(self.server.local,"此地址仅用于施工打卡",403)
             elif not path.startswith("/crew-api/"):

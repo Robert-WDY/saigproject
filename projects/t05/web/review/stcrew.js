@@ -41,6 +41,7 @@ async function openCode(onlyLink=false){
  }
  if(step!==(onlyLink===true?26:28)||site!==s||signature!==taskSignature())throw Error('项目已更新，请重新生成');
  const fragment='#'+site+'/28/phone~'+btoa(JSON.stringify(params)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+ if(onlyLink==='live')return fragment;
  const url='https://projects.wuduoyi.cn/t05/review/studio.html'+fragment;
  const png=qrImage(url);
  localStorage.setItem(assignmentKey(),JSON.stringify({signature,code}));
@@ -66,7 +67,7 @@ function taskPage(){
  const shots=crewData(),list=assignmentRows(),focus=location.hash.split('~')[2];
  list.sort((a,b)=>Number(b.id===focus)-Number(a.id===focus));
  $('#content').innerHTML=`<div class="stack mobileCrew"><h2>任务 ${taskMobile.code.slice(-6).toUpperCase()}　·　场地 ${site}</h2>
- <p>仅限项目内部验收使用 · 拍全画面和底托。手机只做初筛，须导出后交负责人接收。</p>
+ <p>仅限项目内部验收使用 · 拍全画面和底托。${dropKey?'提交即发送至项目负责人。本站临时中转，最长 8 小时。':'手机只做初筛，须导出后交负责人接收。'}</p>
  ${list.map(r=>{const x=shots[r.id];return '<section class="card">'+captureAB(r,x,true)+'<small>'+spec(r)+' × '+r.q+'　'+(x?E(x.stamp):'未提交')+'</small>'+(x?'<p>'+E(x.reason)+'</p>':'')+'</section>'}).join('')}
  <div class="ops">${btn('导出手机记录','qrDeliver','main')+btn('清空手机记录','qrClear')}</div></div>`;
  for(const el of document.querySelectorAll('[data-pid],[data-album]'))el.onchange=async()=>{
@@ -95,7 +96,15 @@ Object.assign(handlers,{
   const {r,url}=activeCrewPhoto,result=compareAB(r,r.features,await features(url));
   const reason=result.parts.some(v=>v.kind==='fail')?result.reason:'已打卡，待负责人用定稿复核';
   const shots=crewData();shots[r.id]={url,reason,stamp:new Date().toLocaleString('zh-CN',{hour12:false})};
-  localStorage.setItem(crewKey(),JSON.stringify(shots));handlers.close();taskPage();toast(r.id+' · '+reason)
+  localStorage.setItem(crewKey(),JSON.stringify(shots));
+  if(dropKey){
+   try{
+    await inboxRequest('send',dropKey,{spot:r.id,url});
+    shots[r.id].reason='已发送至负责人 · '+reason;
+   }catch(e){shots[r.id].reason='未送达，请重新提交或导出手机记录 · '+e.message}
+   localStorage.setItem(crewKey(),JSON.stringify(shots))
+  }
+  handlers.close();taskPage();toast(r.id+' · '+shots[r.id].reason)
  },
  qrDeliver:()=>{
   const shots=crewData();if(!Object.keys(shots).length)throw Error('请先拍照打卡。');

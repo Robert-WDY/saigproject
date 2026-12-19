@@ -13,7 +13,7 @@ handlers.bundle=()=>{
  <article><span>02　/　${tag}</span><h1>点位与动线</h1>${plan()}<p>以米为单位。现场请复核净空、柱位、消防通道、电源位置和进场条件。此图仅用于沟通布置意向。</p></article>
  <article><span>03　/　${tag}</span><h1>物料与费用明细</h1>${table(['点位','物料与工艺','规格 × 件数','计价量','未税单价','小计 / 元'],rows().map(r=>[r.id,r.name+'<br><small>'+r.material+'</small>',spec(r)+' × '+r.q, r.measure+' '+r.unit,show(r.price),cash(r.sub)]))}
  <p>未税 ¥${cash(t.net)}　　税额（${cfg.tax}%）¥${cash(t.vat)}</p><h2>含税合计　¥${cash(t.gross)}</h2><p>${t.cap}</p><p>以上为本次方案估算，税率按项目假设演算。仅含表内项目，增项需另行确认。${isA()?'导师席台卡暂按 A4 对折计，展开及折后尺寸待签样。':''}复尺、材料打样与报价确认后方可下单。</p></article>`);
- save(site+'-提案.zip',zip({'布置提案.html':html,'点位平面图.svg':plan(),'AI效果示意.jpg':bytes(sceneURL()),'点位清单.csv':pointCSV(),'项目单价.csv':priceCSV(),'基准报价.csv':fileTable(baseline()),'点位坐标与禁放区.csv':coordinatesCSV(),'三表核查.xlsx':new Uint8Array(sheetFile({'报价单':fileTable(baseline()),'价格表':priceCSV(),'点位清单':pointCSV()}))}))
+ save(site+'-提案.zip',zip({'布置提案.html':html,'点位平面图.svg':plan(),'AI效果示意.jpg':bytes(sceneURL()),'点位清单.csv':pointCSV(),'项目单价.csv':priceCSV(),'基准报价.csv':fileTable(baseline()),'点位坐标与禁放区.csv':coordinatesCSV(),'物料制作清单.xlsx':new Uint8Array(sheetFile({'物料清单':pointCSV()})),'客户报价.xlsx':new Uint8Array(sheetFile({'报价单':fileTable(baseline())})),'三表核查.xlsx':new Uint8Array(sheetFile({'报价单':fileTable(baseline()),'价格表':priceCSV(),'点位清单':pointCSV()}))}))
 };
 const pointList=()=>rows().filter(r=>r.id.startsWith('P'));
 const fieldKey=()=>storeKey(site)+'.field';
@@ -74,11 +74,12 @@ function fieldPage(){
  <p class="reason" style="color:${state==='异常'?'#ad3420':'inherit'}">${E(why)}</p>${x&&!stale?verdictRows(x):''}
  <div class="ops"><label class="btn sm">换参考图<input hidden data-ref="${r.id}" type="file" accept="image/*"></label>${uploadRefs[r.id]?btn('恢复参考','refDefault','sm','data-id="'+r.id+'"'):''}
  ${x&&!stale?btn(state==='异常'?'负责人确认完成':'退回整改','approveAB','sm','data-id="'+r.id+'"'):''}${x?btn('删除','erasePhoto','sm','data-id="'+r.id+'"'):''}</div></section>`).join('');
- const nav=`<section class="card"><div class="bar"><div><h2>施工打卡　·　${ownerCopy}</h2><p>选点位 → 拍全景 → 提交。照片仅存于本机，无公开相册。打卡记录可导出交接。</p></div>
- <div class="ops">${btn('生成手机任务码','createTask','main')+btn('本机拍照页','crewAB')+btn('导出进度页','reportAB')+btn('清空本场照片','clearField','sm')}</div></div>
+ const nav=`<section class="card"><div class="bar"><div><h2>施工打卡　·　${ownerCopy}</h2><p>选点位 → 拍全景 → 提交。文件模式仅存本机，支持离线交接。打卡记录可导出交接。</p></div>
+ <div class="ops">${btn('离线交接码','createTask','main')+btn('本机拍照页','crewAB')+btn('导出进度页','reportAB')+btn('清空本场照片','clearField','sm')}</div></div>
  <small>对照主物、主色、数量与可见配件。参考图最多排 12 件，光线和遮挡可能误报。完成表示正面初筛或人工确认，文字、尺寸、结构及隐蔽配件须实查。临时换图只在本页生效。</small>
  <div class="ops op">${btn('一键试验比对','tryField','sm',isA()?'data-mode="red" data-code="P02"':'data-mode="blank" data-code="P01"')}${isA()?btn('载入四张模拟图','simAB','sm')+btn('下载参考与模拟图','fieldZip','sm'):''}${btn('导出手机记录','handOver','sm')}<label class="btn sm">接收手机记录<input type="file" hidden id="mergeField" accept=".json"></label><small>模拟图仅供联验，不能作为现场凭证。</small></div></section>`;
- $('#content').innerHTML=crewOnly?`<div class="stack mobileCrew"><h2>${E(cfg.title)}</h2><p>${ownerCopy}　·　仅存本机</p><h3>点选点位拍照，拍全物料和底座</h3>${list.map(({r,x,state})=>'<section class="card">'+captureAB(r,x,true)+'<small>'+r.where+'　'+r.q+' 件　'+state+(x?'　'+E(x.stamp):'')+'</small></section>').join('')}<div class="ops">${btn('导出手机记录','handOver')+btn('看四项比对','managerAB')}</div></div>`:`<div class="stack">${stats(summary)}${nav}<div class="files">${cards}</div></div>`;
+ $('#content').innerHTML=crewOnly?`<div class="stack mobileCrew"><h2>${E(cfg.title)}</h2><p>${ownerCopy}　·　仅存本机</p><h3>点选点位拍照，拍全物料和底座</h3>${list.map(({r,x,state})=>'<section class="card">'+captureAB(r,x,true)+'<small>'+r.where+'　'+r.q+' 件　'+state+(x?'　'+E(x.stamp):'')+'</small></section>').join('')}<div class="ops">${btn('导出手机记录','handOver')+btn('看四项比对','managerAB')}</div></div>`:`<div class="stack">${stats(summary)}${drawInbox()}${nav}<div class="files">${cards}</div></div>`;
+ if(!crewOnly)addFieldFilters();
  if(!crewOnly)for(const {r} of list){const el=$('#ref'+r.id);renderRef(r).then(url=>el.src=url).catch(()=>el.alt='参考图加载失败')}
  for(const el of document.querySelectorAll('[data-pid],[data-album],[data-ref]'))el.onchange=async()=>{
   if(!el.files.length)return;
