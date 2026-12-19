@@ -34,4 +34,4 @@
 
 运行「运行测试.cmd」或 `python -B -X utf8 verify_fresh.py`，只使用本轮新增场景和权限测试。另有 `node fresh_browser.cjs`，需要 Node、Playwright 和 Chrome，可用 CHROME_PATH 指定路径。该命令会刷新五张截图。
 
-[现场说明](一页说明.html) · [测试报告](测试报告.md) · [运行结果](测试结果.txt) · [核验台](screens/05-audit.png)
+[现场说明](一页说明.html) · 测试报告（交付包） · 运行结果（交付包） · 核验台（交付包）

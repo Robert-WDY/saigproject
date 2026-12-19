@@ -11,7 +11,7 @@ export function mediaPage() {
   return `<div class="section-stack">${nav}
 <section class="panel">${titleRow('动态菜单', button('预览并打印当前菜单', 'print-menu', '', 'soft', 'receipt-text'), '按当前菜单排版，最多 120 项，菜名 26 字、分类 12 字，长菜名换行，多页自动续排。')}</section>
 ${studio(tab)}
-<section class="panel stack">${titleRow('门店成品与源文件', link('下载素材包', 'static/media/originals.zip', 'soft', 'download', false), '两张 A2 海报、原版菜单、六张图文及可编辑源文件。原版菜单为样稿，实时价格请打印上方菜单。')}
+<section class="panel stack">${titleRow('门店成品与源文件', link('下载素材包', 'https://projects.wuduoyi.cn/t03/static/media/originals.zip', 'soft', 'download', false), '两张 A2 海报、原版菜单、六张图文及可编辑源文件。原版菜单为样稿，实时价格请打印上方菜单。')}
       <div class="poster-files">${['满碗小金粒', '趁热拌']
         .map(
           (
