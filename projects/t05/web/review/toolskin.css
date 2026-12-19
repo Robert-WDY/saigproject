@@ -47,3 +47,21 @@ article,dialog{color:var(--desk-ink);background:var(--desk-panel);border-color:v
  html[data-theme=night] .metrics div b{color:var(--desk-accent)}
  html[data-theme=night] .tag.warn,html[data-theme=night] .tag.danger{background:#432e22;color:#ffcea1}
 }
+
+/* Interface only. Never desaturate photos, print proofs, the floor plan or client exports. */
+@media screen {
+#palette{font-weight:650;letter-spacing:.04em;white-space:nowrap;padding:7px 12px;min-height:40px;border-radius:9px}
+html:root[data-palette=mono][data-theme]{--desk-bg:#f5f5f5;--desk-ink:#161616;--desk-panel:#fff;--desk-dim:#555;--desk-line:#d6d6d6;--tone:#151515;--rail:#111;--tint:#ebebeb;--desk-accent:var(--tone);--desk-on:#fff;--desk-soft:var(--tint);accent-color:var(--tone)}
+html:root[data-palette=mono][data-theme=night]{--desk-bg:#101010;--desk-ink:#f7f7f7;--desk-panel:#1b1b1b;--desk-dim:#c6c6c6;--desk-line:#474747;--tone:#fafafa;--rail:#080808;--tint:#323232;--desk-on:#111}
+html[data-palette=mono] body :is(button,.btn,.pill,.tag,select,input,textarea,header,.button,.eyebrow,.note:not(:has(img,svg,canvas)),.badge,#toast,#msg,.chip):not(:has(img,canvas,video)){filter:grayscale(1)}
+html[data-palette=mono] :is(button,.btn):has(img,canvas){filter:none}
+html[data-palette=mono] body :is(button,.btn):focus-visible,html[data-palette=mono] input:focus-visible{outline:2px solid var(--tone);outline-offset:3px}
+html[data-palette=mono] body :is(.panel,.card,.sheet,.box){box-shadow:none}
+html[data-palette=mono] body :is(h1,h2,h3,h4,p,small,summary,label,th,td):not(.btn,.shoot){color:var(--desk-ink)}
+html[data-palette=mono] body :is(td,th){background:var(--desk-panel);border-color:var(--desk-line)}
+html[data-palette=mono] body th{background:var(--tint)}
+html[data-palette=mono] body .btn.main,html[data-palette=mono] body button.main,html[data-palette=mono] body button.active{background:var(--tone);border-color:var(--tone);color:var(--desk-on)}
+html[data-palette=mono] body :is(input.bad,input.manual){background:var(--tint);color:var(--desk-ink);border:2px solid var(--tone)}
+html[data-palette=mono] body input.manual{border-style:dashed}
+@media(max-width:820px){header #palette{margin-left:auto;font-size:13px;padding:7px 9px}header #theme{min-height:40px}body>header{gap:6px;flex-wrap:wrap}}
+}

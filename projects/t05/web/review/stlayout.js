@@ -75,7 +75,7 @@ function stationPanel(list,link=''){
  return `<style>${stationStyle}</style><div class="workMap"><div>${map}</div><div><div class="choices">${list.map(t=>`<button data-spot="${t.key}">${t.key}</button>`).join('')}</div>
  ${list.map(t=>`<div data-detail="${t.key}" hidden><h2>${t.key}　${t.r.name} · ${t.face}</h2>
  <img alt="${t.key} 点位效果" ${t.url?'src="'+t.url+'"':''}>
- <div class="details"><b>西北角起向东 ${t.x} m，向南 ${t.y} m</b><p>占地 ${t.w} × ${t.h} m　·　${t.m?.id||'地面'}　${t.r.material}<br>${t.id==='P05'?'台卡待定尺':spec(t.r)} × ${t.q} 件　/　整组 ${t.r.q} 件</p></div>
+ <div class="details"><b>西北角起向东 ${t.x} m，向南 ${t.y} m</b><p>占地 ${t.w} × ${t.h} m　·　${t.m?.id||'地面'}　${t.r.material}<br>${spec(t.r)} × ${t.q} 件　/　整组 ${t.r.q} 件</p></div>
  <p>${t.check}</p>
  ${!link&&t.m&&t.id!=='P05'?'<label class="btn sm">用现场照合成<input type="file" hidden accept="image/jpeg,image/png" data-mock="'+t.key+'"></label> '+(savedMock(t)?btn('移除合成','clearMock','sm','data-key="'+t.key+'"'):''):''}
  ${link?'<a target="_blank" rel="noopener" href="'+link+'~'+t.id+'">打开 '+t.id+' 组打卡</a>':btn(t.id+' 组验收 · '+t.state,'stationCheck','sendNow','data-id="'+t.id+'"')+' '+btn('保存效果图','saveStation','','data-key="'+t.key+'"')}

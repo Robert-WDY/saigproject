@@ -55,7 +55,7 @@ function rows(){
  ['P02','签到墙','桁架 + 阻燃喷绘',Math.min(cfg.corridor,4),Math.min(2.4,cfg.ceiling-.3),1,'㎡','南门外走廊','M02'],
  ['P03','主题展板','5mm KT 板覆哑膜',1.2,2,cfg.boards,'㎡','厅内两侧','M03 / M04'],
  ['P04','迎宾易拉宝','铝合金 + PP 纸',.8,2,cfg.stands,'套','舞台两翼','M05'],
- ['P05','导师席三角台卡','300g 白卡 · A4 对折',.21,.297,cfg.cards,'个','首排','M06 待定尺'],
+ ['P05','导师席台卡','300g 白卡 · 覆哑膜双面',.2,.1,cfg.cards,'个','首排','M06'],
  ['P06','舞台地毯','一次性针刺',w,3,1,'㎡','舞台区','非印件'],
  ['S01','市区运输与搭撤人工','含进撤场',0,0,1,'批','全场','服务']
  ]:[
@@ -95,7 +95,7 @@ function designPage(){
  ${groupMenu()}<div class="studioSlides"><button class="spin leftSpin" aria-label="上一张" data-do="slideRoom" data-dir="-1">‹</button><button class="spin rightSpin" aria-label="下一张" data-do="slideRoom" data-dir="1">›</button><div id="visual" class="hero">${view==='scene'?'<img alt="AI 场景效果示意" src="'+sceneURL()+'">':view==='plan'?plan():uploadPanel()}</div></div>
  <div class="pair op"><p>${view==='scene'?(sceneCurrent()?'本机合成，四角由人工指定。尺寸与数量以物料表为准。':'AI 风格参考，点位与尺寸以动态平面图为准。'):view==='plan'?'按室内净尺寸排布，平面占地按暂估支架深度绘制。':'图片仅在当前页使用。'}</p>
  <div class="ops">${fileInput('photo',files.photo?'换照片':'上传照片合成')+(files.photo?btn('重选四角','placeArt','sm')+btn('移除照片','removePhoto','sm'):'')+(view!=='source'?btn(view==='plan'?'下载 SVG':'下载效果图','picture','sm'):'')}</div></div></section>
- ${roomTools()}
+ ${roomTools()}${placementCheck()}
  <section class="card"><div class="bar"><h2>布置与费用</h2>${pill('含税 ¥'+cash(calc().gross),calc().gross>fen(cfg.budget)?'danger':'')}</div>
  <p>${E(cfg.theme)}</p><div class="note op">${a?'北墙居中布置主视觉，舞台地面铺毯，首排设导师台卡。走廊对侧安排签到，南门保留进场通道。桌椅及讲台假设由场地提供。':'仅摆放移动展架和轻型拍照墙。两柱之间留出中央通道，手作摊桌由店方提供。30 人按分批到访规划。'}</div>
  <div class="note op">主背景 ${w} × ${h} m　·　${a?'签到墙 '+rows()[1].w+' m ≤ 走廊 '+cfg.corridor+' m':'两柱坐标以西北角为原点，单位 m'}　·　${calc().gross>fen(cfg.budget)?'超预算':'预算余量 ¥'+cash(fen(cfg.budget)-calc().gross)}</div>

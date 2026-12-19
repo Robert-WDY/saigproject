@@ -20,6 +20,7 @@ window.FieldDesk=(()=>{
  const icon=k=>`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`;
  function get(k){try{return localStorage.getItem('field-'+k)}catch{return null}}
  function set(k,v){try{localStorage.setItem('field-'+k,v)}catch{}}
+ root.dataset.palette=get('palette')==='color'?'color':'mono';
  const dark=get('theme')==='night';
  root.dataset.theme=dark?'night':'day';
  let enabled=get('history')!=='off',db,entries=[],busyRead=0;
@@ -126,6 +127,13 @@ window.FieldDesk=(()=>{
  }
  function toggleTheme(){
   const button=q('#theme');if(!button)return;
+  let style=q('#palette');
+  if(!style){
+   style=document.createElement('button');style.id='palette';style.type='button';button.before(style);
+   style.onclick=()=>{root.dataset.palette=root.dataset.palette==='mono'?'color':'mono';set('palette',root.dataset.palette);toggleTheme()}
+  }
+  const mono=root.dataset.palette==='mono';
+  style.textContent=mono?'◐ 黑白':'◉ 彩色';style.title=style.ariaLabel=mono?'当前黑白，切换彩色':'当前彩色，切换黑白';style.setAttribute('aria-pressed',String(mono));
   const night=root.dataset.theme==='night';
   button.innerHTML=icon(night?'sun':'moon')+'<span>'+(night?'日间':'夜间')+'</span>';
   button.title=button.ariaLabel=night?'切换到日间风格':'切换到夜间风格';
@@ -152,6 +160,7 @@ window.FieldDesk=(()=>{
   }
   if(!enabled)message('自动记录已关闭')
   window.addEventListener('storage',event=>{
+   if(event.key==='field-palette'){root.dataset.palette=event.newValue==='color'?'color':'mono';toggleTheme()}
    if(event.key==='field-theme'){root.dataset.theme=event.newValue==='night'?'night':'day';toggleTheme()}
    if(event.key==='field-history'){
     enabled=event.newValue!=='off';
