@@ -9,3 +9,7 @@
 [服务端入口](../../server.py)　·　[订单逻辑](../../meals.py)　·　[界面验证](../../tests/loop_sites.py)
 
 [前后台截图及核验记录](../../materials/12/)　·　[分章节观看](https://projects.wuduoyi.cn/t02-media/12/)
+
+## 使用方法
+
+选择严格、常规或熟人档位。邀请另一台设备来信，分别检查对方收到的答复与本人的授权卡。 从同一个标签页打开[后台记录](https://projects.wuduoyi.cn/t02/12/#activity)核对变化。首次打开只显示当前新会话，录像中的订单不会复制到你的账户。
