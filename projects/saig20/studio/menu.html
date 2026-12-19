@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>陶仙居 · 自由菜单</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f0e5;font:16px/1.6 system-ui,sans-serif;color:#212c39}header,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{background:#fffaf1;padding:16px 5vw;border-bottom:1px solid #ded4be}header b{margin-right:auto;color:#ad2618;font:bold 24px SimSun,serif}a{color:#9e271d;text-decoration:none}main{display:grid;grid-template-columns:1fr 1fr;max-width:1240px;margin:28px auto;padding:0 4%;gap:5%}article,aside{min-width:0}h1{font:900 35px 'Noto Serif SC',SimSun,serif;margin:4px 0 10px}button,input,textarea{border:1px solid #cec5b5;font:inherit;background:#fffdf8;padding:8px 11px;border-radius:5px;color:inherit}input,textarea{width:100%}textarea{height:213px;resize:vertical;line-height:1.8}button{cursor:pointer;font-weight:600}button:hover,.on{border-color:#b52315;color:#ad2115;background:#ffebd9}.red{background:#b52315;color:white}small{display:block;color:#66594e;font-size:14px;margin:6px 0 12px}label{display:block;font-weight:bold;margin:16px 0 6px}#styles{display:grid;grid-template-columns:1fr 1fr;gap:7px}#styles button{text-align:left}i{display:inline-block;width:14px;height:14px;margin-right:8px;border-radius:50%}#status{color:#ab2618}aside{position:sticky;top:16px;align-self:start}svg{display:block;width:100%;height:auto;aspect-ratio:297/420;box-shadow:0 5px 24px #33220020;margin-bottom:14px}.bar{margin:10px 0}#view{max-width:470px;margin:auto}.page:not(.active){display:none}#pager{justify-content:center}button:disabled{opacity:.45;cursor:default}
+@media(max-width:800px){main{display:block;margin:18px 0}aside{position:static}header{font-size:14px}h1{font-size:28px}button{font-size:14px}}
+@page{size:A3;margin:0}@media print{body,main,aside,#view{display:block;margin:0;padding:0;max-width:none;background:white;position:static}header,article,#pager,.bar,small{display:none!important}.page,.page:not(.active){display:block;break-after:page}.page:last-child{break-after:auto}svg{width:296.8mm;height:419.7mm;box-shadow:none;margin:0}}
+</style>
+<header><b>陶仙居</b><a href="./">返回首页</a><a href="studio.html">生成新插画 ↗</a></header>
+<main><article><h1>今天的菜单</h1><small>一行一道菜，可整段粘贴。增删行后自动排版，超出一页会自动分页。</small>
+<div id="styles"></div>
+<label for="title">菜单标题</label><input id="title" maxlength="16" value="陶仙居 · 过早菜单">
+<label for="list">菜名、价格、单位</label>
+<textarea id="list" spellcheck="false"># 炸酱面
+鱼籽炸酱面
+牛肉炸酱面
+猪肉炸酱面
+# 烧梅
+财鱼烧梅
+香菇烧梅</textarea>
+<small>例如「鱼籽炸酱面 18 元/碗」或「豆浆 3 杯」，价格可留空。用 # 加分类名。示例价格仅供演示，供应和售价请店家确认。</small>
+<div class="bar"><button id="add">＋ 加一道菜</button><button id="cat">＋ 分类</button><button id="reset">恢复样例</button></div>
+<small id="status" role="status"></small>
+<div class="bar"><button id="print" class="red">全部打印 / 存 PDF</button><button id="png">本页 PNG</button><button id="svg">本页 SVG</button></div>
+<small>草稿保存在当前浏览器。A3 竖版打印时请选择无边距。新画面可从创作间送入，图片仅在当前窗口使用。</small>
+<button id="remove" hidden>移除新插画</button></article>
+<aside><div class="bar" id="pager"><button id="prev">上一页</button><span id="count"></span><button id="next">下一页</button></div><div id="view"></div></aside></main>
+<script>
+const $=id=>document.getElementById(id),modes=[['朱红招牌','#b22316','#fff2d4','#371f16'],['青花双栏','#173967','#f9f7ef','#173967'],['墨绿夜市','#ffd47e','#153832','#fff6db'],['极简价目','#1c2226','#ffffff','#1c2226']]
+let mode=0,page=0,total=0,hero='',list=$('list'),title=$('title')
+try{const d=JSON.parse(localStorage.getItem('txj-menu3'));if(d){title.value=d.title;list.value=d.list;mode=d.mode}}catch{}
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+modes.forEach(([name,c],i)=>{let b=document.createElement('button');b.innerHTML='<i style="background:'+c+'"></i>'+name;b.onclick=()=>{mode=i;page=0;update()};$('styles').append(b)})
+function update(){
+ try{localStorage.setItem('txj-menu3',JSON.stringify({mode,title:title.value,list:list.value}))}catch{}
+ ;[...$('styles').children].forEach((b,i)=>b.classList.toggle('on',mode===i))
+ let rows=[],group='',qty=0
+ for(let l of list.value.split(/\r?\n/)){
+ l=l.trim();if(!l)continue
+ if(/^[#＃]/.test(l)){group=l.replace(/^[#＃]+/,'').trim();continue}
+ const m=l.match(/^(.+?)(?:[\s|｜，,：:]+[￥¥]?|[￥¥])([0-9]+(?:\.\d{1,2})?)\s*(?:元)?[\s\/|｜，,]*(\S*)$/)
+ rows.push({group,num:qty+1,n:m?m[1].trim():l,p:m?m[2]+'元'+(m[3]?'/'+m[3]:''):''});qty++
+ }
+ const [,accent,bg,ink]=modes[mode],cols=mode===1?2:1,top=(hero?515:[280,220,235,175][mode]),step=[106,88,119,76][mode],capacity=Math.floor((1420-top)/step)
+ let blocks=[[]],last=null
+ for(const r of rows){
+ let col=blocks.at(-1)
+ if(col.length+1+(r.group&&r.group!==last?1:0)>capacity){col=[];blocks.push(col);last=null}
+ if(r.group&&r.group!==last)col.push({head:r.group});last=r.group;col.push(r)
+ }
+ total=Math.ceil(blocks.length/cols);page=Math.min(page,total-1)
+ function rect(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+ function txt(x,y,s,size,c,anchor='start',max=935){return '<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'" font-size="'+Math.min(size,max/Math.max(1,Array.from(s).length))+'" font-weight="700" font-family="'+(mode===3?'Microsoft YaHei, sans-serif':'Noto Serif SC, SimSun, serif')+'">'+esc(s)+'</text>'}
+ if(cols===2&&blocks.length===1&&blocks[0].length>=4){
+ const arr=blocks[0],half=Math.ceil(arr.length/2)
+ let split=arr.findIndex((r,i)=>r.head&&i>0&&i>=half-1&&i<arr.length-1)
+ if(split<0){split=half;if(arr[split-1].head)split++}
+ const rest=arr.splice(split)
+ if(rest.length){if(!rest[0].head&&rest[0].group)rest.unshift({head:rest[0].group});blocks.push(rest)}
+ }
+ let html=''
+ for(let k=0;k<total;k++){
+ let a=rect(0,0,1080,1527,bg)
+ if(mode===0)a+=rect(0,0,1080,hero?177:235,accent)
+ if(mode===2)a+=rect(60,38,960,5,accent)
+ a+=txt(mode===3?60:540,hero?121:top*.61,title.value||'菜单',mode===0?89:72,mode===0?bg:accent,mode===3?'start':'middle')
+ if(hero)a+='<image href="'+hero+'" x="60" y="188" width="960" height="298" preserveAspectRatio="xMidYMid slice"/>'
+ a+=rect(60,top-8,960,3,accent)
+ if(cols===2)a+=rect(539,top,2,1418-top,accent)
+ const pitch=Math.min(168,Math.floor((1418-top)/Math.max(1,...blocks.slice(k*cols,k*cols+cols).map(c=>c.length))))
+ for(let j=0;j<cols;j++){
+ let x=60+j*500,w=cols===2?460:960
+ ;(blocks[k*cols+j]||[]).forEach((r,i)=>{
+ const step=pitch;let y=top+i*step,base=y+step*.69
+ if(r.head){a+=rect(x,y+11,w,step-19,accent)+txt(x+18,base-2,r.head,cols===2?34:41,bg,'start',w-36);return}
+ const amt=cols===2?145:295
+ if(mode===2)a+=txt(x,base,String(r.num).padStart(2,'0'),30,accent)
+ a+=txt(x+(mode===2?78:0),base,r.n,mode===3?37:cols===2?36:57,ink,'start',w-(r.p?amt+22:0)-(mode===2?78:0))
+ a+=txt(x+w-3,base,r.p,mode===3?35:cols===2?30:49,accent,'end',amt)+rect(x,y+step-1,w,1,accent)
+ })}
+ a+=rect(60,1436,960,3,accent)+txt(60,1490,hero?'陶仙居　/　配图为 AI 生成示意图':'陶仙居　/　供应以当天门店为准',27,accent)+txt(1020,1490,(k+1)+' / '+total,28,accent,'end')
+ html+='<div class="page"><svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="420mm" viewBox="0 0 1080 1527">'+a+'</svg></div>'
+ }
+ $('view').innerHTML=html
+ $('status').textContent=qty+' 道菜，'+total+' 页。'+(qty?'请核对右侧预览中的价格与单位。':'请先输入菜品。')
+ for(let id of ['print','svg','png'])$(id).disabled=!qty
+ turn(0)
+}
+function turn(d){page+=d;[...$('view').children].forEach((e,i)=>e.classList.toggle('active',i===page));$('prev').disabled=!page;$('next').disabled=page===total-1;$('count').textContent=(page+1)+' / '+total}
+$('prev').onclick=()=>turn(-1);$('next').onclick=()=>turn(1)
+list.oninput=title.oninput=update
+function append(s){list.value=list.value.trimEnd()+'\n'+s;list.focus();update();turn(total-1-page)}
+$('add').onclick=()=>append('');$('cat').onclick=()=>append('# ')
+$('reset').onclick=()=>{if(confirm('恢复样例会替换当前菜单，确定继续？')){list.value=list.defaultValue;title.value=title.defaultValue;update()}}
+$('print').onclick=()=>window.print()
+function save(url,ext){const a=document.createElement('a');a.href=url;a.download='陶仙居-'+modes[mode][0]+'-'+(page+1)+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(url),20000)}
+function svgURL(){return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(document.querySelector('.active svg'))],{type:'image/svg+xml;charset=utf-8'}))}
+$('svg').onclick=()=>save(svgURL(),'svg')
+$('png').onclick=async()=>{let im=new Image();im.src=svgURL();await im.decode();const c=document.createElement('canvas');c.width=2160;c.height=3054;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(im.src);c.toBlob(b=>save(URL.createObjectURL(b),'png'))}
+$('remove').onclick=()=>{hero='';$('remove').hidden=true;update()}
+window.addEventListener('message',e=>{if(e.source===window.opener&&e.origin===location.origin&&typeof e.data==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(e.data)){hero=e.data;$('remove').hidden=false;update()}})
+update();if(window.opener)window.opener.postMessage('menu-ready',location.origin)
+</script></html>
+
+

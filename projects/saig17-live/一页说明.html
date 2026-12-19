@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN">
+<meta charset="UTF-8">
+<title>陶仙居鱼籽炸酱面 · 第 17 题操作说明</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{width:210mm;margin:0 auto;padding:13mm 15mm;background:#fffcf6;color:#1d342e;font:15.5px/1.66 'Microsoft YaHei',sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;background:#154e43;color:white;border-radius:18px;padding:20px 25px}
+img{width:130px}
+header div{font-weight:700;letter-spacing:.08em;color:#ffde97}
+header h1{font-size:32px;margin:6px 0 2px;color:white;letter-spacing:0}
+header p{color:white;font-weight:400;letter-spacing:0}
+h2{font-size:21px;margin:20px 0 7px}
+p{margin:0}
+b,time{color:#a3351d}
+ol{margin:0;padding-left:23px}
+li{padding-left:2px;margin-bottom:5px}
+article{display:grid;grid-template-columns:124px 1fr;padding:11px 0;border-top:1px solid #dcd5c9}
+time{font-weight:bold}
+section{background:#ffefc9;padding:14px 19px;border-radius:12px;margin-top:12px}
+section h2{margin:0 0 4px;font-size:18px}
+footer{margin-top:16px;color:#50594e;font-size:14px}
+</style>
+<header><div>SAIG　#17　／　T03 小店与本地生活<h1>陶仙居扫码点单</h1><p>手机选菜，后厨接单，店主随时更新菜单</p></div><img src="public/roe.svg" alt=""></header>
+<h2>开店前准备</h2>
+<ol>
+<li>将压缩包解压到可写目录。Windows 电脑和手机连入同一个可互访的可信 Wi-Fi，双击 <b>TaoXianJu.exe</b>，保留服务窗口。店主后台会自动打开。</li>
+<li>在店主后台输入桌号 <b>8</b>，展示或打印点单码。填 0 可生成通用码。另开一个窗口进入<b>后厨接单</b>，保持前台显示，可开启提示音。</li>
+<li>仅在电脑上试用时，双击<b>本机预览.cmd</b>，点击“顾客页”模拟点单。预览数据与现场订单分开保存，手机请使用现场版。</li>
+</ol>
+<h2>五分钟现场演示</h2>
+<article><time>0:00 – 1:00</time><p>微信扫码时开始计时。选堂食，点鱼籽炸酱面旁的“＋”，核对 18 元，备注“少葱”，确认下单。后厨出现新单即停表，对照 8 桌、取餐号、备注和金额。</p></article>
+<article><time>1:00 – 2:00</time><p>后厨点“接单制作”，再点“通知取餐”。手机订单页随之显示“制作中”和“可取餐”。返回菜单，切换大字版。</p></article>
+<article><time>2:00 – 3:00</time><p>选打包，点“问菜单，听推荐”，问“15 元以内的面”。选番茄鸡蛋面 14 元，回菜单加卤鸡蛋 3 元，核对 17 元并下单。</p></article>
+<article><time>3:00 – 4:00</time><p>手机把两种面加入购物车，打开核对页。店主将鱼籽炸酱面改为 18.50 元，再将番茄鸡蛋面标为售罄。观察购物车更新、售罄菜移除，旧单仍为 18 元。</p></article>
+<article><time>4:00 – 5:00</time><p>演示恢复供应、编辑或新增菜品。将菜单价格调回原值。收银按后厨应收金额处理。结束后关闭服务窗口，订单和菜单保存在同目录的 store.db。</p></article>
+<section><h2>扫码打不开时</h2><p>请使用运行中的店主页生成的码。检查两台设备能否互访、系统是否允许专用网络访问 8717 端口。换网络后重启服务并重新生成码。可在手机浏览器输入码下地址排查。</p></section>
+<footer>菜单、价格和插画均为示例。推荐按本地菜单和关键词匹配，朗读取决于设备支持。后厨使用网页消息，到店付款。店主与后厨入口仅限开店电脑。请勿将演示服务直接开放到公网。</footer>
+</html>

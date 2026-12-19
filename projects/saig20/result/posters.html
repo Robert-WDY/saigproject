@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>陶仙居 · 鱼籽炸酱面海报</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f4eb;color:#281d16;font:16px/1.5 "Microsoft YaHei",sans-serif}
+button,input,textarea,a{color:inherit;font:inherit}button,a{cursor:pointer;border:none;background:none;padding:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+button:hover,a:hover{color:#ad2418}button:disabled{opacity:.65;cursor:wait}button:focus-visible,a:focus-visible{outline:3px solid #ce813c;outline-offset:4px}
+header{position:sticky;top:0;z-index:2;background:#fffcf5;border-bottom:1px solid #e2d9ca}
+.bar,main{width:min(94%,calc(101vh + 116px),1080px);margin:auto}
+.bar,figcaption,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{min-height:78px}.brand{display:flex;align-items:center;gap:13px}
+b,h1,h2,strong{font-family:"Noto Serif SC",SimSun,serif;font-weight:900}
+.brand b{font-size:27px;color:#b62416;letter-spacing:3px}
+h1{margin:0;font-size:17px;border-left:1px solid #d6c6b0;padding-left:15px;letter-spacing:1px}
+.red{font-weight:600;padding:11px 19px;border-radius:7px;background:#b62416;color:white}
+.red:hover{background:#98180f;color:white}
+main{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,44px);padding:clamp(16px,3.4vh,44px) 0 24px}
+figure{min-width:0;margin:0}figure img,.zoom{display:block;width:100%;aspect-ratio:420/594;cursor:zoom-in}
+figure img{box-shadow:0 8px 18px #351a0a20}figcaption{margin-top:15px}
+strong{font-size:19px}figcaption a{font-size:14px;color:#6b5042}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+dialog{border:0;border-radius:14px;padding:26px;background:#fffcf6;width:min(94vw,510px);max-height:94dvh;color:inherit}
+dialog::backdrop{background:#1c100ac4}body:has(dialog[open]){overflow:hidden}
+#big{background:transparent;border-radius:0;padding:0;max-width:96vw;width:fit-content;color:white;max-height:98dvh}
+#big img{display:block;max-width:95vw;max-height:85dvh;cursor:zoom-out;margin:auto}
+#big .row{padding:10px 0}#big button:hover,#big a:hover{color:#ffdca6}
+h2{font-size:24px;margin:0}.close{font-size:24px;line-height:1;width:32px;height:32px}
+label,.label{display:block;margin:18px 0 7px;font-size:15px;font-weight:bold}
+.muted,small{color:#78685c;font-size:13px;font-weight:400}
+#drop{border:1px dashed #cdb7a6;border-radius:9px;width:100%;background:#f8f2e8;padding:13px;min-height:96px;gap:14px}
+#drop:hover,#drop.over{border-color:#b62416}#drop img{width:82px;height:82px;object-fit:contain}#drop span{display:block;font-size:15px}#drop small{display:block;margin-top:5px}
+textarea,input{width:100%;padding:11px;border:1px solid #d8cabc;border-radius:7px;background:white;display:block;outline-color:#bf3c26}
+textarea{resize:vertical;min-height:100px}form .red,#again,#save{width:100%;margin:16px 0 8px}
+#status{color:#962115;font-size:14px;margin-top:10px}#status:empty,[hidden]{display:none!important}
+#answer img{display:block;max-width:100%;max-height:57dvh;cursor:zoom-in;margin:14px auto 0}
+#again{margin:4px auto 0;padding:6px}#remove{font-size:14px;color:#a82a1b;margin-top:10px}
+@media(max-width:680px){.bar,main{width:91%}.bar{min-height:66px}.brand{gap:6px}.brand b{font-size:21px;letter-spacing:1px}h1{font-size:13px;padding-left:8px;letter-spacing:0}.bar .red{font-size:14px;padding:10px 12px}.bar svg{display:none}
+main{grid-template-columns:1fr;gap:30px;padding-top:20px;max-width:455px}figcaption{margin-top:11px}strong{font-size:17px}dialog{padding:19px}}
+@media(max-width:365px){h1{display:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+ <div class="brand"><b>陶仙居</b><h1>鱼籽炸酱面</h1></div>
+ <button id="open" class="red"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-4l2 3m0-5v5h-5M20 14a8 8 0 0 1-14 4l-2-3m0 5v-5h5"/></svg><span>重新生成海报</span></button>
+</div></header>
+<main>
+ <figure><button class="zoom" aria-label="放大鱼籽炸酱面海报"><img src="plate0.jpg" alt="陶仙居鱼籽炸酱面，满碗都是小金粒"></button><figcaption><strong>满碗小金粒</strong><a href="print1.pdf" download="陶仙居-满碗小金粒-A2.pdf">下载 A2 海报 ↓</a></figcaption></figure>
+ <figure><button class="zoom" aria-label="放大趁热拌海报"><img src="plate1.jpg" alt="陶仙居趁热拌，挑起面，兜住酱"></button><figcaption><strong>趁热拌</strong><a href="print2.pdf" download="陶仙居-趁热拌-A2.pdf">下载 A2 海报 ↓</a></figcaption></figure>
+</main>
+<dialog id="big" aria-label="海报大图"><img alt="海报大图"><div class="row"><button id="back">关闭</button><a download>下载海报 ↓</a></div></dialog>
+<dialog id="make" aria-labelledby="heading">
+ <div class="row"><h2 id="heading">重新生成海报</h2><button class="close" aria-label="关闭">×</button></div>
+ <form>
+  <fieldset style="border:0;padding:0;margin:0;min-width:0">
+   <div class="row"><span class="label">参考图片 <span class="muted">（可选）</span></span><button id="remove" type="button" hidden>移除图片</button></div>
+   <input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+   <button type="button" id="drop"><img hidden alt="已选参考图"><span>＋ 上传参考图片<small>JPG、PNG 或 WebP，最大 12 MB</small></span></button>
+   <label for="brief">海报描述</label>
+   <textarea id="brief" maxlength="420" placeholder="例如，做一张暖黄色的复古海报，筷子挑起拌好的面，标题写「趁热拌」。"></textarea>
+   <label for="pass" id="code">店主码</label>
+   <input id="pass" type="password" autocomplete="off" placeholder="输入店主码后生成" required>
+  </fieldset>
+  <button id="go" class="red">生成海报</button>
+  <small>不上传时使用已有门店素材。所选图片会在提交时发送给 AI 作为参考，本站不保存上传原图。</small>
+ </form>
+ <div id="answer" hidden><img alt="新生成的海报"><a class="red" id="save" download="陶仙居-新海报.png">下载新海报 ↓</a><button id="again">再生成一张</button></div>
+ <div id="status" role="status"></div>
+</dialog>
+<script>
+const $=s=>document.querySelector(s), make=$('#make'),big=$('#big'),form=$('form'),button=$('#go'),statusBox=$('#status')
+let upload='',owner='',busy=false,reading=false,output='',task='',revision=0
+const message=s=>statusBox.textContent=s
+function remember(id){task=id;try{sessionStorage.setItem('txj-poster',id)}catch{}}
+try{task=sessionStorage.getItem('txj-poster')||''}catch{}
+function zoom(src,href,name){
+ $('#big img').src=src;$('#big a').href=href;$('#big a').download=name;big.showModal()
+}
+document.querySelectorAll('figure').forEach((fig,i)=>{
+ const link=fig.querySelector('a'),img=fig.querySelector('img')
+ fig.querySelector('button').onclick=()=>zoom('view'+i+'.jpg',link.href,link.download)
+ const full=new Image();full.onload=()=>img.src=full.src;full.src='view'+i+'.jpg'
+})
+$('#back').onclick=$('#big img').onclick=()=>big.close()
+$('.close').onclick=()=>make.close()
+for(const dialog of [big,make])dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}}
+function paint(){
+ $('fieldset').disabled=busy;button.disabled=busy||reading
+ button.textContent=busy?'生成中…':task?'查看生成进度':'生成海报'
+ $('#open span').textContent=busy?'正在生成…':task?'查看生成进度':form.hidden?'查看新海报':'重新生成海报'
+ $('#code').hidden=$('#pass').hidden=$('#pass').disabled=!!owner
+}
+$('#open').onclick=()=>{make.showModal();if(task&&!busy&&owner)form.requestSubmit()}
+function resetPhoto(){
+ revision++;upload='';reading=false;$('#file').value='';$('#drop img').hidden=$('#remove').hidden=true
+ $('#drop img').removeAttribute('src');$('#drop span').innerHTML='＋ 上传参考图片<small>JPG、PNG 或 WebP，最大 12 MB</small>';message('');paint()
+}
+$('#remove').onclick=resetPhoto
+$('#drop').onclick=()=>$('#file').click()
+$('#file').onchange=e=>pick(e.target.files[0])
+$('#drop').ondragover=e=>{e.preventDefault();$('#drop').classList.add('over')}
+$('#drop').ondragleave=()=>$('#drop').classList.remove('over')
+$('#drop').ondrop=e=>{e.preventDefault();$('#drop').classList.remove('over');pick(e.dataTransfer.files[0])}
+async function pick(file){
+ if(!file||busy)return
+ resetPhoto();const rev=revision
+ if(!['image/jpeg','image/webp','image/png'].includes(file.type)||file.size>12*1024*1024)return message('请选择不超过 12 MB 的 JPG、PNG 或 WebP 图片。')
+ reading=true;paint()
+ const src=URL.createObjectURL(file),img=new Image();img.src=src
+ try{
+  await img.decode()
+  if(rev!==revision)return
+  const c=document.createElement('canvas'),g=c.getContext('2d'),scale=Math.min(1,1024/Math.max(img.width,img.height))
+  c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale)
+  if(Math.min(c.width,c.height)<48)throw Error()
+  g.fillStyle='white';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height)
+  let url=c.toDataURL('image/jpeg',.85)
+  if(url.length>990000)url=c.toDataURL('image/jpeg',.62)
+  if(url.length>990000)throw Error()
+  upload=url.split(',')[1];$('#drop img').src=url;$('#drop img').hidden=$('#remove').hidden=false
+  $('#drop span').innerHTML='更换参考图片<small>已选择一张图片</small>'
+ }catch{if(rev===revision)message('无法读取图片，请更换一张清晰的静态图片。')}
+ finally{URL.revokeObjectURL(src);if(rev===revision){reading=false;paint()}}
+}
+async function api(path,data={}){
+ const r=await fetch('api/'+path,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+owner},body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(path==='image'?90000:35000)})
+ if(!r.ok){
+  if(r.status===401)owner=''
+  const err=await r.json().catch(()=>({}))
+  throw Error(err.error||'服务暂时不可用，请稍后重试。')
+ }
+ return path==='image'?r.blob():r.json()
+}
+async function render(){
+ const img=new Image(),src=URL.createObjectURL(await api('image',{id:task}))
+ try{
+  img.src=src;await img.decode()
+  const c=document.createElement('canvas');c.width=1440;c.height=2036
+  const ctx=c.getContext('2d'),s=Math.min(c.width/img.width,1976/img.height)
+  ctx.fillStyle='#261d17';ctx.fillRect(0,0,c.width,c.height)
+  ctx.drawImage(img,(c.width-img.width*s)/2,(1976-img.height*s)/2,img.width*s,img.height*s)
+  ctx.font='bold 29px sans-serif';ctx.fillStyle='#fff4da';ctx.textAlign='right';ctx.fillText('AI 生成示意图',1398,2018)
+  ctx.textAlign='left';ctx.fillText('陶仙居    /    武汉',42,2018)
+  const png=await new Promise(res=>c.toBlob(res))
+  if(output)URL.revokeObjectURL(output)
+  output=URL.createObjectURL(png);$('#save').href=$('#answer img').src=output
+  $('#answer img').onclick=()=>zoom(output,output,'陶仙居-新海报.png')
+  form.hidden=true;$('#answer').hidden=false;$('#heading').textContent='新海报';message('');remember('')
+ }finally{URL.revokeObjectURL(src)}
+}
+form.onsubmit=async e=>{
+ e.preventDefault();if(busy||reading)return
+ const text=$('#brief').value.trim()
+ if(!task&&!text&&!upload){message('请写下海报描述或选择一张参考图。');$('#brief').focus();return}
+ owner=owner||$('#pass').value.trim();$('#pass').value=''
+ if(!owner)return message('请输入店主码。')
+ busy=true;paint()
+ try{
+  if(!task){
+   message('正在提交…')
+   const ref=/门头|门店外|门面|街景/.test(text)?'shop':/筷|挑|拌起/.test(text)?'lift':/勺|鱼籽特写/.test(text)?'roe':'bowl'
+   const j=await api('create',{kind:'poster',style:-1,brief:text||'参考上传图片，重新设计一张陶仙居鱼籽炸酱面海报。',ref,upload})
+   remember(j.id)
+  }
+  for(let i=0;i<125;i++){
+   const j=(await api('history')).items.find(x=>x.id===task)
+   if(!j||j.status==='error'){remember('');throw Error(j?.message||'任务已过期，请重新生成。')}
+   if(j.status==='done'){message('正在载入新海报…');await render();return}
+   message(j.status==='matching'?'正在识别参考图…':'正在绘制新海报，可以先关闭这个窗口。')
+   await new Promise(res=>setTimeout(res,3200))
+  }
+  message('仍在生成，稍后点击查看进度。')
+ }catch(err){message(err.name==='Error'?err.message:'连接中断，请稍后重试。')}
+ finally{busy=false;paint()}
+}
+$('#again').onclick=()=>{form.hidden=false;$('#answer').hidden=true;$('#heading').textContent='重新生成海报';paint();$('#brief').focus()}
+paint()
+</script>
+</body>
+</html>
