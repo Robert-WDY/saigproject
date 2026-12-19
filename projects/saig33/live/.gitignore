@@ -1,0 +1,11 @@
+.data/
+__pycache__/
+*.sqlite*
+*.key
+*.env
+*.wav
+*.mp4
+*.log
+counters.json
+traffic.json
+report.html

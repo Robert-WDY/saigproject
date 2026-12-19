@@ -1,0 +1,1017 @@
+/* 三套视觉风格变量：mono（黑白版画）/ paper（暖纸慢递）/ night（暗夜胶片） */
+:root,
+html[data-theme="mono"] {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --surface-2: #f8f8f6;
+  --ink: #111111;
+  --muted: #5c5c5c;
+  --line: #d4d4d0;
+  --accent: #111111;
+  --accent-fg: #ffffff;
+  --seal: #1a1a1a;
+  --stamp-ink: #1b1b1b;
+  --env-body: #efefeb;
+  --env-front: #e6e6e0;
+  --env-flap: #deded6;
+  --paper-bg: #ffffff;
+  --paper-line: #e4e4e0;
+  --soft: #ebebea;
+  --err: #9a1c1c;
+}
+
+html[data-theme="paper"] {
+  --bg: #f3ede2;
+  --surface: #fcf9f2;
+  --surface-2: #f6efe3;
+  --ink: #2b211a;
+  --muted: #705f52;
+  --line: #dcd0be;
+  --accent: #8f2d24;
+  --accent-fg: #fffaf5;
+  --seal: #992e24;
+  --stamp-ink: #8f2d24;
+  --env-body: #ebdcb9;
+  --env-front: #e3d0a8;
+  --env-flap: #d8c193;
+  --paper-bg: #fffdf8;
+  --paper-line: #e8dccb;
+  --soft: #efe6d8;
+  --err: #a4281f;
+}
+
+html[data-theme="night"] {
+  --bg: #111214;
+  --surface: #191b1f;
+  --surface-2: #21242a;
+  --ink: #f1efe9;
+  --muted: #9e9b93;
+  --line: #30343d;
+  --accent: #e8e2d5;
+  --accent-fg: #141518;
+  --seal: #c84b3c;
+  --stamp-ink: #d96454;
+  --env-body: #252830;
+  --env-front: #1f2229;
+  --env-flap: #2c303a;
+  --paper-bg: #1e2026;
+  --paper-line: #313540;
+  --soft: #262a32;
+  --err: #f08074;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.68 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
+
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+.mast-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.mast-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sound-btn {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sound-btn[aria-pressed="true"] {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.brand strong { display: block; font-size: 16px; letter-spacing: 0.5px; }
+.brand small { display: block; font-size: 11.5px; color: var(--muted); }
+.stamp-mark {
+  width: 36px; height: 36px; border-radius: 6px;
+  background: var(--seal); color: #fff;
+  display: grid; place-items: center;
+  font: 700 18px "Songti SC", Georgia, serif;
+  flex-shrink: 0;
+}
+
+.theme-switch {
+  display: inline-flex;
+  background: var(--soft);
+  padding: 3px;
+  border-radius: 8px;
+  gap: 2px;
+}
+.t-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.t-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+}
+
+.shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 18px 40px;
+  flex: 1;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.step {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  padding: 10px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.step span {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  font-size: 12px;
+  opacity: 0.7;
+}
+.step.active {
+  border-color: var(--accent);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.toast {
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  font-size: 13px;
+}
+.toast.err { border-left-color: var(--err); color: var(--err); }
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+}
+.preview-col {
+  position: sticky;
+  top: 76px;
+  padding: 16px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font: 600 11px ui-monospace, monospace;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.pane-head h1 {
+  margin: 6px 0 8px;
+  font-size: 22px;
+  line-height: 1.35;
+  font-family: "Songti SC", "STSong", Georgia, serif;
+}
+.lead { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+
+.prompt-bar {
+  margin-bottom: 14px;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.prompt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+.prompt-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.p-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 9px 11px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.45;
+  transition: border-color .15s;
+}
+.p-card:hover { border-color: var(--accent); }
+.p-card small { display: block; color: var(--muted); font-size: 11px; margin-bottom: 2px; }
+
+.chat-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+.bubble {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.bubble.ai {
+  align-self: flex-start;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+.bubble.me {
+  align-self: flex-end;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+.chat-progress {
+  margin-bottom: 10px;
+  padding: 7px 11px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.chat-progress.ready {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.composer-box textarea,
+.letter-form textarea,
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 14px;
+}
+textarea { resize: vertical; }
+.composer-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.composer-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.key-hint {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+.tiny-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); font-weight: 600; }
+.btn.small { padding: 6px 11px; font-size: 12.5px; }
+.btn:disabled { opacity: .48; cursor: not-allowed; }
+.link-btn {
+  border: 0; background: none; color: var(--muted);
+  text-decoration: underline; cursor: pointer; font-size: 12.5px; padding: 2px 4px;
+}
+
+.ver-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.ver-bar, .art-tabs, .motif-row {
+  display: flex; flex-wrap: wrap; gap: 7px;
+}
+.art-tabs, .motif-row { margin-bottom: 10px; }
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--muted);
+  padding: 5px 11px;
+  border-radius: 99px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-fg);
+}
+
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.letter-form label, .seal-grid label {
+  display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; color: var(--muted);
+  margin-bottom: 10px;
+}
+.char-row {
+  display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+  margin-top: -4px; margin-bottom: 14px;
+}
+
+.art-box {
+  padding: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.art-head {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
+}
+.art-head small { color: var(--muted); font-size: 12px; }
+.ai-row { display: grid; grid-template-columns: 1fr auto auto auto; gap: 8px; align-items: center; margin-bottom: 6px; }
+.muted { color: var(--muted); font-size: 12.5px; }
+
+.pass-wrap { display: flex; gap: 8px; align-items: center; }
+.delivery-mode { display: grid; gap: 10px; margin: 12px 0; }
+.radio-card {
+  display: flex; gap: 10px; align-items: flex-start;
+  padding: 11px 12px; border: 1px solid var(--line); border-radius: 9px;
+  background: var(--surface-2); cursor: pointer;
+}
+.radio-card strong { display: block; font-size: 13.5px; }
+.radio-card small { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.privacy-fold { font-size: 12.5px; color: var(--muted); margin: 10px 0 16px; }
+.privacy-fold p { margin: 6px 0 0; }
+.nav-footer {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line);
+}
+
+/* 右侧实时慢递信笺卡片 + 动态邮戳印记 */
+.letter-card {
+  position: relative;
+  background: var(--paper-bg);
+  border: 1px solid var(--paper-line);
+  border-radius: 10px;
+  padding: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+.letter-card.full {
+  padding: 28px;
+}
+.card-stamp {
+  position: absolute;
+  top: 28px;
+  right: 12px;
+  width: 152px;
+  color: var(--stamp-ink);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 4;
+  transform: rotate(-10deg) scale(1.9);
+  filter: drop-shadow(0 2px 3px rgba(0,0,0,0.08));
+}
+.card-stamp.stamp-visible {
+  opacity: 0.78;
+  transform: rotate(-10deg) scale(1);
+}
+.card-stamp.stamp-hit {
+  animation: stampSlam 0.62s cubic-bezier(0.22, 1.32, 0.36, 1) forwards;
+}
+.postmark-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+@keyframes stampSlam {
+  0% { opacity: 0; transform: translate(26px, -34px) rotate(-26deg) scale(2.25); }
+  58% { opacity: 0.94; transform: translate(-2px, 2px) rotate(-8deg) scale(0.93); }
+  78% { opacity: 0.84; transform: translate(0, 0) rotate(-11deg) scale(1.03); }
+  100% { opacity: 0.78; transform: translate(0, 0) rotate(-10deg) scale(1); }
+}
+
+.postmark {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-bottom: 10px; margin-bottom: 14px;
+  border-bottom: 1px dashed var(--paper-line);
+  font: 600 11px ui-monospace, monospace;
+  color: var(--muted);
+  letter-spacing: 0.8px;
+}
+.postmark strong { color: var(--ink); font-size: 12.5px; }
+.art-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--soft);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  border: 1px solid var(--paper-line);
+}
+.art-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.art-loading {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 17, 20, 0.62);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+  padding: 12px;
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  animation: pulseDot 1.2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+.salutation {
+  font-family: "Songti SC", Georgia, serif;
+  font-weight: 700;
+  font-size: 15.5px;
+  margin-bottom: 10px;
+}
+.letter-body {
+  font-family: "Songti SC", "STSong", Georgia, serif;
+  font-size: 14.5px;
+  line-height: 1.95;
+  white-space: pre-wrap;
+  word-break: break-word;
+  min-height: 92px;
+}
+.letter-sign {
+  margin-top: 16px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+/* 封存仪式结果卡片 */
+.wax-badge {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 14px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.wax-info { flex: 1; min-width: 180px; }
+.wax-seal {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--seal); color: #fff;
+  display: grid; place-items: center;
+  font: 700 14px ui-monospace, monospace;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.22), 0 4px 10px rgba(0,0,0,0.16);
+  flex-shrink: 0;
+  animation: stampDrop .38s ease-out;
+}
+.wax-seal.big { width: 82px; height: 82px; font-size: 19px; margin: 12px auto 16px; position: relative; z-index: 3; }
+@keyframes stampDrop {
+  0% { transform: scale(1.35); opacity: 0.2; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.wax-badge h2 { margin: 0; font-size: 17px; }
+.wax-badge p { margin: 3px 0 0; font-size: 13px; color: var(--muted); }
+
+.action-cards { display: grid; gap: 12px; }
+.ac-card {
+  padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+}
+.ac-card strong { display: block; margin-bottom: 6px; font-size: 14px; }
+.ac-card p { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+.copy-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.copy-row input { flex: 1; min-width: 180px; font-family: ui-monospace, monospace; font-size: 12px; }
+.poster-preview {
+  display: block;
+  width: 240px; max-width: 100%; height: auto;
+  border-radius: 8px; border: 1px solid var(--line);
+  margin: 0 0 10px;
+}
+
+/* ==================== 沉浸式全屏动态盖邮戳 & 寄出舞台 ==================== */
+.dispatch-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  animation: fadeInStage 0.24s ease-out;
+}
+@keyframes fadeInStage {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.dispatch-inner {
+  width: min(560px, 100%);
+  text-align: center;
+  position: relative;
+}
+.dispatch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.flight-track {
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.dispatch-stage.phase-send .flight-track {
+  opacity: 0.72;
+}
+.track-svg { width: 100%; height: auto; }
+.track-path {
+  stroke-dashoffset: 620;
+  stroke-dasharray: 8 8;
+}
+.dispatch-stage.phase-send .track-path {
+  animation: dashFly 1.2s ease-out forwards;
+}
+@keyframes dashFly {
+  from { stroke-dashoffset: 240; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+/* 3D 实体信封容器 */
+.env-rig {
+  position: relative;
+  width: min(390px, 88vw);
+  height: 246px;
+  margin: 46px auto 34px;
+  perspective: 1100px;
+  transform-style: preserve-3d;
+}
+.env-back {
+  position: absolute;
+  inset: 0;
+  background: var(--env-body);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.14);
+}
+/* 滑入信封的纸信 */
+.env-sheet {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 14px;
+  height: 196px;
+  background: var(--paper-bg);
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  padding: 14px 16px;
+  text-align: left;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-96px);
+  opacity: 1;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  z-index: 2;
+}
+.env-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--muted);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+  border-bottom: 1px dashed var(--paper-line);
+  font-family: ui-monospace, monospace;
+}
+.env-sheet-lines p {
+  margin: 0 0 10px;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.env-sheet-lines span {
+  display: block;
+  height: 5px;
+  background: var(--soft);
+  border-radius: 4px;
+  margin-bottom: 7px;
+}
+.env-sheet-lines span:last-child { width: 64%; }
+
+.dispatch-stage.phase-fold .env-sheet,
+.dispatch-stage.phase-stamp .env-sheet,
+.dispatch-stage.phase-send .env-sheet {
+  transform: translateY(16px);
+}
+
+/* 信封前面袋身 */
+.env-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(168deg, var(--env-front) 0%, var(--env-body) 100%);
+  border: 1.5px solid var(--line);
+  clip-path: polygon(0 28%, 50% 62%, 100% 28%, 100% 100%, 0 100%);
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px 20px;
+  text-align: left;
+}
+.env-address small {
+  display: block;
+  font: 600 9.5px ui-monospace, monospace;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.env-address strong {
+  display: block;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 15px;
+  margin: 3px 0 2px;
+}
+.env-address span {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+/* 信封三角封舌（3D 向下翻折） */
+.env-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58%;
+  background: var(--env-flap);
+  border: 1.5px solid var(--line);
+  border-radius: 10px 10px 0 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(170deg);
+  transition: transform 0.65s cubic-bezier(0.32, 0.94, 0.45, 1) 0.32s;
+  z-index: 5;
+}
+.dispatch-stage.phase-fold .env-flap,
+.dispatch-stage.phase-stamp .env-flap,
+.dispatch-stage.phase-send .env-flap {
+  transform: rotateX(0deg);
+}
+
+/* 信封中央火漆印 */
+.env-wax {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  background: var(--seal);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 700 13px ui-monospace, monospace;
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,0.26), 0 6px 14px rgba(0,0,0,0.22);
+  z-index: 7;
+  opacity: 0;
+  transform: scale(2.1);
+}
+.dispatch-stage.phase-stamp .env-wax,
+.dispatch-stage.phase-send .env-wax {
+  animation: waxPress 0.52s cubic-bezier(0.22, 1.32, 0.36, 1) 0.42s forwards;
+}
+@keyframes waxPress {
+  0% { opacity: 0; transform: scale(2.15); }
+  65% { opacity: 1; transform: scale(0.92); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* 重锤砸落的复古邮戳 + 油墨波纹 */
+.env-postmark {
+  position: absolute;
+  top: 12px;
+  right: 8px;
+  width: 190px;
+  color: var(--stamp-ink);
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(32px, -44px) rotate(-28deg) scale(2.35);
+}
+.ink-ripple {
+  position: absolute;
+  right: 26px;
+  top: 18px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px solid var(--stamp-ink);
+  opacity: 0;
+  transform: scale(0.5);
+}
+.dispatch-stage.phase-stamp .env-postmark,
+.dispatch-stage.phase-send .env-postmark {
+  animation: stageStampSlam 0.56s cubic-bezier(0.2, 1.35, 0.36, 1) forwards;
+}
+.dispatch-stage.phase-stamp .ink-ripple {
+  animation: inkBurst 0.65s ease-out 0.16s forwards;
+}
+@keyframes stageStampSlam {
+  0% { opacity: 0; transform: translate(38px, -50px) rotate(-30deg) scale(2.4); }
+  58% { opacity: 0.96; transform: translate(-2px, 3px) rotate(-7deg) scale(0.92); }
+  80% { opacity: 0.9; transform: translate(0, 0) rotate(-11deg) scale(1.03); }
+  100% { opacity: 0.88; transform: translate(0, 0) rotate(-9deg) scale(1); }
+}
+@keyframes inkBurst {
+  0% { opacity: 0.55; transform: scale(0.7); }
+  100% { opacity: 0; transform: scale(1.75); }
+}
+
+/* 邮戳砸落时的实体纸面微震 */
+.dispatch-stage.phase-stamp .env-rig {
+  animation: envImpactShake 0.34s ease-out 0.18s;
+}
+@keyframes envImpactShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-3px, 4px) rotate(-0.8deg); }
+  55% { transform: translate(3px, -2px) rotate(0.6deg); }
+  80% { transform: translate(-1px, 1px); }
+}
+
+/* 阶段 3：信封蓄力后乘风寄出 */
+.dispatch-stage.phase-send .env-rig {
+  animation: envelopeFlyOut 1.15s cubic-bezier(0.42, -0.18, 0.25, 1) forwards;
+}
+@keyframes envelopeFlyOut {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  22% { transform: translate(-22px, 14px) rotate(4deg) scale(0.96); opacity: 1; }
+  100% { transform: translate(340px, -230px) rotate(-16deg) scale(0.46); opacity: 0; }
+}
+
+.dispatch-caption strong {
+  display: block;
+  font-family: "Songti SC", Georgia, serif;
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+.dispatch-caption p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+/* ==================== 独立启封仪式页（含拆火漆掀盖动效） ==================== */
+.open-flow {
+  max-width: 660px;
+  margin: 28px auto 36px;
+}
+.envelope-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper-bg);
+  border: 2px solid var(--line);
+  outline: 1px solid var(--paper-line);
+  outline-offset: -8px;
+  border-radius: 14px;
+  padding: 28px 28px 32px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
+  perspective: 900px;
+  transition: transform 0.55s ease, opacity 0.5s ease;
+}
+.open-env-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 118px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--paper-line);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transition: transform 0.62s cubic-bezier(0.28, 0.9, 0.36, 1);
+  pointer-events: none;
+  opacity: 0.72;
+}
+.envelope-card.unsealing .open-env-flap {
+  transform: rotateX(165deg);
+}
+.envelope-card.unsealing .wax-seal.big {
+  animation: waxBreak 0.52s ease-out forwards;
+}
+.envelope-card.unsealing {
+  transform: translateY(16px) scale(0.98);
+  opacity: 0;
+  transition-delay: 0.25s;
+}
+@keyframes waxBreak {
+  0% { transform: scale(1) rotate(0deg); opacity: 1; }
+  45% { transform: scale(1.24) rotate(-12deg); opacity: 0.9; }
+  100% { transform: scale(0.5) rotate(24deg) translateY(-24px); opacity: 0; }
+}
+
+.opened-card.rising {
+  animation: letterRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes letterRise {
+  0% { opacity: 0; transform: translateY(44px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.env-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  font: 600 11px ui-monospace, monospace;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  padding-bottom: 14px;
+  margin-bottom: 10px;
+  border-bottom: 1px dashed var(--paper-line);
+}
+.envelope-card h1 {
+  font-family: "Songti SC", Georgia, serif;
+  margin: 10px 0 8px;
+  font-size: 26px;
+}
+.hint-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--soft);
+  font-size: 13px;
+  margin: 10px 0 4px;
+}
+.unlock-box {
+  display: flex;
+  gap: 8px;
+  max-width: 440px;
+  margin: 20px auto 12px;
+}
+.env-foot {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--paper-line);
+}
+.err-line { color: var(--err); font-size: 13px; margin: 6px 0; }
+.opened-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+.site-foot {
+  text-align: center;
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+
+/* 手机端深度适配 */
+@media (max-width: 860px) {
+  .layout-grid { grid-template-columns: 1fr; }
+  .preview-col { position: static; order: 2; }
+  .prompt-grid { grid-template-columns: 1fr; }
+  .row-2 { grid-template-columns: 1fr; }
+  .ai-row { grid-template-columns: 1fr; }
+  .stepper { gap: 5px; }
+  .step { padding: 8px 8px; font-size: 12px; justify-content: center; }
+  .step span { display: none; }
+  .panel { padding: 15px; }
+  .letter-card.full { padding: 18px; }
+  .envelope-card { padding: 22px 18px 26px; }
+  .unlock-box { flex-direction: column; }
+  .nav-footer { flex-direction: column-reverse; align-items: stretch; }
+  .nav-footer .btn { width: 100%; }
+  .key-hint { display: none; }
+  .card-stamp { width: 126px; top: 34px; right: 6px; }
+  .env-rig { height: 220px; }
+  .env-postmark { width: 156px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-stamp.stamp-hit,
+  .dispatch-stage.phase-stamp .env-postmark,
+  .dispatch-stage.phase-send .env-rig,
+  .opened-card.rising {
+    animation-duration: 0.01ms !important;
+  }
+}

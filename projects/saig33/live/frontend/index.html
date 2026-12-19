@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="mono">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mark 印 · 写给十年后的自己</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner">
+      <a class="brand" href="./">
+        <span class="stamp-mark">印</span>
+        <span>
+          <strong>Mark 印 · 时间胶囊</strong>
+          <small>2026 → 2036 · 写给十年后的自己</small>
+        </span>
+      </a>
+      <div class="mast-controls">
+        <button id="btnSoundToggle" class="sound-btn" type="button" aria-pressed="true" title="盖章与寄出拟物音效开关">音效：开</button>
+        <div class="theme-switch" role="group" aria-label="视觉风格切换">
+          <button class="t-btn active" data-theme-set="mono" type="button">黑白版画</button>
+          <button class="t-btn" data-theme-set="paper" type="button">暖纸慢递</button>
+          <button class="t-btn" data-theme-set="night" type="button">暗夜胶片</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- 顶部 3 步轻导航（写信态显示，启封态彻底隐藏） -->
+    <nav class="stepper" id="stepper" aria-label="写信步骤">
+      <button class="step active" data-go="1" type="button"><span>01</span>聊聊生活琐事</button>
+      <button class="step" data-go="2" type="button"><span>02</span>成信润色与配图</button>
+      <button class="step" data-go="3" type="button"><span>03</span>盖邮戳寄往 2036</button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+
+    <!-- ==================== 视图 A：写信 3 步流程 ==================== -->
+    <div id="composeFlow" class="layout-grid">
+      <!-- 左侧：交互操作台 -->
+      <section class="panel main-col">
+
+        <!-- 步骤 1：生活琐事切片卡 + 轻聊 -->
+        <div id="step1" class="step-pane">
+          <div class="pane-head">
+            <span class="eyebrow">STEP 01 · 琐碎日常，十年后最珍贵</span>
+            <h1>今天有哪些生活琐事，想寄给 2036 年的自己？</h1>
+            <p class="lead">不需要宏大愿望，一杯咖啡的价钱、窗外的雨、最近的一点小纠结都值得留下来。聊 2–3 句后，AI 会帮你把琐事润色成一封 450–600 字耐读的纸信，并自动配画。</p>
+          </div>
+
+          <div class="prompt-bar">
+            <div class="prompt-head">
+              <small>点一张生活琐事卡直接起笔</small>
+              <button id="btnShufflePrompts" class="link-btn" type="button">换一批琐事</button>
+            </div>
+            <div id="promptCards" class="prompt-grid"></div>
+          </div>
+
+          <div id="chatThread" class="chat-thread" aria-live="polite"></div>
+
+          <div class="chat-progress" id="chatProgress">
+            <span id="chatProgressText">已记录 0 段生活切片 · 建议聊 2–3 句琐事，成信更饱满</span>
+          </div>
+
+          <div class="composer-box">
+            <textarea id="chatInput" rows="3" maxlength="600" placeholder="随口写点今天的生活琐事，按 Enter 直接发送，Shift + Enter 换行…"></textarea>
+            <div class="composer-opts">
+              <label class="tiny-check">
+                <input id="chkAiPolish" type="checkbox" checked>
+                <span>需要 AI 润色成丰满长信（420–620 字，细写生活质感，不编造事实）</span>
+              </label>
+              <label class="tiny-check">
+                <input id="chkCloudAI" type="checkbox" checked>
+                <span>启用 AI 追问与内容自动配图（仅传当前对话，不落盘）</span>
+              </label>
+            </div>
+            <div class="composer-actions">
+              <span class="key-hint">Enter 发送 · Shift+Enter 换行</span>
+              <div class="btn-group">
+                <button id="btnSendMsg" class="btn primary" type="button">发给慢递员</button>
+                <button id="btnToStep2" class="btn" type="button">整理成一封信 →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 步骤 2：信笺润色版本切换 + 自动 AI 配图 -->
+        <div id="step2" class="step-pane" hidden>
+          <div class="pane-head">
+            <span class="eyebrow">STEP 02 · 长信润色与今日配画</span>
+            <h1>挑一版最像你的信，盖上今日日期邮戳</h1>
+          </div>
+
+          <div class="ver-wrap">
+            <div class="ver-bar" id="verBar">
+              <button class="chip active" data-ver="polish" type="button">AI 润色长信</button>
+              <button class="chip" data-ver="voice" type="button">原话轻理</button>
+              <button class="chip" data-ver="brief" type="button">凝练短笺</button>
+              <button class="chip" data-ver="raw" type="button">完全原话</button>
+            </div>
+            <button id="btnRepolish" class="link-btn" type="button">按当前内容重新润色展开</button>
+          </div>
+
+          <div class="letter-form">
+            <div class="row-2">
+              <label>
+                <span>写给（称呼）</span>
+                <input id="inpTo" type="text" maxlength="24" value="2036 年的自己">
+              </label>
+              <label>
+                <span>落款（昵称或留空）</span>
+                <input id="inpFrom" type="text" maxlength="24" placeholder="如：在江岸吹风的我">
+              </label>
+            </div>
+            <label>
+              <span>信件正文（可直接增删修改每一个字）</span>
+              <textarea id="inpBody" rows="11" maxlength="2000" placeholder="亲爱的十年后的自己…"></textarea>
+            </label>
+            <div class="char-row">
+              <span id="charCount">0 / 2000 字</span>
+              <span id="nfcFitHint" class="fit-hint"></span>
+            </div>
+          </div>
+
+          <div class="art-box">
+            <div class="art-head">
+              <strong>今日纪念插图（已按信件内容与主题自动选定画风）</strong>
+              <small>随时可换风格重画，不阻塞寄出</small>
+            </div>
+            <div class="art-tabs">
+              <button class="chip active" data-art-mode="ai" type="button">AI 内容配图</button>
+              <button class="chip" data-art-mode="photo" type="button">拍立得照片</button>
+              <button class="chip" data-art-mode="local" type="button">本机速绘版画</button>
+            </div>
+
+            <div id="artAiPane" class="art-sub">
+              <div class="ai-row">
+                <input id="inpScene" type="text" maxlength="140" placeholder="画面意向（系统自动从信中提炼，也可改写）">
+                <select id="selAiStyle" aria-label="AI 插图风格">
+                  <option value="print">黑白木刻版画</option>
+                  <option value="ink">暖纸淡墨水彩</option>
+                  <option value="film">黑白银盐胶片</option>
+                </select>
+                <button id="btnGenAiArt" class="btn small primary" type="button">重新绘制</button>
+                <button id="btnCancelAiArt" class="btn small" type="button" hidden>取消等待</button>
+              </div>
+              <small id="aiArtStatus" class="muted">进入此步后会自动根据信件内容绘制专属插图，不等也可以直接去封存。</small>
+            </div>
+
+            <div id="artPhotoPane" class="art-sub" hidden>
+              <button id="btnPickPhoto" class="btn small" type="button">选择照片或现场拍一张</button>
+              <label class="tiny-check">
+                <input id="chkPhotoMono" type="checkbox" checked>
+                <span>转为黑白银盐胶片质感</span>
+              </label>
+              <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+            </div>
+
+            <div id="artLocalPane" class="art-sub" hidden>
+              <div class="motif-row" id="motifRow">
+                <button class="chip active" data-motif="postmark" type="button">江岸邮戳</button>
+                <button class="chip" data-motif="window" type="button">老街拱窗</button>
+                <button class="chip" data-motif="coffee" type="button">冬日热杯</button>
+                <button class="chip" data-motif="moon" type="button">江面夜灯</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="nav-footer">
+            <button id="btnBack1" class="btn" type="button">← 回去补聊琐事</button>
+            <button id="btnToStep3" class="btn primary" type="button">本人确认，去盖邮戳寄出 →</button>
+          </div>
+        </div>
+
+        <!-- 步骤 3：盖邮戳、火漆封存与寄出 -->
+        <div id="step3" class="step-pane" hidden>
+          <div class="pane-head">
+            <span class="eyebrow">STEP 03 · 仅你本人可见，盖章寄往十年后</span>
+            <h1>设一句十年后的暗号，盖上邮戳寄出</h1>
+          </div>
+
+          <div id="sealForm">
+            <div class="seal-grid">
+              <label>
+                <span>开启口令（至少 6 位，仅在本机加密，服务器不可见）</span>
+                <div class="pass-wrap">
+                  <input id="inpPass" type="password" minlength="6" maxlength="64" autocomplete="new-password" placeholder="如：一个对你很重要的纪念日或短句">
+                  <button id="btnTogglePass" class="link-btn" type="button">显示</button>
+                </div>
+              </label>
+              <label>
+                <span>给十年后自己的口令提示（选填，明文印在信封外，别写口令本身）</span>
+                <input id="inpHint" type="text" maxlength="60" placeholder="如：老家楼下那只橘猫的名字 / 大学宿舍门牌">
+              </label>
+            </div>
+
+            <div class="delivery-mode">
+              <label class="radio-card">
+                <input type="radio" name="saveMode" value="hosted" checked>
+                <span>
+                  <strong>NFC 短链 + 配图全保留（推荐）</strong>
+                  <small>信件与配图在本机加密后生成约 90 字节极短链接，兼容所有 NTAG213/215/216 卡片，服务器看不到明文。</small>
+                </span>
+              </label>
+              <label class="radio-card">
+                <input type="radio" name="saveMode" value="inline">
+                <span>
+                  <strong>纯离线直连链接（零服务器依赖）</strong>
+                  <small>正文压缩加密后直接写进网址，不经服务器托管（含配图需下载离线信封）。</small>
+                </span>
+              </label>
+            </div>
+
+            <details class="privacy-fold">
+              <summary>隐私与十年开启机制说明</summary>
+              <p>所有信件正文均在你的设备端用 AES-256-GCM + PBKDF2 加密，口令永不离开手机。寄出后同时提供离线单文件备份（含内置解密器），即使未来网站更换，用浏览器打开备份文件仍可凭口令启封。</p>
+            </details>
+
+            <div class="nav-footer">
+              <button id="btnBack2" class="btn" type="button">← 返回修改信笺</button>
+              <button id="btnSealNow" class="btn primary seal-cta" type="button">盖上邮戳，寄往 2036</button>
+            </div>
+          </div>
+
+          <!-- 寄出成功仪式结果区 -->
+          <div id="sealedResult" class="sealed-box" hidden>
+            <div class="wax-badge">
+              <div class="wax-seal">2036</div>
+              <div class="wax-info">
+                <h2>已盖邮戳寄出 · 封存至 2036</h2>
+                <p id="sealedMeta">这封信已加密锁好，十年后凭口令启封。</p>
+              </div>
+              <button id="btnReplayAnim" class="btn small" type="button">重播盖章寄出</button>
+            </div>
+
+            <div class="action-cards">
+              <div id="nfcBlock" class="ac-card" hidden>
+                <strong>1. 贴近 Mark 印 NFC 卡片写入</strong>
+                <p id="nfcByteInfo"></p>
+                <button id="btnWriteNfc" class="btn primary" type="button">贴卡写入 NFC</button>
+              </div>
+              <div id="nfcFallbackBlock" class="ac-card">
+                <strong>1. 写入实体 NFC 卡片 / 模拟十年后启封</strong>
+                <p id="nfcFallbackNote">当前浏览器不支持直接写 NFC（如 iOS Safari 或桌面端），可复制下方加密短链交给现场 Android 写卡机，或直接点击「模拟启封」体验开信仪式。</p>
+                <div class="copy-row">
+                  <input id="outLink" type="text" readonly>
+                  <button id="btnCopyLink" class="btn small" type="button">复制链接</button>
+                  <a id="btnOpenSealed" class="btn small primary" target="_blank" rel="noopener">模拟启封</a>
+                </div>
+              </div>
+
+              <div class="ac-card">
+                <strong>2. 保存「2026 → 2036」脱敏纪念海报（不含信件正文）</strong>
+                <p>自动匹配你当前的视觉风格（黑白版画 / 暖纸慢递 / 暗夜胶片），带江岸慢递邮戳与火漆印记。</p>
+                <canvas id="posterCanvas" class="poster-preview" width="720" height="960"></canvas>
+                <div class="btn-group">
+                  <button id="btnDownloadPoster" class="btn primary small" type="button">保存纪念海报 PNG</button>
+                  <button id="btnDownloadBackup" class="btn small" type="button">下载离线信封 HTML</button>
+                  <button id="btnRemoveHosted" class="btn small" type="button" hidden>撤销云端密文副本</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="nav-footer">
+              <button id="btnWriteAnother" class="btn" type="button">再写一封新胶囊</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 右侧：实时慢递信笺预览（带动态 SVG 复古邮戳） -->
+      <aside class="panel preview-col">
+        <div class="letter-card" id="liveLetterCard">
+          <!-- 动态邮戳印记 -->
+          <div class="card-stamp" id="livePostmarkStamp" aria-hidden="true">
+            <svg viewBox="0 0 180 96" class="postmark-svg">
+              <g class="pm-waves" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M6 26 Q18 20 30 26 T54 26 T78 26"/>
+                <path d="M6 42 Q18 36 30 42 T54 42 T78 42"/>
+                <path d="M6 58 Q18 52 30 58 T54 58 T78 58"/>
+                <path d="M6 74 Q18 68 30 74 T54 74 T78 74"/>
+              </g>
+              <g transform="translate(128,48)">
+                <circle r="41" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                <circle r="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2.5"/>
+                <line x1="-36" y1="-11" x2="36" y2="-11" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="-36" y1="11" x2="36" y2="11" stroke="currentColor" stroke-width="1.2"/>
+                <text y="-18" text-anchor="middle" font-size="7.5" font-weight="700" letter-spacing="1.2" fill="currentColor">WUHAN · JIANG'AN</text>
+                <text id="svgStampDate" y="4" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace" fill="currentColor">2026.12.18</text>
+                <text y="25" text-anchor="middle" font-size="8" font-weight="700" letter-spacing="1.4" fill="currentColor">MARK 印 · 2036</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="postmark">
+            <span>WUHAN · JIANG'AN</span>
+            <strong id="pmDate">2026.12.18</strong>
+            <span>TO 2036</span>
+          </div>
+          <div class="art-frame">
+            <img id="liveArtImg" alt="纪念图预览">
+            <div id="artLoadingOverlay" class="art-loading" hidden>
+              <span class="pulse-dot"></span>
+              <span>正在按信件内容自动绘制配图…</span>
+            </div>
+          </div>
+          <div class="letter-paper">
+            <div class="salutation" id="liveTo">致 2036 年的自己：</div>
+            <div class="letter-body" id="liveBody">你的日常琐事会像一封真正的纸信，安静地落在这里。</div>
+            <div class="letter-sign" id="liveFrom">—— 2026 年冬 · 武汉江岸</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- ==================== 视图 B：独立碰卡 / 链接启封仪式页 ==================== -->
+    <section id="openFlow" class="open-flow" hidden>
+      <div id="lockedEnvelope" class="envelope-card">
+        <div class="open-env-flap" aria-hidden="true"></div>
+        <div class="env-top-bar">
+          <span>AIR MAIL · TIME CAPSULE</span>
+          <span>2026 → 2036</span>
+        </div>
+        <div class="wax-seal big" id="openWaxSeal">2036</div>
+        <span class="eyebrow">MARK 印 · 十年慢递信封</span>
+        <h1>一封寄自过去的私密信</h1>
+        <p id="openDateLine" class="muted">封存于 2026 年 · 仅持口令者可在本地解密阅读</p>
+        <p id="openHintLine" class="hint-pill" hidden></p>
+        <div class="unlock-box">
+          <input id="unlockPass" type="password" placeholder="输入封存口令，按 Enter 拆开火漆">
+          <button id="btnUnlock" class="btn primary" type="button">拆开火漆</button>
+        </div>
+        <p id="unlockErr" class="err-line" hidden></p>
+        <div class="env-foot">
+          <a class="link-btn" href="./">我也想写一封给十年后的自己 →</a>
+        </div>
+      </div>
+
+      <article id="openedLetter" class="opened-card" hidden>
+        <div class="letter-card full">
+          <div class="card-stamp stamp-visible" id="openedPostmarkStamp" aria-hidden="true">
+            <svg viewBox="0 0 180 96" class="postmark-svg">
+              <g class="pm-waves" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+                <path d="M6 26 Q18 20 30 26 T54 26 T78 26"/>
+                <path d="M6 42 Q18 36 30 42 T54 42 T78 42"/>
+                <path d="M6 58 Q18 52 30 58 T54 58 T78 58"/>
+                <path d="M6 74 Q18 68 30 74 T54 74 T78 74"/>
+              </g>
+              <g transform="translate(128,48)">
+                <circle r="41" fill="none" stroke="currentColor" stroke-width="2.4"/>
+                <circle r="34" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 2.5"/>
+                <line x1="-36" y1="-11" x2="36" y2="-11" stroke="currentColor" stroke-width="1.2"/>
+                <line x1="-36" y1="11" x2="36" y2="11" stroke="currentColor" stroke-width="1.2"/>
+                <text y="-18" text-anchor="middle" font-size="7.5" font-weight="700" letter-spacing="1.2" fill="currentColor">UNSEALED · MARK</text>
+                <text id="openedStampDate" y="4" text-anchor="middle" font-size="10.5" font-weight="700" font-family="ui-monospace,monospace" fill="currentColor">2026.12.18</text>
+                <text y="25" text-anchor="middle" font-size="8.5" font-weight="700" letter-spacing="1.5" fill="currentColor">已 启 封</text>
+              </g>
+            </svg>
+          </div>
+          <div class="postmark">
+            <span>UNSEALED · MARK 印</span>
+            <strong id="openedDate">2026.12.18</strong>
+            <span>TO 2036</span>
+          </div>
+          <div class="art-frame" id="openedArtWrap" hidden>
+            <img id="openedArtImg" alt="时间胶囊纪念图">
+          </div>
+          <div class="letter-paper">
+            <div class="salutation" id="openedTo"></div>
+            <div class="letter-body" id="openedBody"></div>
+            <div class="letter-sign" id="openedFrom"></div>
+          </div>
+        </div>
+        <div class="opened-actions">
+          <button id="btnRelock" class="btn" type="button">重新合上火漆</button>
+          <a class="btn primary" href="./">写一封新的时间胶囊</a>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== 沉浸式动态盖邮戳 & 寄出仪式舞台 ==================== -->
+  <div id="dispatchStage" class="dispatch-stage" role="dialog" aria-modal="true" aria-label="盖邮戳寄出仪式" hidden>
+    <div class="dispatch-inner">
+      <div class="dispatch-top">
+        <span class="eyebrow">MARK 印 · 2026 → 2036 TIME POST</span>
+        <button id="btnSkipDispatch" class="link-btn" type="button">跳过动画</button>
+      </div>
+
+      <!-- 航迹虚线（寄出阶段显现） -->
+      <div class="flight-track" aria-hidden="true">
+        <svg viewBox="0 0 560 120" class="track-svg">
+          <path class="track-path" d="M36 96 Q240 16 520 26" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="7 7"/>
+          <text x="470" y="54" font-size="12" font-family="ui-monospace,monospace" font-weight="700" fill="currentColor">2036 ✦</text>
+        </svg>
+      </div>
+
+      <!-- 立体信封 + 滑入信笺 + 折合封舌 + 动态邮戳 + 火漆压印 -->
+      <div class="env-rig" id="envRig">
+        <div class="env-back"></div>
+
+        <!-- 滑入的信纸缩影 -->
+        <div class="env-sheet">
+          <div class="env-sheet-head">
+            <span id="stageToLabel">致 2036 年的自己</span>
+            <span id="stageDateLabel">2026.12.18</span>
+          </div>
+          <div class="env-sheet-lines">
+            <p id="stageSnippet">把今天的寻常小事，好好寄给十年后的你…</p>
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- 信封前面袋身 -->
+        <div class="env-front">
+          <div class="env-address">
+            <small>TIME CAPSULE · END-TO-END ENCRYPTED</small>
+            <strong id="stageEnvTo">TO: 2036 年的自己</strong>
+            <span id="stageEnvFrom">FROM: 武汉江岸 · 2026</span>
+          </div>
+        </div>
+
+        <!-- 信封顶部三角封舌（3D 翻折） -->
+        <div class="env-flap"></div>
+
+        <!-- 信封封口中央火漆蜡印 -->
+        <div class="env-wax"><span>2036</span></div>
+
+        <!-- 凌空砸落的复古邮戳 + 油墨扩散波纹 -->
+        <div class="env-postmark">
+          <div class="ink-ripple"></div>
+          <svg viewBox="0 0 210 110" class="postmark-svg stage-pm-svg">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8 30 Q22 22 36 30 T64 30 T92 30"/>
+              <path d="M8 48 Q22 40 36 48 T64 48 T92 48"/>
+              <path d="M8 66 Q22 58 36 66 T64 66 T92 66"/>
+              <path d="M8 84 Q22 76 36 84 T64 84 T92 84"/>
+            </g>
+            <g transform="translate(150,55)">
+              <circle r="46" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle r="38" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3.5 2.5"/>
+              <line x1="-41" y1="-12" x2="41" y2="-12" stroke="currentColor" stroke-width="1.4"/>
+              <line x1="-41" y1="12" x2="41" y2="12" stroke="currentColor" stroke-width="1.4"/>
+              <text y="-20" text-anchor="middle" font-size="8.2" font-weight="700" letter-spacing="1.2" fill="currentColor">WUHAN · JIANG'AN</text>
+              <text id="stageStampDate" y="4.5" text-anchor="middle" font-size="11.5" font-weight="700" font-family="ui-monospace,monospace" fill="currentColor">2026.12.18</text>
+              <text y="28" text-anchor="middle" font-size="9" font-weight="700" letter-spacing="1.5" fill="currentColor">慢递 · 2036</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 底部仪式进度字幕 -->
+      <div class="dispatch-caption">
+        <strong id="dispatchTitle">正在将信笺装入慢递信封…</strong>
+        <p id="dispatchSub">01 / 03 · 端到端加密完成，准备盖邮戳</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-foot">
+    <span>Mark 印时间胶囊 · #33 · 端到端本地加密，未经本人确认绝不保存或公开</span>
+  </footer>
+</body>
+</html>
