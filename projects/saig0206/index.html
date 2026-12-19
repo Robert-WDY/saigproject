@@ -9,7 +9,7 @@
 </div></header>
 <main class="wrap">
 <section class="flex title"><div><h1 id="heading"></h1><p id="help"></p></div>
-<div class="buttons"><button id="challenge">街区对照</button><button id="library">公开图库</button><button id="demo">重载样例</button><button id="upload" class="primary">＋　导入图片</button>
+<div class="buttons"><button id="ops">复核后台</button><button id="challenge">街区对照</button><button id="library">公开图库</button><button id="demo">重载样例</button><button id="upload" class="primary">＋　导入图片</button>
 <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" hidden></div></section>
 <div class="buttons setup"><label><input type="checkbox" id="linkedImport"> 下次导入为同机位连续图片</label><label>间隔（秒） <input id="interval" type="number" value="0.5" min=".01" step=".1"></label><small>按文件名排序。不同场景请保持独立。</small><span class="links"><a href="时序演练.html" target="_blank" rel="noopener">时序演练 ↗</a>　<a href="公开图实测.html" target="_blank" rel="noopener">实测与错例 ↗</a></span></div><div class="layout">
 <div class="left">
@@ -55,6 +55,9 @@
 </div></div>
 <footer>仅限 AI 生成、获授权的公开图片或经同意的自拍，禁用真实监控图。图片不上传云端。模型提示须人工复核，不作身份识别、自动定性或处置。</footer>
 </main>
+<dialog id="monitor"><div class="flex"><div><h2>复核后台　/　本批明细</h2><p id="summary"></p></div><button id="exitOps">返回工作台 ✕</button></div>
+ <p>点击任意一行回看原图。更换批次前请先导出，图片与备注不会传给其他人。</p>
+ <div id="auditRows"></div><div class="flex"><p id="auditFoot"></p><button class="primary" id="auditSave">导出本批记录 ↓</button></div></dialog>
 <dialog id="detail"><div class="flex"><b>局部细节</b><button id="close">关闭 ✕</button></div><img id="big" alt="局部放大图"></dialog>
 <dialog id="gallery"><div class="flex"><h2>公开图库</h2><button id="leave">关闭 ✕</button></div>
 <div class="buttons"><select id="category" aria-label="按场景筛选"></select><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>

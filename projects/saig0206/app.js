@@ -375,6 +375,28 @@ function wall(){
   };return b
  }));
 }
+function reviewEvidence(f,i,road){
+ if(road)return road[i].events.map(e=>'T'+e.track+' · '+(e.speed?'快速混行':'驶入')).join('，')||'未触发穿行规则';
+ return '';
+}
+on('ops',()=>{
+ if(busy||!frames.length)return msg('请等待图片加载完成');
+ const rows=$('auditRows'),road=is02()?analyze(frames,zones,config()):null;
+ rows.replaceChildren();
+ $('summary').textContent=['待复核','保留提示','排除','待核实'].map(s=>s+' '+frames.filter(f=>f.status===s).length).join('　 /　 ');
+ function line(values,f,i){
+  const row=document.createElement(f?'button':'div');
+  if(f){row.onclick=()=>{$('monitor').close();choose(i);$('stage').scrollIntoView({block:'center'})};const image=new Image();image.src=f.url;image.alt='图片 '+(i+1);row.append(image)}
+  for(const v of values){const cell=document.createElement('span');cell.textContent=v;row.append(cell)}
+  rows.append(row)
+ }
+ line(['原图',road?'目标':'候选','模型用时','当前状态','规则依据与复核记录']);
+ frames.forEach((f,i)=>line([f.items.length,f.ms+' ms',f.status,[reviewEvidence(f,i,road),...f.history.map(h=>h.status+' · '+(h.note||'未备注'))].filter(Boolean).join(' ｜ ')||'—'],f,i));
+ $('auditFoot').textContent=frames.length+' 张图片　·　'+frames.reduce((s,f)=>s+f.history.length,0)+' 次复核操作';
+ $('monitor').showModal()
+});
+on('exitOps',()=>$('monitor').close());
+on('auditSave',()=>$('export').click());
 on('library',()=>gallery(false));on('challenge',()=>gallery(true));
 async function gallery(added){
  if(busy)return;

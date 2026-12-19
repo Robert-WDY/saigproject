@@ -16,3 +16,10 @@ input[type=date]{border-radius:6px;padding:5px;border:1px solid #bbcdcf}
 
 .links{margin-left:auto}.links a{color:#116e61;font-size:13px;text-decoration:none}.links a:hover{text-decoration:underline}
 #thumbs button.alarm{border-color:#db3e3e}#thumbs button.alarm span{background:#b51f25;color:white}
+
+#monitor{width:920px;padding:26px;color:#163438}#summary{font-size:16px;color:#007865;font-weight:600}
+#auditRows{overflow:auto;max-height:61vh;margin:16px 0}
+#auditRows>*{display:grid;grid-template-columns:58px 72px 96px 100px 1fr;align-items:center;text-align:left;gap:12px;width:100%;min-width:550px;padding:10px 14px;border:0;border-bottom:1px solid #e5ecec;border-radius:0;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+#auditRows>div{position:sticky;top:0;background:#ecf4f3;color:#276a64;font-weight:600}
+#auditRows img{width:54px;height:36px;border-radius:5px;object-fit:cover}
+#auditRows button:hover{background:#f3f9f8}#auditRows span:last-child{font-size:13px}
