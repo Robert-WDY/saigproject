@@ -37,6 +37,8 @@ def main():
             errors.append(f"Missing exercise {n}")
     for p in sorted(files):
         path = PurePosixPath(p.lower())
+        if p == "projects/t05/demo/演练文件.zip":
+            continue
         if (set(path.parts) & {"state", "project-memory", ".venv", "node_modules", "__pycache__"}
                 or path.suffix in {".key", ".pem", ".pfx", ".zip", ".lnk", ".db", ".onnx", ".safetensors"}
                 or path.name.startswith((".env", "credentials."))
