@@ -104,7 +104,7 @@ class Runner:
 
     def _request(self, op, data):
         # A host may receive 3×3 simultaneous quotes. Leave room for the
-        # 48 second upstream timeout inside the 54 second RPC budget.
+        # 145 second upstream timeout inside the 151 second RPC budget.
         if not self.secret or not self.pool.acquire(timeout=3.5):
             raise Offline()
         try:
@@ -148,7 +148,7 @@ class Runner:
 
             with urllib.request.build_opener(
                 urllib.request.ProxyHandler({}), Direct()
-            ).open(req, timeout=48) as r:
+            ).open(req, timeout=145) as r:
                 out = json.loads(r.read(32768))
             msg = out["choices"][0]["message"]["content"].strip()
             obj = json.loads(

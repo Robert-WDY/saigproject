@@ -1187,6 +1187,15 @@ async function share(download = false) {
   if (O.delivered && O.agreed) label("从约定到送达 · " + elapsedText(), 105, 1154, 34);
   label("T02   /   校园顺路小事    ·    虚构互助", 105, 1285, 32, ink, true);
   label("自绘江豚    ·    仅用于本题演示，不作商用", 105, 1340, 26);
+  if (window.topic) {
+    const pixels=g.getImageData(0,0,c.width,c.height);
+    const rgba=pixels.data;
+    for(let i=0;i<rgba.length;i+=4){
+      const gray=Math.round(.299*rgba[i]+.587*rgba[i+1]+.114*rgba[i+2]);
+      rgba[i]=rgba[i+1]=rgba[i+2]=gray;
+    }
+    g.putImageData(pixels,0,0);
+  }
   const url = c.toDataURL();
   if (download) {
     const link = document.createElement("a");
@@ -1344,6 +1353,16 @@ async function action(a) {
     a = "decide";
   }
   if (a == "unblock") b.peer = $("peerSel").selectedIndex + 1;
+  if (a === "restartDraft" && !H && P === "void") {
+    const prev = O.ask;
+    const data = await api("clear", {orderId:O.id, close:true});
+    pending = prev;
+    tab="home";
+    writing=true;
+    sync(data);
+    $("ask")?.focus();
+    return tip("原话已填回。请核对，再决定是否重新提交。");
+  }
   if (a == "revise") {
     const raw = O.ask;
     const returned = await api("cancel", { orderId: O.id });
@@ -1400,6 +1419,7 @@ async function action(a) {
     if (!pending) return tip("先写一句带饭或取件需求。");
     b.text = pending;
     b.reserve = $("reserve")?.checked;
+    b.allowWait = $("allowWait")?.checked;
     b.quoteOnly = $("quoteOnly")?.checked;
   } else if (a == "fund") b = { lock: (T.budget + T.tip) * 100, version: O.id };
   else if (a == "agree")
@@ -1534,10 +1554,17 @@ document.addEventListener("click", async (ev) => {
   n.disabled = true;
   const old = n.textContent;
   let waiting;
-  if (window.topic && ["talk","redo"].includes(a)) {
+  if (window.topic && ["talk","redo","sendChat"].includes(a)) {
     const started = Date.now();
+    const query = a==="sendChat" ? "正在等豚豚回复" : "正在核对需求";
+    const message = a==="sendChat" ? $("reply") : $("feedback");
+    if (message) message.textContent = "";
     waiting = setInterval(() => {
-      if (n.isConnected) n.textContent = "正在核对需求 · " + Math.floor((Date.now()-started)/1000) + " 秒";
+      const sec = Math.floor((Date.now()-started)/1000);
+      if(n.isConnected)n.textContent = query+" · "+sec+" 秒";
+      if(sec>=8&&message?.isConnected){
+        message.textContent=a==="sendChat"?"仍在等模型回复，聊天不会改变委托。":"仍在等待模型解析，尚未开始本轮询价。原话已保留，请勿重复提交。";
+      }
     }, 1000);
   }
   if ((isShowing || window.topic) && a === "switch") n.textContent = "正在切换…";
@@ -1549,11 +1576,14 @@ document.addEventListener("click", async (ev) => {
     await action(a);
   } catch (ex) {
     if (a === "sendChat" && $("reply")) $("reply").textContent = "暂未回复。" + ex.message;
-    else tip(ex.message);
+    else if (["talk","redo"].includes(a) && $("feedback")){
+      $("feedback").textContent=ex.message;
+      if(window.topic)n.dataset.retry="true";
+    }else tip(ex.message);
   } finally {
     clearInterval(waiting);
     n.disabled = false;
-    n.textContent = old;
+    n.textContent = n.dataset.retry ? "核对后重试 ↗" : old;
     locked = false;
   }
 });

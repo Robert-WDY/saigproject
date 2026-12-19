@@ -100,6 +100,9 @@ function scanGraph(scan){
 function insightView(){
  if(H||edition===11)return;
  document.querySelector("nav").insertAdjacentHTML("beforeend",btn("activity","后台记录"));
+ if(tab==="home" && P==="void" && O.ask){
+  $("content").insertAdjacentHTML("afterbegin",'<div class="pathline"><small>本单已结束 · 当前托管 '+money(O.held||0)+' · 累计退回 '+money(O.returned||0)+'</small>'+btn("restartDraft","用原话重新填写")+'</div>');
+ }
  if(edition===15&&O.screenings?.length&&tab==="home"){
   const target=P==="no"?$("aside"):$("relay");
   target.insertAdjacentHTML("afterbegin",card(funnel(O.screenings.at(-1))));

@@ -39,7 +39,7 @@ function draft(){
     ${S.direct?'<p>只问已邀请的同学，送到 '+e(S.routeSite || M.building+" 栋楼下")+'</p>':""}
     <textarea id="ask" rows="4" aria-label="委托内容" maxlength="140" placeholder="${question?"补充刚才的需求":e(topic.hint || "想吃什么？说说预算、时间和交接地点。")}">${e(ask)}</textarea>
     <div class="aux">${settings}<span id="counter">${ask.length} / 140</span></div>
-    <div class="opts"><label><input type="checkbox" id="quoteOnly" ${mode==="compare"?"checked":""}>只比价</label><label><input type="checkbox" id="reserve" ${mode==="hold"?"checked":""}>发单前预锁</label><button id="example">试填一份委托</button></div>
+    <div class="opts"><label><input type="checkbox" id="quoteOnly" ${mode==="compare"?"checked":""}>只比价</label><label><input type="checkbox" id="reserve" ${mode==="hold"?"checked":""}>发单前预锁</label>${edition===11?"":`<label title="仅延长代理询价时间，不改变成交和付款的授权"><input type="checkbox" id="allowWait">繁忙时可多等 3 分钟</label>`}<button id="example">试填一份委托</button></div>
     <div class="go">${primary(question?"redo":"talk",question?"继续询问 →":topic.cta || "发起委托 →")}<div id="feedback" role="alert"></div></div>
     <small id="policy"></small>
     ${P==="no"?btn("clear","重新填写"):""}`,"小禾");

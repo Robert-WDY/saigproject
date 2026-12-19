@@ -258,7 +258,7 @@ class Receiver(Base):
             headers=outbound,
             timeout=2
             if b["space"].startswith("meal:event:")
-            else 54
+            else 151
             if b["space"].startswith("meal:")
             else 4,
         )
@@ -385,7 +385,7 @@ class Cluster:
             dict(space=space, sender=job["sender"], dest=job["dest"], req=job["req"]),
             timeout=3
             if space.startswith("meal:event:")
-            else 57
+            else 154
             if space.startswith("meal:")
             else 9,
         )

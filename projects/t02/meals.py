@@ -631,7 +631,7 @@ def advance(s, why):
         o,
         why + f" 第 {len(o['rounds'])} 轮，只问 {len(choices)} 只顺路豚豚。",
         "talk",
-        min(112, o["limit"] - now()),
+        min(312 if o.get("longWait") else 112, o["limit"] - now()),
     )
 
 
@@ -1081,7 +1081,7 @@ def transition(s, role, b):
             "超过余额、单笔或当天上限。",
         )
         escrow.lock(s, target, now(), "发单预锁，未成交全退")
-        o.update(limit=now() + 150, day=core.today(now()))
+        o.update(limit=now() + (330 if o.get("longWait") else 150), day=core.today(now()))
         advance(s, "仅预锁额度，未同意见面或披露位置。")
     elif act == "cancel":
         need("owner", "offer confirm talk preview compare")
@@ -1462,6 +1462,8 @@ class Meals:
         # One inference budget shared by the main parser and four independent
         # agent hosts. Payment, rejection and closing receipts never queue here.
         self.model_slots = threading.BoundedSemaphore(4)
+        # A full three-person batch always leaves a slot for a new draft or chat.
+        self.negotiation_slots = threading.BoundedSemaphore(3)
         self.locks = [threading.RLock() for _ in range(64)]
         self.pool = threading.BoundedSemaphore(6)
         with closing(sqlite3.connect(path)) as db:
@@ -1917,6 +1919,24 @@ class Meals:
             require(
                 b.get("rev") == s["rev"] or independent_rating, "状态已更新，请先刷新。"
             )
+            if op in ["talk", "redo"] and role == "owner" and not p and not s.get("ride"):
+                # Skip inference only if no destination could possibly qualify.
+                # Never use the virtual roster to overrule an external volunteer.
+                people = core.profiles(s, reputation)
+                if people and not any(a["free"] and a["willing"] for a in people):
+                    text = normalize(b.get("text"))
+                    if text and len(text) <= 145 and not wants_to_help(text):
+                        request_check(text)
+                        require(not sensitive(text), "请去掉联系方式和私人资料。", 422)
+                        blocked = sum(not a["willing"] for a in people)
+                        cuts = {k:v for k,v in (("不接单", blocked), ("当前忙碌", len(people)-blocked)) if v}
+                        o = s["order"] = dict(id=uid(), ask=text, tone=m["tone"],
+                            held=0, returned=0, paid=0, wire=[], ledger=[], ratings={},
+                            log=[], asked=[], cuts=cuts, screenings=[dict(
+                                total=len(people), eligible=0, fresh=0, sent=0, cuts=cuts, at=now())])
+                        unmatched(s, "目前没有空闲且愿意接单的同学。没有发出询价，可稍后再试。")
+                        self.save(r, s)
+                        return view(s, role)
             if op in ["talk", "chat", "redo", "volunteer"]:
                 self.desk.limits.take((ip, "mealAI"), 10)
                 self.desk.limits.take("mealAI", 16)
@@ -2157,7 +2177,7 @@ class Meals:
                     defaults = {k: defaults[k] for k in ["minutes", "tip", "building"]}
                 try:
                     v, meta = self._with_slot(
-                        5,
+                        40 if b.get("allowWait") is True else 5,
                         self.runner.infer,
                         "pickup" if source else "draft",
                         dict(
@@ -2254,7 +2274,8 @@ class Meals:
                     ratings={},
                     log=[],
                     asked=[],
-                    limit=now() + 150,
+                    longWait=b.get("allowWait") is True,
+                    limit=now() + (330 if b.get("allowWait") is True else 150),
                 )
                 if question:
                     o["question"] = question
@@ -2485,6 +2506,28 @@ class Meals:
         finally:
             self.model_slots.release()
 
+    def dispatch_proposal(self, s, emit, space, job):
+        # Only model proposals queue. Verifications, receipts, owner decisions and
+        # transfer operations do not wait for a model slot. Never replay a job.
+        o = s["order"]
+        end = min(o["due"] - 3, now() + (125 if o.get("longWait") else 35))
+        def deliver():
+            if now() >= end or not s.get("_current", lambda: True)():
+                raise Offline("expired")
+            return emit(space, job)
+        if not self.negotiation_slots.acquire(timeout=max(0, end - now())):
+            raise Offline("busy")
+        try:
+            return self._with_slot(max(0, end - now()), deliver)
+        finally:
+            self.negotiation_slots.release()
+
+    def still_current(self, r, base):
+        # One read after queueing. Cancelled or superseded rounds must not emit.
+        fresh = self.load(r)["order"]
+        return (fresh.get("id") == base["id"] and fresh.get("phase") == "talk"
+                and fresh.get("asked") == base.get("asked") and now() < fresh["due"])
+
     def launch(self, r, s):
         if not self.pool.acquire(False):
             unmatched(s, "协商繁忙，没有发出承诺，请稍后重试。")
@@ -2512,6 +2555,7 @@ class Meals:
     def run(self, r, s):
         o = s["order"]
         s["_publish"] = lambda summary: self.publish(r, o, summary)
+        s["_current"] = lambda: self.still_current(r, o)
         try:
             answers = {}
             batch = o["batch"]
@@ -2520,7 +2564,7 @@ class Meals:
                 tasks = {pool.submit(self.negotiate, s, a): a for a in batch}
                 try:
                     for task in as_completed(
-                        tasks, timeout=max(1, min(108, o["due"] - now() - 2))
+                        tasks, timeout=max(1, min(308 if o.get("longWait") else 108, o["due"] - now() - 2))
                     ):
                         a = tasks[task]
                         try:
@@ -2639,7 +2683,7 @@ class Meals:
                 remain = o["due"] - now() - 3
                 if remain <= 0:
                     raise Offline("expired")
-                w = self._with_slot(min(9, remain), cluster.emit, space, job)
+                w = self.dispatch_proposal(s, cluster.emit, space, job)
             task = w["res"]["result"]["task"]
             if (
                 task["contextId"] != context
