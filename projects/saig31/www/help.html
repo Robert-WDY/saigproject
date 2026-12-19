@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问策使用说明 · 企业 AI 转型快速诊断</title><style>*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.72 "Microsoft YaHei","PingFang SC",sans-serif}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+nav,.sheet{width:min(92%,880px);margin:0 auto}
+nav,.folio,.cap,.top,.buttons{display:flex;align-items:center;gap:20px}
+nav{min-height:68px}nav strong,.cap strong{margin-right:auto}nav a,button{font-size:14px}
+a,button{color:var(--ink);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}button,.go{cursor:pointer;font-family:inherit;border:0;padding:10px 16px;border-radius:10px;background:var(--ink);color:var(--inverse)}
+.sheet{margin:24px auto;background:var(--surface);border-radius:14px;padding:40px 52px;box-shadow:0 3px 18px #00000008}
+.cap,.folio{font-size:13px;color:var(--ink);letter-spacing:.6px}.cap{border-top:5px solid var(--ink);padding-top:12px}
+.folio{border-top:1px solid var(--line);margin-top:24px;padding-top:12px;justify-content:space-between;color:var(--muted)}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.35;letter-spacing:-.5px;margin:18px 0 10px}h2{font-size:19px;margin:21px 0 6px}
+p{color:var(--muted)}p+p{margin-top:6px}.top>div{flex:1}.top img{width:112px;height:112px}
+.box,.dark{border-radius:12px;padding:15px 20px;background:var(--light);margin:12px 0}.box b,h2 span{color:var(--ink)}
+h2 span{font-size:15px;margin-right:10px}
+.dark{background:var(--ink);color:var(--inverse)}.dark b{color:var(--inverse)}.dark p{color:var(--inverse)}
+.buttons{margin-top:14px;flex-wrap:wrap}small{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.6;margin:9px 0}
+td,th{text-align:left;border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
+th{color:var(--ink);background:var(--light)}td:first-child{font-weight:bold;white-space:nowrap}
+@media screen and (max-width:650px){nav{gap:10px}nav strong{font-size:15px}nav a,button{font-size:13px}nav button{padding:7px 9px}
+.sheet{padding:21px 16px;margin:12px auto}h1{font-size:25px}h2{font-size:18px}.top img{display:none}
+.buttons{gap:12px}.box,.dark{padding:12px}body{font-size:15px}td,th{padding:7px 4px;font-size:14px}.cap,.folio{font-size:12px;gap:5px}.folio{flex-wrap:wrap}}
+@page{size:A4;margin:0}
+@media print{*{print-color-adjust:exact}body{font-size:15px;line-height:1.62;background:var(--surface)}
+header,.buttons{display:none}.sheet{display:flex;flex-direction:column;box-shadow:none;width:210mm;height:297mm;break-after:page;border-radius:0;margin:0;padding:14mm 16mm 12mm}
+.sheet:last-child{break-after:auto}.folio{margin-top:auto}h1{font-size:30px}h2{margin:17px 0 5px}
+.box,.dark{margin:10px 0;padding:13px 17px}table{font-size:14px}td,th{padding:7px}a{text-decoration:underline}}@media(max-width:420px){nav{gap:7px;width:95%}nav a,nav button{font-size:12px}nav strong{font-size:14px}}</style><link rel="stylesheet" href="theme.css"><script src="theme.js"></script></head>
+<body><header><nav><strong>问策</strong><a href="index.html">开始诊断</a><a href="guide.html">演示指南</a><button id="print">打印</button><div class="appearance"></div></nav></header>
+<main>
+<section class="sheet">
+<div class="cap"><strong>问策　/　使用说明</strong>企业 AI 转型快速诊断</div>
+<div class="top"><div><h1>从一件麻烦事开始</h1>
+<p>说说最耽误生意的事，再核对办法、原文和预算。右上角可切换浅色、深色或跟随系统。</p>
+<a href="https://projects.wuduoyi.cn/saig31/">projects.wuduoyi.cn/saig31/</a></div><img src="qr.png" alt="扫码进入线上问策"></div>
+<div class="buttons"><a class="go" href="https://projects.wuduoyi.cn/saig31/?mode=chat">在线对话</a><a href="index.html?mode=select">逐项选择</a><a href="index.html?sample=2">查看虚构样例</a></div>
+<h2><span>01</span>先选一种方式</h2>
+<p><b>对话诊断</b>　先说做什么生意、哪件活最费人。顾问按需追问资料和试错上限。最多 9 轮，随时可以纠正、跳过或说“出报告”。</p>
+<p><b>逐项选择</b>　按界面选择行业、痛点、日业务量、资料、系统和权限，再填简称或选「匿名生成」。试错上限可留空，不新增采购填 0。确认后再生成。</p>
+<div class="box"><b>资料不能外发怎么办？</b><p>选「逐项选择」和「仅在本机试算」。对话、识别和联网生成会调用云端 AI。检索引擎只接收通用词。“仅限内网”描述未来的试点。请勿输入敏感信息。</p></div>
+<h2><span>02</span>先讲清楚问题</h2>
+<p>例如下面这家虚构企业。可以分几次说，也可以一次讲完。顾问会结合你已经说过的情况判断先解决哪件事。若理解有偏差，直接指出来。</p>
+<div class="dark"><p>我们卖小家电。两个仓库各记一张表，同一件货能卖给两个人。还经常被催发货。</p>
+<p>最麻烦的是接单时不知道另一边刚卖掉了。表格能导出，先不买系统，试错上限三千元。</p></div>
+<p>点「查看已知条件」核对识别的资料、试错上限和报告抬头。点「联网调研并出报告」，或发消息要求出报告。生成后可在同一段对话里追问，补充事实再点「更新报告」。</p>
+<h2><span>03</span>看检索是怎么停下来的</h2>
+<p>AI 先定问题与取证目标，再按需要检索企业案例、操作指南或论文摘要。最多两轮、六个词组、十二份资料。检索与筛选限时 28 秒，访谈和写作另计。</p>
+<div class="box"><b>如果资料不足</b><p>缺案例会明示。相关原文不足两份时不会出正式报告。查看检索词与缺口，补充具体的工具、错误发生在哪一步，再试一次。想先体验，可以打开「样例报告」。</p></div>
+<div class="folio"><span>问策　·　诊断入门</span><span>01　/　02</span></div></section>
+<section class="sheet">
+<div class="cap"><strong>问策　/　使用说明</strong>读报告与留档</div>
+<h1>读懂结论和每一笔费用</h1>
+<p>先核对报告引用的原话。看这个问题为什么排第一、先用什么试、什么时候停。展开「实施方案」查负责人、准备材料、具体步骤与验收方法。三个备选分别估算，不需全部采购。</p>
+<table><thead><tr><th>展开位置</th><th>看什么</th><th>如何核对</th></tr></thead><tbody>
+<tr><td>实施方案</td><td>建议依据</td><td>点「资料」跳到原文，再点标题访问发布页。</td></tr>
+<tr><td>工期与费用</td><td>工作量</td><td>看流程设计、开发和试用三项工作及人日。</td></tr>
+<tr><td>原文与检索记录</td><td>来源</td><td>核对查询词、段落、用途、时间和停止原因。</td></tr>
+<tr><td>访谈与版本</td><td>企业事实</td><td>查原话、选择项、试错上限与前版编号。</td></tr>
+</tbody></table>
+<h2><span>04</span>费用按单个原型计算</h2>
+<p>一人工作一天叫一个人日。AI 估计每个步骤的人日，上限加四分之一并向上取整，供联调修改。预留比例是估算假设。人日乘以日费得到人力费区间，资金上限只用于判断能否承担。</p>
+<p>费率按武汉每人月 23,589 元除以 21.75 个工作日，取整为每天 1,085 元。点报告中的基准表复核。报价还要核对接口、软件、设备、模型和运维费用。不预测收益。</p>
+<h2><span>05</span>保存、恢复和删除</h2>
+<p>对话中的报告可导出带链接的 PDF 或含摘录和校验值的 HTML。已生成的版本默认保存在本浏览器。刷新会丢失草稿。共用设备请及时删除。样例不会写入历史。仅保留生成时的对话，下载文件可能含业务细节，转发前请核对。</p>
+<p>仅在线且选择「允许脱敏上云」时，可在生成前主动勾选加密备份。备份成功后，从历史取出恢复码并单独保管。换设备后点「历史记录 → 输入恢复码」。持码者可读报告，原设备删除备份后已下载的副本仍在。</p>
+<h2><span>06</span>断网或下载失败</h2>
+<p>先完整解压交付包，打开「离线备用/index.html」，逐项选择。离线仅有规则试算和样例快照，无法对话、联网或云备份。下载版为图片 PDF，如需复制文字或下载失败，请在报告页点「打印」另存为 PDF。</p>
+<div class="folio"><span>问策　·　报告与留档</span><span>02　/　02</span></div></section></main>
+<script>document.querySelector('#print').onclick=()=>window.print()</script>
+</body></html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff"><meta name="referrer" content="no-referrer">
+<title>使用说明 · 巷口开张</title>
+<script src="theme.js?r30c2"></script><link rel="stylesheet" href="style.css?r30c2"><link rel="icon" href="mark.svg?r30c2">
+<style>
+.wrap{max-width:930px}main{padding-block:42px}.intro{margin:14px 0 28px}
+.manual{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}
+.manual section{display:flex;flex-direction:column}.manual .primary{margin-top:auto}ol{list-style:none;padding:0;margin:0;counter-reset:num}li{counter-increment:num;margin:24px auto;padding-left:42px;position:relative}
+li:before{content:counter(num,decimal-leading-zero);position:absolute;left:0;top:0;color:var(--muted);font-variant-numeric:tabular-nums}
+li p{margin-top:4px;font-size:14px}section h2{font-size:22px}
+section blockquote{margin:10px 0 0;padding:12px;background:var(--panel,#f4eddb);font-size:14px;border-radius:10px}
+#faq{margin-top:38px}#faq details{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:16px 0}summary{min-height:30px}
+@media(max-width:760px){.manual{grid-template-columns:1fr}main{padding-block:24px}h1{font-size:31px}.box{padding:20px}li{padding-left:32px}}
+</style></head>
+<body>
+<header><div class="wrap top"><a class="logo" href="./"><img src="mark.svg?r30c2" alt="">巷口开张</a>
+<nav><a href="./">去开店</a><a href="./#market">逛样店</a><a href="guide.html">演示指南</a></nav></div></header>
+<main class="wrap">
+<h1>使用说明</h1>
+<p class="intro">摊主说三句话，顾客扫码就能逛。可以从空白表单开店，也可以<a href="./?template=paper"><u>用样店试用管理后台</u></a>。试改保存在本机，发布后才会生成独立店铺。</p>
+<div class="manual">
+<section class="box"><h2>我是摊主</h2><ol>
+<li><b>说清店名、商品和出摊安排</b><p>首页可打字、用输入法听写，或点「直接填表」。写清每件商品的单价。电话请在下一页单独填写。</p>
+<blockquote>我的小摊叫巷口印记。<br>卖江景明信片8元，老街书签12元。<br>在黎黄陂路红砖墙旁，周六下午两点到晚上八点。</blockquote></li>
+<li><b>核对店铺与商品</b><p>填写店名、营业时间、街道地址和联系电话，摊位位置可写楼层、摊号。电话对访客公开，请用获授权的业务号码。演示时点「用演示号」，号码不可拨打。可添加封面、简介和公告。</p><p>保留 1 至 8 款商品，逐款填写商品名、单价和单位，可补充规格、介绍及实拍图。手机向下滚动可看预览。</p></li>
+<li><b>确认发布，保存二维码</b><p>点「确认信息并发布」，再点「分享店铺」。把二维码摆到摊前，或复制链接发给顾客。拿到链接的人都能看店。</p></li>
+</ol><a class="primary" href="./">去开店 →</a></section>
+<section class="box"><h2>我是顾客</h2><ol>
+<li><b>扫码看商品</b><p>点商品图片查看规格、单价和详细介绍。点「咨询这件商品」后可以补充问题再发送。点「地图」在高德搜索地址，再按摊号找店。用手机点「拨打」可联系店家，样店使用演示号码。</p></li>
+<li><b>告诉店员预算，接着追问</b><p>在江岸纸间试一下。两张明信片共 16 元，再加一枚书签一共 28 元，超出预算 8 元。</p>
+<blockquote>我有二十块，明信片怎么买？<br>两张呢？<br>再加一个书签够吗？</blockquote></li>
+<li><b>用自己习惯的语言</b><p>默认跟随提问语言，也可选中文或 English。换店后单独记忆。共用设备请点「清空对话」。</p>
+<blockquote lang="en">Try “How much are two postcards?” Then ask “What if I add a bookmark?”</blockquote></li>
+</ol><a class="primary" href="./?s=paper#chat">去样店试问 →</a></section>
+</div>
+<section id="faq"><h2>常见问题</h2>
+<details open><summary>关掉页面后，还能找回来吗？</summary><p>开店文字、核对到一半的表单和照片自动存在本浏览器，回来点「继续编辑」。已发布的店铺由服务器保存，在「我的小摊」中点「店铺码」即可再次展示。顾客手机扫码直达店铺，之后也能从同一浏览器首页的「最近逛过」进入。清除足迹不会删除聊天。不同浏览器和设备不共享草稿、聊天和管理权限。</p></details>
+<details><summary>没拍商品照片怎么办？</summary><p>有实拍就用实拍。没有照片时，系统会按商品名查找已有示意图，找不到时会在发布后将品名交给图片模型生成，完成后自动换图。改价和再次扫码会复用图片。商品区的进度条显示已就绪的示意图张数，不计实拍。卡片上可以看排队情况和生成用时。生成后会自动换图，遇到失败或额度限制会标注「暂用插画」。AI 示意图仅供参考，请以实物为准。</p></details>
+<details><summary>摊位有特殊安排怎么办？</summary><p>比如「雨天搬到长廊」「可以带宠物」，都可以写在补充中。请核对后再发布。遇到没写明的情况，顾客需要向摊主确认。顾客在聊天中说的话不会自动改动店铺资料。</p></details>
+<details open><summary>怎样进后台、改价和下架商品？</summary><p>在发布店铺的浏览器中打开「我的小摊 → 管理」，也可进店点「管理后台」。编辑资料、改价、上移或下移商品，点「保存修改」后生效。顾客刷新或重新扫码即可看见更改。原二维码继续有效。</p><p>下架单个商品会从顾客页面隐藏，后台可以重新上架。临时休息可把营业状态改为「暂停营业」。在「我的小摊」删除整店会让链接和二维码失效，无法撤销。清理浏览器存储、换设备或结束无痕会话会丢失本机管理凭证。</p></details>
+<details><summary>怎样切换黑白模式？</summary><p>点右上角的半黑半白圆形按钮，选白色、黑色、跟随系统或原彩。此浏览器会记住选择，二维码始终黑白显示。</p></details>
+<details><summary>店员能查库存、收款或预订吗？</summary><p>店员可以查摊主填写的内容、比较价格和算预算。实时库存、优惠和交易请直接与摊主确认。商品名称有歧义时请补充全名。</p></details>
+<details><summary>店员能接着前面的话聊吗？</summary><p>可以直接改主意、补充送礼对象或换预算。AI 店员会参考近期对话和滚动摘要，需要算钱时调用计算工具。想看原话，可以问「能列出我之前发的消息吗？」。较早的细节可能遗漏，重要信息请再确认。模型暂时不可用时，输入框会保留问题，稍后再发即可。</p></details>
+<details><summary>谁能看到我的聊天？</summary><p>本浏览器按店保留提问原文、最近 50 轮对话和提炼出的预算、商品与偏好等信息。分享链接不包含聊天。开店原话、当前提问、最近 6 轮、滚动摘要及同一版本最多 12 条较早提问（共不超过 1200 字）可能交给比赛模型处理。不要输入电话、证件号或其他隐私。清空对话不会下架店铺。</p></details>
+</section>
+</main></body></html>
