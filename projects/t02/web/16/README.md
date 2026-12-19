@@ -9,3 +9,7 @@
 [服务端入口](../../server.py)　·　[订单逻辑](../../meals.py)　·　[界面验证](../../tests/loop_sites.py)
 
 [前后台截图及核验记录](../../materials/16/)　·　[分章节观看](https://projects.wuduoyi.cn/t02-media/16/)
+
+## 使用方法
+
+选择口吻或聊一聊。发起真实协商后在日记中核对首次提议、本人确认、替换和支付。 从同一个标签页打开[后台记录](https://projects.wuduoyi.cn/t02/16/#activity)核对变化。首次打开只显示当前新会话，录像中的订单不会复制到你的账户。
