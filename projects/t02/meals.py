@@ -548,7 +548,13 @@ def advance(s, why):
         unmatched(s, why + " 只联系了选中的同学，不继续扩圈。")
         return
     candidates, cuts = core.route_rank(s, o["terms"], reputation, now())
-    choices = [x for x in candidates if x["id"] not in o["asked"]][:3]
+    available = [x for x in candidates if x["id"] not in o["asked"]]
+    choices = available[:3]
+    o.setdefault("screenings", []).append(dict(
+        total=len(candidates) + sum(cuts.values()), eligible=len(candidates),
+        fresh=len(available), sent=0 if now() >= o["limit"] or len(o.get("rounds", [])) >= 3 else len(choices),
+        cuts=cuts, at=now()
+    ))
     for old in (o.get("rounds") or [[]])[-1]:
         if old["status"] in ("协商中", "等本人回应"):
             old["status"] = "本轮已结束"
@@ -742,6 +748,8 @@ def view(s, role):
             permissions=s.get("permissions", {}),
             blocks=list(s.get("blocks", {})),
             notices=s.get("notices", []),
+            mailboxUntil=s.get("mailUntil", 0),
+            changes=s.get("changes", [])[-12:],
             risks=s.get("risks", []),
             poolCount=sum(x["until"] > now() for x in s.get("routes", {}).values()),
             campus=core.profiles(s, reputation),
@@ -791,6 +799,7 @@ def view(s, role):
                 for k in (
                     "wire",
                     "rounds",
+                    "screenings",
                     "cuts",
                     "parse",
                     "tone",
@@ -1500,11 +1509,32 @@ class Meals:
             events.send(o, relay, now())
             self.persist(r, s, increment=False)
 
+    def audit(self, s):
+        # Owner-only projection. Never copy raw messages, tickets, routes or private ratings.
+        o = s["order"]
+        bucket = o if o.get("id") else s
+        req = bucket.get("requests", [])
+        return dict(
+            at=now(), rev=s["rev"], phase=o.get("phase"), order=o.get("id"),
+            funds=[o.get(k, 0) for k in ("held", "returned", "paid")],
+            balance=s["balance"][0], rounds=[len(a) for a in o.get("rounds", [])],
+            exchanges=len(o.get("stream", [])), ledger=len(o.get("ledger", [])),
+            privacy=s["settings"]["privacy"], blocks=len(s.get("blocks", {})),
+            contacts=len(s.get("permissions", {})), received=s.get("received", 0),
+            mail=s.get("mailUntil", 0), approval=req[-1]["status"] if req else "",
+            completed=len(s.get("completed", [])), public=bool(o.get("revealed")),
+            reviews=len(o.get("ratings", {})), tone=s["settings"]["tone"],
+            events=len(o.get("events", [])), screened=o.get("screenings", [])[-1:] or [],
+        )
+
     def persist(self, r, s, increment=True):
         invariant(s)
         if increment:
             s["rev"] += 1
+            s["changes"] = s.get("changes", [])[-59:] + [self.audit(s)]
         o = s["order"]
+        if o.get("id") and s.get("mailKey"):
+            s.update(mailKey=None, mailUntil=0)
         if o.get("phase") in ("talk", "no") or not o:
             for k in ["guest", "ticket", "guestMode", "offered"]:
                 o.pop(k, None)
@@ -1722,6 +1752,16 @@ class Meals:
             o = s["order"]
             m = s["settings"]
             p = o.get("phase")
+            if member and member[1] == -4:
+                # Only this operation is reachable with the short-lived contact link.
+                require(op == "deliverLetter" and s.get("mailKey") == k
+                        and s.get("mailUntil", 0) > now() and not o.get("id"),
+                        "来信链接已关闭。", 403)
+                self.desk.limits.take((ip, "letter"), 30)
+                answer = core.filtered(s, s["mailPeer"], b.get("text"), now())
+                s["received"] = s.get("received", 0) + 1
+                self.save(r, s)
+                return dict(answer=answer)
             if member and member[1] in (-2, -3):
                 self.desk.limits.take((ip, "court-check"), 20)
                 code = b.get("code")
@@ -1885,6 +1925,27 @@ class Meals:
                     "本机未配置模型。请打开线上带饭，或使用经典互助。",
                     503,
                 )
+            if op == "activity":
+                check(host and role == "owner")
+                return dict(current=self.audit(s), changes=s.get("changes", []))
+            if op in ("openMail", "closeMail"):
+                check(host and role == "owner" and not o.get("id") and not s.get("ride"))
+                self.desk.limits.take((ip, "mailLink"), 15)
+                invite = None
+                if op == "openMail":
+                    peer = qty(b.get("peer"), 1, len(NAMES) - 1)
+                    check(not core.blocked(s, peer), "该席位已屏蔽。")
+                    invite = capability()
+                    s.update(mailKey=key(invite), mailUntil=now()+600, mailPeer=peer)
+                else:
+                    s.update(mailKey=None, mailUntil=0)
+                with closing(sqlite3.connect(self.path)) as db, db:
+                    db.execute("delete from supply where room=? and actor=-4", (r,))
+                    if invite:
+                        db.execute("insert into supply values(?,?,-4,?)",
+                                   (key(invite), r, s["mailUntil"]))
+                self.save(r, s)
+                return dict(view(s, role), contactKey=invite)
             if op == "board":
                 check(role == "owner")
                 return dict(board=board(s, b))
@@ -1945,6 +2006,7 @@ class Meals:
                         "仅限未接管的模拟同学。",
                     )
                 answer = core.filtered(s, i, b["text"], now())
+                s["received"] = s.get("received", 0) + 1
                 self.save(r, s)
                 return dict(view(s, role), answer=answer)
             if op == "ticket":

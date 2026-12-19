@@ -197,10 +197,11 @@ async function scanCredit() {
     scoreNotice() +
       `<p>已扫描 ${scan.seedCount} 条仿真历史与 ${scan.rows.length - scan.seedCount} 条本房间履约记录。发现 ${new Set(scan.flags.map((x) => x.label)).size} 类线索，${count} 条隔离中。需人工核对，不自动判责。</p>` +
       row(btn("risk", "重新扫描") + primary("auditAll", "查看全部 " + scan.rows.length + " 单")) +
+      (window.topic?.id===14 ? scanGraph(scan) : "") +
       scan.flags
         .map(
           (x, i) =>
-            `<div class="item ${x.review == "解除隔离" ? "" : "risk-hit"}"><b>${e(x.label)} · ${e(x.review)}</b><small>${e(x.reason)}</small>${row(x.ids.map((id) => btn("auditRow" + scan.rows.findIndex((r) => r.id === id), id, "flat")).join(""))}${scan.reviewAllowed ? row(btn("keep" + i, "确认隔离") + btn("lift" + i, "解除隔离")) : "<small>多人房只读，不能自行改分。</small>"}</div>`,
+            `<div data-risk-type="${e(x.label)}" class="item ${x.review == "解除隔离" ? "" : "risk-hit"}"><b>${e(x.label)} · ${e(x.review)}</b><small>${e(x.reason)}</small>${row(x.ids.map((id) => btn("auditRow" + scan.rows.findIndex((r) => r.id === id), id, "flat")).join(""))}${scan.reviewAllowed ? row(btn("keep" + i, "确认隔离") + btn("lift" + i, "解除隔离")) : "<small>多人房只读，不能自行改分。</small>"}</div>`,
         )
         .join("") +
       "<h3>按人查看参与订单</h3>" +

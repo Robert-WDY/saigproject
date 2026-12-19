@@ -62,20 +62,22 @@ function opening(){
  switch(edition){
  case 11: return [draft(),queue()];
  case 12: return [
-   inkCard("隐私档位",'<div class="metric">'+e(M.privacy)+'</div><div class="modes">'+presets.map((t,i)=>btn("privacy"+i,t,t===M.privacy?"main":"")).join("")+'</div><p>'+({严格:"匹配时只展示公共片区，始终不提供楼层。",常规:"匹配时只展示片区，成交后按约定提供楼层。",熟人:"只匹配模拟好友，仍需本人同意才可成交。"}[M.privacy])+'</p><small>手机号、门牌和课表始终保密。切换档位会保存到当前会话。</small>'+row(primary("permissions","设置联络权限")+"<button id='incoming'>模拟来信</button>"),"当前生效"),
-   inkCard("授权记录",detailRow("待处理请求",S.requests?.filter(r=>r.status==="pending").length||0)+detailRow("已屏蔽同学",S.blocks.length)+
-   (S.notices.length?S.notices.slice(-3).reverse().map(x=>'<p>'+e(x.answer)+'</p>').join(""):"<p>暂无来信。涉及花费、见面或位置的请求会在这里留下记录。</p>")+row(btn("composeHere","发起一笔委托 →")))];
- case 13:return [draft(),inkCard("可用积分",`<div class="metric">${money(S.balance)}</div>`+detailRow("单笔上限",S.limits.single+" 分")+detailRow("今日已用",money(S.limits.used)+" / "+S.limits.daily+" 分")+row(btn("prefs","调整限额")+btn("statement","账户分录"))+"<small>按预算冻结，凭小票退差。未买成退回，争议期间暂停放款。</small>","虚拟账户")];
+   inkCard("隐私档位",'<div class="metric">'+e(M.privacy)+'</div><div class="modes">'+presets.map((t,i)=>btn("privacy"+i,t,t===M.privacy?"main":"")).join("")+'</div>'+trail([
+    ["询价",M.privacy==="熟人"?"仅匹配好友，只显示片区。":"只展示公共片区，隐藏交接细节。"],
+    ["双方确认",M.privacy==="严格"?"不提供楼层，按授权在公共点交接。":"按本人约定提供必要的交接信息。"],
+    ["到达附近","仅按约定披露交接点，结束后收回。"]])+"<small>手机号、寝室门牌、课表始终保密。</small>","已保存"),
+   notes12()];
+ case 13:return [draft(),inkCard("可用积分",`<div class="metric">${money(S.balance)}</div>`+lane("今日已用",S.limits.used/100,S.limits.daily," 分")+detailRow("单笔上限",S.limits.single+" 分")+detailRow("每日上限",S.limits.daily+" 分")+row(btn("prefs","调整限额")+btn("statement","账户分录"))+"<small>按预算冻结，凭小票退差。未买成退回，争议期间暂停放款。</small>","虚拟账户")];
  case 14:return [
   inkCard("我的信用",`<div class="metric">${profile.score}<span> / 100</span></div>`+score(profile)+breakdown(profile)+row(primary("risk","扫描异常与逐单复算 ↗")),"小禾"),
-  inkCard("评分依据",["准时履约","低取消率","完成单量","响应速度","双盲评价"].map((s,i)=>detailRow(s,[45,25,10,10,10][i]+"%")).join("")+row(btn("composeHere","发起委托并互评 →"))+scoreNotice())];
+  inkCard("评分依据",["准时履约","低取消率","完成单量","响应速度","双盲评价"].map((s,i)=>lane(s,[45,25,10,10,10][i],50,"%")).join("")+row(btn("composeHere","发起委托并互评 →"))+scoreNotice())];
  case 15:{
   const stops = [...new Set((S.campus||[]).map(x=>x.station))];
-  const counts=stops.map(k=>detailRow(e(k),active.filter(a=>a.station===k).length+" 人")).join("");
-  return [draft(),inkCard("可接单同学",stats+counts+"<small>按虚拟档案中的常去地点统计。食堂与驿站人数可能重叠，最终还要核对时间和路线。</small>"+row(primary("scene","查看与调整接单条件")+btn("helpNow","发布路线")),"午间")];
+  const counts=stops.map(k=>lane(k,active.filter(a=>a.station===k).length,active.length," 人")).join("");
+  return [draft(),inkCard("可接单同学",stats+counts+"<small>按虚拟档案中的常去地点统计。食堂与驿站人数可能重叠，最终还要核对时间和路线。</small>"+row(primary("scene","查看接单条件")+btn("pool","邀请同学报路线")+btn("helpNow","发布路线")),"午间")];
  }
  case 16:return [inkCard("我的豚豚",`<h3 class="tone">${roleStyles[M.tone]}型</h3><p>${voice("我会把你在意的小事，认真记好。","今天的故事，咱们从哪一段开聊？","条件、决定、结果。逐项可查。")}</p>`+detailRow("记得的口味",M.avoid)+detailRow("常去的食堂",M.shop)+row(primary("chat","和豚豚聊聊 ↗")+btn("prefs","切换性格"))),
- inkCard("我的日记", (S.past.length?S.past.slice(0,3).map(o=>detailRow(e(o.dish),phase[o.phase])).join(""):"<h3 class='tone'>还没有写下第一篇</h3><p>发起一次真实协商，日记会记下双方的提议、你的决定和最终结果。</p>")+row(primary("composeHere","开始一笔委托 →")+btn("diary","翻看日记")),"仅自己可见")];
+ inkCard("我的日记", (S.past.length?S.past.slice(0,3).map(o=>detailRow(e(o.dish),phase[o.phase])).join(""):trail([["写下心愿","把你在意的口味和预算交给豚豚。"],["记录每次决定","从报价到换菜，随时回到原话。"],["分享给朋友","只导出匿名故事，私聊留给自己。"]]))+row(primary("composeHere","开始一笔委托 →")+btn("diary","翻看日记")),"仅自己可见")];
  }
 }
 
@@ -119,13 +121,13 @@ function renderTopic(){
    $("example").onclick=()=>{box.value=topic.hint||"帮我从一食堂带一份鸡腿饭，不辣，餐费最多18分，跑腿3分，30分钟内送到六栋楼下。";box.oninput();box.focus()};
    modeLabel();
   }
-  if($("incoming"))$("incoming").onclick=()=>{access(1);modal.querySelector('[data-a="sandboxPing"]')?.click()};
+
  }else if(home){
   const due=!H&&O.wire?.length?'<button id="seeTalk">双方原话 ↗</button>':"";
   const change=document.querySelector('main [data-a="switch"]');
   const switcher=change?primary("switch",H?"回到求助人 →":"切到接单人 →"):"";
   const steps=["协商","确认","履约","交接","结算"];
-  const step=["paid","void"].includes(P)?4:["near","delivered","dispute","arbitration"].includes(P)?3:["agreed","bought","substitute"].includes(P)?2:["offer","confirm"].includes(P)?1:0;
+  const step=["paid","void"].includes(P)?4:["near","delivered","dispute","issue","arbitration"].includes(P)?3:["agreed","bought","substitute","replace"].includes(P)?2:["offer","confirm"].includes(P)?1:0;
   tools.innerHTML='<div class="progress">'+steps.map((t,i)=>'<span class="'+(i===step?'now':'')+'">'+(i+1)+' '+t+'</span>').join("")+'</div>'+
    row(due+(!H&&edition===15?btn("scene","接单条件"):"")+(!H&&edition===12?btn("permissions","来信与授权"):"")+(!H&&edition===14?btn("risk","信用复核"):"")+
    (P==="paid"||edition===16?btn("diary","查看日记"):"")+switcher);
@@ -133,7 +135,7 @@ function renderTopic(){
   right.querySelectorAll('.card:has(a[href="meal-cases.html"])').forEach(n=>n.remove());
   if(P==="compare")right.querySelectorAll(".card").forEach((n,i)=>{if(i>0)n.remove()});
   if(edition!==15)$("relay").querySelectorAll('[data-a="scene"]').forEach(n=>n.remove());
-  if(edition===13)left.insertAdjacentHTML("afterbegin", '<div class="hold">'+detailRow("托管中",money(O.held||0))+detailRow("已退回",money(O.returned||0))+detailRow("已放款",money(O.paid||0))+'</div>');
+  if(edition===13)left.insertAdjacentHTML("afterbegin",pot([O.held||0,O.returned||0,O.paid||0]));
   if(edition===16 && P==="paid"&&!H)left.insertAdjacentHTML("afterbegin",row(primary("diary","读本单日记 ↗")));
  }else{
   right.innerHTML="";

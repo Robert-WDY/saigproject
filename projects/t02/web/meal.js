@@ -110,7 +110,7 @@ async function api(op, b = {}, t = token) {
   });
   const v = await r.json().catch(() => ({ error: "暂时连不上服务。" }));
   if (!r.ok) {
-    if (r.status === 401 && !advisor && !seat) {
+    if (r.status === 401 && op !== "deliverLetter" && !advisor && !seat) {
       sessionStorage.removeItem(storage);
       token = null;
       stop(v.error);
@@ -957,7 +957,7 @@ function render() {
     );
   layOutRoom();
   if (isShowing) drawStage();
-  if (window.topic) renderTopic();
+  if (window.topic) {renderTopic();if (typeof insightView==="function") insightView();}
   clock();
 }
 
@@ -1066,7 +1066,7 @@ function sample() {
   $("preview").dataset.example = 1;
 }
 function breakdown(a) {
-  return `<details><summary>信用分 ${a.score} · 查看怎么算</summary><small>${["准时", "低取消", "单量", "响应", "双评"].map((x, i) => x + " " + a.components[i] + " × " + [45, 25, 10, 10, 10][i] + "%").join(" ＋ ")}。加总后取最近整数。</small><a href="rules.html">查看完整规则</a></details>`;
+  return `<details><summary>信用分 ${a.score} · 查看怎么算</summary><small>${["准时", "低取消", "单量", "响应", "双评"].map((x, i) => x + " " + a.components[i] + " × " + [45, 25, 10, 10, 10][i] + "%").join(" ＋ ")}。加总后取最近整数。</small><a href="${window.topic?"/t02/rules.html":"rules.html"}">查看完整规则</a></details>`;
 }
 function risk() {
   return scanCredit();
@@ -1090,7 +1090,7 @@ function access(peer = 1) {
               btn("warnBlock", "拉黑 / 举报", "warn"),
           )) +
       (!P && S.campus?.length && !S.blocks.includes(String(peer))
-        ? row(btn("sandboxPing", "模拟这位同学来信"))
+        ? window.topic?.id===12 ? row(btn("openMail","邀请这位同学来信")) : row(btn("sandboxPing", "模拟这位同学来信"))
         : "") +
       "<h3>近期来信 · 已滤除原话</h3>" +
       (S.notices
@@ -1205,6 +1205,7 @@ function negotiations() {
     .length;
 }
 async function action(a) {
+  if(typeof insightAction==="function" && ["activity","chooseMail","openMail","closeMail"].includes(a)) return insightAction(a);
   if (a === "actAsPeer" || a === "viewIncome") a = "switch";
   if (a.startsWith("recheck_")) {
     const key = a.slice(8);
@@ -1557,6 +1558,8 @@ document.addEventListener("click", async (ev) => {
   }
 });
 async function boot() {
+  const mail=location.hash.match(/^#letter=([\w-]{40})$/);
+  if(window.topic?.id===12 && mail)return letterEntry(mail[1]);
   seat = location.hash.match(/^#court=([\w-]{40})$/)?.[1];
   if (seat) return courtStart();
   advisor = location.hash.match(/^#mediate=([\w-]{40})$/)?.[1];
@@ -1602,7 +1605,12 @@ if (location.protocol === "file:") {
   $("content").innerHTML=card('<h2>查看这一单是怎么谈成的</h2><p>这里是本地资料。大模型协商需要连接线上服务，只有点开在线入口才会创建房间。</p><p><a href="https://projects.wuduoyi.cn/t02/">去线上发单或接单 ↗</a></p><p><a href="../docs/T02-逐题讲解.html">离线看六题讲解和测试原件</a></p>');
   $("aside").innerHTML=card('<h3>继续离线查看</h3><p><a href="diaries.html">三份豚豚日记</a></p><p><a href="protocol.html">A2A 协议</a></p><p><a href="guide.html">使用指南</a></p>');
 } else {
-  boot();
+  boot().then(async()=>{
+    if(location.hash==="#activity" && typeof activity==="function" && S && !H && !modal.open){
+      history.replaceState(null,"",location.pathname);
+      try {await activity()} catch(error){tip(error.message)}
+    }
+  });
   setInterval(refresh,1700);
   setInterval(clock,500);
 }
