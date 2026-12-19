@@ -1,5 +1,5 @@
 'use strict';
-function catalog(){
+function catalog(base=false){
  const [w,h]=dims(),a=isA();
  const specs=[
  ['M01','P01',a?'主舞台背景板':'拍照打卡墙',Math.round(w*1000),Math.round(h*1000),30,'桁架哑面宝丽布','四周留白边',72,1],
@@ -13,12 +13,13 @@ function catalog(){
  ['M09','P07','入口地贴',1000,600,5,'磨砂防滑地板贴','覆地膜',100,2],
  ['M10','加测','指示手举牌',400,300,3,'5mm雪弗板','UV直印',150,1]
  ];
- return specs.filter(r=>r[9]&&(a||['M01','M05','M06'].includes(r[0]))).map(([id,p,name,w,h,b,material,finish,dpi,q])=>({id,p,name,w,h,b,material,finish,dpi,q,sides:['M06','M08'].includes(id)?2:1}))
+ return specs.filter(r=>r[9]&&(a||['M01','M05','M06'].includes(r[0]))).map(([id,p,name,w,h,b,material,finish,dpi,q])=>({id,p,name,w,h,b,material,finish,dpi,q,sides:['M06','M08'].includes(id)?2:1,...(!base&&step===29?files.order?.[id]:null)}))
 }
 function filename(m){return m.id+'_'+m.name.replaceAll(' ','')+'_'+m.w+'x'+m.h+'mm_出血'+m.b+'mm_'+m.material+'_'+m.finish.replaceAll(' ','')+'_'+m.q+'件'}
 function checkArt(m){
  const pic=artFiles[m.id];
  if(!m.q)return {ok:false,status:'数量为零'};
+ if(!pic&&m.resized)return {ok:false,status:'净尺寸已调整，请换入对应图稿'};
  if(!pic&&cfg.title!==templates[site].title)return {ok:false,status:'项目名称已改，请换入定稿'};
  if(!pic)return {ok:true,status:'矢量原稿'};
  const dpi=Math.min(pic.width*25.4/m.w,pic.height*25.4/m.h),ratio=Math.abs(pic.width*m.h/(pic.height*m.w)-1);
@@ -52,8 +53,8 @@ function artOps(m,back=false){
  text((id==='M08'&&back?'02   /   PROGRAM':a?'WUHAN   /   JIANG AN':'CITY   /   MAKERS'),X,h*.897,Math.min(s*.031,w*.027),sub);
  return ops
 }
-function svgArt(m,back=false){
- const pic=artFiles[m.id];
+function svgArt(m,back=false,original=false){
+ const pic=original?null:artFiles[m.id];
  const body=pic?`<image width="${m.w}" height="${m.h}" href="${pic.url}" preserveAspectRatio="none"/>`:artOps(m,back).map(([kind,x,y,u,v,c])=>{
   if(kind==='rect')return `<rect x="${x}" y="${y}" width="${u}" height="${v}" fill="${c}"/>`;
   if(kind==='text')return `<text x="${x}" y="${y}" fill="${c}" font-family="Microsoft YaHei, sans-serif" font-size="${v}" font-weight="700">${E(u)}</text>`;
@@ -68,8 +69,8 @@ function printPage(){
  warn('');$('#toast').hidden=true;
  const list=catalog();currentArt=Math.min(currentArt,list.length-1);
  const m=list[currentArt],ch=checkArt(m),pic=artFiles[m.id],bad=list.filter(x=>!checkArt(x).ok);
- $('#content').innerHTML=`<div class="stack">
- <div class="card"><div class="pair"><div><h2>本机 Python 印前工作台　${pill(bad.length?bad.length+' 项拦截':list.length+' 款通过尺寸预检',bad.length?'danger':'')}</h2>
+ $('#content').innerHTML=`<div class="stack">${jobBar()}
+ <div class="card" id="printOps"><div class="pair"><div><h2>本机 Python 印前工作台　${pill(bad.length?bad.length+' 项拦截':list.length+' 款通过尺寸预检',bad.length?'danger':'')}</h2>
  <p>Python 在浏览器本地执行，批量包内附源码和任务文件。矢量字形转路径。自带位图按成品尺寸验算 DPI，外扩边缘补出血，M01 留白。每侧另留 12 mm 放裁切标记。</p></div>
  <div class="ops">${location.protocol==='file:'?'':'<a class="btn" href="bleed.html">印刷 PDF 加出血</a>'}${btn('下载尺寸表','artCsv')+btn('批量导出设计与 PDF','artZip','main')}</div></div></div>
  <div class="split"><section class="card">${table(['选择物料','点位','净尺寸 mm','出血','最低 DPI','状态'],list.map((r,i)=>[btn(r.id+' '+r.name,'chooseArt','sm'+(i===currentArt?' active':''),'data-i="'+i+'"'),r.p,r.w+' × '+r.h,r.b+' mm',r.dpi,pill(checkArt(r).status,checkArt(r).ok?'':'danger')]),'printTable')}
@@ -83,11 +84,12 @@ function printPage(){
  <div class="ops"><label class="btn">换稿 JPG / PNG<input id="artPick" type="file" accept="image/png,image/jpeg" hidden></label>${btn('恢复矢量稿','clearArt')+btn('下载 PDF','artOne','main')}</div>
  ${isA()?'<div class="ops">'+btn('M10 低清测试','demoLow','sm')+btn('换高清复检','demoHigh','sm')+btn('下载低清原图','downloadTrap','sm')+'</div>':'<div class="ops">'+btn('M06 低清测试','cardTrial','sm','data-k="1"')+btn('换高清复检','cardTrial','sm','data-k="12"')+'</div>'}
  <small>设计稿不联网，仅在本页内存使用。屏幕颜色不作为印厂色样，批量文件须经工艺确认。</small></section></div></div>`;
+ bindJobs();
  $('#artPick').onchange=async e=>{try{const url=await imageURL(e.target.files[0]);const img=await bitmap(url);artFiles[m.id]={url,width:img.naturalWidth,height:img.naturalHeight};printPage()}catch(err){toast(err.message)}};
  if($('#artSafe'))$('#artSafe').onchange=e=>{pic.safe=e.target.checked;printPage()}
 }
 async function testPicture(k){
- const m=catalog().find(x=>x.id==='M10'),prior=artFiles.M10;delete artFiles.M10;
+ const m=catalog().find(x=>x.id==='M10')||catalog()[0],prior=artFiles.M10;delete artFiles.M10;
  const svg=svgArt(m);if(prior)artFiles.M10=prior;
  const img=await bitmap('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg));
  const c=document.createElement('canvas');c.width=400*k;c.height=300*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
