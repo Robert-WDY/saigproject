@@ -24,6 +24,13 @@ def check():
  assert handle('read',a['owner'],{})['items'][0]['spot']=='P02'
  assert not handle('read',a['owner'],dict(after=1))['items']
  assert not handle('read',b['owner'],{})['items']
+ once=dict(packet,submission='a'*32)
+ assert handle('send',a['drop'],once)['received']
+ assert not handle('send',a['drop'],once)['superseded']
+ assert handle('read',a['owner'],{})['seq']==2
+ handle('send',a['drop'],dict(packet,submission='b'*32))
+ assert handle('send',a['drop'],once)['superseded']
+ assert handle('read',a['owner'],{})['seq']==3
  for box in (a,b):handle('close',box['owner'],{})
  denied(lambda:handle('send',a['drop'],packet))
  denied(lambda:handle('read',a['owner'],{}))

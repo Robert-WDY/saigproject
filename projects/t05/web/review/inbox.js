@@ -3,7 +3,7 @@ const dropKey=taskMobile&&location.hash.split('~')[3];
 const syncKey=()=>storeKey(site)+'.inbox'+fieldSuffix();
 const currentBox=()=>JSON.parse(localStorage.getItem(syncKey())||'null');
 async function inboxRequest(action,token,info={}){
- const response=await fetch('../site-sync/'+action,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','X-Requested-With':'Changji',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(info),signal:AbortSignal.timeout(15000)});
+ const response=await fetch('../site-sync/'+action,{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json','X-Requested-With':'Changji',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(info),signal:AbortSignal.timeout(action==='send'?30000:15000)});
  const value=await response.json().catch(()=>({}));
  if(!response.ok)throw Error(value.error||'此环境无同步服务，可使用文件交接');
  return value

@@ -147,3 +147,9 @@ html[data-palette=mono] .proof table{font-variant-numeric:tabular-nums}
 .sceneReview .point .shoot,.sceneReview .point .albumPick{height:44px;min-height:44px;justify-content:center}}
 @media(max-width:650px){.newPoint .ops{width:100%}.newPoint input{flex:1;width:130px}.sceneReview .point .photos{grid-template-columns:1fr}.sceneReview .point .photos .photo{height:190px}.sceneReview h2,.mobileCrew .shoot{overflow-wrap:anywhere;white-space:normal}}
 
+
+/* Keep the fixed brand relative to the viewport, even in monochrome mode. */
+@media(min-width:1050px){
+ html[data-palette=mono][data-area="28"] body:not(.crew)>header{filter:none!important}
+ html[data-palette=mono][data-area="28"] body:not(.crew)>header>*:not(#back){filter:grayscale(1)}
+}

@@ -70,7 +70,7 @@ function taskPage(){
  list.sort((a,b)=>Number(b.id===focus)-Number(a.id===focus));
  $('#content').innerHTML=`<div class="stack mobileCrew"><h2>任务 ${taskMobile.code.slice(-6).toUpperCase()}　·　${taskMobile.custom?'独立点位':'场地 '+site}</h2>
  <p>仅限项目内部验收使用 · 拍全画面和底托。${dropKey?'提交即发送至项目负责人。本站临时中转，最长 8 小时。':'手机只做初筛，须导出后交负责人接收。'}</p>
- ${list.map(r=>{const x=shots[r.id];return '<section class="card">'+captureAB(r,x,true)+'<small>'+spec(r)+' × '+r.q+'　'+(x?E(x.stamp):'未提交')+'</small>'+(x?'<p>'+E(x.reason)+'</p>':'')+'</section>'}).join('')}
+ ${list.map(r=>{const x=shots[r.id];return '<section class="card">'+captureAB(r,x,true)+'<small>'+spec(r)+' × '+r.q+'　'+(x?E(x.stamp):'未提交')+'</small>'+(x?'<p>'+E(x.reason)+'</p>'+(x.pending&&dropKey?btn('重发这张照片','retryCrew','main','data-id="'+r.id+'"'):''):'')+'</section>'}).join('')}
  <div class="ops">${btn('导出手机记录','qrDeliver','main')+btn('清空手机记录','qrClear')}</div></div>`;
  for(const el of document.querySelectorAll('[data-pid],[data-album]'))el.onchange=async()=>{
   if(!el.files.length)return;
@@ -89,7 +89,25 @@ async function cameraThumbnail(file){
  p.drawImage(img,0,0,p.canvas.width,p.canvas.height);
  return p.canvas.toDataURL('image/jpeg',.86)
 }
+async function deliverCrew(spot){
+ const shot=crewData()[spot];
+ if(!dropKey||!shot?.pending)return;
+ try{
+  const ack=await inboxRequest('send',dropKey,{spot,url:shot.url,submission:shot.pending});
+  if(!ack.received)throw Error('服务暂时不可用');
+  shot.reason=ack.superseded?'已送达，点位已有后续提交':'已发送至负责人 · '+shot.summary
+ }catch(e){
+  shot.reason='未确认送达 · 照片保存在本机，可重发或导出记录。'+(e.name==='TimeoutError'||e.name==='TypeError'?'请检查网络。':e.message);
+  shot.retry=true
+ }
+ const all=crewData();
+ if(all[spot]?.pending!==shot.pending)return;
+ if(!shot.retry)delete shot.pending;
+ delete shot.retry;
+ all[spot]=shot;localStorage.setItem(crewKey(),JSON.stringify(all))
+}
 Object.assign(handlers,{
+ retryCrew:async d=>{await deliverCrew(d.id);taskPage()},
  createTask:openCode,
  qrCopy:async()=>{await navigator.clipboard.writeText($('#openCrewTask').href);$('#popup h2').textContent='已复制手机任务链接'},
  qrSave:()=>save('场地'+site+'-内部任务码.png',bytes($('#assignmentQR').src),'image/png'),
@@ -97,16 +115,13 @@ Object.assign(handlers,{
  qrSubmit:async()=>{
   const {r,url}=activeCrewPhoto,result=compareAB(r,r.features,await features(url));
   const reason=r.special?'待负责人用定稿复核':result.parts.some(v=>v.kind==='fail')?result.reason:'已打卡，待负责人用定稿复核';
-  const shots=crewData();shots[r.id]={url,reason,stamp:new Date().toLocaleString('zh-CN',{hour12:false})};
+  const shots=crewData();shots[r.id]={url,reason:dropKey?'暂未确认送达，可重发':reason,summary:reason,pending:dropKey?Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join(''):null,stamp:new Date().toLocaleString('zh-CN',{hour12:false})};
   localStorage.setItem(crewKey(),JSON.stringify(shots));
   if(dropKey){
-   try{
-    await inboxRequest('send',dropKey,{spot:r.id,url});
-    shots[r.id].reason='已发送至负责人 · '+reason;
-   }catch(e){shots[r.id].reason='未送达，请重新提交或导出手机记录 · '+e.message}
-   localStorage.setItem(crewKey(),JSON.stringify(shots))
+   const btn=$('[data-do=qrSubmit]');if(btn)btn.textContent='正在发送…';
+   await deliverCrew(r.id)
   }
-  handlers.close();taskPage();toast(r.id+' · '+shots[r.id].reason)
+  if(activeCrewPhoto?.url===url)handlers.close();taskPage();toast(r.id+' · '+(crewData()[r.id]?.reason||'本机记录已清理'))
  },
  qrDeliver:()=>{
   const shots=crewData();if(!Object.keys(shots).length)throw Error('请先拍照打卡。');
