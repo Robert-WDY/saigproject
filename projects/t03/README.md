@@ -1,5 +1,8 @@
 # 陶仙居 · 一家店的试营业
 
+> **从 GitHub 运行**　请在本目录安装依赖并运行 `python launch.py local`。下文的双击启动和本地语音转写说明适用于完整的 Windows 交付包。源码版不附带便携运行时、离线语音模型或私人 QQ 适配器，只提供站内通知。素材包从[门店演示站下载](https://projects.wuduoyi.cn/t03/static/media/originals.zip)，如需运行印刷文件核对脚本，请将其保存为 `static/media/originals.zip`。
+
+
 这是 T03 的一体版。示例店里已有 30 天模拟流水、50 条历史评价、模拟会员、优惠券和几张正在制作的订单。所有收款、外部平台和短信都在演示环境中完成。请只用虚构资料。
 
 [顾客和店主同屏体验](https://projects.wuduoyi.cn/t03/try.html) ｜ [店主工作台](https://projects.wuduoyi.cn/t03/) ｜ [一页操作说明](https://projects.wuduoyi.cn/t03/guide.html)
